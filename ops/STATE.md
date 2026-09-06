@@ -85,3 +85,16 @@ Use `pnpm conversations:check`, `pnpm conversations:index` and
 `pnpm conversations:new <discovery|site|replies> <topic> <owner>`. Keep the existing
 daily 09:00 heartbeat and read the new queue; do not duplicate the scheduler.
 See `ops/releases/conversation-workflow-2026-09-05.md` for validation.
+
+## Conversation discovery handoff — 2026-09-06
+
+First bounded pass added 17 mirror-backed focal records across 13 root URLs;
+53 canonical conversation records now exist. Three prior records were refreshed.
+The Notion root contains a mirrored @reachjalil contribution and is excluded
+from another generic reply. The 100–200 breadth target is still unfinished.
+24 older search-only leads remain in the batch appendix, outside the canonical
+count. Primary research priorities: merchant checkout readiness, Notion delegated
+permissions, action-level MCP authorization, quality measurement and context-cost
+tradeoffs. See `ops/conversations/batches/2026-09-06__agent-abilities__researcher-a-01.md`.
+No ready social drafts, site deployment or provider operations occurred. The
+email site task and Benjamin reply task remain independent queued assignments.

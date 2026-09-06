@@ -703,3 +703,21 @@ converged; Biome, uncached check/test/build passed (136 tests). This changes
 repository operations only; no Worker deploy or social action was performed.
 The prior email article remains a named queued handoff rather than a silent
 uncommitted release. Preserved peers' provider-readiness and signup-study work.
+
+## 2026-09-06 — First conversation discovery pass
+
+Two Luna workers searched email/messaging and tool-quality topics. A provenance
+audit corrected their initial opened-page claims: their outputs came from
+expanded search extracts. The integrator then opened accepted recent mirrors,
+followed exact focal replies and corrected quoted-author attribution. Added 17
+canonical records and refreshed three existing records; retained 24 historical
+search-only leads in the batch appendix. Pool: 53 canonical conversations.
+
+Meaningful handoff: merchant-side Stripe checkout questions already have a
+provider response about forthcoming work; Notion's root has an existing owner
+reply; separate permission and readback questions remain useful research.
+No current capability, security patch, benchmark or engagement claim was accepted
+from social evidence alone. All 58 workflow records validated, index regenerated,
+and scoped diff/links/date checks passed. This is an operations-only research
+commit; no duplicate full build or Worker deploy is warranted. Unrelated primary
+checkout and social-release drafts are preserved. Worktree cleanup follows merge.
