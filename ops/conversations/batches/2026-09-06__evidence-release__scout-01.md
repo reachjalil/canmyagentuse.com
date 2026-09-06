@@ -2,7 +2,7 @@
 {
   "id": "batch-2026-09-06-evidence-release-scout-01",
   "kind": "batch",
-  "status": "review-ready",
+  "status": "integrated",
   "owner": "scout",
   "created_at": "2026-09-06T23:00:00Z",
   "conversation_ids": [

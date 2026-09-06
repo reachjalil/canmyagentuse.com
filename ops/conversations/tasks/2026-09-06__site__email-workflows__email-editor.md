@@ -2,11 +2,11 @@
 {
   "id": "task-2026-09-06-site-email-workflows-email-editor",
   "kind": "task",
-  "status": "review-ready",
+  "status": "done",
   "task_type": "site",
   "owner": "email-editor",
   "created_at": "2026-09-06T23:30:00Z",
-  "updated_at": "2026-09-06T20:15:00Z",
+  "updated_at": "2026-09-06T23:55:33Z",
   "conversation_ids": [
     "conv-x-2095658125038629033",
     "conv-x-2096281492015972684"
@@ -42,3 +42,5 @@ Use repository skills and contract. Only edit owned paths plus this task. Integr
 - 2026-09-06: Read the repository conversation contract and applicable site and provider-compatible UI skills. Inspected the uncommitted handoff in `/Users/jalillaaraichi/canmyagentuse-social-release` read-only and read both selected conversation records.
 - 2026-09-06: Reverified official Resend, AgentMail, Postmark and Gmail documentation. Added Field Note 03 article revision plus source-backed research notes covering receiving/webhooks, attachments, drafts, delivery evidence, webhook verification and inbound trust. No account access, provider operation, email, webhook, social action, commit or deploy performed.
 - 2026-09-06: Review-ready for integrator independent source verification and publication checks.
+
+- Integrator completion, 2026-09-06T23:55:33Z: source audit and integration complete. Content commit `2ff9b31d644223ec5e6313ca54e38c8f34db84b6`; Worker `ef8289ce-b155-441e-b4d3-0fb885522b5d` at 100%. All 21 production routes matched the validated build and public MCP smoke passed. See `ops/releases/evidence-release-2026-09-06.md`. Reply task delivers six ready opportunities plus one account alternative, three blocked drafts and four standalone ideas; no social action.

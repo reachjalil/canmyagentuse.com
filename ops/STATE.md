@@ -98,3 +98,12 @@ permissions, action-level MCP authorization, quality measurement and context-cos
 tradeoffs. See `ops/conversations/batches/2026-09-06__agent-abilities__researcher-a-01.md`.
 No ready social drafts, site deployment or provider operations occurred. The
 email site task and Benjamin reply task remain independent queued assignments.
+
+
+## 2026-09-06 — Evidence-led publishing release
+
+Published Field Note 03 “Can my agent send email?” (first edition), deepened the canonical Notion permission/session guide, and added “How to evaluate an agent integration.” Content commit `2ff9b31d644223ec5e6313ca54e38c8f34db84b6`; Worker `ef8289ce-b155-441e-b4d3-0fb885522b5d` at 100%, deployed `2026-09-06T23:53:27.251Z`. Uncached checks/build, 136 tests, Biome, 21-route production byte readback and live MCP smoke passed. Mobile table overflow and sharing-title overlap corrected. Provider claims are documentation-only; no live email, delegated-session or benchmark trial.
+
+Three bounded Luna contributions were independently audited. Nine canonical conversation records added (62 total), plus direct signed-out current-context checks; partial thread visibility is recorded. Six contribution opportunities and one alternative are ready for human selection, three remain blocked, and four standalone ideas are separate. No social action occurred. Benjamin's older listing task is already answered in visible owner context; its owner should reconcile that prior queue entry. Existing email handoff was adopted into this published article; the older writer-owned task remains preserved with its maintainer.
+
+Release proof: `ops/releases/evidence-release-2026-09-06.md`. Contributions: `ops/conversations/replies/2026-09-06__both__evidence-release__integrator-01.md`. Integrator batch: `ops/conversations/batches/2026-09-06__evidence-release__integrator-01.md`. Concrete queued follow-ups cover merchant checkout release/receipt/recovery evidence and current owner-response plus exact MCP schema checks. The 100–200 pool target is not filled with unverified leads. Primary checkout's unrelated edits and older social-release drafts remain preserved; publishing automation unchanged.

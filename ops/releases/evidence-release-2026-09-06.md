@@ -12,7 +12,7 @@ Selected opportunity map: `ops/research/evidence-release-opportunity-map-2026-09
 - https://canmyagentuse.com/products/notion
 - https://canmyagentuse.com/news/how-to-evaluate-an-agent-integration
 
-Publication status at this commit: validated locally; deployment and production readback pending. The post-deploy evidence update will record the content commit, Worker version and exact-commit CI.
+Published content commit: `2ff9b31d644223ec5e6313ca54e38c8f34db84b6`. Cloudflare Worker `ef8289ce-b155-441e-b4d3-0fb885522b5d` at 100%, deployed `2026-09-06T23:53:27.251Z`. Previous Worker: `6513aa42-c01d-477f-8bd1-087406a44850`. Deployed the already validated `sites/web/dist/server/wrangler.json` with Wrangler; no duplicate deployment build.
 
 ## Evidence and editorial decisions
 
@@ -34,6 +34,18 @@ The email article adopts the previously unpublished draft as first published edi
 
 Integrator batch: `ops/conversations/batches/2026-09-06__evidence-release__integrator-01.md`; scout batch: `ops/conversations/batches/2026-09-06__evidence-release__scout-01.md`. New canonical records preserve mirror/direct distinctions. Direct X observations came from signed-out public browser pages and cover rendered focal/parent/visible replies, not exhaustive thread coverage. A later independent mirror audit distinguishes authors' own continuations from owner participation.
 
-Contribution list: `ops/conversations/replies/2026-09-06__both__evidence-release__integrator-01.md`. Six selected opportunities plus one meaningfully different account alternative await production claim verification; three drafts remain blocked on a returned answer or release-specific research. Several share roots and should be treated as alternatives, not a posting sequence. Four standalone ideas are separate from thread replies. No posting outcome is inferred from publishing the site.
+Contribution list: `ops/conversations/replies/2026-09-06__both__evidence-release__integrator-01.md`. Six selected opportunities plus one meaningfully different account alternative passed production claim verification and are ready for human selection; three drafts remain blocked on a returned answer or release-specific research. Several share roots and should be treated as alternatives, not a posting sequence. Four standalone ideas are separate from thread replies. No posting outcome is inferred from publishing the site.
 
 Concrete follow-ups: merchant checkout availability and receipt/cancellation evidence; current owner-response checks and the exact MCP send-tool schema implicated by Nicolas. See the named queued follow-up tasks in `ops/conversations/tasks/`.
+
+## Production readback
+
+Fresh requests to 21 production routes matched the built bytes: the three changed HTML pages and Markdown twins; `/api/v1/reviews.json`, `/api/v1/products.json`; `/news`, `/llms.txt`, `/llms-full.txt`, `/news/llms.txt`, `/sitemap.xml`, `/robots.txt`; `/plugin`, `/agent-signup`, `/submit-app`, `/news/how-to-submit-your-app`; and each changed page's sharing image. The public MCP smoke passed `search_catalog`, `get_record` (Notion), `check_compatibility` and not-found checks. The email article was also inspected in the live browser at 390px with document width 390px. Production has 22 product guides and 3 living reviews; the email review is version 1, evidence `documentation`, with one publication-history entry.
+
+Machine readback summary: `ops/releases/evidence-release-2026-09-06.production.json`. Claim-by-claim draft verification is recorded in the reply file. Browser proof is website rendering only, not a test of the providers described by the articles.
+
+## CI and retained workspace state
+
+Exact-content-commit CI [34068124416](https://github.com/reachjalil/canmyagentuse.com/actions/runs/34068124416) completed successfully for `2ff9b31d644223ec5e6313ca54e38c8f34db84b6`, independently running formatting, checks, tests and build. Subsequent edits are operations evidence and readiness only; no second Worker deployment is required.
+
+The temporary release checkout will be retired after this evidence commit is pushed, its exact HEAD is proven merged in origin/main, and preview/process/open-file checks pass. The dirty primary checkout stays at its existing local HEAD to preserve overlapping drafts; origin/main contains the release. The older social-release checkout is not part of this cleanup.
