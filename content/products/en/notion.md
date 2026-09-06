@@ -28,11 +28,13 @@
       "id": "connect-account",
       "status": "human-step",
       "summary": "Authorize your workspace with OAuth.",
-      "detail": "For the standard hosted MCP route, complete OAuth in a compatible client. The connection acts with your Notion permissions in the selected workspace; Enterprise policies may require an approved client or an administrator-managed connection.",
+      "detail": "For the standard hosted MCP route, complete OAuth in a compatible client. The connection acts with your Notion permissions in the selected workspace; Enterprise policies may require an approved client or an administrator-managed connection. A Notion Custom Agent is a separate Notion-hosted session: its Tools & Access permissions and the credentials on each connected MCP server determine what it can use.",
       "sourceIds": [
         "connect",
         "mcp-controls",
-        "managed-connections"
+        "managed-connections",
+        "custom-agent-permissions",
+        "custom-agent-mcp"
       ]
     },
     {
@@ -46,10 +48,12 @@
       "id": "use-product",
       "status": "agent-ready",
       "summary": "Search, create, and edit workspace content.",
-      "detail": "Notion publishes tools to read and change accessible workspace content. Check the connected workspace and current tool access before relying on a listed tool; some capabilities depend on plan or Notion AI access.",
+      "detail": "Notion publishes tools to read and change accessible workspace content. Check the connected workspace and current tool access before relying on a listed tool; some capabilities depend on plan or Notion AI access. Custom Agent MCP connections are available on Business and Enterprise plans and have their own tool toggles and confirmation settings.",
       "sourceIds": [
         "tools",
-        "mcp-overview"
+        "mcp-overview",
+        "custom-agents",
+        "custom-agent-mcp"
       ]
     }
   ],
@@ -64,12 +68,13 @@
     },
     {
       "name": "Notion API",
-      "description": "Choose a page-scoped internal or public connection, or a user-scoped personal access token, according to who owns the automation and what it should reach.",
+      "description": "Choose a page-scoped internal or public connection, or a user-scoped personal access token, according to who owns the automation and what it should reach. The public-beta Notion Agent APIs add external-host sessions for accessible Custom Agents.",
       "feature": "connectors",
       "sourceIds": [
         "api",
         "authorization",
-        "personal-tokens"
+        "personal-tokens",
+        "agent-api-overview"
       ]
     },
     {
@@ -108,11 +113,13 @@
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Notion hosts an OAuth-based MCP server. Standard connections require interactive authorization and inherit the connected user’s accessible content; this is distinct from a page-scoped API connection.",
+      "detail": "Notion hosts an OAuth-based MCP server. Standard connections require interactive authorization and inherit the connected user’s accessible content; this is distinct from a page-scoped API connection. A Custom Agent can also call an MCP server from inside Notion, but its connection is unique to that agent and uses the authenticator’s credentials; it does not inherit the permissions of the person who triggers a run.",
       "sourceIds": [
         "connect",
         "mcp-overview",
-        "authorization"
+        "authorization",
+        "custom-agent-mcp",
+        "custom-agent-permissions"
       ]
     },
     {
@@ -238,6 +245,41 @@
       "href": "https://developers.notion.com/reference/request-limits",
       "publisher": "Notion",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "custom-agents",
+      "title": "What are Custom Agents?",
+      "href": "https://www.notion.com/help/custom-agents",
+      "publisher": "Notion",
+      "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "custom-agent-permissions",
+      "title": "Custom Agents sharing and permissions",
+      "href": "https://www.notion.com/help/custom-agents-sharing-and-permissions",
+      "publisher": "Notion",
+      "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "custom-agent-mcp",
+      "title": "MCP connections for Notion Custom Agents",
+      "href": "https://www.notion.com/help/mcp-connections-for-custom-agents",
+      "publisher": "Notion",
+      "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "custom-agent-pricing",
+      "title": "Understand pricing for Custom Agents",
+      "href": "https://www.notion.com/help/buy-and-track-notion-credits-for-custom-agents",
+      "publisher": "Notion",
+      "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "agent-api-overview",
+      "title": "Notion Agent APIs overview",
+      "href": "https://developers.notion.com/guides/notion-agent-apis/overview",
+      "publisher": "Notion",
+      "reviewedAt": "2026-09-06"
     }
   ],
   "category": "Notes & knowledge",
@@ -247,7 +289,7 @@
   "socialTitle": "Can my agent use Notion?",
   "socialDescription": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
   "description": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
-  "llmSummary": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
+  "llmSummary": "Notion documents user-authorized MCP reads/writes, Custom Agent session tools, API and CLI routes. Custom Agents use their own granted resources, so users may receive information beyond their direct page access. Session tools require Notion AI, Custom Agent access and the relevant connection capability. Custom Agent runs use workspace credits. Reviewed September 6, 2026; documentation only, no session or data-flow test.",
   "audience": "People and agents choosing a note-taking service with suitable agent access.",
   "contentKind": "product",
   "status": "published",
@@ -257,7 +299,7 @@
     "products",
     "agent-access"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/notion",
   "previewImageAlt": "Can My Agent Use guide to Notion account setup and agent access."
@@ -279,6 +321,28 @@ Hosted MCP acts with **your Notion permissions**, including content you can acce
 Enterprise-managed connections are a separate configured route: an identity-provider administrator can arrange access for supported apps so each member need not individually approve the connection. That does not establish general headless signup or unrestricted access. [Enterprise-managed connections](https://www.notion.com/help/set-up-enterprise-managed-connections-for-notion-mcp).
 
 For ordinary client troubleshooting, disconnect or clear authentication in that client’s MCP settings. Workspace owners can manage access in Notion’s `Settings → Connections`; organization owners also have Admin API connection-revocation controls. Content returned to the agent may leave Notion through that client, so include the client in the access decision. [Connection troubleshooting](https://developers.notion.com/guides/mcp/get-started-with-mcp), [MCP security guidance](https://developers.notion.com/guides/mcp/mcp-security-best-practices).
+
+## Ordinary MCP and Custom Agent sessions are different
+
+Ordinary Notion MCP operations use the authorizing user's workspace access. Invoking a Custom Agent introduces another boundary: the agent acts on the resources granted to it. Someone allowed to use that agent can receive information from pages they cannot open directly. Review both the agent's resources and who can interact with it. [MCP connection](https://developers.notion.com/guides/mcp/get-started-with-mcp), [Custom Agent permissions](https://www.notion.com/help/custom-agents-sharing-and-permissions).
+
+For an external host, Notion's MCP reference documents agent discovery, `notion-spawn-session`, status/wait, follow-up messages, stopping a session and listing/reading session events. Calling them requires Notion AI and Custom Agent access. A connection missing **View threads and interact with agents** does not advertise these tools; enable the capability and re-authorize, or reconnect. Tool discovery and plan eligibility are separate checks. [Supported MCP session tools](https://developers.notion.com/guides/mcp/mcp-supported-tools).
+
+Those event-reading tools let a client retrieve session information. The reviewed MCP reference does not establish that every raw internal read is passed to the outside host model, nor that only a final answer ever leaves Notion. An answer can itself disclose source information. Inspect the actual returned events and the host's handling before making either assurance; host retention and logging are separate questions. This guide contains no observed session or data-flow test.
+
+The public-beta **Notion Agent APIs** provide a separate REST route. A PAT uses its owner's access; a connection token needs **Interact with agents** and access to agents shared with it. Read access covers the agent and its sessions. The API supports starting/continuing sessions, streaming replies, reading events and cancellation. Do not assume its event schema is identical to an MCP tool result. [Agent APIs overview](https://developers.notion.com/guides/notion-agent-apis/overview).
+
+## Sharing, stopping, and revoking are separate controls
+
+Agent interaction permits running tasks and seeing answers; edit access also permits viewing chats and changing instructions. Full access includes sharing and deletion. Removing an agent from a page's share menu removes that resource access. Review those settings before sharing an agent with broader access than its audience. [Custom Agent sharing and permissions](https://www.notion.com/help/custom-agents-sharing-and-permissions).
+
+When the Custom Agent calls an **external MCP server**, that outbound connection uses the authenticator's credentials. Its tool toggles and confirmation settings are distinct from the outside host's approval of a session invocation. Disconnecting that connection stops the agent using that service and can break scheduled runs. It does not revoke a separate agent's connection. [MCP connections for Custom Agents](https://www.notion.com/help/mcp-connections-for-custom-agents).
+
+Stopping a run, removing resource access and revoking a connection solve different problems. None establishes that already returned data has been erased from another host. For a future authorized trial, record the agent, session ID, configured resources, approvals, reported result and a separate readback of any changed page. The Activity view provides a place to inspect runs and errors; the MCP session tools provide their own read path. [Custom Agents](https://www.notion.com/help/custom-agents), [MCP session reference](https://developers.notion.com/guides/mcp/mcp-supported-tools).
+
+## Custom Agent plan and usage requirements
+
+Custom Agents require Business or Enterprise. Runs consume shared workspace Notion credits; the work performed and model affect usage. Notion's examples use $10 per 1,000 credits, but they are estimates rather than a guaranteed per-task price. The credits dashboard shows actual usage, and agents pause when the workspace has insufficient credits. Check the external host's costs separately. This is not evidence that an agent can buy credits or upgrade its own plan. [Custom Agents](https://www.notion.com/help/custom-agents), [Credit pricing](https://www.notion.com/help/buy-and-track-notion-credits-for-custom-agents), [Usage dashboard](https://www.notion.com/help/track-usage-in-the-notion-credits-dashboard).
 
 ## API permissions are not all the same
 

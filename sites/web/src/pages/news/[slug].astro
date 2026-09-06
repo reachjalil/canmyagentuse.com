@@ -156,6 +156,7 @@ const isAppUsage = Boolean(review) || item.data.tags.includes("app-usage");
   .review-history summary { cursor: pointer; font-weight: 600; }
   .review-history li { padding: 0.75rem 0; }
   @media (max-width: 600px) {
+    :global(.prose-page table) { display: block; max-width: 100%; overflow-x: auto; }
     .explainer { padding-top: 1.25rem; }
     .explainer .prose-page { margin-top: 2rem; }
   }
