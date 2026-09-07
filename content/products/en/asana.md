@@ -315,7 +315,7 @@
 
 ## Start with one bounded task
 
-Asana is a useful choice when the finish line is inside an existing workspace: find work, summarize a project, create a task or make a narrowly approved update. The V2 MCP tools reference lists read tools for users, projects and tasks, plus write tools and interactive previews. [MCP Tools Reference](https://developers.asana.com/docs/mcp-tools-reference).
+Asana is a useful choice when the finish line is inside an existing workspace: find work, summarize a project, create a task or make a narrowly approved update. The V2 MCP tools reference lists read tools for users, projects and tasks, plus write tools and interactive previews. [MCP Tools Reference](https://developers.asana.com/docs/mcp-tools-reference). Compare with [Trello](/products/trello) when the work already lives on Trello boards.
 
 For a safe first request, name one workspace and one project, then ask for incomplete tasks due this week. Have the agent report the workspace and project it searched, the task GIDs and the fields it read. A REST client can first use `GET https://app.asana.com/api/1.0/users/me` to identify the authorized user, as shown in Asana’s [Quick start guide](https://developers.asana.com/jd/docs/quick-start), then read only the fields needed for the decision. This behavioral read plan does not turn the MCP grant into a read-only credential.
 

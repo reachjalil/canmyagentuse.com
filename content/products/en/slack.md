@@ -181,4 +181,4 @@
 
 This guide asks whether an outside agent can use Slack. A feature that lets Slackbot call an external MCP server answers a different question. Likewise, ordinary Slack interactive messages are not sufficient evidence of MCP Apps support.
 
-For the first task, name a channel or thread and ask for a summary with links to the underlying messages.
+For the first task, name a channel or thread and ask for a summary with links to the underlying messages. Compare with [Microsoft Teams](/products/microsoft-teams) when the chats already live there.

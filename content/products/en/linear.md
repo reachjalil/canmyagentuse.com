@@ -258,7 +258,7 @@
 
 ## Choose the connection for the task
 
-For conversation-based work, Linear hosts `https://mcp.linear.app/mcp`; `/mcp/readonly` exposes only read tools. A client requesting only the `read` OAuth scope on the standard endpoint also gets a token that cannot write. MCP accepts existing OAuth tokens or personal keys through a Bearer header. Each workspace needs its own authentication context; reconnecting does not switch workspaces. [Linear MCP setup](https://linear.app/docs/mcp).
+For conversation-based work, Linear hosts `https://mcp.linear.app/mcp`; `/mcp/readonly` exposes only read tools. A client requesting only the `read` OAuth scope on the standard endpoint also gets a token that cannot write. MCP accepts existing OAuth tokens or personal keys through a Bearer header. Each workspace needs its own authentication context; reconnecting does not switch workspaces. [Linear MCP setup](https://linear.app/docs/mcp). Compare with [Trello](/products/trello) when the work already lives on Trello boards.
 
 For a custom integration, use the documented GraphQL route. On that API, a personal key uses `Authorization: <API_KEY>`, while OAuth uses `Authorization: Bearer <ACCESS_TOKEN>`. This header distinction matters when moving between GraphQL and MCP. [GraphQL authentication](https://linear.app/developers/graphql).
 

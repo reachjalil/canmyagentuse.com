@@ -12,7 +12,7 @@
     "inbox"
   ],
   "summary": "Read an authorized mailbox through the Gmail API. Google’s official remote MCP server is available in Developer Preview.",
-  "scope": "Existing Gmail API mailboxes and Google’s remote Gmail MCP Developer Preview. Preview enrollment, OAuth consent, and Workspace administrator controls apply; account provisioning and paid upgrades remain separate.",
+  "scope": "Existing Gmail API mailboxes and Google’s remote Gmail MCP server. Google still lists Gmail MCP among Developer Preview Program features. OAuth consent and Workspace administrator controls apply; account provisioning and paid upgrades remain separate.",
   "actions": [
     {
       "id": "sign-up",
@@ -28,7 +28,7 @@
       "id": "connect-account",
       "status": "human-step",
       "summary": "Choose the account and grant access.",
-      "detail": "A custom integration needs a Cloud project, enabled API, OAuth client, and user consent. External testing requires listed test users. The official MCP preview additionally requires program access and the Gmail MCP API.",
+      "detail": "A custom integration needs a Cloud project, enabled API, OAuth client, and user consent. External testing requires listed test users. The official MCP route additionally needs the Gmail MCP API and an OAuth-capable host. Google still lists Gmail MCP among Developer Preview Program features. Claude custom connectors require an Enterprise, Pro, Max, or Team plan.",
       "sourceIds": [
         "quickstart",
         "audience",
@@ -47,7 +47,7 @@
       "id": "use-product",
       "status": "agent-ready",
       "summary": "Read first; add write access deliberately.",
-      "detail": "The API supports mailbox operations under OAuth scopes. gmail.readonly excludes writes; gmail.compose can draft AND send. Google’s preview MCP tool list includes search, thread retrieval, drafts, and labels, with no sending tool listed.",
+      "detail": "The API supports mailbox operations under OAuth scopes. gmail.readonly excludes writes; gmail.compose can draft AND send. Google’s current Gmail MCP tool list is create_draft, get_thread, label_message, label_thread, list_drafts, list_labels, search_threads, unlabel_message, and unlabel_thread. No send tool is listed.",
       "sourceIds": [
         "scopes",
         "mcp"
@@ -67,11 +67,20 @@
     },
     {
       "name": "Google’s remote Gmail MCP — Developer Preview",
-      "description": "For enrolled Workspace accounts and Cloud projects, connect an OAuth-capable MCP host to Google’s HTTP endpoint. This is a preview route with a defined tool list.",
+      "description": "Enable Gmail API and Gmail MCP API in a Cloud project, then connect an OAuth-capable MCP host to https://gmailmcp.googleapis.com/mcp/v1 over HTTP. Google still lists this server on the Developer Preview Program page. Claude custom connectors require Enterprise, Pro, Max, or Team.",
       "feature": "mcp-tools",
       "sourceIds": [
         "mcp",
         "preview"
+      ]
+    },
+    {
+      "name": "Google Workspace CLI (gws)",
+      "description": "The community-maintained gws repository dynamically exposes Google Discovery APIs and documents Gmail helpers. It requires a local install and Google OAuth setup; its own README says it is not an officially supported Google product.",
+      "feature": "terminal",
+      "sourceIds": [
+        "gws-cli",
+        "gws-context"
       ]
     }
   ],
@@ -84,7 +93,7 @@
     {
       "title": "Configure the chosen route",
       "actor": "You + agent",
-      "detail": "For the API, enable Gmail and create an OAuth client matching the application. Set audience and consent scopes. The official MCP route also needs preview enrollment and Gmail MCP API enablement."
+      "detail": "For the API, enable Gmail and create an OAuth client matching the application. Set audience and consent scopes. The official MCP route also needs Gmail MCP API enablement and a host that supports remote HTTP MCP and OAuth. Claude custom connectors require an Enterprise, Pro, Max, or Team plan. Google still lists Gmail MCP as a Developer Preview Program feature."
     },
     {
       "title": "Review and grant access",
@@ -124,14 +133,14 @@
       "title": "Configure Google’s Gmail MCP server",
       "href": "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
       "publisher": "Google",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2026-09-06"
     },
     {
       "id": "preview",
       "title": "Google Workspace Developer Preview Program",
       "href": "https://developers.google.com/workspace/preview",
       "publisher": "Google",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2026-09-06"
     },
     {
       "id": "consent",
@@ -173,7 +182,7 @@
       "title": "Gmail API and MCP usage limits",
       "href": "https://developers.google.com/workspace/gmail/api/reference/quota",
       "publisher": "Google",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2026-09-06"
     },
     {
       "id": "revoke",
@@ -181,6 +190,20 @@
       "href": "https://support.google.com/accounts/answer/13533235?hl=en",
       "publisher": "Google",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "gws-cli",
+      "title": "Google Workspace CLI",
+      "href": "https://github.com/googleworkspace/cli/tree/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd",
+      "publisher": "googleworkspace/cli maintainers",
+      "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "gws-context",
+      "title": "Google Workspace CLI Context",
+      "href": "https://github.com/googleworkspace/cli/blob/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd/CONTEXT.md",
+      "publisher": "googleworkspace/cli maintainers",
+      "reviewedAt": "2026-09-06"
     }
   ],
   "locale": "en",
@@ -188,7 +211,7 @@
   "socialTitle": "Can my agent use Gmail?",
   "socialDescription": "Read an authorized mailbox through the Gmail API. Google’s official remote MCP server is available in Developer Preview.",
   "description": "Read an authorized mailbox through the Gmail API. Google’s official remote MCP server is available in Developer Preview.",
-  "llmSummary": "Read an authorized mailbox through the Gmail API. Google’s official remote MCP server is available in Developer Preview.",
+  "llmSummary": "Read an authorized mailbox through the Gmail API. Google’s official remote Gmail MCP server remains listed as Developer Preview. Current MCP tools cover search, threads, drafts and labels, with no send tool. Claude custom connectors require Enterprise, Pro, Max or Team. Google Workspace CLI (gws) is a community implementation, not an officially supported Google product.",
   "audience": "People and agents evaluating product setup and account access.",
   "contentKind": "product",
   "status": "published",
@@ -222,7 +245,7 @@
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Google’s remote Gmail MCP server is in Developer Preview, requiring enrolled Workspace account/project access and OAuth setup. Its reviewed tool list supports search, threads, drafts, and labels.",
+      "detail": "Google documents a remote Gmail MCP server at gmailmcp.googleapis.com/mcp/v1. The Developer Preview Program page still lists it. Current tools are create_draft, get_thread, label_message, label_thread, list_drafts, list_labels, search_threads, unlabel_message and unlabel_thread; no send tool is listed. Claude custom connectors require Enterprise, Pro, Max or Team.",
       "sourceIds": [
         "mcp",
         "preview"
@@ -245,9 +268,12 @@
     },
     {
       "kind": "cli",
-      "status": "unknown",
-      "detail": "No reviewed evidence establishes this interface for this product.",
-      "sourceIds": []
+      "status": "community",
+      "detail": "The googleworkspace/cli repository documents a dynamically generated gws CLI for Google Workspace APIs, including Gmail helpers. Its README explicitly says it is not an officially supported Google product; its OAuth credentials and local execution remain the operator’s responsibility.",
+      "sourceIds": [
+        "gws-cli",
+        "gws-context"
+      ]
     },
     {
       "kind": "local-files",
@@ -258,6 +284,8 @@
   ]
 }
 ---
+
+Related Google Workspace guides: [Google Drive](/products/google-drive) and [Google Calendar](/products/google-calendar).
 
 ## Start with one read-only task
 
@@ -287,11 +315,13 @@ For a custom API integration, enable Gmail in a Cloud project, configure OAuth b
 
 ## Google’s official MCP route is a preview
 
-Google documents a remote server at `https://gmailmcp.googleapis.com/mcp/v1`, using HTTP and OAuth. Its setup enables both Gmail API and Gmail MCP API and lists `gmail.readonly` plus `gmail.compose` consent scopes. The documented tools search and retrieve threads, manage draft creation, and apply or remove labels. The reviewed list has no send tool; Google’s example leaves a draft for the user to send in Gmail. The underlying compose scope still permits sending through the API. [Gmail MCP setup and tool list](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server).
+Google documents a remote server at `https://gmailmcp.googleapis.com/mcp/v1`, using HTTP and OAuth. Its setup enables both Gmail API and Gmail MCP API and lists `gmail.readonly` plus `gmail.compose` consent scopes. The current tool list is `create_draft`, `get_thread`, `label_message`, `label_thread`, `list_drafts`, `list_labels`, `search_threads`, `unlabel_message`, and `unlabel_thread`. There is still no send tool; Google’s example leaves a draft for the user to send in Gmail. The underlying compose scope still permits sending through the API. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan to add a custom connector. [Gmail MCP setup and tool list](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server).
 
-Access is through the **Google Workspace Developer Preview Program**, which registers a Workspace account and Cloud project. Program terms restrict making pre-GA applications available outside the domain or company without the specified permission. An “official” label here identifies Google’s implementation; it does not mean general availability or automatic access for every personal Gmail account. [Preview enrollment and terms](https://developers.google.com/workspace/preview).
+The current Gmail MCP setup page does not list a separate Developer Preview application form. Google still lists the Gmail MCP server on the Developer Preview Program page, so treat the route as Pre-GA. Program terms restrict making pre-GA applications available outside the domain or company without the specified permission. An “official” label here identifies Google’s implementation; it does not mean general availability or automatic access for every personal Gmail account. [Developer Preview Program](https://developers.google.com/workspace/preview).
 
 Check [MCP tool support](/features/mcp-tools) in your exact agent, its OAuth configuration, and the Gmail tools it actually exposes. This preview establishes MCP tools; it does not establish an interactive MCP Apps interface or the availability of every third-party Gmail connector.
+
+The community-maintained `gws` CLI can call Gmail Discovery APIs after a local install and OAuth setup. Its README says it is not an officially supported Google product. [Google Workspace CLI](https://github.com/googleworkspace/cli/tree/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd).
 
 ## Plan for limits before running a recurring agent
 

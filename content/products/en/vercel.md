@@ -325,4 +325,4 @@ New projects default Vercel Functions to Washington, D.C. (`iad1`). The reviewed
 
 Personal tokens can be listed and revoked by ID with `vercel tokens rm`. Keep that ID in the access handoff, separate from the secret value. Creating tokens through the CLI requires an existing classic token with account-level scope; a CLI OAuth login cannot mint one. Use the dashboard to provision the narrow credential instead of granting an agent broad access just to create its own token. [Token lifecycle](https://vercel.com/docs/cli/tokens)
 
-Choose [MCP tools](/features/mcp-tools) for a supported remote client or [terminal access](/features/terminal) for CLI work. Compare the actual agent surface in the [harness catalog](/harnesses).
+Choose [MCP tools](/features/mcp-tools) for a supported remote client or [terminal access](/features/terminal) for CLI work. Compare the actual agent surface in the [harness catalog](/harnesses). Compare with [Netlify](/products/netlify) when the deploys already live there.
