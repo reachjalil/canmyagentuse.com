@@ -15,6 +15,20 @@
   "summary": "Slack publishes a scoped MCP server and Web API. App eligibility and user authorization matter before an agent can read or write.",
   "scope": "Slack data and actions exposed to an external agent, not every capability of Slackbot as an MCP client.",
   "bestFor": "Team communication through an approved workspace integration with explicit scopes.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "Slack requires workspace app installation and authorized bot or user tokens for all API and MCP interactions. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Installing a Slack app to an authorized workspace and consenting to OAuth scopes.",
+      "detail": "Workspace reads and writes require a permitted app or connection with the necessary scopes. Workspace policy determines whether an administrator must approve installation.",
+      "sourceIds": [
+        "mcp",
+        "api"
+      ]
+    }
+  },
   "routes": [
     {
       "name": "Slack MCP server",
@@ -156,7 +170,7 @@
     "saas",
     "mcp"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/slack",
   "previewImageAlt": "Can My Agent Use guide to Slack agent access and setup."

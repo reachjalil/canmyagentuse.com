@@ -298,12 +298,26 @@
     "cli",
     "agent-access"
   ],
-  "updated": "2026-09-05",
+  "updated": "2026-09-06",
   "published": "2026-09-05",
   "canonicalPath": "/products/resend",
   "previewImageAlt": "Can My Agent Use product guide for Resend: email setup and agent access.",
   "categorySlug": "email-delivery",
   "bestFor": "Transactional email with delivery tracking.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "All Resend operations require an authenticated account and an API key or OAuth token. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Initial API request or MCP connection (sending email, verifying domain, or checking status).",
+      "detail": "Email and domain API operations require an appropriately scoped key, or OAuth for the supported connection. Sender and recipient restrictions depend on the chosen test or production sending route; verifying a domain is not a prerequisite to every API operation.",
+      "sourceIds": [
+        "api-keys",
+        "remote-mcp"
+      ]
+    }
+  },
   "integrations": [
     {
       "kind": "mcp",

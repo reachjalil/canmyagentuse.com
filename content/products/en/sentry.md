@@ -18,6 +18,20 @@
   "summary": "Read and triage application errors through official MCP, API or CLI access.",
   "scope": "Sentry SaaS with an existing account and authorized organization/project. Signup and autonomous purchases are unverified; Seer is a separate native agent and paid add-on.",
   "bestFor": "Investigating production issues and making approved triage changes.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "Sentry requires an account and project DSN for error ingestion, and an authorized Bearer token or OAuth grant for all REST API and MCP endpoints. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Initial DSN configuration for SDK error reporting, or API auth token generation for MCP/REST operations.",
+      "detail": "An agent cannot query issues, inspect stack traces, or capture error events until the user creates an account, configures a project, and provisions an auth token or DSN.",
+      "sourceIds": [
+        "api-auth",
+        "mcp"
+      ]
+    }
+  },
   "routes": [
     {
       "name": "Hosted MCP",
@@ -309,7 +323,7 @@
     "oauth",
     "permissions"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/sentry",
   "previewImageAlt": "Can My Agent Use product guide for Sentry"

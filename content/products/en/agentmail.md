@@ -15,6 +15,20 @@
   "scope": "AgentMail’s API-first inboxes and hosted MCP server. Account signup, human OTP verification, API-key handling, DNS changes, billing, and outbound recipient approval remain human-controlled steps.",
   "categorySlug": "email-delivery",
   "bestFor": "Two-way inboxes for agents.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "AgentMail requires an API key or authorized OAuth session to allocate inboxes, read messages, or send email. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Account registration (or agent signup with human OTP verification) and API key generation.",
+      "detail": "The agent cannot provision email addresses or receive mail until account registration and OTP verification are completed and an API key is issued.",
+      "sourceIds": [
+        "quickstart",
+        "api-key"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -330,7 +344,7 @@
     "account-setup",
     "agent-access"
   ],
-  "updated": "2026-09-05",
+  "updated": "2026-09-06",
   "published": "2026-09-05",
   "canonicalPath": "/products/agentmail",
   "previewImageAlt": "Can My Agent Use product guide for AgentMail: inboxes, MCP and email actions.",

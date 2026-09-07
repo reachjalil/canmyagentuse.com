@@ -44,6 +44,82 @@ export const PRODUCT_INTEGRATION_LABELS = {
 export const PRODUCT_REVIEW_NOTE =
   "These are documentation reviews, not live agent tests. Human step means the reviewed route includes user or admin setup; it does not establish that every alternative is impossible. Not verified means the evidence does not establish autonomous completion.";
 
+export const UNAUTHENTICATED_ACCESS_METHODS = [
+  "public-api",
+  "public-mcp",
+  "public-web",
+  "browser-automation",
+  "local-tools",
+] as const;
+
+export const UNAUTHENTICATED_ACCESS_METHOD_LABELS = {
+  "public-api": "Public API",
+  "public-mcp": "Public MCP",
+  "public-web": "Public web page",
+  "browser-automation": "Browser automation",
+  "local-tools": "Local tools",
+} as const;
+
+export const UNAUTHENTICATED_ACTION_KINDS = [
+  "search",
+  "browse",
+  "check-availability",
+  "compare-options",
+  "get-quote",
+  "preview-result",
+  "prepare-purchase",
+  "local-dev",
+] as const;
+
+export const UNAUTHENTICATED_ACTION_KIND_LABELS = {
+  search: "Search",
+  browse: "Browse",
+  "check-availability": "Check availability",
+  "compare-options": "Compare options",
+  "get-quote": "Get quote",
+  "preview-result": "Preview result",
+  "prepare-purchase": "Prepare purchase",
+  "local-dev": "Local operation",
+} as const;
+
+export const unauthenticatedActionSchema = z.object({
+  name: z.string().min(1),
+  kind: z.enum(UNAUTHENTICATED_ACTION_KINDS),
+  accessMethod: z.enum(UNAUTHENTICATED_ACCESS_METHODS),
+  summary: z.string().min(1),
+  entrypoint: z.string().optional(),
+  inputs: z.string().min(1),
+  outputs: z.string().min(1),
+  requirements: z.string().optional(),
+  sourceIds: z.array(z.string()).min(1),
+});
+
+export const authBoundarySchema = z.object({
+  firstAction: z.string().min(1),
+  detail: z.string().min(1),
+  sourceIds: z.array(z.string()).default([]),
+});
+
+export const unauthenticatedSchema = z.object({
+  usefulWithoutAccount: z
+    .boolean()
+    .describe(
+      "True means this guide documents a useful pre-account workflow; false means none is established within its scope, not proof of impossibility."
+    ),
+  publicApiWithoutCredentials: z
+    .boolean()
+    .describe(
+      "True means a documented API or MCP action needs no private account credential; public test constants may still be required."
+    ),
+  summary: z.string().min(1),
+  actions: z.array(unauthenticatedActionSchema).default([]),
+  authBoundary: authBoundarySchema,
+});
+
+export type UnauthenticatedAction = z.infer<typeof unauthenticatedActionSchema>;
+export type AuthBoundary = z.infer<typeof authBoundarySchema>;
+export type UnauthenticatedWork = z.infer<typeof unauthenticatedSchema>;
+
 const sourceSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -108,6 +184,7 @@ export const productSchema = seoSchema("product")
         })
       )
       .min(1),
+    unauthenticated: unauthenticatedSchema,
     sources: z.array(sourceSchema).min(1),
   })
   .superRefine((product, context) => {
@@ -163,6 +240,74 @@ export const productSchema = seoSchema("product")
             });
       }
     }
+    if (product.unauthenticated.publicApiWithoutCredentials) {
+      if (!product.unauthenticated.usefulWithoutAccount) {
+        context.addIssue({
+          code: "custom",
+          path: ["unauthenticated", "usefulWithoutAccount"],
+          message:
+            "A service with a public API without credentials must be useful without an account.",
+        });
+      }
+      const hasPublicApi = product.unauthenticated.actions.some(
+        (action) =>
+          action.accessMethod === "public-api" ||
+          action.accessMethod === "public-mcp"
+      );
+      if (!hasPublicApi) {
+        context.addIssue({
+          code: "custom",
+          path: ["unauthenticated", "actions"],
+          message:
+            "A service claiming a public API without credentials must include at least one action with accessMethod public-api or public-mcp.",
+        });
+      }
+    }
+    if (!product.unauthenticated.usefulWithoutAccount) {
+      if (product.unauthenticated.publicApiWithoutCredentials) {
+        context.addIssue({
+          code: "custom",
+          path: ["unauthenticated", "publicApiWithoutCredentials"],
+          message:
+            "A service not useful without an account cannot have a public API without credentials.",
+        });
+      }
+      if (product.unauthenticated.actions.length > 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["unauthenticated", "actions"],
+          message:
+            "A service not useful without an account should not define unauthenticated actions.",
+        });
+      }
+    } else if (product.unauthenticated.actions.length === 0) {
+      context.addIssue({
+        code: "custom",
+        path: ["unauthenticated", "actions"],
+        message:
+          "A service useful without an account must define at least one unauthenticated action.",
+      });
+    }
+    for (const [index, action] of product.unauthenticated.actions.entries()) {
+      for (const id of action.sourceIds) {
+        if (!ids.has(id)) {
+          context.addIssue({
+            code: "custom",
+            path: ["unauthenticated", "actions", index, "sourceIds"],
+            message: `Unknown source: ${id}`,
+          });
+        }
+      }
+    }
+    for (const id of product.unauthenticated.authBoundary.sourceIds) {
+      if (!ids.has(id)) {
+        context.addIssue({
+          code: "custom",
+          path: ["unauthenticated", "authBoundary", "sourceIds"],
+          message: `Unknown source: ${id}`,
+        });
+      }
+    }
   });
 export type ProductData = z.infer<typeof productSchema>;
 
@@ -203,6 +348,32 @@ export function productMarkdown(product: ProductData, body = ""): string {
       `Scope: ${product.scope}`,
       "",
       PRODUCT_REVIEW_NOTE,
+      "",
+      "## Before you connect",
+      "",
+      `Useful without an account: ${product.unauthenticated.usefulWithoutAccount ? "Yes" : "Not documented here"}.`,
+      `Public API without credentials: ${product.unauthenticated.publicApiWithoutCredentials ? "Yes" : "Not documented here"}.`,
+      "",
+      product.unauthenticated.summary,
+      "",
+      ...(product.unauthenticated.actions.length
+        ? [
+            "### Actions before authentication",
+            "",
+            ...product.unauthenticated.actions.map(
+              (action) =>
+                `- **${action.name}** (${UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind]} via ${UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod]}): ${action.summary}${action.entrypoint ? ` Entrypoint: \`${action.entrypoint}\`.` : ""} Inputs: ${action.inputs}. Outputs: ${action.outputs}.${action.requirements ? ` Requirements: ${action.requirements}.` : ""} Sources: ${sourcesFor(action.sourceIds) || "No conclusive evidence recorded."}`
+            ),
+            "",
+          ]
+        : []),
+      "## When you need to sign in",
+      "",
+      `First action requiring authentication: ${product.unauthenticated.authBoundary.firstAction}.`,
+      "",
+      product.unauthenticated.authBoundary.detail,
+      "",
+      `Sources: ${sourcesFor(product.unauthenticated.authBoundary.sourceIds) || "No conclusive evidence recorded."}`,
       "",
       "## Account to first task",
       "",
@@ -258,12 +429,20 @@ export function filterProducts(
     interfaces?: readonly string[];
     officialOnly?: boolean;
     query?: string;
+    usefulWithoutAccount?: boolean;
+    publicApiWithoutCredentials?: boolean;
   }
 ) {
   const query = filters.query?.trim().toLocaleLowerCase("en");
   return products.filter(
     (product) =>
       (!filters.category || product.categorySlug === filters.category) &&
+      (filters.usefulWithoutAccount === undefined ||
+        product.unauthenticated.usefulWithoutAccount ===
+          filters.usefulWithoutAccount) &&
+      (filters.publicApiWithoutCredentials === undefined ||
+        product.unauthenticated.publicApiWithoutCredentials ===
+          filters.publicApiWithoutCredentials) &&
       (!query ||
         [
           product.title,
@@ -271,6 +450,18 @@ export function filterProducts(
           product.summary,
           product.bestFor,
           ...product.aliases,
+          product.unauthenticated.summary,
+          product.unauthenticated.authBoundary.firstAction,
+          product.unauthenticated.authBoundary.detail,
+          ...product.unauthenticated.actions.flatMap((action) => [
+            action.name,
+            action.summary,
+            action.inputs,
+            action.outputs,
+            action.requirements ?? "",
+            UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind],
+            UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod],
+          ]),
         ]
           .join(" ")
           .toLocaleLowerCase("en")

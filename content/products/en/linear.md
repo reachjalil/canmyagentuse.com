@@ -18,6 +18,20 @@
   "summary": "Issue tracking with official MCP and GraphQL API access for an authorized agent.",
   "scope": "Linear hosted MCP and GraphQL for existing workspaces. Account creation and billing automation are unverified; the separate Linear for Agents platform remains a developer preview.",
   "bestFor": "Issue and project workflows through official MCP or a scoped GraphQL integration.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "Linear requires an authorized personal API key or OAuth 2.0 grant for all GraphQL API and MCP operations. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "API key generation or OAuth connection for workspace access.",
+      "detail": "All issue tracking and project management operations require the user to log in and grant scoped access to their Linear workspace.",
+      "sourceIds": [
+        "mcp",
+        "graphql"
+      ]
+    }
+  },
   "routes": [
     {
       "name": "Linear hosted MCP",
@@ -235,7 +249,7 @@
     "oauth",
     "permissions"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/linear",
   "previewImageAlt": "Can My Agent Use guide to Linear agent access and setup."

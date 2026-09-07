@@ -240,12 +240,26 @@
     "account-setup",
     "agent-access"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/salesforce",
   "previewImageAlt": "Can My Agent Use product guide for Salesforce: accounts, setup and actions.",
   "categorySlug": "crm",
   "bestFor": "Working with an existing CRM org that an administrator can configure.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "Salesforce requires an authorized user account, External Client App, and OAuth credentials for all API, MCP, and CRM record actions. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Administrator External Client App configuration and OAuth user consent.",
+      "detail": "An agent cannot inspect leads, opportunities, or contacts until an org administrator enables integration access and an authorized user signs in.",
+      "sourceIds": [
+        "eca",
+        "activate"
+      ]
+    }
+  },
   "integrations": [
     {
       "kind": "mcp",

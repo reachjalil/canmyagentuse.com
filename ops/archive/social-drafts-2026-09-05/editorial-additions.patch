@@ -1,0 +1,39 @@
+diff --git a/content/news/en/how-to-choose-apps-for-your-agent.md b/content/news/en/how-to-choose-apps-for-your-agent.md
+index 474a532..00bbac1 100644
+--- a/content/news/en/how-to-choose-apps-for-your-agent.md
++++ b/content/news/en/how-to-choose-apps-for-your-agent.md
+@@ -51,6 +51,16 @@ Or:
+ 
+ Check that the agent sees the intended workspace and has the access the task requires. A listing in the catalog describes the documented route; it does not inspect your connection or confirm your account permissions.
+ 
++## A better question than “does it have MCP?”
++
++Ask what the connection lets your agent finish. A server can expose a useful send tool while the current credential cannot inspect delivery. A local MCP process can work in a desktop or terminal host but require a different setup from a hosted connection. A draft tool may also accept a scheduled-send time. These details affect the workflow more than the badge alone. The [email comparison](/news/can-my-agent-send-email) follows those differences through Resend, AgentMail and Postmark, with primary sources for each.
++
++Use this request when comparing a shortlist:
++
++> “Compare these apps for my task in Can My Agent Use. Name the exact route my agent needs, how I authorize it, what the smallest useful action is, how I inspect the result, and where I still need to step in. Keep unknowns and source dates visible. Do not connect accounts or take actions.”
++
++If you build a product, document the same journey. Give someone an exact connection address or package, the supported client requirements, credential scopes, a small first task and a way to verify its outcome. Link to the source of each claim. You can [submit that evidence to the catalog](/submit-app); a submission enters editorial review rather than becoming an automatic support label.
++
+ ## Before you rely on the answer
+ 
+ Read the app record's scope, source links, and review date. Keep plan restrictions, organization policies, platform requirements, and human handoffs attached to the recommendation. A documented integration and a completed transaction are different kinds of evidence.
+diff --git a/content/pages/en/submit-app.md b/content/pages/en/submit-app.md
+index 66da33d..ab27d9f 100644
+--- a/content/pages/en/submit-app.md
++++ b/content/pages/en/submit-app.md
+@@ -32,3 +32,13 @@ Your receipt records the submission's review status. Contact information stays p
+ - **Optional affiliation and contact permission.** You can submit without providing an email address.
+ 
+ Review the [privacy policy](/privacy) and [research methodology](/methodology).
++
++## Help an agent understand the listing
++
++Describe an outcome someone can verify, such as finding a record with its source link or preparing an unsent message. Include the exact service and surface: a desktop agent that can connect to other apps is a different record from a service exposing its own tools.
++
++For the connection, link to the maintained endpoint or package and its setup instructions. Explain the required account, plan, permissions and any human authorization step. Separate MCP tools, interactive MCP Apps, API, CLI and local files; evidence for one route does not automatically establish the others. Note whether the evidence is documentation or a performed test, with the test environment and result if one exists.
++
++Accepted product guides are published as a web page, Markdown and structured JSON, and are discoverable through the [catalog MCP](/plugin). Those representations come from the same catalog records. A submission alone does not make a product discoverable through the MCP, install a connection in anyone’s agent, or guarantee that an agent will recommend it.
++
++For a worked example, see [how to choose an app your agent can use](/news/how-to-choose-apps-for-your-agent). Public documentation and corrections improve the evidence available for assessment; sponsorship does not change the standard.

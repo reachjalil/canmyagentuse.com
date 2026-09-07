@@ -13,7 +13,7 @@ status: published
 tags:
   - app-usage
   - getting-started
-updated: 2026-09-05
+updated: 2026-09-06
 published: 2026-09-05
 summary: Find the right app for a real task, understand how to connect it, and know where you still need to step in.
 ---
@@ -50,6 +50,16 @@ Or:
 > “Read this issue and summarize the open questions before proposing changes.”
 
 Check that the agent sees the intended workspace and has the access the task requires. A listing in the catalog describes the documented route; it does not inspect your connection or confirm your account permissions.
+
+## A better question than “does it have MCP?”
+
+Ask what the connection lets your agent finish. A server can expose a useful send tool while the current credential cannot inspect delivery. A local MCP process can work in a desktop or terminal host but require a different setup from a hosted connection. A draft tool may also accept a scheduled-send time. These details affect the workflow more than the badge alone. The [email comparison](/news/can-my-agent-send-email) follows those differences through Resend, AgentMail and Postmark, with primary sources for each.
+
+Use this request when comparing a shortlist:
+
+> “Compare these apps for my task in Can My Agent Use. Name the exact route my agent needs, how I authorize it, what the smallest useful action is, how I inspect the result, and where I still need to step in. Keep unknowns and source dates visible. Do not connect accounts or take actions.”
+
+If you build a product, document the same journey. Give someone an exact connection address or package, the supported client requirements, credential scopes, a small first task and a way to verify its outcome. Link to the source of each claim. You can [submit that evidence to the catalog](/submit-app); a submission enters editorial review rather than becoming an automatic support label.
 
 ## Before you rely on the answer
 

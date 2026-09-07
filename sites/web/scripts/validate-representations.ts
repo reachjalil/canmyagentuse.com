@@ -323,6 +323,26 @@ for (const entry of products) {
   }
   for (const assertion of [...entry.data.actions, ...entry.data.integrations])
     requireText(document, assertion.detail, "assertion detail", entry.file);
+  requireText(
+    document,
+    entry.data.unauthenticated.summary,
+    "unauthenticated summary",
+    entry.file
+  );
+  requireText(
+    document,
+    entry.data.unauthenticated.authBoundary.firstAction,
+    "auth boundary first action",
+    entry.file
+  );
+  for (const action of entry.data.unauthenticated.actions) {
+    requireText(
+      document,
+      action.name,
+      "unauthenticated action name",
+      entry.file
+    );
+  }
 }
 process.stdout.write(
   `Validated ${products.length} product guides, evidence references, and Markdown/JSON parity.\n`

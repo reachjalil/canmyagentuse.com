@@ -61,13 +61,37 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
       inputSchema: {
         query: z.string().trim().max(200),
         kind: kinds.optional(),
+        usefulWithoutAccount: z
+          .boolean()
+          .optional()
+          .describe(
+            "Filter to products where an agent can perform useful work before creating an account or authenticating."
+          ),
+        publicApiWithoutCredentials: z
+          .boolean()
+          .optional()
+          .describe(
+            "Filter to products offering public API endpoints without credentials."
+          ),
         limit: z.number().int().min(1).max(25).default(10),
         offset: z.number().int().min(0).max(10000).default(0),
       },
       annotations,
     },
-    async ({ query, kind, limit, offset }) =>
-      result(searchMcpCatalog(source.catalog, query, kind, limit, offset))
+    async ({
+      query,
+      kind,
+      usefulWithoutAccount,
+      publicApiWithoutCredentials,
+      limit,
+      offset,
+    }) =>
+      result(
+        searchMcpCatalog(source.catalog, query, kind, limit, offset, {
+          usefulWithoutAccount,
+          publicApiWithoutCredentials,
+        })
+      )
   );
   server.registerTool(
     "get_record",

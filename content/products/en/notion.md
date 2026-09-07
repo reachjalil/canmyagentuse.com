@@ -14,6 +14,21 @@
   "summary": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
   "scope": "Notion workspace access through its hosted MCP server, public API, and official ntn CLI. Authorization type, workspace policy, page permissions, and tool availability govern access.",
   "bestFor": "Shared notes and knowledge bases when you want an official hosted MCP route.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "The covered workspace MCP and API routes require authorization. Publicly published pages are a separate web surface; this guide does not assess them as an unauthenticated workspace integration.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Reading or changing workspace content through the selected MCP or API connection",
+      "detail": "Hosted MCP uses user OAuth access. Page-scoped API connections need access to shared resources; user-scoped tokens follow their owner. Custom Agent sessions add the agent’s own granted resources. Choose the intended route before configuring access.",
+      "sourceIds": [
+        "authorization",
+        "mcp-controls",
+        "custom-agent-permissions"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",

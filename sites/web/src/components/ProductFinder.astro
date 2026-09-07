@@ -58,6 +58,19 @@ const interfaceDescriptions = {
         <label class="pf-official"><input type="checkbox" name="official" value="1" aria-description="Applies to the connection types you select." /> Official integrations only</label>
       </div>
     </fieldset>
+    <fieldset class="pf-requirements">
+      <legend>Before you connect <span>Documented options</span></legend>
+      <div class="pf-interface-options">
+        <label class="pf-interface-option" title="Services where an agent can perform useful work before creating an account or signing in">
+          <input type="checkbox" name="usefulWithoutAccount" value="1" />
+          <span>Useful without an account</span>
+        </label>
+        <label class="pf-interface-option" title="Services offering public API endpoints without credentials">
+          <input type="checkbox" name="publicApiWithoutCredentials" value="1" />
+          <span>Public API (no credentials)</span>
+        </label>
+      </div>
+    </fieldset>
     <a class="pf-help" href="/features/mcp-apps">What’s an MCP App? <span aria-hidden="true">↗</span></a>
   </form>
 
@@ -89,7 +102,11 @@ const interfaceDescriptions = {
         <table class="pf-table">
           <caption class="sr-only">Product access routes. Official means maintained by the product provider; community means a third-party integration. Not verified means the current catalog lacks evidence.</caption>
           <thead>
-            <tr><th scope="col">Product</th>{PRODUCT_INTERFACES.map((kind) => <th scope="col" title={interfaceDescriptions[kind]}>{PRODUCT_INTERFACE_LABELS[kind]}</th>)}</tr>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col" title="Work possible before authentication">Before sign-in</th>
+              {PRODUCT_INTERFACES.map((kind) => <th scope="col" title={interfaceDescriptions[kind]}>{PRODUCT_INTERFACE_LABELS[kind]}</th>)}
+            </tr>
           </thead>
           <tbody>
             {products.map((product) => (
@@ -101,6 +118,12 @@ const interfaceDescriptions = {
                     <span class="pf-product__arrow" aria-hidden="true">↗</span>
                   </a>
                 </th>
+                <td>
+                  <a href={`/products/${product.slug}#before-auth`} class={`pf-status pf-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unsupported"}`} title={product.unauthenticated.summary} aria-label={`${product.title}: Before sign-in, ${product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}. View evidence.`}>
+                    <span aria-hidden="true">{product.unauthenticated.usefulWithoutAccount ? "✓" : "×"}</span>
+                    {product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}
+                  </a>
+                </td>
                 {PRODUCT_INTERFACES.map((kind) => {
                   const item = product.integrations.find((entry) => entry.kind === kind);
                   return item && (
@@ -148,6 +171,8 @@ const interfaceDescriptions = {
         query: String(data.get("q") ?? ""),
         interfaces: data.getAll("interface").map(String),
         officialOnly: data.get("official") === "1",
+        usefulWithoutAccount: data.get("usefulWithoutAccount") === "1" ? true : undefined,
+        publicApiWithoutCredentials: data.get("publicApiWithoutCredentials") === "1" ? true : undefined,
       });
       const slugs = new Set(filtered.map((product) => product.slug));
       for (const row of finder.querySelectorAll<HTMLElement>("[data-product-row], [data-product-card]")) {

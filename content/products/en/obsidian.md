@@ -14,6 +14,46 @@
   "summary": "An agent can work with local Markdown notes, use the official desktop CLI, or connect through a community MCP plugin.",
   "scope": "Local vault files, the Obsidian desktop CLI, and the named community Local REST API plugin. Sync and hosted access are separate.",
   "bestFor": "Local Markdown notes when your agent has access to the vault or desktop.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "Obsidian is a local-first application where notes reside in a local directory. An agent with workspace file access can read, search, create, and modify Markdown notes and canvas files completely offline without an account, API key, or network connection.",
+    "actions": [
+      {
+        "name": "Read, search, and update local vault Markdown notes",
+        "kind": "local-dev",
+        "accessMethod": "local-tools",
+        "summary": "Directly inspect, search, and edit notes, frontmatter, and links in the local vault directory.",
+        "entrypoint": "Local vault filesystem path",
+        "inputs": "Vault directory path, note file names, Markdown content",
+        "outputs": "Plain text Markdown documents, frontmatter YAML, wikilinks",
+        "requirements": "Filesystem read/write permissions on the local machine; no cloud account or credentials required",
+        "sourceIds": [
+          "files"
+        ]
+      },
+      {
+        "name": "Control desktop Obsidian app via CLI",
+        "kind": "local-dev",
+        "accessMethod": "local-tools",
+        "summary": "Trigger note navigation and desktop commands from a terminal shell.",
+        "entrypoint": "obsidian CLI",
+        "inputs": "Vault name, note paths, CLI commands",
+        "outputs": "Desktop application state changes",
+        "requirements": "Obsidian desktop application must be installed and running locally",
+        "sourceIds": [
+          "cli"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Subscribing to Obsidian Sync or Obsidian Publish, or installing plugins requiring third-party cloud service credentials.",
+      "detail": "Core note-taking, linking, and local searching require no account whatsoever. Authentication is only required if the user chooses to synchronize vaults through Obsidian's official cloud service or publish notes to the web.",
+      "sourceIds": [
+        "sync"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -190,7 +230,7 @@
     "products",
     "agent-access"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/obsidian",
   "previewImageAlt": "Can My Agent Use guide to Obsidian account setup and agent access."

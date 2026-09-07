@@ -14,6 +14,19 @@
   "summary": "An agent can access OneNote through Microsoft Graph with delegated user authorization. App-only authentication is not supported by the OneNote API.",
   "scope": "The Microsoft Graph OneNote API, not a claim about every Microsoft agent connector or desktop automation route.",
   "bestFor": "Existing Microsoft notebooks when a delegated Graph integration fits your workflow.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "Microsoft OneNote requires Microsoft Entra ID (Azure AD) OAuth 2.0 delegated user authentication via Microsoft Graph. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Microsoft Graph OAuth 2.0 login and user consent for delegated notebook scopes.",
+      "detail": "An agent cannot access notebooks, section groups, or page contents until a human user signs in with a Microsoft account and consents to delegated Graph permissions.",
+      "sourceIds": [
+        "api"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -149,7 +162,7 @@
     "products",
     "agent-access"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/onenote",
   "previewImageAlt": "Can My Agent Use guide to OneNote account setup and agent access."

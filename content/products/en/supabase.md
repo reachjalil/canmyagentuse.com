@@ -18,6 +18,35 @@
   "summary": "A Postgres backend with official MCP, API and CLI access after account authorization.",
   "scope": "Supabase developer accounts, project management and local database development. Creating a project requires an existing account and organization; autonomous account signup and subscription checkout are unverified.",
   "bestFor": "Building a Postgres app with scoped schema inspection and versioned migrations.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "The Supabase CLI allows completely local database development using Docker containers without a Supabase account or login. An agent can initialize projects, run migrations, seed tables, and test queries locally.",
+    "actions": [
+      {
+        "name": "Local Postgres and database stack initialization",
+        "kind": "local-dev",
+        "accessMethod": "local-tools",
+        "summary": "Spin up a local Postgres database, Auth, Storage, and Studio emulator locally via Docker without cloud credentials.",
+        "entrypoint": "supabase init && supabase start",
+        "inputs": "Local repository directory, Docker daemon",
+        "outputs": "Running local Postgres database, local Studio dashboard (http://localhost:54323), local connection URLs and dummy keys",
+        "requirements": "Supabase CLI and Docker-compatible runtime installed and running. Initial setup downloads container images and may need network access. No hosted Supabase account is needed for the local stack.",
+        "sourceIds": [
+          "cli"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Linking to a hosted Supabase project (`supabase link`), deploying migrations to cloud, or calling the Management API.",
+      "detail": "Local development can run independently of a hosted Supabase account, with local runtime permissions and database credentials. Hosted project operations require the relevant login, access token and project permissions.",
+      "sourceIds": [
+        "cli",
+        "personal-tokens",
+        "management-api"
+      ]
+    }
+  },
   "routes": [
     {
       "name": "Hosted or local MCP",
@@ -252,7 +281,7 @@
     "api",
     "permissions"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/supabase",
   "previewImageAlt": "Can My Agent Use guide to Supabase account setup and agent access."

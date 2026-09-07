@@ -123,8 +123,53 @@
       "href": "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
       "publisher": "GitHub",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "api-limits",
+      "title": "GitHub REST API rate limits for unauthenticated requests",
+      "href": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "publisher": "GitHub",
+      "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "api-search",
+      "title": "REST search restrictions and rate limits",
+      "href": "https://docs.github.com/en/rest/search/search",
+      "publisher": "GitHub",
+      "reviewedAt": "2026-09-06"
     }
   ],
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": true,
+    "summary": "Public REST reads can retrieve repositories, commits, issues and releases without private credentials. General unauthenticated reads have a 60-request hourly limit per IP; search has separate limits and restrictions.",
+    "actions": [
+      {
+        "name": "Search and inspect public repositories",
+        "kind": "search",
+        "accessMethod": "public-api",
+        "summary": "Query public repositories, read commit history, inspect releases, and retrieve issue discussions.",
+        "entrypoint": "https://api.github.com/repos/{owner}/{repo}",
+        "inputs": "Repository owner and name, search query, issue number, or commit SHA",
+        "outputs": "JSON repository metadata, file contents, commit diffs, issue threads, and release assets",
+        "requirements": "General unauthenticated REST limit: 60 requests/hour/IP. Search: separate 10 requests/minute limit and at most 1,000 results; code search has additional authentication restrictions. User-Agent required.",
+        "sourceIds": [
+          "api",
+          "api-limits",
+          "api-search"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Writing resources, accessing private repositories or using endpoints that require authentication",
+      "detail": "Public reads remain subject to endpoint-specific limits. Writes, private resources and authenticated-only endpoints require an appropriate token or OAuth grant. Authentication may raise limits; it does not remove them.",
+      "sourceIds": [
+        "api",
+        "cli",
+        "api-limits"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -176,7 +221,7 @@
     "saas",
     "mcp"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/github",
   "previewImageAlt": "Can My Agent Use guide to GitHub agent access and setup."

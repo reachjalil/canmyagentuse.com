@@ -6,6 +6,7 @@ import {
   filterProducts,
   PRODUCT_ACTIONS,
   PRODUCT_INTERFACES,
+  type UnauthenticatedAction,
 } from "./product.ts";
 import { markdownPathForPagePath, jsonPathForPagePath } from "./paths.ts";
 import { searchCatalog } from "./search.ts";
@@ -36,6 +37,29 @@ const fixture = () => ({
   homepage: "https://example.com",
   scope: "Test integration",
   bestFor: "Local note workflows",
+  unauthenticated: {
+    usefulWithoutAccount: true,
+    publicApiWithoutCredentials: false,
+    summary: "Can read local vault files without an account.",
+    actions: [
+      {
+        name: "Read local notes",
+        kind: "local-dev" as const,
+        accessMethod: "local-tools" as UnauthenticatedAction["accessMethod"],
+        summary: "Inspect local markdown files",
+        entrypoint: "local/vault",
+        inputs: "Vault file path",
+        outputs: "Markdown note content",
+        requirements: "Local filesystem read permission",
+        sourceIds: ["docs"],
+      },
+    ],
+    authBoundary: {
+      firstAction: "Connecting cloud sync service",
+      detail: "Cloud sync requires an account and API key.",
+      sourceIds: ["docs"],
+    },
+  },
   actions: PRODUCT_ACTIONS.map((id) => ({
     id,
     status: "unknown",
@@ -93,6 +117,34 @@ describe("product evidence integrity", () => {
     data.integrations[1] = first(data.integrations);
     expect(productSchema.safeParse(data).success).toBe(false);
   });
+  it("validates unauthenticated claims and access methods", () => {
+    const invalidApi = fixture();
+    invalidApi.unauthenticated.publicApiWithoutCredentials = true;
+    // actions has local-tools, not public-api or public-mcp
+    expect(productSchema.safeParse(invalidApi).success).toBe(false);
+
+    first(invalidApi.unauthenticated.actions).accessMethod = "public-api";
+    expect(productSchema.safeParse(invalidApi).success).toBe(true);
+
+    const conflicting = fixture();
+    conflicting.unauthenticated.usefulWithoutAccount = false;
+    conflicting.unauthenticated.actions = [];
+    conflicting.unauthenticated.publicApiWithoutCredentials = true;
+    expect(productSchema.safeParse(conflicting).success).toBe(false);
+
+    const emptyActions = fixture();
+    emptyActions.unauthenticated.usefulWithoutAccount = true;
+    emptyActions.unauthenticated.actions = [];
+    expect(productSchema.safeParse(emptyActions).success).toBe(false);
+
+    const unsourcedAction = fixture();
+    first(unsourcedAction.unauthenticated.actions).sourceIds = [];
+    expect(productSchema.safeParse(unsourcedAction).success).toBe(false);
+
+    const unknownSource = fixture();
+    first(unknownSource.unauthenticated.actions).sourceIds = ["missing-source"];
+    expect(productSchema.safeParse(unknownSource).success).toBe(false);
+  });
   it("keeps uncertainty, human setup, sources, and body in machine copies", () => {
     const product = productSchema.parse(fixture());
     const md = productMarkdown(product, "An important limitation.");
@@ -102,6 +154,14 @@ describe("product evidence integrity", () => {
     expect(md).toContain("https://example.com/docs");
     expect(md).toContain("2026-09-04");
     expect(md).toContain("Choose the workspace");
+    expect(md).toContain("## Before you connect");
+    expect(md).toContain("Useful without an account: Yes.");
+    expect(md).toContain(
+      "Public API without credentials: Not documented here."
+    );
+    expect(md).toContain("Can read local vault files without an account.");
+    expect(md).toContain("## When you need to sign in");
+    expect(md).toContain("Connecting cloud sync service");
     expect(productRecord(product).integrations).toEqual(product.integrations);
     expect(markdownPathForPagePath("/products/test-notes")).toBe(
       "/products/test-notes.md"
@@ -122,6 +182,73 @@ describe("product discovery", () => {
       filterProducts(products, { interfaces: ["mcp"], officialOnly: true })
     ).toHaveLength(0);
     expect(filterProducts(products, { category: "email" })).toHaveLength(0);
+  });
+  it("filters products by unauthenticated capabilities", () => {
+    const localProduct = productSchema.parse(fixture());
+    const authOnlyProduct = productSchema.parse({
+      ...fixture(),
+      slug: "cloud-crm",
+      title: "Cloud CRM",
+      unauthenticated: {
+        usefulWithoutAccount: false,
+        publicApiWithoutCredentials: false,
+        summary: "Requires account and API key for all operations.",
+        actions: [],
+        authBoundary: {
+          firstAction: "API token generation in web dashboard",
+          detail: "All operations require an authorized workspace token.",
+          sourceIds: ["docs"],
+        },
+      },
+    });
+    const publicApiProduct = productSchema.parse({
+      ...fixture(),
+      slug: "public-code",
+      title: "Public Code",
+      unauthenticated: {
+        usefulWithoutAccount: true,
+        publicApiWithoutCredentials: true,
+        summary: "Public REST API available up to rate limit.",
+        actions: [
+          {
+            name: "Search repositories",
+            kind: "search" as const,
+            accessMethod: "public-api" as const,
+            summary: "Search public code",
+            entrypoint: "https://api.example.com/search",
+            inputs: "Query",
+            outputs: "JSON results",
+            requirements: "Rate limit applies",
+            sourceIds: ["docs"],
+          },
+        ],
+        authBoundary: {
+          firstAction: "Creating issues or private clones",
+          detail: "Write access requires a Personal Access Token.",
+          sourceIds: ["docs"],
+        },
+      },
+    });
+
+    const products = [localProduct, authOnlyProduct, publicApiProduct];
+    expect(
+      filterProducts(products, { usefulWithoutAccount: false }).map(
+        (p) => p.slug
+      )
+    ).toEqual(["cloud-crm"]);
+    expect(
+      filterProducts(products, { publicApiWithoutCredentials: false })
+    ).toHaveLength(2);
+
+    expect(
+      filterProducts(products, { usefulWithoutAccount: true })
+    ).toHaveLength(2);
+    expect(
+      filterProducts(products, { publicApiWithoutCredentials: true })
+    ).toHaveLength(1);
+    expect(
+      filterProducts(products, { publicApiWithoutCredentials: true })[0]?.slug
+    ).toBe("public-code");
   });
   it("finds products in unified search without removing the existing collections", () => {
     const product = productSchema.parse(fixture());

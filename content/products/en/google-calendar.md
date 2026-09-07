@@ -17,6 +17,34 @@
   "summary": "Read and manage an authorized calendar through Google’s Calendar API or its first-party remote MCP server in Developer Preview.",
   "scope": "Existing Google accounts with Calendar enabled, the Google Calendar API, and Google’s remote Calendar MCP Developer Preview. OAuth consent, calendar sharing roles, Workspace administrator policy, preview enrollment, and the selected MCP host govern access. This is a documentation review, not a live account or event test.",
   "bestFor": "Checking availability and managing authorized calendar events.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "An explicitly public calendar can be viewed through its public URL without signing in. Private calendar reads and event changes require the appropriate authorized route.",
+    "actions": [
+      {
+        "name": "View an explicitly public calendar",
+        "kind": "browse",
+        "accessMethod": "public-web",
+        "summary": "Read the event details or free/busy information the owner has chosen to publish.",
+        "entrypoint": "Public URL to this calendar, supplied by the calendar owner",
+        "inputs": "Public calendar URL and date range",
+        "outputs": "Published event details or free/busy information",
+        "requirements": "Owner must enable public sharing; organization policy can restrict it. This is public web access, not a credential-free Calendar API claim.",
+        "sourceIds": [
+          "public-calendar"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Reading private calendars or creating, updating or deleting events",
+      "detail": "Private reads and authorized event changes need the relevant OAuth grant or configured delegated service-account access. Public view access does not grant editing permission.",
+      "sourceIds": [
+        "oauth",
+        "quickstart"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -353,6 +381,13 @@
       "href": "https://github.com/googleworkspace/cli/blob/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd/skills/recipe-find-free-time/SKILL.md",
       "publisher": "googleworkspace/cli maintainers",
       "reviewedAt": "2026-09-05"
+    },
+    {
+      "id": "public-calendar",
+      "title": "Public calendar links without sign-in",
+      "href": "https://support.google.com/calendar/answer/37083?hl=en",
+      "publisher": "Google",
+      "reviewedAt": "2026-09-06"
     }
   ],
   "locale": "en",
@@ -373,7 +408,7 @@
     "agent-access",
     "oauth"
   ],
-  "updated": "2026-09-05",
+  "updated": "2026-09-06",
   "published": "2026-09-05",
   "canonicalPath": "/products/google-calendar",
   "previewImageAlt": "Can My Agent Use product guide for Google Calendar: OAuth, availability and event actions.",

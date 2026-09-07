@@ -19,9 +19,13 @@ export function searchMcpCatalog(
   query: string,
   kind?: SearchKind,
   limit = 10,
-  offset = 0
+  offset = 0,
+  filters?: {
+    usefulWithoutAccount?: boolean;
+    publicApiWithoutCredentials?: boolean;
+  }
 ) {
-  const hits = searchCatalog(query, catalog).hits.filter(
+  const hits = searchCatalog(query, catalog, filters).hits.filter(
     (hit) => !kind || hit.kind === kind
   );
   return {

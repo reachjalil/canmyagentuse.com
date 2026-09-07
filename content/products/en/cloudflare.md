@@ -166,12 +166,40 @@
     "account-setup",
     "agent-access"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/cloudflare",
   "previewImageAlt": "Can My Agent Use product guide for Cloudflare: accounts, setup and actions.",
   "categorySlug": "cloud-deployment",
   "bestFor": "Deploying web applications with a CLI or hosted MCP tools.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "Wrangler can provision a temporary account and Worker preview without a pre-existing Cloudflare account. The owner must sign in or create an account and claim it within 60 minutes to keep the resources.",
+    "actions": [
+      {
+        "name": "Deploy temporary Worker preview",
+        "kind": "preview-result",
+        "accessMethod": "local-tools",
+        "summary": "Provision an ephemeral Worker deployment and D1 database to test application code immediately.",
+        "entrypoint": "wrangler deploy --temporary",
+        "inputs": "Worker code script, static assets (up to 1,000 files <= 5 MiB each), wrangler configuration",
+        "outputs": "Live workers.dev URL and private bearer claim link valid for 60 minutes",
+        "requirements": "Wrangler 4.102.0+ and policy acceptance. The flow creates temporary resources and limited credentials; the private claim link is sensitive. Unclaimed resources are deleted after 60 minutes.",
+        "sourceIds": [
+          "preview"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Claiming the temporary Worker for ongoing hosting within 60 minutes, or deploying to an account-owned production zone.",
+      "detail": "An agent can demonstrate a live running service before the user registers. To preserve the deployment past 60 minutes or attach custom domains, the human owner must complete the claim flow in a browser and configure account credentials.",
+      "sourceIds": [
+        "preview",
+        "login"
+      ]
+    }
+  },
   "integrations": [
     {
       "kind": "mcp",

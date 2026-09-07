@@ -19,7 +19,7 @@
     "webhooks",
     "mcp"
   ],
-  "updated": "2026-09-05",
+  "updated": "2026-09-06",
   "published": "2026-09-05",
   "vendor": "Postmark",
   "category": "Email & messaging",
@@ -37,6 +37,34 @@
   "summary": "Manage transactional email through Postmark’s official MCP server, REST API or SMTP after account and sender setup.",
   "scope": "Existing Postmark accounts and servers, including the experimental Postmark Labs MCP server. Sending depends on a confirmed sender signature or verified domain, the selected Live or Sandbox server, and approval for recipients outside domains you control. The MCP server uses a full server token for one server; MCP Apps, a separate CLI, and a live local-file workspace remain unverified.",
   "bestFor": "Approved transactional sends with delivery evidence.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": true,
+    "summary": "Postmark documents a public test value for checking an email request without delivering it. Real sending, message inspection and account operations need the appropriate account or server token.",
+    "actions": [
+      {
+        "name": "Validate a non-delivering email request",
+        "kind": "preview-result",
+        "accessMethod": "public-api",
+        "summary": "Use the documented POSTMARK_API_TEST value in the server-token header to check request data without delivery.",
+        "entrypoint": "https://api.postmarkapp.com/email",
+        "inputs": "Email request JSON and X-Postmark-Server-Token: POSTMARK_API_TEST",
+        "outputs": "Validation response; no recipient delivery",
+        "requirements": "The literal test value is public, not a private account credential. This is a documented test mode, not a live send or evidence of deliverability.",
+        "sourceIds": [
+          "api-overview"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Sending real mail or reading and managing server or account resources",
+      "detail": "Use the token type required by the endpoint. Actual sending also requires the applicable sender verification and account approval. The public test value does not authorize those operations.",
+      "sourceIds": [
+        "introduction",
+        "mcp-lp"
+      ]
+    }
+  },
   "integrations": [
     {
       "kind": "mcp",
@@ -259,7 +287,7 @@
       "title": "Overview",
       "href": "https://postmarkapp.com/developer/api/overview",
       "publisher": "Postmark",
-      "reviewedAt": "2026-09-05"
+      "reviewedAt": "2026-09-06"
     },
     {
       "id": "email-api",

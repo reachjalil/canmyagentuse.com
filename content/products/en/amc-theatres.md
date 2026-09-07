@@ -16,6 +16,36 @@
   "summary": "AMC documents ticket-ordering APIs, but ecommerce and seating access are restricted and need a separate agreement.",
   "scope": "AMC developer documentation. Catalog access is separate from ecommerce and seating permission.",
   "bestFor": "An approved ticketing partner; ordinary users should verify a supported checkout provider.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "An agent can look up current movies, participating theaters, and showtimes on AMC's public website. AMC's programmatic ordering APIs require an approved vendor agreement, and ticket reservation requires human payment or partner credentials.",
+    "actions": [
+      {
+        "name": "Browse movie showtimes and theater locations",
+        "kind": "browse",
+        "accessMethod": "public-web",
+        "summary": "Look up current screening schedules, theater locations, and screening formats on public web pages.",
+        "entrypoint": "https://www.amctheatres.com/movies",
+        "inputs": "City, postal code, movie title, screening date",
+        "outputs": "Public movie, theater and showtime information where accessible",
+        "requirements": "Public web page access only; no unauthenticated API; bot detection and website terms apply",
+        "sourceIds": [
+          "access",
+          "ordering"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Connecting an approved application to AMC catalog or commerce APIs",
+      "detail": "Public website discovery is separate from vendor API access. Catalog APIs require application approval; seating and commerce require the applicable commercial integration. Payment and checkout requirements must be checked for the chosen route.",
+      "sourceIds": [
+        "access",
+        "payment",
+        "fulfillment"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -166,7 +196,7 @@
     "movie-tickets",
     "agent-commerce"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/amc-theatres",
   "previewImageAlt": "Can My Agent Use guide to AMC Theatres: discovery, account access, and checkout."

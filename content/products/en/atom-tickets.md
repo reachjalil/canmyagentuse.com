@@ -20,6 +20,36 @@
   "summary": "A partner API documents ticket discovery, checkout handoff, and ordering. An integration needs Atom-provided credentials.",
   "scope": "Atom’s partner API and its documented ticketing network. Specific venues, showtimes, partner permissions, and payment completion need verification.",
   "bestFor": "A ticketing integration that can obtain partner access and verify the chosen venue.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "An agent can browse movie titles, theater locations, and showtimes across Atom's partner theater network on public web pages. Programmatic API access requires partner credentials, and ticket purchasing requires payment processing.",
+    "actions": [
+      {
+        "name": "Browse movie showtimes and theater network",
+        "kind": "browse",
+        "accessMethod": "public-web",
+        "summary": "Search movie titles and discover showtimes across participating theater chains on public web pages.",
+        "entrypoint": "https://www.atomtickets.com/movies",
+        "inputs": "Movie title, city or postal code, screening date",
+        "outputs": "HTML screening schedules, theater locations, venue amenities",
+        "requirements": "Public web browsing; bot mitigation applies; no unauthenticated API",
+        "sourceIds": [
+          "coverage",
+          "agents"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Connecting to Atom partner APIs or using account-linked rewards and features",
+      "detail": "Partner API ordering requires an API key and enabled integration. Atom documents guest checkout in supported affiliate and Alexa flows without an Atom login; this does not remove partner credentials, payment requirements or approval of a purchase.",
+      "sourceIds": [
+        "auth",
+        "agents",
+        "guest-checkout"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -153,6 +183,13 @@
       "href": "https://www.atomtickets.com/about",
       "publisher": "Atom Tickets",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "guest-checkout",
+      "title": "Atom guest checkout and account-linked features",
+      "href": "https://www.atomtickets.com/legal/amazon-alexa",
+      "publisher": "Atom Tickets",
+      "reviewedAt": "2026-09-06"
     }
   ],
   "locale": "en",
@@ -169,7 +206,7 @@
     "movie-tickets",
     "agent-commerce"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/atom-tickets",
   "previewImageAlt": "Can My Agent Use guide to Atom Tickets: discovery, account access, and checkout."

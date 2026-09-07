@@ -17,6 +17,20 @@
   "summary": "Project and task management with official MCP and REST API access after account authorization.",
   "scope": "Asana workspaces and projects that an existing user can access. The V2 hosted MCP server is documented as generally available, with interactive MCP preview tools documented for Claude and ChatGPT; autonomous signup and subscription checkout are not verified.",
   "bestFor": "Summarizing project work and making approved task updates.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "Asana requires a Personal Access Token or OAuth 2.0 grant for all workspace and task operations. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Personal Access Token configuration or OAuth authorization.",
+      "detail": "The agent cannot retrieve tasks, search projects, or update statuses until the user logs in and authorizes API or MCP access.",
+      "sourceIds": [
+        "authentication",
+        "mcp-v2"
+      ]
+    }
+  },
   "routes": [
     {
       "name": "Asana V2 hosted MCP",
@@ -292,7 +306,7 @@
     "permissions",
     "cli"
   ],
-  "updated": "2026-09-05",
+  "updated": "2026-09-06",
   "published": "2026-09-05",
   "canonicalPath": "/products/asana",
   "previewImageAlt": "Can My Agent Use guide to Asana account setup and agent access."

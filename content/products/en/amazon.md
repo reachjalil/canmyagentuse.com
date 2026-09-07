@@ -16,6 +16,35 @@
   "summary": "Amazon documents shopping actions in its own Alexa for Shopping experience. General third-party agent checkout remains unverified in this guide.",
   "scope": "Amazon’s documented consumer assistant, including eligible Buy for Me purchases. This is not an assessment of seller APIs or blanket authorization for external agents.",
   "bestFor": "Using Amazon’s own shopping assistant; external-agent access needs separate evidence.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "Public product pages may be readable in an ordinary browser session, subject to access controls and terms. This is a public-web discovery route, not evidence of reliable automated checkout or a credential-free API.",
+    "actions": [
+      {
+        "name": "Search products and inspect public prices",
+        "kind": "search",
+        "accessMethod": "public-web",
+        "summary": "Inspect product details and listed prices on public pages where accessible. Availability and delivery depend on the selected location and current page state.",
+        "entrypoint": "https://www.amazon.com/s?k={query}",
+        "inputs": "Product search keywords, category filters, ASIN identifier",
+        "outputs": "Accessible product-page details and listed prices; not guaranteed stock or delivery",
+        "requirements": "Public web page with aggressive bot detection, CAPTCHA challenges, and Conditions of Use prohibiting unauthorized scraping; no unauthenticated API without credentials",
+        "sourceIds": [
+          "assistant",
+          "conditions"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Using Amazon’s signed-in native shopping assistant or completing an account-backed purchase",
+      "detail": "Public discovery does not authorize a transaction. Native shopping and Buy for Me use the customer’s account and saved checkout details; external automated access remains subject to access controls.",
+      "sourceIds": [
+        "assistant",
+        "conditions"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -121,6 +150,13 @@
       "href": "https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant",
       "publisher": "Amazon",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "conditions",
+      "title": "Amazon.com Conditions of Use",
+      "href": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQWW4",
+      "publisher": "Amazon",
+      "reviewedAt": "2026-09-06"
     }
   ],
   "locale": "en",
@@ -137,7 +173,7 @@
     "shopping",
     "agent-commerce"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/amazon",
   "previewImageAlt": "Can My Agent Use guide to Amazon: discovery, account access, and checkout."

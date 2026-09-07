@@ -209,8 +209,20 @@ export {
   PRODUCT_ACTION_LABELS,
   PRODUCT_STATUS_LABELS,
   PRODUCT_REVIEW_NOTE,
+  UNAUTHENTICATED_ACCESS_METHODS,
+  UNAUTHENTICATED_ACCESS_METHOD_LABELS,
+  UNAUTHENTICATED_ACTION_KINDS,
+  UNAUTHENTICATED_ACTION_KIND_LABELS,
+  unauthenticatedActionSchema,
+  authBoundarySchema,
+  unauthenticatedSchema,
 } from "./product.ts";
-export type { ProductData } from "./product.ts";
+export type {
+  ProductData,
+  UnauthenticatedAction,
+  AuthBoundary,
+  UnauthenticatedWork,
+} from "./product.ts";
 export type { Locale, SiteConfig } from "./site.ts";
 export {
   AGENT_KINDS,

@@ -73,6 +73,7 @@
 }
 .service-card__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
@@ -107,6 +108,22 @@
 .service-card__status--unknown i {
   background: transparent;
   border: 1px solid currentColor;
+}
+.service-card__preauth {
+  font: 0.62rem var(--font-mono);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  letter-spacing: 0.01em;
+}
+.service-card__preauth--useful {
+  background: #e9f5ed;
+  color: #1c5236;
+  border: 1px solid #c2e2cc;
+}
+.service-card__preauth--auth {
+  background: #fbf5ee;
+  color: #836d5c;
+  border: 1px solid #ebdcd0;
 }
 .service-card__foot a {
   color: #655c50;

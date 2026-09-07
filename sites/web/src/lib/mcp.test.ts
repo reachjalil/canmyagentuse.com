@@ -26,7 +26,10 @@ const firstHarness = harnesses[0];
 assert.ok(firstHarness);
 const source: McpCatalogSource = {
   catalog: {
-    products: [productSchema.parse(entry("products/en/notion.md"))],
+    products: [
+      productSchema.parse(entry("products/en/notion.md")),
+      productSchema.parse(entry("products/en/github.md")),
+    ],
     features: [feature],
     harnesses,
     specifications: [],
@@ -100,6 +103,36 @@ describe("public catalog MCP", () => {
     expect(first.nextOffset).toBe(1);
     expect(first.results[0]?.slug).not.toBe(second.results[0]?.slug);
     expect(first.results.every((hit) => hit.kind === "harness")).toBe(true);
+  });
+  it("filters search results by unauthenticated capabilities", async () => {
+    const withPublicApi = await (
+      await rpc("tools/call", {
+        name: "search_catalog",
+        arguments: {
+          kind: "product",
+          query: "",
+          publicApiWithoutCredentials: true,
+        },
+      })
+    ).json();
+    const publicApiSlugs = withPublicApi.result.structuredContent.results.map(
+      (r: { slug: string }) => r.slug
+    );
+    expect(publicApiSlugs).toContain("github");
+    expect(publicApiSlugs).not.toContain("notion");
+
+    const withoutAccount = await (
+      await rpc("tools/call", {
+        name: "search_catalog",
+        arguments: { kind: "product", query: "", usefulWithoutAccount: false },
+      })
+    ).json();
+    const withoutAccountSlugs =
+      withoutAccount.result.structuredContent.results.map(
+        (r: { slug: string }) => r.slug
+      );
+    expect(withoutAccountSlugs).toContain("notion");
+    expect(withoutAccountSlugs).not.toContain("github");
   });
   it("returns complete records and canonical citations", async () => {
     const response = await (

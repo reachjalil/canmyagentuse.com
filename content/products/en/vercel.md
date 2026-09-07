@@ -15,6 +15,35 @@
   "summary": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions.",
   "scope": "Vercel project hosting and account access. MCP is in Beta for approved clients; purchase tools have a gradual rollout. This is a documentation review, not a live deployment or checkout test.",
   "bestFor": "Shipping web previews and managing an existing deployment project.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "Vercel Labs documents an experimental no-auth deployment fallback for a supported Codex sandbox, returning a preview and claim URL. Ordinary Vercel CLI project setup and remote resources have their own authentication requirements.",
+    "actions": [
+      {
+        "name": "Sandbox preview deployment fallback",
+        "kind": "preview-result",
+        "accessMethod": "local-tools",
+        "summary": "Deploy an ephemeral preview and generate a claim URL in supported sandbox environments.",
+        "entrypoint": "deploy-to-vercel skill fallback",
+        "inputs": "Project files and configuration",
+        "outputs": "Temporary preview URL and ownership claim link",
+        "requirements": "Experimental Vercel Labs fallback for supported Codex sandboxes, not a universal Vercel API or guarantee for every host. Review the maintained skill and claim flow.",
+        "sourceIds": [
+          "claim-skill",
+          "claim-ownership"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Permanent project deployment (`vercel deploy`), linking remote projects, or accessing Vercel REST/MCP APIs.",
+      "detail": "Account-owned deployments, remote project settings and team resources require the supported login or token route. A local build is not proof that all prerequisites are available without authentication.",
+      "sourceIds": [
+        "access-tokens",
+        "cli-deploy"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -216,7 +245,7 @@
     "agent-access",
     "deployment"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/vercel",
   "previewImageAlt": "Can My Agent Use product guide for Vercel: accounts, setup and actions.",

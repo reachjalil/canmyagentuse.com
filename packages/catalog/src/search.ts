@@ -23,6 +23,8 @@ export interface CatalogSearchFilters {
   support?: SupportStatus;
   stage?: SupportStage;
   track?: string;
+  usefulWithoutAccount?: boolean;
+  publicApiWithoutCredentials?: boolean;
 }
 
 export function featureLetter(title: string): string {
@@ -154,6 +156,23 @@ export function searchCatalog(
 } {
   const specifications = input.specifications ?? [];
   const productScores = (input.products ?? [])
+    .filter((product) => {
+      if (
+        filters.usefulWithoutAccount !== undefined &&
+        product.unauthenticated.usefulWithoutAccount !==
+          filters.usefulWithoutAccount
+      ) {
+        return false;
+      }
+      if (
+        filters.publicApiWithoutCredentials !== undefined &&
+        product.unauthenticated.publicApiWithoutCredentials !==
+          filters.publicApiWithoutCredentials
+      ) {
+        return false;
+      }
+      return true;
+    })
     .map((product) => ({
       product,
       score: relevance(query, product.title, [
@@ -164,6 +183,22 @@ export function searchCatalog(
         product.vendor,
         product.summary,
         ...product.actions.map((action) => action.summary),
+        product.unauthenticated.summary,
+        product.unauthenticated.usefulWithoutAccount
+          ? "useful without an account no account pre-auth"
+          : "account required",
+        product.unauthenticated.publicApiWithoutCredentials
+          ? "public api without credentials unauthenticated api no key"
+          : "",
+        product.unauthenticated.authBoundary.firstAction,
+        product.unauthenticated.authBoundary.detail,
+        ...product.unauthenticated.actions.flatMap((action) => [
+          action.name,
+          action.summary,
+          action.inputs,
+          action.outputs,
+          action.requirements ?? "",
+        ]),
       ]),
     }))
     .filter((hit) => hit.score > 0)
@@ -254,67 +289,79 @@ export function searchCatalog(
     ])
   );
 
-  const features = input.features
-    .filter((feature) => {
-      if ((featureScores.get(feature.slug) ?? 0) <= 0) return false;
-      if (
-        filters.capabilityKind &&
-        feature.capabilityKind !== filters.capabilityKind
-      )
-        return false;
-      if (filters.category && feature.category !== filters.category)
-        return false;
-      if (
-        filters.family &&
-        feature.slug !== filters.family &&
-        feature.parent !== filters.family
-      )
-        return false;
-      if (filters.harness || filters.support || filters.stage) {
-        if (feature.capabilityKind === "family") return false;
-        if (!filters.harness) return false;
-        const harness = harnessBySlug.get(filters.harness);
-        if (!harness) return false;
-        const track = filters.track ?? "current";
-        const row = (feature.support ?? []).find(
-          (candidate) => candidate.harness === harness.slug
+  const isProductFilterActive =
+    filters.usefulWithoutAccount !== undefined ||
+    filters.publicApiWithoutCredentials !== undefined;
+
+  const features = isProductFilterActive
+    ? []
+    : input.features
+        .filter((feature) => {
+          if ((featureScores.get(feature.slug) ?? 0) <= 0) return false;
+          if (
+            filters.capabilityKind &&
+            feature.capabilityKind !== filters.capabilityKind
+          )
+            return false;
+          if (filters.category && feature.category !== filters.category)
+            return false;
+          if (
+            filters.family &&
+            feature.slug !== filters.family &&
+            feature.parent !== filters.family
+          )
+            return false;
+          if (filters.harness || filters.support || filters.stage) {
+            if (feature.capabilityKind === "family") return false;
+            if (!filters.harness) return false;
+            const harness = harnessBySlug.get(filters.harness);
+            if (!harness) return false;
+            const track = filters.track ?? "current";
+            const row = (feature.support ?? []).find(
+              (candidate) => candidate.harness === harness.slug
+            );
+            const version = row?.versions?.find(
+              (candidate) => candidate.track === track
+            );
+            if (
+              filters.support &&
+              supportStatusForFeature(feature, harness, track) !==
+                filters.support
+            )
+              return false;
+            if (filters.stage && version?.stage !== filters.stage) return false;
+          }
+          return true;
+        })
+        .toSorted(
+          (left, right) =>
+            (featureScores.get(right.slug) ?? 0) -
+              (featureScores.get(left.slug) ?? 0) ||
+            left.title.localeCompare(right.title)
         );
-        const version = row?.versions?.find(
-          (candidate) => candidate.track === track
+  const harnesses = isProductFilterActive
+    ? []
+    : input.harnesses
+        .filter((harness) => (harnessScores.get(harness.slug) ?? 0) > 0)
+        .toSorted(
+          (left, right) =>
+            (harnessScores.get(right.slug) ?? 0) -
+              (harnessScores.get(left.slug) ?? 0) ||
+            left.title.localeCompare(right.title)
         );
-        if (
-          filters.support &&
-          supportStatusForFeature(feature, harness, track) !== filters.support
+  const matchedSpecifications = isProductFilterActive
+    ? []
+    : specifications
+        .filter(
+          (specification) =>
+            (specificationScores.get(specification.slug) ?? 0) > 0
         )
-          return false;
-        if (filters.stage && version?.stage !== filters.stage) return false;
-      }
-      return true;
-    })
-    .toSorted(
-      (left, right) =>
-        (featureScores.get(right.slug) ?? 0) -
-          (featureScores.get(left.slug) ?? 0) ||
-        left.title.localeCompare(right.title)
-    );
-  const harnesses = input.harnesses
-    .filter((harness) => (harnessScores.get(harness.slug) ?? 0) > 0)
-    .toSorted(
-      (left, right) =>
-        (harnessScores.get(right.slug) ?? 0) -
-          (harnessScores.get(left.slug) ?? 0) ||
-        left.title.localeCompare(right.title)
-    );
-  const matchedSpecifications = specifications
-    .filter(
-      (specification) => (specificationScores.get(specification.slug) ?? 0) > 0
-    )
-    .toSorted(
-      (left, right) =>
-        (specificationScores.get(right.slug) ?? 0) -
-          (specificationScores.get(left.slug) ?? 0) ||
-        left.title.localeCompare(right.title)
-    );
+        .toSorted(
+          (left, right) =>
+            (specificationScores.get(right.slug) ?? 0) -
+              (specificationScores.get(left.slug) ?? 0) ||
+            left.title.localeCompare(right.title)
+        );
 
   const hits: CatalogSearchHit[] = [
     ...productScores.map(({ product, score }) => ({

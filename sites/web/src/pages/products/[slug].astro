@@ -6,6 +6,8 @@ import {
   PRODUCT_INTEGRATION_LABELS,
   PRODUCT_STATUS_LABELS,
   PRODUCT_REVIEW_NOTE,
+  UNAUTHENTICATED_ACCESS_METHOD_LABELS,
+  UNAUTHENTICATED_ACTION_KIND_LABELS,
   SITE,
   productJsonPath,
   productMarkdownPath,
@@ -38,6 +40,7 @@ const shortActionLabels = {
   "use-product": "Get work done",
 };
 const contents = [
+  { id: "before-auth", label: "Before you connect" },
   { id: "journey", label: "What your agent can do" },
   { id: "interfaces", label: "Supported interfaces" },
   { id: "setup", label: "Setup & human handoffs" },
@@ -94,6 +97,17 @@ const contents = [
           </div>
           <h1>Can my agent use <span>{product.title}?</span></h1>
           <p class="pd-summary">{product.summary}</p>
+          <div class="pd-preauth-badges">
+            <span class={`pd-preauth-badge ${product.unauthenticated.usefulWithoutAccount ? "pd-preauth-badge--yes" : "pd-preauth-badge--no"}`}>
+              <i aria-hidden="true"></i>
+              {product.unauthenticated.usefulWithoutAccount ? "Useful before authentication" : "Not documented"}
+            </span>
+            {product.unauthenticated.publicApiWithoutCredentials && (
+              <span class="pd-preauth-badge pd-preauth-badge--api">
+                Public API without credentials
+              </span>
+            )}
+          </div>
           <div class="pd-review-meta">
             <span class="pd-review-meta__type">Documentation reviewed</span>
             <span>No live test</span>
@@ -107,6 +121,10 @@ const contents = [
             <h2 id="snapshot-heading">Agent access</h2>
           </div>
           <dl class="pd-snapshot__interfaces">
+            <div>
+              <dt><a href="#before-auth">Before sign-in</a></dt>
+              <dd><span class={`integration-status integration-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unsupported"}`}>{product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}</span></dd>
+            </div>
             {product.integrations.map((item) => (
               <div>
                 <dt><a href={`#interface-${item.kind}`}>{PRODUCT_INTERFACE_LABELS[item.kind]}</a></dt>
@@ -146,8 +164,86 @@ const contents = [
             <span class="eyebrow">Scope of this guide</span>
             <p>{product.scope}</p>
           </div>
+
+          <section id="before-auth" class="pd-section" aria-labelledby="before-auth-heading">
+            <div class="pd-section-heading">
+              <p class="eyebrow">01 / Before authentication</p>
+              <h2 id="before-auth-heading">Before you connect</h2>
+              <p>{product.unauthenticated.summary}</p>
+            </div>
+
+            {product.unauthenticated.actions.length > 0 ? (
+              <div class="pd-preauth-actions">
+                <h3 class="pd-preauth-subheading">Useful actions without an account</h3>
+                <div class="pd-preauth-grid">
+                  {product.unauthenticated.actions.map((action) => (
+                    <article class="pd-preauth-card">
+                      <div class="pd-preauth-card__header">
+                        <span class="pd-preauth-badge pd-preauth-badge--action">{UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind]}</span>
+                        <span class="pd-preauth-method">{UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod]}</span>
+                      </div>
+                      <h4 class="pd-preauth-card__title">{action.name}</h4>
+                      <p class="pd-preauth-card__summary">{action.summary}</p>
+                      <dl class="pd-preauth-card__specs">
+                        {action.entrypoint && (
+                          <div>
+                            <dt>Entrypoint</dt>
+                            <dd><code>{action.entrypoint}</code></dd>
+                          </div>
+                        )}
+                        <div>
+                          <dt>Inputs</dt>
+                          <dd>{action.inputs}</dd>
+                        </div>
+                        <div>
+                          <dt>Outputs</dt>
+                          <dd>{action.outputs}</dd>
+                        </div>
+                        {action.requirements && (
+                          <div>
+                            <dt>Requirements & limits</dt>
+                            <dd>{action.requirements}</dd>
+                          </div>
+                        )}
+                      </dl>
+                      {action.sourceIds.length > 0 && (
+                        <div class="pd-citations" aria-label="Supporting evidence">
+                          {action.sourceIds.map((id) => (
+                            <a href={`#source-${id}`}>{sourceFor(id)?.title} <span aria-hidden="true">↗</span></a>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div class="pd-preauth-empty">
+                <p><strong>No route recorded:</strong> This guide does not establish a useful workflow before account authorization for the task it covers. Check the documented setup below; other public or local routes may exist.</p>
+              </div>
+            )}
+
+            <div class="pd-auth-boundary">
+              <div class="pd-auth-boundary__heading">
+                <span class="eyebrow">Authentication boundary</span>
+                <h3>When you need to sign in</h3>
+              </div>
+              <div class="pd-auth-boundary__body">
+                <p class="pd-auth-boundary__action"><strong>First action requiring auth:</strong> {product.unauthenticated.authBoundary.firstAction}</p>
+                <p class="pd-auth-boundary__detail">{product.unauthenticated.authBoundary.detail}</p>
+                {product.unauthenticated.authBoundary.sourceIds.length > 0 && (
+                  <div class="pd-citations" aria-label="Boundary evidence">
+                    {product.unauthenticated.authBoundary.sourceIds.map((id) => (
+                      <a href={`#source-${id}`}>{sourceFor(id)?.title} <span aria-hidden="true">↗</span></a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+
           <section id="journey" class="pd-section" aria-labelledby="journey-heading">
-            <div class="pd-section-heading"><p class="eyebrow">01 / The account-to-action journey</p><h2 id="journey-heading">What can your agent actually do?</h2><p>Each step has its own answer. Start with the task you need.</p></div>
+            <div class="pd-section-heading"><p class="eyebrow">02 / The account-to-action journey</p><h2 id="journey-heading">What can your agent actually do?</h2><p>Each step has its own answer. Start with the task you need.</p></div>
             <div class="pd-actions">
               {product.actions.map((action, index) => (
                 <article id={action.id} class="pd-action">
@@ -167,7 +263,7 @@ const contents = [
 
           <section id="interfaces" class="pd-section" aria-labelledby="interfaces-heading">
             <details class="pd-disclosure">
-            <summary class="pd-section-heading"><h2 id="interfaces-heading"><span class="eyebrow">02 / The interfaces</span><span class="pd-disclosure-title">Choose how your agent connects.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary><p class="pd-disclosure-intro">MCP tools, interactive MCP Apps, and APIs are separate capabilities.</p>
+            <summary class="pd-section-heading"><h2 id="interfaces-heading"><span class="eyebrow">03 / The interfaces</span><span class="pd-disclosure-title">Choose how your agent connects.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary><p class="pd-disclosure-intro">MCP tools, interactive MCP Apps, and APIs are separate capabilities.</p>
             <div class="pd-integrations">
               {product.integrations.map((item) => (
                 <article id={`interface-${item.kind}`} class="pd-integration">
@@ -182,7 +278,7 @@ const contents = [
 
           <section id="setup" class="pd-section" aria-labelledby="setup-heading">
             <details class="pd-disclosure">
-            <summary class="pd-section-heading"><h2 id="setup-heading"><span class="eyebrow">03 / Setup & human handoffs</span><span class="pd-disclosure-title">What it takes to get started.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary><p class="pd-disclosure-intro">Know who needs to act before handing over the task.</p>
+            <summary class="pd-section-heading"><h2 id="setup-heading"><span class="eyebrow">04 / Setup & human handoffs</span><span class="pd-disclosure-title">What it takes to get started.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary><p class="pd-disclosure-intro">Know who needs to act before handing over the task.</p>
             <ol class="pd-setup">
               {product.setup.map((step, index) => (
                 <li><div class="pd-setup__sequence" aria-hidden="true">{index + 1}</div><div class="pd-setup__content"><span class={`pd-actor${step.actor === "Agent" ? " pd-actor--agent" : ""}`}>{step.actor}</span><h3>{step.title}</h3><p>{step.detail}</p></div></li>
@@ -193,7 +289,7 @@ const contents = [
 
           <section id="routes" class="pd-section" aria-labelledby="routes-heading">
             <details class="pd-disclosure">
-            <summary class="pd-section-heading"><h2 id="routes-heading"><span class="eyebrow">04 / Connection routes</span><span class="pd-disclosure-title">Find a route your agent supports.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary>
+            <summary class="pd-section-heading"><h2 id="routes-heading"><span class="eyebrow">05 / Connection routes</span><span class="pd-disclosure-title">Find a route your agent supports.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary>
             <div class="pd-routes">
               {product.routes.map((route, index) => (
                 <article class="pd-route"><span class="pd-route__index">Route 0{index + 1}</span><h3>{route.name}</h3><p>{route.description}</p><a class="pd-route__capability" href={`/features/${route.feature}`}>Check this capability in your agent <span aria-hidden="true">→</span></a><div class="pd-citations">{route.sourceIds.map((id) => <a href={`#source-${id}`}>{sourceFor(id)?.title} <span aria-hidden="true">↗</span></a>)}</div></article>
@@ -204,14 +300,14 @@ const contents = [
 
           <section id="field-notes" class="pd-section" aria-labelledby="notes-heading">
             <details class="pd-disclosure">
-            <summary class="pd-section-heading"><h2 id="notes-heading"><span class="eyebrow">05 / In practice</span><span class="pd-disclosure-title">The details that make a difference.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary>
+            <summary class="pd-section-heading"><h2 id="notes-heading"><span class="eyebrow">06 / In practice</span><span class="pd-disclosure-title">The details that make a difference.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary>
             <div class="pd-field-notes prose-page"><Content /></div>
             </details>
           </section>
 
           <section id="sources" class="pd-section pd-evidence" aria-labelledby="sources-heading">
             <details class="pd-disclosure">
-            <summary class="pd-section-heading"><h2 id="sources-heading"><span class="eyebrow">06 / The evidence</span><span class="pd-disclosure-title">Every answer starts here.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary><p class="pd-disclosure-intro">{PRODUCT_REVIEW_NOTE}</p>
+            <summary class="pd-section-heading"><h2 id="sources-heading"><span class="eyebrow">07 / The evidence</span><span class="pd-disclosure-title">Every answer starts here.</span><span class="pd-disclosure-toggle" aria-hidden="true">+</span></h2></summary><p class="pd-disclosure-intro">{PRODUCT_REVIEW_NOTE}</p>
             <ol class="pd-source-list">
               {product.sources.map((source, index) => (
                 <li id={`source-${source.id}`}><span class="pd-source-list__index">[{index + 1}]</span><div><a href={source.href}>{source.title} <span aria-hidden="true">↗</span></a><p>{source.publisher} <span aria-hidden="true">·</span> Reviewed <time datetime={source.reviewedAt}>{source.reviewedAt}</time></p></div></li>

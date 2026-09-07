@@ -18,6 +18,20 @@
   "summary": "Ask an agent to inspect, analyze and update Airtable bases through the official MCP server, Web API or MCP-backed CLI.",
   "scope": "Airtable accounts, workspaces and bases that the connected user or token can reach. MCP and API actions remain subject to base, table and field permissions; account signup and agent checkout are not established routes.",
   "bestFor": "Reading selected records and making approved updates in an Airtable base.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "All Airtable base, table, and record operations require authentication via a Personal Access Token or OAuth grant. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Personal Access Token configuration or OAuth consent for base scopes.",
+      "detail": "An agent cannot read schemas, inspect tables, or query records until an authorized user grants token access to specific bases.",
+      "sourceIds": [
+        "pat",
+        "mcp-dev"
+      ]
+    }
+  },
   "routes": [
     {
       "name": "Hosted Airtable MCP",
@@ -308,7 +322,7 @@
     "oauth",
     "personal-access-token"
   ],
-  "updated": "2026-09-05",
+  "updated": "2026-09-06",
   "published": "2026-09-05",
   "canonicalPath": "/products/airtable",
   "previewImageAlt": "Can My Agent Use product guide for Airtable"

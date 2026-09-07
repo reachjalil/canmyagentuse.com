@@ -20,6 +20,9 @@ const statusLabels = { "agent-ready": "Ready after setup", "human-step": "Needs 
       <p class="service-card__summary">{product.bestFor}</p>
       <div class="service-card__foot">
         <span class={`service-card__status service-card__status--${status}`}><i aria-hidden="true" />{statusLabels[status]}</span>
+        <span class={`service-card__preauth ${product.unauthenticated.usefulWithoutAccount ? "service-card__preauth--useful" : "service-card__preauth--auth"}`} title={product.unauthenticated.summary}>
+          {product.unauthenticated.usefulWithoutAccount ? "Before sign-in" : "No route recorded"}
+        </span>
         <a href={productPath(product.slug)}>Details<span class="sr-only"> for {product.title}</span> →</a>
       </div>
       <div class="service-card__interfaces" aria-label="Documented access routes">

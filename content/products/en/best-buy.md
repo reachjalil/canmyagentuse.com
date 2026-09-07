@@ -15,6 +15,35 @@
   "summary": "Product discovery is documented through public developer APIs. The Commerce API is invite only.",
   "scope": "Best Buy developer APIs. Product data access does not establish access to a customer account or checkout.",
   "bestFor": "Researching electronics; purchasing integrations must establish Commerce API access.",
+  "unauthenticated": {
+    "usefulWithoutAccount": true,
+    "publicApiWithoutCredentials": false,
+    "summary": "Public product and store pages support discovery where accessible. Developer APIs require a registered key, and Commerce API access is separately restricted to approved partners. Public browsing is not a tested automation guarantee.",
+    "actions": [
+      {
+        "name": "Browse electronics and check store pickup availability",
+        "kind": "browse",
+        "accessMethod": "public-web",
+        "summary": "Search the consumer product catalog, compare models, and check local store stock on public web pages.",
+        "entrypoint": "https://www.bestbuy.com/site/searchpage.jsp?st={query}",
+        "inputs": "Product search query, category, store postal code",
+        "outputs": "HTML product listings, listed prices, store pickup availability indicators",
+        "requirements": "Public web browsing only; developer REST API requires a registered API key; website implements bot management and Terms of Service",
+        "sourceIds": [
+          "apis",
+          "docs"
+        ]
+      }
+    ],
+    "authBoundary": {
+      "firstAction": "Connecting to Best Buy developer APIs (requires API key), adding items to a customer account cart, or accessing the invite-only Commerce API.",
+      "detail": "An agent can identify candidate electronics on public web pages without an account. Programmatic API integration requires obtaining a developer key, and ordering requires partner onboarding or user checkout.",
+      "sourceIds": [
+        "apis",
+        "docs"
+      ]
+    }
+  },
   "actions": [
     {
       "id": "sign-up",
@@ -156,7 +185,7 @@
     "shopping",
     "agent-commerce"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/best-buy",
   "previewImageAlt": "Can My Agent Use guide to Best Buy: discovery, account access, and checkout."

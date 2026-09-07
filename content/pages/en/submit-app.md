@@ -11,7 +11,7 @@ audience: Product builders, maintainers, and readers suggesting an app.
 contentKind: page
 status: published
 tags: [products, submissions, editorial-review]
-updated: 2026-09-05
+updated: 2026-09-06
 published: 2026-09-05
 canonicalPath: /submit-app
 previewImageAlt: Submit your app to Can My Agent Use for independent editorial review.
@@ -44,3 +44,7 @@ Your notes and contact information stay private. Editors cite public evidence in
 [Read the full submission and app readiness guide](/news/how-to-submit-your-app), including examples and an optional documentation template. Already listed? [Send a correction](/contribute) with the record link and changed evidence.
 
 See our [privacy policy](/privacy) and [research methodology](/methodology).
+
+## How a reviewed listing becomes discoverable
+
+Accepted product guides have a web page, Markdown twin and structured JSON from the same catalog record, and are discoverable through the [catalog MCP](/plugin). A submission alone does not install a connection in anyone’s agent or guarantee a recommendation. Give the reviewer an exact maintained endpoint or package, the account and permission requirements, one useful task, and a way to inspect its result.

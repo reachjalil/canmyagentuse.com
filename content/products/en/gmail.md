@@ -198,12 +198,26 @@
     "account-setup",
     "agent-access"
   ],
-  "updated": "2026-09-04",
+  "updated": "2026-09-06",
   "published": "2026-09-04",
   "canonicalPath": "/products/gmail",
   "previewImageAlt": "Can My Agent Use product guide for Gmail: accounts, setup and actions.",
   "categorySlug": "email",
   "bestFor": "Summarizing an existing mailbox with scoped API access.",
+  "unauthenticated": {
+    "usefulWithoutAccount": false,
+    "publicApiWithoutCredentials": false,
+    "summary": "Gmail requires Google OAuth 2.0 user authorization with sensitive email scopes for all mailbox actions. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "actions": [],
+    "authBoundary": {
+      "firstAction": "Google Cloud project OAuth client setup and user approval on the Google consent screen.",
+      "detail": "An agent cannot inspect headers, search messages, or draft emails until a human user signs into their Google Account and approves mailbox scopes.",
+      "sourceIds": [
+        "quickstart",
+        "scopes"
+      ]
+    }
+  },
   "integrations": [
     {
       "kind": "mcp",

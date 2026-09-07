@@ -678,3 +678,168 @@
   font-size: 0.9rem;
   line-height: 1.6;
 }
+
+/* Pre-auth & unauthenticated actions */
+.product-detail-page .pd-preauth-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+.product-detail-page .pd-preauth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font: 0.72rem var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.product-detail-page .pd-preauth-badge i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.product-detail-page .pd-preauth-badge--yes {
+  background: #e9f5ed;
+  color: #1c5236;
+  border: 1px solid #bfe3ca;
+}
+.product-detail-page .pd-preauth-badge--no {
+  background: #fbf4eb;
+  color: #836d5c;
+  border: 1px solid #ead6c5;
+}
+.product-detail-page .pd-preauth-badge--no i {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+.product-detail-page .pd-preauth-badge--api {
+  background: #e8f0fe;
+  color: #1a4f9c;
+  border: 1px solid #c2d7f9;
+}
+.product-detail-page .pd-preauth-badge--action {
+  background: #f4ede4;
+  color: #63452b;
+  border: 1px solid #e2d3c1;
+}
+
+.product-detail-page .pd-preauth-actions {
+  margin-top: 1.5rem;
+}
+.product-detail-page .pd-preauth-subheading {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.product-detail-page .pd-preauth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+.product-detail-page .pd-preauth-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 1.35rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  border-radius: 0.35rem;
+  display: flex;
+  flex-direction: column;
+}
+.product-detail-page .pd-preauth-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+.product-detail-page .pd-preauth-method {
+  font: 0.65rem var(--font-mono);
+  color: var(--color-muted);
+}
+.product-detail-page .pd-preauth-card__title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.product-detail-page .pd-preauth-card__summary {
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--color-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+.product-detail-page .pd-preauth-card__specs {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+}
+.product-detail-page .pd-preauth-card__specs dt {
+  color: var(--color-muted);
+  font: 0.65rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.product-detail-page .pd-preauth-card__specs dd {
+  margin-top: 0.15rem;
+  color: var(--color-ink);
+  line-height: 1.45;
+}
+.product-detail-page .pd-preauth-card__specs code {
+  font: 0.75rem var(--font-mono);
+  background: color-mix(in srgb, var(--color-canvas) 50%, var(--color-paper));
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  border: 1px solid var(--color-line);
+}
+
+.product-detail-page .pd-preauth-empty {
+  padding: 1.25rem 1.4rem;
+  background: color-mix(in srgb, var(--color-paper) 70%, var(--color-canvas));
+  border: 1px dashed var(--color-line);
+  border-radius: 0.35rem;
+  margin-top: 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.product-detail-page .pd-auth-boundary {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-copper);
+  background: var(--color-paper);
+  border-radius: 0 0.35rem 0.35rem 0;
+}
+.product-detail-page .pd-auth-boundary__heading {
+  margin-bottom: 0.8rem;
+}
+.product-detail-page .pd-auth-boundary__heading h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-top: 0.25rem;
+}
+.product-detail-page .pd-auth-boundary__action {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+.product-detail-page .pd-auth-boundary__detail {
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
