@@ -1,0 +1,23 @@
+{
+  "base": "https://canmyagentuse.com",
+  "verifiedAt": "2026-09-07T00:54:26.622233+00:00",
+  "products": 24,
+  "routes": 88,
+  "byteParity": "all routes passed",
+  "mcpFilters": "true and false for both filters match JSON catalog",
+  "newMcpRecords": [
+    "evernote",
+    "joplin"
+  ],
+  "usefulWithoutAccount": 13,
+  "publicApiWithoutCredentials": [
+    "github",
+    "postmark"
+  ],
+  "checks": "passed",
+  "contentCommit": "9026ef55385f13b13fecc24d058ef73361557ee9",
+  "workerVersion": "814f93ed-69d8-4d24-9f9f-579857dc8416",
+  "deploymentAt": "2026-09-07T00:53:54.058Z",
+  "trafficPercent": 100,
+  "ci": "https://github.com/reachjalil/canmyagentuse.com/actions/runs/34071218330"
+}

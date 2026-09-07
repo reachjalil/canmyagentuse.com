@@ -32,4 +32,14 @@ Narrow catalog checks and tests passed, followed by uncached repository checks a
 
 Local Worker preview: 88 routes matched the build bytes, including every product HTML/Markdown/individual JSON record, combined products JSON and OpenAPI, indexes, both new sharing images, and prior email/evaluation/plugin/signup/submission surfaces. MCP true/false combinations for both new filters matched the JSON catalog; complete Evernote/Joplin records passed. Results: 13 documented before-account options, two public API options (GitHub, Postmark). Browser review at 1280px and 390px confirmed working filters and no document overflow on the finder and new product pages. Cards wrap and long entrypoints remain within their containers.
 
-Deployment and exact-commit CI evidence will be appended after publication. Previous production Worker: `ef8289ce-b155-441e-b4d3-0fb885522b5d`.
+## Publication proof
+
+Published commit: `9026ef55385f13b13fecc24d058ef73361557ee9`. Exact-commit [CI 34071218330](https://github.com/reachjalil/canmyagentuse.com/actions/runs/34071218330) passed. Cloudflare Worker `814f93ed-69d8-4d24-9f9f-579857dc8416` deployed at `2026-09-07T00:53:54.058Z` (September 6, 17:53 PDT), serving 100% of traffic. Previous Worker: `ef8289ce-b155-441e-b4d3-0fb885522b5d`.
+
+Production verification at `2026-09-07T00:54:26Z`: all 88 routes matched built bytes. All 24 product HTML/Markdown/JSON representations, OpenAPI, indexes and prior release pages passed. Both MCP filter flags were checked for true and false against the JSON catalog; Evernote and Joplin complete-record retrieval passed. Existing public MCP smoke also passed. The live mobile product finder returned GitHub and Postmark for the public API filter with document width 390px at a 390px viewport. See `draft-sync-2026-09-06.production.json`.
+
+## Workspace reconciliation
+
+Primary main is synchronized with the remote; all useful pending drafts are committed. The older social-release checkout was retired with `git worktree remove` without force after its exact HEAD `bb1c95870baece9c6504b63b6910445ee11de576` was proven merged, no task/open-file consumer was found, and every pending draft was matched byte for byte to the pushed archive. The two tracked edits are preserved as an exact patch, the two untracked drafts as exact files. Original branch/history retained. Its local preview SQLite state was retained in `/Users/jalillaaraichi/.codex/artifacts/draft-sync-2026-09-06/old-social-preview-state.tgz`.
+
+Available space around old-checkout retirement increased from 3,484,248 to 3,662,160 KiB: an observed 177,912 KiB (173.7 MiB), subject to concurrent activity. The task's primary-checkout preview was stopped after production verification. Build/readback/deployment logs and verifier are retained under `/Users/jalillaaraichi/.codex/artifacts/draft-sync-2026-09-06/`. No social posting or provider operation occurred.
