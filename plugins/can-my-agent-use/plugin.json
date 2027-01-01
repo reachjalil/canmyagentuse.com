@@ -40,6 +40,7 @@
         "brandColorDark": "#D7FF3F"
       },
       "review": {
+        "demo_recording_url": "https://canmyagentuse.com/research/can-my-agent-use-1-2-demo.mp4",
         "test_cases": {
           "positive": [
             {
@@ -92,7 +93,7 @@
         "commerce_description": "The plugin reads public documentation and cannot process purchases."
       },
       "publication": {
-        "release_notes": "Compare dated findings for up to four services, filter by interface and publisher, and check exact client support."
+        "release_notes": "Version 1.2.0 adds interactive product comparisons with dated sources, client-specific examples and recorded public reads. Text results and all five read-only tools remain available."
       }
     }
   }

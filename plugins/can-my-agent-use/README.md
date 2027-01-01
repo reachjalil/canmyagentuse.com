@@ -4,14 +4,13 @@ Public, read-only compatibility lookup from the same published collections as [C
 
 ## Tools
 
-- `search_registry` looks up unreviewed registry names in a dated snapshot. Use it for discovery only.
+- `search_catalog` finds products, features, exact agent surfaces and specifications. Use the client filter for ChatGPT, Claude, Codex or Claude Code examples and page with limit and offset.
+- `get_record` returns source links, dates, requirements, suggested prompts and narrative guidance.
+- `check_compatibility` checks one atomic feature, surface and release track. Keep qualifications and unknown results intact.
+- `compare_products` compares one action or interface across two to four services. In compatible MCP Apps clients, expand sources and switch focus in the interactive view. The same findings are available as text and structured results.
+- `search_registry` finds unreviewed MCP Registry names in a dated snapshot. Use these for discovery only.
 
-- `search_catalog`: ranked search of products, features, exact harness surfaces, and specifications; filter by interface, official or community provenance, and before-account access. Page with limit (1–25) and offset.
-- `compare_products` compares one action or interface across two to four services with claim-specific evidence.
-- `get_record`: full metadata, narrative, source links, dates, and requirements by kind and slug.
-- `check_compatibility`: an atomic feature × exact harness × track assessment, including unknowns, qualifications, sources, and dates.
-
-Example: search `Codex` with kind `harness`, search `MCP Apps` with kind `feature`, then check the resulting exact slugs. Search summaries are discovery results, not proof of support.
+[Try the live examples](https://canmyagentuse.com/plugin#try) or [watch the recorded walkthrough](https://canmyagentuse.com/research/can-my-agent-use-1-2-demo.mp4).
 
 ## Connect
 

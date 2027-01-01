@@ -16,6 +16,33 @@ const legacy = json(".codex-plugin/plugin.json");
 const settings = plugin.extensions["com.openai"];
 const ui = settings.interface;
 const cases = settings.review.test_cases;
+const recording = new URL(settings.review.demo_recording_url);
+assert.equal(recording.origin, "https://canmyagentuse.com");
+assert.match(recording.pathname, /^\/research\/[a-z0-9-]+\.mp4$/);
+const file = readFileSync(
+  new URL(`../public${recording.pathname}`, import.meta.url)
+);
+const view = new DataView(file.buffer, file.byteOffset, file.byteLength);
+const markers: string[] = [];
+for (let offset = 0; offset < file.length; ) {
+  assert.ok(offset + 8 <= file.length, "Truncated MP4 header");
+  const size = view.getUint32(offset);
+  assert.ok(
+    size >= 8 && offset + size <= file.length,
+    "Invalid or truncated video box"
+  );
+  markers.push(new TextDecoder().decode(file.subarray(offset + 4, offset + 8)));
+  offset += size;
+}
+assert.equal(markers[0], "ftyp", "The review URL needs an MP4 asset");
+assert.ok(
+  markers.includes("moov") && markers.includes("mdat"),
+  "Missing video metadata or payload"
+);
+assert.ok(
+  markers.indexOf("moov") < markers.indexOf("mdat"),
+  "Put video metadata before media for fast start"
+);
 assert.equal(plugin.name, "can-my-agent-use");
 assert.equal(plugin.version, legacy.version);
 assert.equal(plugin.version, PLUGIN_VERSION);

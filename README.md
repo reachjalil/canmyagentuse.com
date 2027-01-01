@@ -88,7 +88,7 @@ Deploy from `sites/web` after a Cloudflare account is connected. Astro writes
 the deployable Worker config to `dist/server/wrangler.json`:
 
 ```sh
-pnpm --filter @canmyagentuse/web deploy
+pnpm run deploy
 ```
 
 No KV, D1, R2, or secret binding is required for the current static-first
@@ -156,9 +156,17 @@ CSS, or microcopy from those products. See `provider-compatible-ui-skill`.
 
 ## Agent plugin and MCP
 
-The public read-only MCP endpoint is `https://canmyagentuse.com/mcp` (Streamable HTTP, no authentication). [Install the plugin](https://canmyagentuse.com/plugin) to search the catalog, retrieve full evidence records, and check exact feature/harness/track compatibility. Source lives in `plugins/can-my-agent-use`, with shared query semantics in `packages/catalog/src/mcp-catalog.ts` and the runtime in `sites/web/src/lib/mcp.ts`.
+The public [agent plugin](https://canmyagentuse.com/plugin) and `https://canmyagentuse.com/mcp` share the published catalog. Five read-only tools support service and feature discovery, full records, exact agent compatibility, comparisons and registry discovery. A client implementing MCP Apps can render the comparison, expand the source list and change the connection being compared. Text and structured results are available to every client.
 
-Run `pnpm plugin:package` to generate the downloadable ZIP (also runs during the web build). Run `pnpm plugin:smoke` to check production with the official MCP client, or `pnpm plugin:smoke http://localhost:4321/mcp` against a local server. Curated directory review materials are in `plugins/SUBMISSION.md`.
+Run `pnpm plugin:package` to create the portable and Codex compatibility ZIPs. Run `pnpm plugin:smoke` to check production with the official MCP client or `pnpm plugin:smoke http://localhost:4321/mcp` to check a local endpoint. [Review materials](plugins/SUBMISSION.md) include the test cases, walkthrough and remaining publisher steps.
+
+## Refreshing and verifying a release
+
+1. Run `pnpm run sources:audit --incremental` to reuse recent successful citation checks and retry changed or unresolved URLs. This checks availability. Read the relevant source before changing a claim or review date.
+2. Run `pnpm run verify:reads` for the fixed set of public, credential-free requests. Compare the observed fields and timestamps with the product records. A passing public read says nothing about private accounts.
+3. For a registry update, run `pnpm run sources:discover` then `pnpm run sources:prepare`. Inspect the snapshot changes before committing. The site searches the downloaded metadata without connecting to advertised MCP servers.
+4. After a production build, `pnpm run release:check http://127.0.0.1:8879` tests a local Worker preview. Use `pnpm run release:check` against the deployed release with its matching `dist` directory. The check validates canonical URLs, HTML and Markdown, JSON, redirects in production, the sitemap namespace, the registry, downloads and the live MCP server. It does not deploy anything.
+5. For an authorized deployment, `pnpm run deploy` builds the site, publishes it with Wrangler and runs the release check against production. A failure in the final verification step means publication has already occurred. Inspect the deployed Worker and address the failed check before continuing.
 
 ## Conversation research and contributions
 

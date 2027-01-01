@@ -23,6 +23,7 @@
     "biome:imports": "biome check --write --assist-enabled=true --only=assist/source/organizeImports .",
     "preview": "pnpm --filter @canmyagentuse/web preview",
     "deploy": "pnpm --filter @canmyagentuse/web run deploy",
+    "release:check": "pnpm --filter @canmyagentuse/web run release:check",
     "harness:validate": "npx harnessc validate",
     "harness:preview": "npx harnessc activate",
     "harness:activate": "npx harnessc activate --yes",
