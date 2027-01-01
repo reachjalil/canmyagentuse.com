@@ -6,6 +6,8 @@ import sharp from "sharp";
 import { parse } from "yaml";
 import {
   buildCoverageReport,
+  researchFeatureSlug,
+  type ResearchSeed,
   featureSchema,
   harnessSchema,
 } from "../../../packages/catalog/src/index.ts";
@@ -290,6 +292,27 @@ async function collectCards(): Promise<SocialCard[]> {
   };
 
   const products = await frontmatterFiles("products");
+  const reports = await frontmatterFiles("reports");
+  const research = JSON.parse(
+    await readFile(
+      resolve(
+        repositoryRoot,
+        "md/deep-dive-research-canmyagentuse-compatibility-seed-2026-08-28/data/compatibility-seed.json"
+      ),
+      "utf8"
+    )
+  ) as ResearchSeed;
+  const atlas = (
+    path: string,
+    title: string,
+    description: string
+  ): SocialCard => ({
+    canonicalPath: `/atlas${path}`,
+    eyebrow: "Evidence Atlas",
+    title,
+    description,
+    meta: `Research snapshot · ${research.research_cutoff}`,
+  });
   const cards: SocialCard[] = [
     ...products
       .filter((entry) => entry.status !== "draft")
@@ -301,6 +324,72 @@ async function collectCards(): Promise<SocialCard[]> {
         meta: "Account setup · tools · human handoffs",
       })),
     ...SYSTEM_CARDS,
+    atlas(
+      "",
+      "AI agent compatibility atlas",
+      `Explore ${research.features.length} capabilities across ${research.surfaces.length} agent surfaces.`
+    ),
+    atlas(
+      "/sources",
+      "Evidence Atlas sources",
+      "Inspect the primary sources behind the compatibility snapshot."
+    ),
+    ...research.features.map((f) =>
+      atlas(
+        `/features/${researchFeatureSlug(f.feature_id)}`,
+        f.feature_name,
+        f.description
+      )
+    ),
+    ...research.surfaces.map((s) =>
+      atlas(
+        `/surfaces/${s.surface_id}`,
+        s.surface_name,
+        `Check ${research.features.length} capabilities on this ${s.surface_type} surface. ${s.version_or_observation}`
+      )
+    ),
+    ...research.vendors.map((v) =>
+      atlas(
+        `/vendors/${v.vendor_id}`,
+        v.vendor_name,
+        `Explore product surfaces, evidence and support by capability. ${v.category}`
+      )
+    ),
+    ...reports.map((r) => ({
+      canonicalPath: `/reports/${stringValue(r.slug)}`,
+      eyebrow: "Research report",
+      title: stringValue(r.socialTitle, stringValue(r.title)),
+      description: stringValue(r.socialDescription, stringValue(r.description)),
+      meta: "Source-backed research",
+    })),
+    ...[
+      [
+        "/reports",
+        "AI agent research reports",
+        "Browse original reports on what agents support, with methods and data.",
+      ],
+      [
+        "/provider-marks",
+        "How we identify services",
+        "Trace product names and visual references to their sources.",
+      ],
+      [
+        "/press",
+        "Press kit",
+        "Facts, research, brand assets and attribution for coverage of the catalog.",
+      ],
+      [
+        "/prompt",
+        "Ask your agent a compatibility question",
+        "Copy a prompt to look up an exact service or client with dated sources.",
+      ],
+    ].map(([path, title, description]) => ({
+      canonicalPath: String(path),
+      eyebrow: "Can My Agent Use",
+      title: String(title),
+      description: String(description),
+      meta: "Independent AI agent research",
+    })),
     coverageCard,
     ...features.map((entry) => ({
       canonicalPath: `/features/${stringValue(entry.slug)}`,

@@ -13,7 +13,7 @@ status: published
 tags:
   - workspace
   - files
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: tools
 summary: Read or edit files inside a user-selected project.
@@ -176,7 +176,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: openwork-workspace-files
     title: OpenWork — Architecture
-    href: https://github.com/different-ai/openwork/blob/dev/ARCHITECTURE.md
+    href: https://github.com/different-ai/openwork/blob/72010fb3992c648bf388626d3d54652db80134e3/ARCHITECTURE.md
     kind: docs
     publisher: OpenWork
     evidenceType: documented

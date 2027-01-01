@@ -111,7 +111,7 @@ const resolvedSocialImageAlt =
     <title>{title}</title>
     {
       jsonLd.map((node) => (
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(node)} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(node).replaceAll("<", "\\u003c")} />
       ))
     }
   </head>

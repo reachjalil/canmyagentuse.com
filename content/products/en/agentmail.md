@@ -12,7 +12,7 @@
     "email API"
   ],
   "summary": "Provision email inboxes for agents, then send, receive, search, and reply through an official MCP server, REST API, or CLI.",
-  "scope": "AgentMail’s API-first inboxes and hosted MCP server. Account signup, human OTP verification, API-key handling, DNS changes, billing, and outbound recipient approval remain human-controlled steps.",
+  "scope": "AgentMail’s API-first inboxes and hosted MCP server. Programmatic signup returns credentials; verification of the supplied email unlocks full sending. Key scopes, DNS changes, billing and outbound recipient approval remain separate requirements.",
   "categorySlug": "email-delivery",
   "bestFor": "Two-way inboxes for agents.",
   "unauthenticated": {
@@ -21,11 +21,10 @@
     "summary": "AgentMail requires an API key or authorized OAuth session to allocate inboxes, read messages, or send email. This guide does not establish a useful workflow without account credentials for the covered route.",
     "actions": [],
     "authBoundary": {
-      "firstAction": "Account registration (or agent signup with human OTP verification) and API key generation.",
-      "detail": "The agent cannot provision email addresses or receive mail until account registration and OTP verification are completed and an API key is issued.",
+      "firstAction": "Register through the agent signup API or Console to receive an API key.",
+      "detail": "Agent signup returns credentials and an inbox before email verification. Unverified accounts can send only to the supplied signup address; OTP verification unlocks external sending.",
       "sourceIds": [
-        "quickstart",
-        "api-key"
+        "agent-onboarding"
       ]
     }
   },
@@ -33,9 +32,10 @@
     {
       "id": "sign-up",
       "status": "conditional",
-      "summary": "Agent starts signup; you complete the OTP.",
-      "detail": "The Console signup creates the customer account and API key path. AgentMail also documents an agent signup flow that takes a human email, returns an API key, inbox ID, and organization ID, and sends a six-digit OTP; the human must provide or approve that code. This is separate from provisioning additional agent inboxes.",
+      "summary": "Register programmatically; verify email for full sending.",
+      "detail": "Agent signup accepts a human email and returns an API key and inbox. A six-digit OTP goes to the supplied email and can be submitted with agent.verify(). Before verification, sending is limited to the signup address. Access to that existing email remains a prerequisite; the documentation does not require manual OTP entry in every setup. Creating additional inboxes is a separate authenticated operation.",
       "sourceIds": [
+        "agent-onboarding",
         "quickstart",
         "api-key"
       ]
@@ -324,6 +324,13 @@
       "href": "https://docs.agentmail.to/api-reference/api-keys/delete",
       "publisher": "AgentMail",
       "reviewedAt": "2026-09-05"
+    },
+    {
+      "id": "agent-onboarding",
+      "title": "Agent Onboarding",
+      "href": "https://docs.agentmail.to/agent-onboarding",
+      "publisher": "AgentMail",
+      "reviewedAt": "2026-09-11"
     }
   ],
   "locale": "en",
@@ -331,7 +338,7 @@
   "socialTitle": "Can my agent use AgentMail?",
   "socialDescription": "Give an agent its own inbox, then read, send and reply through AgentMail’s API, CLI or hosted MCP.",
   "description": "Give an agent its own inbox, then read, send and reply through AgentMail’s API, CLI or hosted MCP.",
-  "llmSummary": "AgentMail provisions inboxes for AI agents with official hosted MCP, REST API and CLI routes. MCP covers inboxes, threads, messages, drafts and attachments; webhook management uses the API or CLI. First-time agent signup still needs a human OTP. Key scopes, unscheduled review drafts, DNS, billing and outbound approval remain explicit.",
+  "llmSummary": "AgentMail provisions inboxes for AI agents with official hosted MCP, REST API and CLI routes. MCP covers inboxes, threads, messages, drafts and attachments; webhook management uses the API or CLI. Programmatic signup returns credentials; OTP verification of an existing email unlocks external sending. Key scopes, unscheduled review drafts, DNS, billing and outbound approval remain explicit.",
   "audience": "People and agents evaluating email-inbox provisioning, MCP access and bounded outbound workflows.",
   "contentKind": "product",
   "status": "published",
@@ -344,7 +351,7 @@
     "account-setup",
     "agent-access"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-11",
   "published": "2026-09-05",
   "canonicalPath": "/products/agentmail",
   "previewImageAlt": "Can My Agent Use product guide for AgentMail: inboxes, MCP and email actions.",
@@ -400,7 +407,7 @@ AgentMail is an API-first email service for creating inboxes that belong to agen
 
 ## Account, connection, and first inbox
 
-There are two documented on-ramps. A person can create an account in the Console and generate an API key. Or a first-time agent can call the signup flow with a human email; AgentMail returns an API key, inbox ID, and organization ID, then sends an OTP. The human must provide that OTP before full permissions are unlocked. This customer signup is different from `inboxes.create`, which provisions an address for the agent after authentication. [Quickstart](https://docs.agentmail.to/quickstart); [Getting an API key](https://docs.agentmail.to/knowledge-base/getting-api-key).
+There are two documented on-ramps. A person can register in the Console, or an agent can register programmatically and receive an API key and inbox. A six-digit OTP is sent to the supplied email and submitted through `agent.verify()` to unlock external sending; before verification, sends are restricted to the signup address. The route depends on access to that existing email, but manual OTP entry is not a universal requirement. Registering the customer account is separate from creating additional inboxes. [Agent onboarding](https://docs.agentmail.to/agent-onboarding).
 
 The hosted MCP route is https://mcp.agentmail.to/mcp. AgentMail documents OAuth for Claude products and an x-api-key header for clients that do not implement MCP OAuth. The repository’s current README describes the same hosted implementation and stdio bridges; pin the repository commit when configuring from source. Keep API keys in an environment secret or keychain, never in a prompt, source file, or URL. [MCP](https://docs.agentmail.to/integrations/mcp); [AgentMail MCP repository](https://github.com/agentmail-to/agentmail-mcp/tree/8bed271a024abfe75baaf34fd0509a8389ba0443); [CLI](https://docs.agentmail.to/integrations/cli).
 

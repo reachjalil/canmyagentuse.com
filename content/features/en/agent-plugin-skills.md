@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, plugins]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Load portable Agent Skills contained in an Agent Plugins package."
@@ -22,7 +22,7 @@ specification:
   maturity: published convention
   role: "packaged skills"
   authority: specification maintainers
-  canonicalUrl: https://agent-plugins.org/specification/1.0
+  canonicalUrl: https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md
 aliases: ["plugin skills"]
 parent: plugins
 related: []
@@ -33,13 +33,13 @@ notes:
   - id: 2
     text: "Evidence checked 2026-08-29: Cursor's first-party documentation identifies skills as available in Agent Plugins and shows a standard package with a skills directory."
   - id: 3
-    text: "Evidence checked 2026-08-29: the maintained Agent Plugins compatible-client registry lists Agent Skills for VS Code, Cursor, GitHub Copilot, ChatGPT & Codex, Kiro, Hermes Agent, OpenClaw, Grok Bot, and NanoClaw. The catalog maps only the explicitly described VS Code, Cursor, GitHub Copilot terminal, ChatGPT web and desktop, Codex terminal, and Grok Bot surfaces."
+    text: "The Agent Plugins registry lists packaged skills for VS Code, GitHub Copilot and ChatGPT & Codex. The listing does not certify every installation method or plan. No absence from this list is evidence of non-support."
   - id: 4
-    text: "Evidence checked 2026-08-29: every other exact catalog surface is absent from the maintained Agent Plugins compatible-client registry. The resulting unsupported cells are scoped only to Agent Skills packaged by the portable Agent Plugins format, not product-native instructions or skill-like features."
+    text: "Devin documents the Agent Plugins 1.0 layout in both cloud and desktop sessions. The native Devin manifest takes priority over the Claude format, which in turn takes priority over a root plugin.json. Check organization policy and the selected session before relying on a plugin."
 issues: []
 resources:
   - title: Agent Plugins packaged skills reference
-    href: https://agent-plugins.org/specification/1.0
+    href: https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md
     kind: spec
   - id: agent-plugins-grok-bot-client
     title: Agent Plugins — Compatible clients
@@ -57,14 +57,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: What plugins contain and Creating plugins
-  - id: agent-plugins-compatible-clients-2026-08-29
+  - id: agent-plugins-compatible-clients-2027-01-01
     title: Agent Plugins — Compatible clients
     href: https://agent-plugins.org/compatible-clients
     kind: spec
     publisher: Agent Plugins
     evidenceType: listed
-    reviewedAt: 2026-08-29
+    reviewedAt: 2027-01-01
     locator: Complete compatible-client list and per-client Agent Skills support
+  - id: devin-portable-plugins
+    title: "Cognition — Devin plugin formats and support by surface"
+    href: https://docs.devin.ai/cli/extensibility/plugins/overview
+    kind: docs
+    publisher: Cognition
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Plugin layouts and Agent Plugins 1.0.0"
 support:
   - harness: cursor
     versions:
@@ -103,57 +111,6 @@ support:
           - resourceId: agent-plugins-grok-bot-client
             type: listed
             observedAt: 2026-08-28
-  - harness: aider
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Aider is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: amp-cli
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Amp CLI is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: chatgpt-cli
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: ChatGPT CLI is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
   - harness: chatgpt-desktop
     versions:
       - track: current
@@ -161,16 +118,16 @@ support:
         noteIds: [3]
         target:
           kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
+          revision: 2027-01-01 Agent Plugins compatible-client registry
+          observedAt: 2027-01-01
         environmentProfile: local-default
         qualifiers:
           - type: format
             value: The maintained registry lists ChatGPT desktop under the registry's ChatGPT & Codex entry for Agent Skills packaged by Agent Plugins; this is listing evidence rather than independent runtime conformance testing
         evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
+          - resourceId: agent-plugins-compatible-clients-2027-01-01
             type: listed
-            observedAt: 2026-08-29
+            observedAt: 2027-01-01
   - harness: chatgpt-web
     versions:
       - track: current
@@ -178,101 +135,16 @@ support:
         noteIds: [3]
         target:
           kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
+          revision: 2027-01-01 Agent Plugins compatible-client registry
+          observedAt: 2027-01-01
         environmentProfile: hosted-default
         qualifiers:
           - type: format
             value: The maintained registry lists ChatGPT web under the registry's ChatGPT & Codex entry for Agent Skills packaged by Agent Plugins; this is listing evidence rather than independent runtime conformance testing
         evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
+          - resourceId: agent-plugins-compatible-clients-2027-01-01
             type: listed
-            observedAt: 2026-08-29
-  - harness: chrome-webmcp-preview
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: preview-enabled
-        qualifiers:
-          - type: format
-            value: Chrome WebMCP preview is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Claude CLI is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: claude-desktop
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Claude desktop is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: claude-web
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: format
-            value: Claude web is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: cline
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Cline is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
+            observedAt: 2027-01-01
   - harness: codex-cli
     versions:
       - track: current
@@ -280,33 +152,16 @@ support:
         noteIds: [3]
         target:
           kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
+          revision: 2027-01-01 Agent Plugins compatible-client registry
+          observedAt: 2027-01-01
         environmentProfile: local-default
         qualifiers:
           - type: format
             value: The maintained registry lists Codex CLI under the registry's ChatGPT & Codex entry for Agent Skills packaged by Agent Plugins; this is listing evidence rather than independent runtime conformance testing
         evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
+          - resourceId: agent-plugins-compatible-clients-2027-01-01
             type: listed
-            observedAt: 2026-08-29
-  - harness: continue
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Continue is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
+            observedAt: 2027-01-01
   - harness: copilot-cli
     versions:
       - track: current
@@ -314,220 +169,33 @@ support:
         noteIds: [3]
         target:
           kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
+          revision: 2027-01-01 Agent Plugins compatible-client registry
+          observedAt: 2027-01-01
         environmentProfile: local-default
         qualifiers:
           - type: format
             value: The maintained registry lists GitHub Copilot CLI under the registry's GitHub Copilot entry for Agent Skills packaged by Agent Plugins; this is listing evidence rather than independent runtime conformance testing
         evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
+          - resourceId: agent-plugins-compatible-clients-2027-01-01
             type: listed
-            observedAt: 2026-08-29
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: format
-            value: Microsoft Copilot web, which is distinct from the listed GitHub Copilot client is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
+            observedAt: 2027-01-01
   - harness: devin-web
     versions:
       - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: format
-            value: Devin web is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: gemini-cli
-    versions:
-      - track: current
-        status: no
+        status: yes
         noteIds: [4]
         target:
           kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Gemini CLI is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: gemini-web
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
+          revision: "Devin cloud plugin formats, Agent Plugins 1.0.0"
+          observedAt: 2027-01-01
         environmentProfile: hosted-default
         qualifiers:
           - type: format
-            value: Gemini web is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
+            value: "Devin discovers skills under skills/ and exposes installed skills as namespaced commands. Organization policy can affect availability."
         evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: goose
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Goose CLI is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: grok-web
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: format
-            value: Grok web, which is distinct from the listed Grok Bot client is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: jetbrains-ai
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: JetBrains AI Assistant is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: le-chat
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: format
-            value: Le Chat is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: opencode
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: OpenCode is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: openwork-desktop
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: OpenWork desktop is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: format
-            value: Perplexity web is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: replit-agent
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: format
-            value: Replit Agent is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
+          - resourceId: devin-portable-plugins
+            type: documented
+            observedAt: 2027-01-01
   - harness: vscode-copilot
     versions:
       - track: current
@@ -535,67 +203,33 @@ support:
         noteIds: [3]
         target:
           kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
+          revision: 2027-01-01 Agent Plugins compatible-client registry
+          observedAt: 2027-01-01
         environmentProfile: local-default
         qualifiers:
           - type: format
             value: The maintained registry lists VS Code with Copilot under the registry's VS Code entry for Agent Skills packaged by Agent Plugins; this is listing evidence rather than independent runtime conformance testing
         evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
+          - resourceId: agent-plugins-compatible-clients-2027-01-01
             type: listed
-            observedAt: 2026-08-29
-  - harness: warp
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Warp is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
+            observedAt: 2027-01-01
   - harness: windsurf
     versions:
       - track: current
-        status: no
+        status: yes
         noteIds: [4]
         target:
           kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
+          revision: "Devin Desktop plugin formats, Agent Plugins 1.0.0"
+          observedAt: 2027-01-01
         environmentProfile: local-default
         qualifiers:
           - type: format
-            value: Windsurf is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
+            value: "Devin discovers skills under skills/ and exposes installed skills as namespaced commands. Organization policy can affect availability."
         evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
-  - harness: zed-agent
-    versions:
-      - track: current
-        status: no
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: 2026-08-29 Agent Plugins compatible-client registry
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: Zed Agent is absent from the maintained compatible-client registry; this no is limited to Agent Skills packaged by Agent Plugins and does not cover product-native extension mechanisms
-        evidence:
-          - resourceId: agent-plugins-compatible-clients-2026-08-29
-            type: listed
-            observedAt: 2026-08-29
+          - resourceId: devin-portable-plugins
+            type: documented
+            observedAt: 2027-01-01
 ---
 
 Load portable Agent Skills contained in an Agent Plugins package.

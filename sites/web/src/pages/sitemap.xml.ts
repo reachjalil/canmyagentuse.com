@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 import {
-  MACHINE_PATHS,
   SITE,
   absoluteUrl,
   categoryPath,
@@ -51,56 +50,44 @@ export const GET: APIRoute = async () => {
     publishedCollection("reports"),
   ]);
 
-  const allEntries = [
+  const latest = (entries: { data: { updated: Date } }[]) =>
+    entries.length
+      ? new Date(Math.max(...entries.map((e) => e.data.updated.getTime())))
+      : undefined;
+  const catalogUpdated = latest([
     ...products,
     ...features,
     ...harnesses,
     ...specifications,
-    ...categories,
-    ...pages,
-    ...news,
-    ...reports,
-  ];
-  const catalogUpdated = new Date(
-    Math.max(...allEntries.map((entry) => entry.data.updated.getTime()))
-  );
-
+  ]);
   const urls = [
-    urlEntry("/products", "weekly", catalogUpdated),
+    urlEntry("/products", "weekly", latest(products)),
     ...products.map(({ data }) =>
       urlEntry(`/products/${data.slug}`, "weekly", data.updated)
     ),
     urlEntry("/", "daily", catalogUpdated),
-    urlEntry("/features", "daily", catalogUpdated),
-    urlEntry("/harnesses", "daily", catalogUpdated),
-    urlEntry("/compare", "weekly", catalogUpdated),
-    urlEntry("/matrix", "daily", catalogUpdated),
-    urlEntry("/specs", "weekly", catalogUpdated),
-    urlEntry("/evidence", "daily", catalogUpdated),
+    urlEntry("/features", "daily", latest(features)),
+    urlEntry("/harnesses", "daily", latest(harnesses)),
+    urlEntry("/compare", "weekly"),
+    urlEntry("/matrix", "daily", latest(features)),
+    urlEntry("/specs", "weekly", latest(specifications)),
+    urlEntry("/evidence", "daily", latest(features)),
     urlEntry("/atlas", "daily", new Date(researchAtlas.seed.research_cutoff)),
     urlEntry(
       "/atlas/sources",
       "weekly",
       new Date(researchAtlas.seed.research_cutoff)
     ),
-    urlEntry("/coverage", "daily", catalogUpdated),
-    urlEntry("/search", "weekly", catalogUpdated),
-    urlEntry("/tests", "weekly", catalogUpdated),
-    urlEntry("/changes", "weekly", catalogUpdated),
-    urlEntry("/contradictions", "weekly", catalogUpdated),
-    urlEntry("/contribute", "monthly", catalogUpdated),
-    urlEntry("/report", "monthly", catalogUpdated),
-    urlEntry("/provider-marks", "monthly", catalogUpdated),
-    urlEntry("/press", "monthly", catalogUpdated),
-    urlEntry("/prompt", "monthly", catalogUpdated),
-    urlEntry(MACHINE_PATHS.promptText, "monthly", catalogUpdated),
-    urlEntry("/news", "daily", catalogUpdated),
-    urlEntry("/reports", "monthly", catalogUpdated),
-    urlEntry(MACHINE_PATHS.llms, "daily", catalogUpdated),
-    urlEntry(MACHINE_PATHS.sitemapMarkdown, "daily", catalogUpdated),
-    urlEntry(MACHINE_PATHS.apiCatalog, "weekly", catalogUpdated),
-    urlEntry(MACHINE_PATHS.agentSkillsIndex, "weekly", catalogUpdated),
-    urlEntry(MACHINE_PATHS.catalogSkill, "weekly", catalogUpdated),
+    urlEntry("/coverage", "daily", latest(features)),
+    urlEntry("/tests", "weekly"),
+    urlEntry("/changes", "weekly"),
+    urlEntry("/contradictions", "weekly"),
+    urlEntry("/contribute", "monthly"),
+    urlEntry("/provider-marks", "monthly"),
+    urlEntry("/press", "monthly"),
+    urlEntry("/prompt", "monthly"),
+    urlEntry("/news", "daily", latest(news)),
+    urlEntry("/reports", "monthly", latest(reports)),
     ...pages.map((page) =>
       urlEntry(pagePath(page.data.slug), "monthly", page.data.updated)
     ),

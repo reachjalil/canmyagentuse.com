@@ -139,6 +139,53 @@ export function catalogOpenApi() {
           },
         },
       },
+      [MACHINE_PATHS.registryJson]: {
+        get: {
+          operationId: "listRegistryNames",
+          tags: ["Catalog"],
+          summary: "Download the dated, unreviewed MCP Registry names snapshot",
+          responses: {
+            "200": jsonResponse(
+              {
+                type: "object",
+                required: [
+                  "source",
+                  "retrieved",
+                  "scope",
+                  "columns",
+                  "total",
+                  "items",
+                ],
+                properties: {
+                  source: { type: "string", format: "uri" },
+                  retrieved: { type: "string", format: "date-time" },
+                  scope: { type: "string" },
+                  columns: { type: "array", items: { type: "string" } },
+                  total: { type: "integer" },
+                  pages: { type: "integer" },
+                  withHttps: { type: "integer" },
+                  distinctHttpsHosts: { type: "integer" },
+                  items: {
+                    type: "array",
+                    items: {
+                      type: "array",
+                      minItems: 4,
+                      maxItems: 4,
+                      prefixItems: [
+                        { type: "string" },
+                        { type: "string" },
+                        { type: "string", format: "date" },
+                        { type: "integer", minimum: 0 },
+                      ],
+                    },
+                  },
+                },
+              },
+              "Name, version, upstream update date and fixed HTTPS host count. Registry presence does not establish compatibility."
+            ),
+          },
+        },
+      },
       [MACHINE_PATHS.productsJson]: {
         get: {
           operationId: "listProducts",

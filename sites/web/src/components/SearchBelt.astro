@@ -1,17 +1,5 @@
 ---
-import {
-  referenceIdentity,
-  type FeatureData,
-  type ProductData,
-  type HarnessData,
-  type SpecificationData,
-} from "@canmyagentuse/catalog";
-
 interface Props {
-  products: ProductData[];
-  features: FeatureData[];
-  harnesses: HarnessData[];
-  specifications: SpecificationData[];
   value?: string;
   scope?: SearchScope;
   variant?: "default" | "hero";
@@ -20,10 +8,6 @@ interface Props {
 type SearchScope = "product" | "all" | "feature" | "harness" | "specification";
 
 const {
-  products,
-  features,
-  harnesses,
-  specifications,
   value = "",
   scope = "all",
   variant = "default",
@@ -36,53 +20,6 @@ const scopeOptions = [
   { value: "specification", label: "Specifications", hint: "Protocols, formats, and conventions" },
 ] as const;
 const currentScope = scopeOptions.find((option) => option.value === scope) ?? scopeOptions[0];
-const index = [
-  ...products.map((product) => {
-    const identity = referenceIdentity({ provider: product.vendor, productSlug: product.slug });
-    return { title: product.title, aliases: [product.slug, ...product.aliases], searchText: [product.summary, product.category, product.vendor, ...product.actions.map((action) => action.summary)].join(" "), summary: product.summary, meta: product.category, path: `/products/${product.slug}`, kind: "product", kindLabel: "Product", markPath: identity.mark?.id === "salesforce" ? undefined : identity.mark?.assetPath, monogram: identity.monogram, tone: identity.tone };
-  }),
-  ...features.map((feature) => ({
-    title: feature.title,
-    aliases: [feature.slug, ...feature.aliases],
-    searchText: [feature.summary, feature.description, feature.specLabel, feature.category, ...feature.tags].join(" "),
-    summary: feature.summary,
-    meta: `${feature.specLabel} · ${feature.category}`,
-    path: `/features/${feature.slug}`,
-    kind: "feature",
-    kindLabel: "Capability",
-  })),
-  ...harnesses.map((harness) => {
-    const identity = referenceIdentity({
-      provider: harness.vendor,
-      product: harness.title,
-      productSlug: harness.slug,
-    });
-    return {
-      title: `${harness.title} (${harness.surface})`,
-      aliases: [harness.slug, harness.title, harness.family, harness.vendor, harness.surface],
-      searchText: [harness.summary, harness.description, ...harness.tags].join(" "),
-      summary: harness.summary,
-      meta: `${harness.family} · ${harness.vendor}`,
-      path: `/harnesses/${harness.slug}`,
-      kind: "harness",
-      kindLabel: "Agent harness",
-      markPath: identity.mark?.assetPath,
-      monogram: identity.monogram,
-      tone: identity.tone,
-    };
-  }),
-  ...specifications.map((specification) => ({
-    title: specification.title,
-    aliases: [specification.slug, ...specification.aliases],
-    searchText: [specification.summary, specification.description, specification.authority, specification.revision, ...specification.roles, ...specification.tags].join(" "),
-    summary: specification.summary,
-    meta: `${specification.authority} · ${specification.revision}`,
-    path: `/specs/${specification.slug}`,
-    kind: "specification",
-    kindLabel: "Specification",
-  })),
-];
-const serializedIndex = JSON.stringify(index).replaceAll("<", "\\u003c");
 ---
 
 <div class:list={["search-belt", { "search-belt--hero": variant === "hero" }]}>
@@ -153,7 +90,6 @@ const serializedIndex = JSON.stringify(index).replaceAll("<", "\\u003c");
         <button type="submit">Search</button>
       </div>
     </div>
-    <script is:inline type="application/json" id="capability-index" set:html={serializedIndex} />
   </form>
 </div>
 
@@ -174,8 +110,15 @@ const serializedIndex = JSON.stringify(index).replaceAll("<", "\\u003c");
   };
 
   const form = document.querySelector("[data-search-belt]");
-  const raw = document.getElementById("capability-index")?.textContent ?? "[]";
-  const items = JSON.parse(raw) as SearchItem[];
+  let items: SearchItem[] = [];
+  let pending: Promise<void> | undefined;
+  const loadIndex = () => pending ??= fetch("/search-index.json")
+    .then((response) => {
+      if (!response.ok) throw new Error("Unable to load suggestions");
+      return response.json();
+    })
+    .then((data) => { if (Array.isArray(data)) items = data as SearchItem[]; })
+    .catch(() => { pending = undefined; });
   const recentKey = "canmyagentuse:recent-searches";
 
   const normalize = (text: string) =>
@@ -369,6 +312,7 @@ const serializedIndex = JSON.stringify(index).replaceAll("<", "\\u003c");
           .slice(0, 7);
         addHeading(matches.length ? "Best matches" : "No close suggestions");
         for (const { item } of matches) addOption(item.title, item.path, item.kindLabel, item.meta, item.summary, item.markPath, item.monogram, item.tone);
+        if (!matches.length && (selectedScope()==="product"||selectedScope()==="all")) addOption("Search MCP registry listings", "/mcp-registry#q="+encodeURIComponent(query),"Registry","Unreviewed server names");
         if (!matches.length) addOption(`Search for “${query}”`, `/search?q=${encodeURIComponent(query)}`, "Search", "See the complete catalog results");
       } else {
         const scope = selectedScope();
@@ -411,7 +355,7 @@ const serializedIndex = JSON.stringify(index).replaceAll("<", "\\u003c");
       return `${destination.pathname}${destination.search}`;
     };
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const active = renderedOptions[activeIndex];
       if (active && panel instanceof HTMLElement && !panel.hidden) {
@@ -419,12 +363,19 @@ const serializedIndex = JSON.stringify(index).replaceAll("<", "\\u003c");
         window.location.href = active.href;
         return;
       }
+      if (!items.length) await Promise.race([loadIndex(), new Promise(resolve=>setTimeout(resolve,600))]);
       window.location.href = destinationFor();
     });
 
     if (input instanceof HTMLInputElement) {
-      input.addEventListener("focus", renderSuggestions);
-      input.addEventListener("input", renderSuggestions);
+      const suggest = async () => {
+        if (!items.length) await loadIndex();
+        if (document.activeElement === input && items.length) renderSuggestions();
+      };
+      input.addEventListener("focus", suggest);
+      input.addEventListener("input", suggest);
+      input.addEventListener("pointerenter", loadIndex, { once: true });
+      if (document.activeElement === input) void suggest();
       input.addEventListener("keydown", (event) => {
         if (event.key === "ArrowDown") {
           event.preventDefault();

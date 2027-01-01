@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [runtime, skills, instructions, packaging]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Recognize, discover, and load reusable instruction packages centered on SKILL.md.
@@ -63,7 +63,7 @@ notes:
   - id: 7
     text: "Evidence checked 2026-08-28: VS Code documents Agent Skills as generally available for GitHub Copilot in VS Code with project and personal directories and progressive loading."
   - id: 8
-    text: "Evidence checked 2026-08-28: OpenWork Desktop documents SKILL.md creation, import, sharing, organization installation, and workspace loading through its OpenCode-backed runtime."
+    text: "OpenWork documents local workspace skills and a separate signed-in Library flow that creates a private cloud plugin. The user chooses where the skill should live."
   - id: 9
     text: "Evidence checked 2026-08-28: xAI documents saved and packaged skills in Grok Bot, and the Agent Plugins compatible-client registry lists Grok Bot as loading Agent Skills. The cell establishes core discovery and loading, not every optional Agent Skills behavior."
   - id: 12
@@ -195,12 +195,12 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
   - id: openwork-skills
-    title: OpenWork — Import a skill
-    href: https://openworklabs.com/docs/start-here/do-work-with-it/import-a-skill
+    title: OpenWork — Create a skill from chat
+    href: https://github.com/different-ai/openwork/blob/1a9a6f5fcbde57d4bcef41184dcd87db28dda8fa/packages/docs/start-here/do-work-with-it/create-a-skill-from-chat.mdx
     kind: docs
     publisher: OpenWork
     evidenceType: documented
-    reviewedAt: 2026-08-28
+    reviewedAt: 2027-01-01
   - id: xai-grok-bot-skills
     title: xAI — Grok Bot skills and routines
     href: https://docs.x.ai/grok-bot/skills-routines-and-automations
@@ -742,17 +742,17 @@ support:
         target:
           kind: dated-documentation
           revision: current OpenWork skill documentation
-          observedAt: 2026-08-28
+          observedAt: 2027-01-01
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: native workspace path is .opencode/skills
+            value: local workspace skills can be used without cloud sign-in
           - type: policy
-            value: organization skill installation requires OpenWork Cloud
+            value: creating a private plugin from the Desktop Library requires OpenWork Cloud sign-in
         evidence:
           - resourceId: openwork-skills
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-01
   - harness: grok-bot-desktop
     versions:
       - track: current

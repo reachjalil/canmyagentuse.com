@@ -23,10 +23,34 @@ export function searchMcpCatalog(
   filters?: {
     usefulWithoutAccount?: boolean;
     publicApiWithoutCredentials?: boolean;
+    integration?: ProductData["integrations"][number]["kind"];
+    provenance?: "official" | "community";
   }
 ) {
-  const hits = searchCatalog(query, catalog, filters).hits.filter(
-    (hit) => !kind || hit.kind === kind
+  const productsOnly =
+    filters?.usefulWithoutAccount !== undefined ||
+    filters?.publicApiWithoutCredentials !== undefined ||
+    filters?.integration !== undefined ||
+    filters?.provenance !== undefined;
+  const products =
+    filters?.integration || filters?.provenance
+      ? catalog.products.filter((p) =>
+          p.integrations.some(
+            (i) =>
+              (!filters.integration || i.kind === filters.integration) &&
+              (filters.provenance
+                ? i.status === filters.provenance
+                : i.status === "official" || i.status === "community")
+          )
+        )
+      : catalog.products;
+  const hits = searchCatalog(
+    query,
+    { ...catalog, products },
+    filters
+  ).hits.filter(
+    (hit) =>
+      (!kind || hit.kind === kind) && (!productsOnly || hit.kind === "product")
   );
   return {
     evidencePolicy: CATALOG_EVIDENCE_POLICY,
@@ -82,5 +106,46 @@ export function checkCatalogCompatibility(
     assessment: version,
     notes: feature.notes,
     resources: feature.resources,
+  };
+}
+
+export type ComparisonFocus =
+  | ProductData["actions"][number]["id"]
+  | ProductData["integrations"][number]["kind"];
+
+export function compareProducts(
+  catalog: Pick<McpCatalog, "products">,
+  slugs: string[],
+  focus: ComparisonFocus
+) {
+  if (
+    slugs.length < 2 ||
+    slugs.length > 4 ||
+    new Set(slugs).size !== slugs.length
+  )
+    throw Error("Choose two to four distinct product slugs.");
+  return {
+    evidencePolicy: CATALOG_EVIDENCE_POLICY,
+    focus,
+    items: slugs.map((slug) => {
+      const product = catalog.products.find((p) => p.slug === slug);
+      if (!product)
+        throw Error(
+          "Product not found. Resolve each service with search_catalog."
+        );
+      const claim =
+        product.actions.find((a) => a.id === focus) ??
+        product.integrations.find((i) => i.kind === focus);
+      if (!claim) throw Error("Unknown comparison focus.");
+      return {
+        slug,
+        title: product.title,
+        url: absoluteUrl(`/products/${slug}`),
+        status: claim.status,
+        ...("summary" in claim ? { summary: claim.summary } : {}),
+        detail: claim.detail,
+        sources: product.sources.filter((s) => claim.sourceIds.includes(s.id)),
+      };
+    }),
   };
 }

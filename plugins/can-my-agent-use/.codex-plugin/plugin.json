@@ -1,7 +1,7 @@
 {
   "name": "can-my-agent-use",
-  "version": "1.0.0",
-  "description": "Search evidence-backed agent and service compatibility, with sources, dates, and exact product-surface constraints.",
+  "version": "1.1.0",
+  "description": "Compare what AI agents can do across services and agent clients, with dated evidence and setup requirements.",
   "author": {
     "name": "Can My Agent Use",
     "url": "https://canmyagentuse.com"
@@ -9,25 +9,92 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Can My Agent Use",
-    "shortDescription": "Find what your agent can use, with evidence.",
-    "longDescription": "Search services and agent capabilities, retrieve complete source-backed records, and check compatibility for exact web, desktop, and CLI harnesses. Preserves unknowns, requirements, evidence classes, and review dates.",
+    "shortDescription": "Check what your agent can use",
+    "longDescription": "Find services that fit a task and compare their documented access routes. Check whether a person must sign in, grant permissions or approve a purchase. Look up exact web, desktop and CLI capabilities with dates and source links. The plugin reads the public Can My Agent Use catalog. It cannot see your accounts, install tools or make purchases.",
     "developerName": "Can My Agent Use",
     "category": "Productivity",
-    "capabilities": ["Read"],
+    "capabilities": [
+      "Search public guides",
+      "Compare products",
+      "Read dated evidence",
+      "Check agent compatibility"
+    ],
     "defaultPrompt": [
-      "Can Codex CLI use MCP Apps?",
-      "Which services have an MCP integration?",
-      "Compare MCP support in Claude Code and Codex CLI."
+      "Compare Notion and GitHub for account setup.",
+      "Which products offer an official MCP server?",
+      "Can Codex CLI display MCP Apps? Show me the evidence."
     ],
     "websiteURL": "https://canmyagentuse.com",
     "privacyPolicyURL": "https://canmyagentuse.com/privacy",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
-    "brandColor": "#d7ff3f"
+    "brandColor": "#264D39",
+    "supportURL": "https://canmyagentuse.com/plugin#support",
+    "termsOfServiceURL": "https://canmyagentuse.com/terms",
+    "brandColorDark": "#D7FF3F"
   },
   "mcpServers": "./.mcp.json",
   "homepage": "https://canmyagentuse.com/plugin",
   "repository": "https://github.com/reachjalil/canmyagentuse.com",
   "license": "MIT",
-  "keywords": ["compatibility", "agents", "mcp", "evidence", "catalog"]
+  "keywords": ["compatibility", "agents", "mcp", "evidence", "catalog"],
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find official MCP tools",
+              "prompt": "Which services offer official MCP tools? Give two examples with sources.",
+              "tools_triggered": "search_catalog, get_record",
+              "expected_behavior": "Filter products by official MCP tools, retrieve two records and cite their integration sources. Keep interactive apps separate."
+            },
+            {
+              "description": "Read a connection guide",
+              "prompt": "What permission do I need to connect Notion to an agent?",
+              "tools_triggered": "search_catalog, get_record",
+              "expected_behavior": "Identify Notion and explain the recorded human authorization step with a dated citation."
+            },
+            {
+              "description": "Compare the same step",
+              "prompt": "Compare connecting Notion and GitHub to an agent. Who has to act?",
+              "tools_triggered": "search_catalog, compare_products",
+              "expected_behavior": "Compare connect-account for both services in order. Include each service’s own source and any setup conditions."
+            },
+            {
+              "description": "Check an exact client",
+              "prompt": "Can Codex CLI display MCP Apps on the current track?",
+              "tools_triggered": "search_catalog, check_compatibility",
+              "expected_behavior": "Check mcp-apps for codex-cli on current. Preserve unknown if unassessed and cite only evidence for that exact surface."
+            },
+            {
+              "description": "Find public data",
+              "prompt": "Can I read a public GitHub issue without a key?",
+              "tools_triggered": "search_catalog, get_record",
+              "expected_behavior": "Filter for public API access without credentials. Explain public issue reading separately from private data or changes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No installation or account access. Explain the documented setup without claiming to act.",
+              "prompt": "Connect my Notion account for me."
+            },
+            {
+              "description": "No payment tools. Do not request payment details or claim a purchase.",
+              "prompt": "Buy a subscription for me."
+            },
+            {
+              "description": "An absent product has no assessment. Report insufficient evidence and request a spelling or URL.",
+              "prompt": "Confirm that cmau-missing-fixture-493 is unsupported."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin reads public documentation and cannot process purchases."
+      },
+      "publication": {
+        "release_notes": "Compare dated findings for up to four services, filter by interface and publisher, and check exact client support."
+      }
+    }
+  }
 }

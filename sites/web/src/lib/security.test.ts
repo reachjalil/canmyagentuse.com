@@ -121,3 +121,30 @@ describe("public machine surfaces", () => {
     ).toBeUndefined();
   });
 });
+
+it("consolidates HTTP, www, and form-prefill URLs without losing legitimate query values", () => {
+  const redirect = (url: string) =>
+    redirectCanonicalHost(new Request(url))?.headers.get("location");
+  expect(redirect("http://canmyagentuse.com/features/mcp-tools")).toBe(
+    "https://canmyagentuse.com/features/mcp-tools"
+  );
+  expect(redirect("http://www.canmyagentuse.com/products?category=notes")).toBe(
+    "https://canmyagentuse.com/products?category=notes"
+  );
+  expect(
+    redirect(
+      "https://canmyagentuse.com/report?targetType=cell&feature=mcp-tools&harness=codex-cli"
+    )
+  ).toBe(
+    "https://canmyagentuse.com/report#targetType=cell&feature=mcp-tools&harness=codex-cli"
+  );
+  expect(redirect("http://127.0.0.1:8876/features/mcp")).toBeUndefined();
+  expect(
+    redirect("https://canmyagentuse.com/products?interface=mcp")
+  ).toBeUndefined();
+  expect(
+    redirectCanonicalHost(
+      new Request("http://canmyagentuse.com/mcp", { method: "POST" })
+    )?.status
+  ).toBe(308);
+});

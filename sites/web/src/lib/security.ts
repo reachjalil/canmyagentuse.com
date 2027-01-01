@@ -51,11 +51,27 @@ function setHeaderIfMissing(
 
 export function redirectCanonicalHost(request: Request): Response | undefined {
   const url = new URL(request.url);
-  if (url.hostname === `www.${CANONICAL_HOST}`) {
+  const isPublic =
+    url.hostname === CANONICAL_HOST || url.hostname === `www.${CANONICAL_HOST}`;
+  const original = url.href;
+  if (isPublic) {
     url.hostname = CANONICAL_HOST;
-    return Response.redirect(url, 301);
+    url.protocol = "https:";
   }
-  return undefined;
+  const read = request.method === "GET" || request.method === "HEAD";
+  // Old shared links keep their prefilled form. New links send only /report over HTTP.
+  if (
+    read &&
+    url.pathname === "/report" &&
+    url.search &&
+    ["targetType", "feature", "harness"].some((k) => url.searchParams.has(k))
+  ) {
+    url.hash = url.search.slice(1);
+    url.search = "";
+  }
+  return original === url.href
+    ? undefined
+    : Response.redirect(url, read ? 301 : 308);
 }
 
 export function isPublicMachineSurface(pathname: string): boolean {

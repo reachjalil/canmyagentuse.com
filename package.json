@@ -31,7 +31,11 @@
     "plugin:smoke": "pnpm --filter @canmyagentuse/web plugin:smoke",
     "conversations:new": "node ops/conversations/manage.mjs new-task",
     "conversations:check": "node ops/conversations/manage.mjs check",
-    "conversations:index": "node ops/conversations/manage.mjs index"
+    "conversations:index": "node ops/conversations/manage.mjs index",
+    "sources:audit": "node --experimental-strip-types sites/web/scripts/audit-sources.ts",
+    "sources:discover": "node --experimental-strip-types sites/web/scripts/discover-registry.ts",
+    "verify:reads": "node --experimental-strip-types sites/web/scripts/verify-public-reads.ts",
+    "sources:prepare": "node --experimental-strip-types sites/web/scripts/prepare-registry.ts --import"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.8",

@@ -843,3 +843,25 @@
   color: var(--color-muted);
   line-height: 1.6;
 }
+
+.product-detail-page .pd-observation {
+  margin-top: 1.3rem;
+  padding: 1rem 1.2rem;
+  background: #edf4e8;
+  border-left: 3px solid #295638;
+  color: #1e392e;
+}
+.product-detail-page .pd-observation h2 {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.product-detail-page .pd-observation h2 a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.product-detail-page .pd-observation small {
+  display: block;
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}

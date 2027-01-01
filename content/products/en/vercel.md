@@ -170,7 +170,7 @@
       "title": "Vercel MCP availability, clients and authorization",
       "href": "https://vercel.com/docs/agent-resources/vercel-mcp",
       "publisher": "Vercel",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "mcp-tools",
@@ -245,7 +245,7 @@
     "agent-access",
     "deployment"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-04",
   "canonicalPath": "/products/vercel",
   "previewImageAlt": "Can My Agent Use product guide for Vercel: accounts, setup and actions.",
@@ -325,4 +325,8 @@ New projects default Vercel Functions to Washington, D.C. (`iad1`). The reviewed
 
 Personal tokens can be listed and revoked by ID with `vercel tokens rm`. Keep that ID in the access handoff, separate from the secret value. Creating tokens through the CLI requires an existing classic token with account-level scope; a CLI OAuth login cannot mint one. Use the dashboard to provision the narrow credential instead of granting an agent broad access just to create its own token. [Token lifecycle](https://vercel.com/docs/cli/tokens)
 
-Choose [MCP tools](/features/mcp-tools) for a supported remote client or [terminal access](/features/terminal) for CLI work. Compare the actual agent surface in the [harness catalog](/harnesses).
+Choose [MCP tools](/features/mcp-tools) for a supported remote client or [terminal access](/features/terminal) for CLI work. Compare the actual agent surface in the [harness catalog](/harnesses). Compare with [Netlify](/products/netlify) when the deploys already live there.
+
+## Review boundary
+
+The Vercel MCP availability page was re-opened on **2026-09-09**. It still documents `https://mcp.vercel.com`, approved clients only, Streamable HTTP, and public versus authenticated tools. Other Vercel sources retain their earlier review dates. No Vercel account was created and no MCP, deploy, or purchase operation was executed for this refresh.

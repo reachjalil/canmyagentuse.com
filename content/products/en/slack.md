@@ -10,99 +10,141 @@
   "aliases": [
     "messages",
     "channels",
-    "team chat"
+    "team chat",
+    "Slack MCP",
+    "Slack Web API",
+    "Slack CLI"
   ],
-  "summary": "Slack publishes a scoped MCP server and Web API. App eligibility and user authorization matter before an agent can read or write.",
-  "scope": "Slack data and actions exposed to an external agent, not every capability of Slackbot as an MCP client.",
-  "bestFor": "Team communication through an approved workspace integration with explicit scopes.",
+  "summary": "Read authorized channels and threads through Slack’s official remote MCP server or the Web API after a person creates a workspace, installs an eligible app, and consents to user OAuth scopes.",
+  "scope": "Slack workspace data reached by an external MCP host or Web API app. Slackbot acting as an MCP client of other servers is a different direction of access and is out of scope. Partner-built MCP clients (Claude.ai, Claude Code, Perplexity, Cursor) are documented hosts, not proof of compatibility with every MCP client. Documentation reviewed on 2026-09-09; no workspace, OAuth, MCP, or message operation was live-tested.",
+  "bestFor": "Summarizing one named channel or thread after a person installs an eligible app and grants history scopes, then considering later sends only with explicit approval.",
   "unauthenticated": {
     "usefulWithoutAccount": false,
     "publicApiWithoutCredentials": false,
-    "summary": "Slack requires workspace app installation and authorized bot or user tokens for all API and MCP interactions. This guide does not establish a useful workflow without account credentials for the covered route.",
+    "summary": "Slack MCP and Web API methods require an authorized workspace app and token. A public marketing page is not workspace access.",
     "actions": [],
     "authBoundary": {
-      "firstAction": "Installing a Slack app to an authorized workspace and consenting to OAuth scopes.",
-      "detail": "Workspace reads and writes require a permitted app or connection with the necessary scopes. Workspace policy determines whether an administrator must approve installation.",
+      "firstAction": "Reading channel history, searching messages, or sending through MCP or the Web API",
+      "detail": "All covered routes need a registered Slack app, workspace installation, and a bot or user token with the relevant scopes. MCP additionally requires a directory-published or internal app; unlisted apps are ineligible. Workspace administrators can approve or block MCP client apps.",
       "sourceIds": [
         "mcp",
-        "api"
+        "api",
+        "oauth"
       ]
     }
   },
+  "actions": [
+    {
+      "id": "sign-up",
+      "status": "human-step",
+      "summary": "Create a workspace in a browser and confirm the email code.",
+      "detail": "Slack’s help sends people to slack.com/get-started#/createnew, then an email confirmation code, then Create a Workspace. The creator becomes Workspace Primary Owner. Continue with Apple or Google is documented. Autonomous workspace creation is not verified. Salesforce-linked workspace creation is a separate Salesforce-owned flow.",
+      "sourceIds": [
+        "signup"
+      ]
+    },
+    {
+      "id": "connect-account",
+      "status": "human-step",
+      "summary": "Install an eligible Slack app and complete user OAuth; partner clients still require workspace admin approval.",
+      "detail": "MCP clients must be backed by a registered Slack app with a fixed app ID. Only Marketplace-published and internal apps may use MCP; unlisted apps cannot. Transport is Streamable HTTP to https://mcp.slack.com/mcp. Slack does not support SSE or Dynamic Client Registration. MCP user OAuth uses https://slack.com/oauth/v2_user/authorize and oauth.v2.user.access. Partner clients listed by Slack are Claude.ai, Claude Code, Perplexity, and Cursor; a Claude Code plugin is not the same as a custom MCP host. Web API apps use oauth.v2.access for bot and user tokens. IP allowlists on the app apply to MCP requests as well.",
+      "sourceIds": [
+        "mcp",
+        "oauth",
+        "partner"
+      ]
+    },
+    {
+      "id": "buy-subscribe",
+      "status": "unknown",
+      "summary": "Agent checkout for Slack Pro, Business+, or Enterprise is not verified.",
+      "detail": "Slack documents a Free plan with 90 days of searchable message history and paid plans with unlimited history. Free workspaces can hit an is_limited flag on conversations.history. No reviewed page establishes that an external agent can complete plan checkout. Treat billing as human-owned.",
+      "sourceIds": [
+        "pricing",
+        "history"
+      ]
+    },
+    {
+      "id": "use-product",
+      "status": "agent-ready",
+      "summary": "Read a named channel or thread when history scopes are granted; treat sends, channel creation, and file uploads as later human-approved steps.",
+      "detail": "Official MCP documents search, channel and thread reads, send and draft, reactions, canvases, lists, user lookup, and a two-step file upload. Each tool lists required user scopes; search:read.public does not grant chat:write. Web API conversations.history is a bounded first read: channel ID, optional limit, cursor pagination. Marketplace and internal apps have Tier 3 limits on that method (50+ per minute); commercially distributed non-Marketplace apps created after 29 May 2025 are limited to 1 request per minute with a default and maximum limit of 15. This is documented capability, not a completed live agent run.",
+      "sourceIds": [
+        "mcp",
+        "history",
+        "api"
+      ]
+    }
+  ],
   "routes": [
     {
-      "name": "Slack MCP server",
-      "description": "Connect an eligible app or supported partner client.",
+      "name": "Official Slack MCP server",
+      "description": "Point an eligible host at https://mcp.slack.com/mcp over Streamable HTTP. Authenticate with user OAuth. Restrict the first task to history scopes before adding chat:write.",
       "feature": "mcp-tools",
       "sourceIds": [
-        "mcp"
+        "mcp",
+        "partner"
+      ]
+    },
+    {
+      "name": "Partner MCP clients",
+      "description": "Slack lists Claude.ai, Claude Code, Perplexity, and Cursor as partner-built clients that can connect without writing a Slack app. Workspace admin approval still applies. A connector in one of those clients does not establish MCP for every host.",
+      "feature": "mcp-tools",
+      "sourceIds": [
+        "mcp",
+        "partner"
       ]
     },
     {
       "name": "Slack Web API",
-      "description": "Use a scoped Slack app integration.",
+      "description": "Call https://slack.com/api/METHOD with a Bearer token. First read: conversations.history with a channel ID. TLS 1.2 or above and SNI are required.",
       "feature": "connectors",
       "sourceIds": [
-        "api"
+        "api",
+        "history",
+        "oauth"
       ]
-    }
-  ],
-  "integrations": [
+    },
     {
-      "kind": "mcp",
-      "status": "official",
-      "detail": "Slack publishes its MCP server with app eligibility and OAuth requirements.",
+      "name": "Slack CLI",
+      "description": "Official Slack CLI creates and manages Slack apps and can invoke Web API methods such as slack api conversations.history after an app is authorized. It is an app toolchain, not a substitute for MCP OAuth in an arbitrary chat host.",
+      "feature": "terminal",
       "sourceIds": [
-        "mcp"
+        "cli",
+        "history"
       ]
-    },
-    {
-      "kind": "mcp-apps",
-      "status": "unknown",
-      "detail": "This interface has not been established by the sources reviewed for this guide.",
-      "sourceIds": []
-    },
-    {
-      "kind": "api",
-      "status": "official",
-      "detail": "Slack’s Web API exposes methods under app token scopes.",
-      "sourceIds": [
-        "api"
-      ]
-    },
-    {
-      "kind": "cli",
-      "status": "unknown",
-      "detail": "This interface has not been established by the sources reviewed for this guide.",
-      "sourceIds": []
-    },
-    {
-      "kind": "local-files",
-      "status": "unknown",
-      "detail": "This interface has not been established by the sources reviewed for this guide.",
-      "sourceIds": []
     }
   ],
   "setup": [
     {
-      "title": "Choose the workspace and channels",
+      "title": "Name the workspace and first conversation",
       "actor": "You",
-      "detail": "Define the conversations and data relevant to the task."
+      "detail": "Give the workspace, a public or private channel ID or thread, and the finish line: a short summary with permalinks. Do not ask the agent to post, react, create a channel, or upload a file yet."
     },
     {
-      "title": "Check app eligibility",
+      "title": "Confirm app eligibility and admin policy",
       "actor": "Admin",
-      "detail": "Confirm the chosen integration is allowed and its scopes fit workspace policy."
+      "detail": "MCP is limited to directory-published and internal apps. Unlisted apps are prohibited. Workspace admins approve MCP client integrations. If the app uses an IP allowlist, include the MCP client’s addresses."
     },
     {
-      "title": "Authorize the connection",
+      "title": "Authorize user scopes for a read",
       "actor": "You",
-      "detail": "Complete OAuth for the intended account and workspace."
+      "detail": "For MCP channel or thread reads, grant channels:history, groups:history, mpim:history, and/or im:history as needed. Search needs search:read.public and related search scopes. Do not add chat:write until a write is approved. Partner clients still run OAuth in the browser."
     },
     {
-      "title": "Start with a read task",
+      "title": "Read one channel or thread",
       "actor": "Agent",
-      "detail": "Summarize a specified thread before requesting message-writing access."
+      "detail": "Retrieve recent messages and report timestamps, authors, text, and permalinks if available. Expected output is a summary of that conversation, not a posted reply. This is the proposed first task, not a live test."
+    },
+    {
+      "title": "Review any send or destructive action",
+      "actor": "You + agent",
+      "detail": "Before chat:write, channel creation, reactions, canvas writes, list writes, or file upload, show the exact channel, draft, and intended change. Obtain an explicit human decision."
+    },
+    {
+      "title": "Revoke unused tokens and apps",
+      "actor": "You",
+      "detail": "Call auth.revoke when a token is no longer needed, or uninstall the app in Slack. Org-wide apps may require an org admin to remove them. Previously copied message text is a separate cleanup task."
     }
   ],
   "sources": [
@@ -111,74 +153,177 @@
       "title": "Slack MCP server overview",
       "href": "https://docs.slack.dev/ai/slack-mcp-server/",
       "publisher": "Slack",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "partner",
+      "title": "Connect Slack MCP to Claude",
+      "href": "https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude/",
+      "publisher": "Slack",
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "api",
       "title": "Slack Web API",
       "href": "https://docs.slack.dev/apis/web-api/",
       "publisher": "Slack",
-      "reviewedAt": "2026-09-04"
-    }
-  ],
-  "actions": [
-    {
-      "id": "sign-up",
-      "status": "unknown",
-      "summary": "Autonomous account creation is not assessed.",
-      "detail": "This guide starts from an existing service account and evaluates its connection routes.",
-      "sourceIds": []
+      "reviewedAt": "2026-09-09"
     },
     {
-      "id": "connect-account",
-      "status": "human-step",
-      "summary": "Install an eligible app and authorize it.",
-      "detail": "Slack MCP uses OAuth and allows Marketplace apps and internal apps; unlisted apps are not eligible. Workspace controls and network restrictions can apply.",
-      "sourceIds": [
-        "mcp"
-      ]
+      "id": "oauth",
+      "title": "Installing via OAuth authorization code flow",
+      "href": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "publisher": "Slack",
+      "reviewedAt": "2026-09-09"
     },
     {
-      "id": "buy-subscribe",
-      "status": "unknown",
-      "summary": "Agent subscription purchase is not verified.",
-      "detail": "Integration support does not establish an end-to-end plan purchase or billing upgrade.",
-      "sourceIds": []
+      "id": "history",
+      "title": "conversations.history method",
+      "href": "https://docs.slack.dev/reference/methods/conversations.history",
+      "publisher": "Slack",
+      "reviewedAt": "2026-09-09"
     },
     {
-      "id": "use-product",
-      "status": "agent-ready",
-      "summary": "Use tools within the granted scopes.",
-      "detail": "The server documents search, messages, canvases, and other workspace operations. A read scope does not grant permission to send a message.",
-      "sourceIds": [
-        "mcp"
-      ]
+      "id": "cli",
+      "title": "Slack CLI",
+      "href": "https://docs.slack.dev/tools/slack-cli/",
+      "publisher": "Slack",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "signup",
+      "title": "Create a Slack workspace",
+      "href": "https://slack.com/help/articles/206845317-Create-a-Slack-workspace",
+      "publisher": "Slack Help Center",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "pricing",
+      "title": "Slack pricing",
+      "href": "https://slack.com/pricing",
+      "publisher": "Slack",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "revoke",
+      "title": "auth.revoke method",
+      "href": "https://docs.slack.dev/reference/methods/auth.revoke",
+      "publisher": "Slack",
+      "reviewedAt": "2026-09-09"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Slack? Tools, accounts and setup",
+  "seoTitle": "Can my agent use Slack? MCP, Web API, CLI and setup",
   "socialTitle": "Can my agent use Slack?",
-  "socialDescription": "Slack publishes a scoped MCP server and Web API. App eligibility and user authorization matter before an agent can read or write.",
-  "description": "Slack publishes a scoped MCP server and Web API. App eligibility and user authorization matter before an agent can read or write.",
-  "llmSummary": "Slack publishes a scoped MCP server and Web API. App eligibility and user authorization matter before an agent can read or write.",
-  "audience": "People choosing SaaS tools with documented agent access.",
+  "socialDescription": "Official Slack MCP and the Web API need an eligible app and OAuth. Partner clients are listed; they do not cover every host. Slackbot as an MCP client is a different question.",
+  "description": "Read authorized Slack channels through official MCP or the Web API after a person installs an eligible app and consents to history scopes.",
+  "llmSummary": "Slack hosts official remote MCP at https://mcp.slack.com/mcp over Streamable HTTP. No SSE or DCR. Apps must be Marketplace-published or internal. User OAuth: oauth/v2_user/authorize and oauth.v2.user.access. Partner clients: Claude.ai, Claude Code, Perplexity, Cursor. Workspace admin approval applies. Web API uses bearer tokens. conversations.history is a first read; Free plans can limit history to 90 days. Slack CLI is an app toolchain that can also call API methods. MCP Apps unverified. Slackbot consuming other MCP servers is out of scope. Signup is a browser workspace-create flow. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test.",
+  "audience": "People and agents evaluating Slack channel, thread, and search access through MCP or the Web API.",
   "contentKind": "product",
   "status": "published",
   "tags": [
     "slack",
     "communication",
     "saas",
-    "mcp"
+    "mcp",
+    "oauth",
+    "account-setup"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-04",
   "canonicalPath": "/products/slack",
-  "previewImageAlt": "Can My Agent Use guide to Slack agent access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Slack MCP, Web API, CLI, and account setup.",
+  "integrations": [
+    {
+      "kind": "mcp",
+      "status": "official",
+      "detail": "Slack hosts https://mcp.slack.com/mcp (JSON-RPC 2.0 over Streamable HTTP). Tools cover search, channel and thread reads, send and draft, reactions, canvases, lists, users, and a two-step file upload. Each tool has listed user scopes. Rate limits match the corresponding Web API methods. Partner clients are a separate, named list, not universal MCP support.",
+      "sourceIds": [
+        "mcp",
+        "partner"
+      ]
+    },
+    {
+      "kind": "mcp-apps",
+      "status": "unknown",
+      "detail": "Reviewed Slack MCP documentation establishes tools and OAuth, not an interactive MCP Apps rendering contract. Ordinary Slack interactive messages are not MCP Apps evidence.",
+      "sourceIds": []
+    },
+    {
+      "kind": "api",
+      "status": "official",
+      "detail": "Slack Web API at https://slack.com/api/METHOD. Authenticate with a Bearer token. HTTPS, TLS 1.2+, and SNI are required. conversations.history returns messages with cursor pagination; default limit 100, maximum 999 for Marketplace and internal apps.",
+      "sourceIds": [
+        "api",
+        "history"
+      ]
+    },
+    {
+      "kind": "cli",
+      "status": "official",
+      "detail": "Official Slack CLI scaffolds and manages Slack apps (with Bolt or the Deno Slack SDK) and documents slack api conversations.history. It does not replace MCP OAuth in an arbitrary agent host.",
+      "sourceIds": [
+        "cli",
+        "history"
+      ]
+    },
+    {
+      "kind": "local-files",
+      "status": "unknown",
+      "detail": "No reviewed Slack source establishes a first-party local-file sync route that an agent can use instead of MCP or the Web API. Compliance exports and workspace exports are administrator products, not assessed here as an agent file workflow.",
+      "sourceIds": []
+    }
+  ]
 }
 ---
 
-## Separate the direction of access
+Slack is a good fit when you already have a workspace and can install an **eligible** app. The useful first handoff is: name one channel or thread and ask for a summary with timestamps and permalinks. Stop before posting, reacting, creating channels, or uploading files. This guide asks whether an **outside** agent can use Slack. Slackbot calling someone else’s MCP server is a different question. Documentation review only; no live test.
 
-This guide asks whether an outside agent can use Slack. A feature that lets Slackbot call an external MCP server answers a different question. Likewise, ordinary Slack interactive messages are not sufficient evidence of MCP Apps support.
+## Choose the route for the task
 
-For the first task, name a channel or thread and ask for a summary with links to the underlying messages.
+| Your task | Documented route | Setup or limit |
+| --- | --- | --- |
+| Summarize one authorized channel | MCP read-a-channel, or `conversations.history` | History scopes; Free plan may cap searchable history at 90 days |
+| Search messages or files | MCP search tools | `search:read.public` and related search scopes; special rate limits |
+| Connect without writing a Slack app | Partner clients listed by Slack | Claude.ai, Claude Code, Perplexity, Cursor; admin approval still applies |
+| Send a message | MCP send, or `chat.postMessage` | `chat:write`; human approval |
+| Scaffold a Slack app | Official Slack CLI | App toolchain; still needs OAuth to touch workspace data |
+
+Remote MCP is `https://mcp.slack.com/mcp`. Slack does not support SSE or Dynamic Client Registration. [Slack MCP server overview](https://docs.slack.dev/ai/slack-mcp-server/).
+
+## Before signing in
+
+There is no reviewed public MCP or Web API grant without a workspace token. Public Slack marketing pages are not channel history.
+
+## Account, connection, and billing
+
+Create a workspace at `https://slack.com/get-started#/createnew`, confirm the email code, then follow Create a Workspace. The creator is Workspace Primary Owner. [Create a Slack workspace](https://slack.com/help/articles/206845317-Create-a-Slack-workspace).
+
+MCP clients must hardcode a registered Slack app ID. **Only directory-published and internal apps** may use MCP; unlisted apps cannot. Users authorize at `https://slack.com/oauth/v2_user/authorize`; tokens come from `oauth.v2.user.access`. Slack documents that this user-token flow is the one that works out of the box with MCP. Standard `oauth.v2.access` remains the Web API install path for bot and user tokens. [Installing via OAuth](https://docs.slack.dev/authentication/installing-with-oauth/).
+
+Slack names four partner-built MCP clients that need no custom app code: Claude.ai, Claude Code, Perplexity, and Cursor. Claude Code can install a Slack plugin (`/plugin install slack` or `claude plugin install slack`) that still prompts OAuth. A connector in one of those hosts does not establish Slack MCP for every client. Workspace admins approve MCP client integrations. [Connect to Claude](https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude/).
+
+The Free plan documents 90 days of searchable message history. `conversations.history` can return `is_limited` on free teams that have reached that limit. Agent checkout of Pro or higher is not verified. [Slack pricing](https://slack.com/pricing).
+
+## MCP, Web API, and CLI after setup
+
+MCP channel and thread reads need the matching `*:history` scopes. Send needs `chat:write`. Canvas, list, file, and user tools have their own listed scopes. MCP rate limits follow the corresponding Web API methods (for example, read a channel or thread is Tier 3, 50+ per minute). [Slack MCP server overview](https://docs.slack.dev/ai/slack-mcp-server/).
+
+A first Web API read:
+
+```http
+GET https://slack.com/api/conversations.history?channel=C123ABC456&limit=20
+Authorization: Bearer xoxp-...
+```
+
+Default `limit` is 100 (maximum 999) for Marketplace and internal apps. As of 29 May 2025, new commercially distributed non-Marketplace apps are limited to 1 request per minute and a `limit` of 15. [conversations.history](https://docs.slack.dev/reference/methods/conversations.history).
+
+The official Slack CLI can run `slack api conversations.history` after an app is authorized. Its primary job is creating and managing Slack apps. [Slack CLI](https://docs.slack.dev/tools/slack-cli/).
+
+Revoke a token with `auth.revoke`. Uninstalling an org-wide app can require an org admin. [auth.revoke](https://docs.slack.dev/reference/methods/auth.revoke).
+
+The reviewed sources establish MCP **tools**, not MCP Apps.
+
+## Review boundary
+
+All sources in this record were reviewed on **2026-09-09**. These are documentation-review dates, not feature release dates. The 29 May 2025 `conversations.history` limit change is a Slack-published effective date, not this review date. No Slack workspace was created, no OAuth grant was completed, and no MCP or Web API call was executed for this review.

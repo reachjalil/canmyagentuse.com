@@ -1,0 +1,15 @@
+{
+  "source": "https://registry.modelcontextprotocol.io/v0.1/servers?version=latest",
+  "scope": "Unreviewed MCP Registry metadata. A listing does not establish publisher affiliation, safety, availability or compatibility. No advertised server was contacted.",
+  "retrieved": "2027-01-01T19:34:54.885Z",
+  "pages": 1142,
+  "total": 112429,
+  "withHttps": 82213,
+  "distinctHttpsHosts": 63957,
+  "columns": [
+    "name",
+    "version",
+    "updated",
+    "httpsHosts"
+  ]
+}

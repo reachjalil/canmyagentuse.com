@@ -123,7 +123,7 @@ const terminologyReference = feature.data.specification
             {" · "}
             <a href={`/api/v1/features/${feature.data.slug}.json`}>JSON</a>
             {" · "}
-            <a href={`/report?targetType=feature&feature=${feature.data.slug}`}>Suggest a correction</a>
+            <a href={`/report#targetType=feature&feature=${feature.data.slug}`}>Suggest a correction</a>
           </p>
         </div>
         {(feature.data.capabilityKind === "atomic" || feature.data.support.length > 0) ? <aside class="coverage-stat">

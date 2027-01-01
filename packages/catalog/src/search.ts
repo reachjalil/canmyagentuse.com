@@ -1,4 +1,4 @@
-import type { ProductData } from "./product.ts";
+import { PRODUCT_INTERFACE_LABELS, type ProductData } from "./product.ts";
 import type { FeatureData, HarnessData, SpecificationData } from "./schema.ts";
 import type { CapabilityKind, SupportStage, SupportStatus } from "./status.ts";
 import { supportStatusForFeature } from "./capability.ts";
@@ -181,12 +181,15 @@ export function searchCatalog(
         ...product.aliases,
         product.category,
         product.vendor,
+        ...product.integrations
+          .filter((i) => i.status === "official" || i.status === "community")
+          .map((i) => `${i.status} ${PRODUCT_INTERFACE_LABELS[i.kind]}`),
         product.summary,
         ...product.actions.map((action) => action.summary),
         product.unauthenticated.summary,
         product.unauthenticated.usefulWithoutAccount
           ? "useful without an account no account pre-auth"
-          : "account required",
+          : "no pre-account route documented",
         product.unauthenticated.publicApiWithoutCredentials
           ? "public api without credentials unauthenticated api no key"
           : "",

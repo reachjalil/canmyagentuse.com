@@ -99,6 +99,7 @@ export function pageMarkdownPath(slug: string): string {
 }
 
 const STATIC_MARKDOWN_PATHS = new Map<string, string>([
+  ["/mcp-registry", "/mcp-registry.md"],
   ["/products", "/products.md"],
   ["/", "/index.md"],
   ["/features", "/features.md"],
@@ -109,6 +110,8 @@ const STATIC_MARKDOWN_PATHS = new Map<string, string>([
   ["/about", "/about.md"],
   ["/sponsors", "/sponsors.md"],
   ["/methodology", "/methodology.md"],
+  ["/terms", "/terms.md"],
+  ["/agent-signup", "/agent-signup.md"],
   ["/privacy", "/privacy.md"],
   ["/plugin", "/plugin.md"],
   ["/harness-guide", "/harness-guide.md"],
@@ -180,6 +183,7 @@ export function pagePathForMarkdownPath(path: string): string | undefined {
 export function jsonPathForPagePath(path: string): string | undefined {
   const pathname = normalizeSitePath(path);
   const fixed = new Map<string, string>([
+    ["/mcp-registry", MACHINE_PATHS.registryJson],
     ["/products", MACHINE_PATHS.productsJson],
     ["/features", MACHINE_PATHS.featuresJson],
     ["/harnesses", MACHINE_PATHS.harnessesJson],
@@ -213,6 +217,7 @@ export function jsonPathForPagePath(path: string): string | undefined {
 
 export const MACHINE_PATHS = {
   reviewsJson: "/api/v1/reviews.json",
+  registryJson: "/api/v1/mcp-registry.json",
   productsJson: "/api/v1/products.json",
   llms: "/llms.txt",
   llmsFull: "/llms-full.txt",

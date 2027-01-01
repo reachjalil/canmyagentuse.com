@@ -423,3 +423,37 @@
     margin-left: 0;
   }
 }
+
+.quick-paths {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -0.1rem 0 1.2rem;
+}
+.discovery-apps .quick-paths a {
+  font-size: 0.82rem;
+  color: #594c3f;
+  padding: 0.48rem 0.78rem;
+  background: var(--color-paper);
+  border: 1px solid #dcd2c0;
+  border-radius: 2rem;
+}
+.discovery-apps .quick-paths a:hover {
+  border-color: var(--color-copper-deep);
+  color: var(--color-copper-deep);
+}
+.discovery-apps .all-guides {
+  display: block;
+  width: fit-content;
+  margin: 1.5rem auto 0.6rem;
+  padding: 0.8rem 1.1rem;
+  background: #27231d;
+  color: var(--color-paper);
+  border-radius: 5px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.discovery-apps .all-guides:hover {
+  background: var(--color-copper-deep);
+}

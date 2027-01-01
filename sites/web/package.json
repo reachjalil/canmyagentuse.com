@@ -11,8 +11,8 @@
     "coverage:report": "node --experimental-strip-types scripts/report-coverage.ts",
     "marks:generate": "node --experimental-strip-types scripts/generate-provider-marks.ts",
     "social:generate": "node --experimental-strip-types scripts/generate-social-cards.ts",
-    "dev": "pnpm run marks:generate && pnpm run catalog:validate && pnpm run social:generate && astro dev",
-    "build": "pnpm run plugin:package && pnpm run marks:generate && pnpm run catalog:validate && pnpm run social:generate && astro build",
+    "dev": "pnpm run registry:export && pnpm run marks:generate && pnpm run catalog:validate && pnpm run social:generate && astro dev",
+    "build": "pnpm run registry:export && pnpm run plugin:package && pnpm run marks:generate && pnpm run catalog:validate && pnpm run social:generate && astro build && pnpm run site:check",
     "check": "pnpm run marks:generate && pnpm run catalog:validate && astro check",
     "test": "vitest run",
     "preview": "astro preview",
@@ -20,7 +20,9 @@
     "deploy": "pnpm run build && wrangler deploy --config dist/server/wrangler.json",
     "deploy:dry-run": "pnpm run build && wrangler deploy --dry-run --config dist/server/wrangler.json",
     "plugin:package": "node --experimental-strip-types scripts/package-plugin.ts",
-    "plugin:smoke": "node --experimental-strip-types scripts/smoke-mcp.ts"
+    "plugin:smoke": "node --experimental-strip-types scripts/smoke-mcp.ts",
+    "registry:export": "node --experimental-strip-types scripts/prepare-registry.ts",
+    "site:check": "node --experimental-strip-types scripts/audit-site.ts"
   },
   "dependencies": {
     "@astrojs/check": "catalog:",

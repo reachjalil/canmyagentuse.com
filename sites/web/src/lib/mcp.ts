@@ -2,6 +2,12 @@ import {
   absoluteUrl,
   CATALOG_EVIDENCE_POLICY,
   checkCatalogCompatibility,
+  compareProducts,
+  registryPath,
+  registrySearch,
+  type RegistryPartition,
+  PRODUCT_ACTIONS,
+  PRODUCT_INTERFACES,
   type McpCatalog,
   type SearchKind,
   searchMcpCatalog,
@@ -12,6 +18,7 @@ import { z } from "zod";
 
 export interface McpCatalogSource {
   catalog: McpCatalog;
+  registry: (path: string) => Promise<RegistryPartition>;
   body: (kind: SearchKind, slug: string) => string;
 }
 const kinds = z.enum(["product", "feature", "harness", "specification"]);
@@ -49,7 +56,7 @@ function result(data: Record<string, unknown>) {
 
 export function createCatalogMcpServer(source: McpCatalogSource) {
   const server = new McpServer(
-    { name: "can-my-agent-use", version: "1.0.0" },
+    { name: "can-my-agent-use", version: "1.1.0" },
     { instructions: CATALOG_EVIDENCE_POLICY }
   );
   server.registerTool(
@@ -61,6 +68,18 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
       inputSchema: {
         query: z.string().trim().max(200),
         kind: kinds.optional(),
+        integration: z
+          .enum(PRODUCT_INTERFACES)
+          .optional()
+          .describe(
+            "Products with this documented interface. MCP tools and MCP Apps are distinct."
+          ),
+        provenance: z
+          .enum(["official", "community"])
+          .optional()
+          .describe(
+            "Restrict product integrations to this provenance. Combine with integration to match the same interface."
+          ),
         usefulWithoutAccount: z
           .boolean()
           .optional()
@@ -81,6 +100,8 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     async ({
       query,
       kind,
+      integration,
+      provenance,
       usefulWithoutAccount,
       publicApiWithoutCredentials,
       limit,
@@ -88,6 +109,8 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     }) =>
       result(
         searchMcpCatalog(source.catalog, query, kind, limit, offset, {
+          integration,
+          provenance,
           usefulWithoutAccount,
           publicApiWithoutCredentials,
         })
@@ -154,6 +177,77 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
                 error instanceof Error
                   ? error.message
                   : "Unable to check compatibility.",
+            },
+          ],
+        };
+      }
+    }
+  );
+  server.registerTool(
+    "compare_products",
+    {
+      title: "Compare product evidence",
+      description:
+        "Compare one action or interface across two to four distinct services. Returns the exact finding and the dated sources for that finding in input order. Use product slugs from search_catalog. No accounts are accessed.",
+      inputSchema: {
+        products: z.array(slug).min(2).max(4),
+        focus: z.enum([...PRODUCT_ACTIONS, ...PRODUCT_INTERFACES]),
+      },
+      annotations,
+    },
+    async ({ products, focus }) => {
+      try {
+        return result(compareProducts(source.catalog, products, focus));
+      } catch (error) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text" as const,
+              text:
+                error instanceof Error
+                  ? error.message
+                  : "Unable to compare products.",
+            },
+          ],
+        };
+      }
+    }
+  );
+  server.registerTool(
+    "search_registry",
+    {
+      title: "Find unreviewed MCP Registry listings",
+      description:
+        "Search a dated local copy of public MCP Registry names by word prefix or exact namespace/name. Use for discovery only. A listing does not prove official status or compatibility. Use search_catalog for reviewed guides. No individual MCP servers are contacted.",
+      inputSchema: {
+        query: z.string().trim().min(2).max(256),
+        httpsOnly: z
+          .boolean()
+          .default(false)
+          .describe(
+            "Restrict to listings declaring a fixed HTTPS remote host. Availability has not been checked."
+          ),
+        limit: z.number().int().min(1).max(25).default(10),
+        offset: z.number().int().min(0).max(200000).default(0),
+      },
+      annotations,
+    },
+    async ({ query, httpsOnly, limit, offset }) => {
+      try {
+        const { items, retrieved } = await source.registry(registryPath(query));
+        return result({
+          retrieved,
+          url: absoluteUrl("/mcp-registry"),
+          ...registrySearch(items, query, httpsOnly, offset, limit),
+        });
+      } catch {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text" as const,
+              text: "No lookup completed. Use a specific name such as Notion. If that fails the registry snapshot may be unavailable.",
             },
           ],
         };

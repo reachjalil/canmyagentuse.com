@@ -42,7 +42,7 @@ export const PRODUCT_INTEGRATION_LABELS = {
   unsupported: "Explicit no",
 } as const;
 export const PRODUCT_REVIEW_NOTE =
-  "These are documentation reviews, not live agent tests. Human step means the reviewed route includes user or admin setup; it does not establish that every alternative is impossible. Not verified means the evidence does not establish autonomous completion.";
+  "Ratings come from documentation. Any observed public reads are labeled separately. A human step means the documented route needs user or admin setup. Not verified means there is insufficient evidence of autonomous completion.";
 
 export const UNAUTHENTICATED_ACCESS_METHODS = [
   "public-api",
@@ -185,9 +185,35 @@ export const productSchema = seoSchema("product")
       )
       .min(1),
     unauthenticated: unauthenticatedSchema,
+    publicRead: z
+      .object({
+        task: z.string().min(1),
+        checkedAt: z.iso.datetime(),
+        url: z.url().startsWith("https://"),
+        result: z.string().min(1),
+        status: z.literal(200),
+      })
+      .optional()
+      .describe(
+        "One observed HTTP GET without credentials, separate from agent compatibility and account tests."
+      ),
     sources: z.array(sourceSchema).min(1),
   })
   .superRefine((product, context) => {
+    if (
+      product.publicRead &&
+      (!product.unauthenticated.publicApiWithoutCredentials ||
+        !product.unauthenticated.actions.some(
+          (a) => a.accessMethod === "public-api"
+        ))
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["publicRead"],
+        message:
+          "A public GET requires a documented unauthenticated API action.",
+      });
+    }
     const ids = new Set(product.sources.map((source) => source.id));
     if (ids.size !== product.sources.length)
       context.addIssue({
@@ -349,6 +375,18 @@ export function productMarkdown(product: ProductData, body = ""): string {
       "",
       PRODUCT_REVIEW_NOTE,
       "",
+      ...(product.publicRead
+        ? [
+            "## Observed public read",
+            "",
+            `[${product.publicRead.task}](${product.publicRead.url}) · GET without credentials · HTTP ${product.publicRead.status} · ${product.publicRead.checkedAt}`,
+            "",
+            product.publicRead.result,
+            "",
+            "Only this public request was checked. Account setup, writes and agent clients were outside the test.",
+            "",
+          ]
+        : []),
       "## Before you connect",
       "",
       `Useful without an account: ${product.unauthenticated.usefulWithoutAccount ? "Yes" : "Not documented here"}.`,
@@ -422,59 +460,83 @@ export function productMarkdown(product: ProductData, body = ""): string {
   });
 }
 
-export function filterProducts(
-  products: readonly ProductData[],
+export function productFilterRecord(product: ProductData) {
+  return {
+    slug: product.slug,
+    categorySlug: product.categorySlug,
+    publicApiWithoutCredentials:
+      product.unauthenticated.publicApiWithoutCredentials,
+    usefulWithoutAccount: product.unauthenticated.usefulWithoutAccount,
+    observedRead: Boolean(product.publicRead),
+    official: product.integrations
+      .filter((i) => i.status === "official")
+      .map((i) => i.kind),
+    community: product.integrations
+      .filter((i) => i.status === "community")
+      .map((i) => i.kind),
+    searchText: [
+      product.title,
+      product.slug,
+      product.vendor,
+      product.category,
+      product.summary,
+      product.bestFor,
+      ...product.integrations
+        .filter((i) => i.status === "official" || i.status === "community")
+        .map((i) => PRODUCT_INTERFACE_LABELS[i.kind]),
+      ...product.aliases,
+      product.unauthenticated.summary,
+      product.unauthenticated.authBoundary.firstAction,
+      product.unauthenticated.authBoundary.detail,
+      ...product.unauthenticated.actions.flatMap((action) => [
+        action.name,
+        action.summary,
+        action.inputs,
+        action.outputs,
+        action.requirements ?? "",
+        UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind],
+        UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod],
+      ]),
+    ]
+      .join(" ")
+      .toLocaleLowerCase("en"),
+  };
+}
+export type ProductFilterRecord = ReturnType<typeof productFilterRecord>;
+
+export function filterProducts<T extends ProductData | ProductFilterRecord>(
+  products: readonly T[],
   filters: {
     category?: string;
     interfaces?: readonly string[];
     officialOnly?: boolean;
     query?: string;
+    observedRead?: boolean;
     usefulWithoutAccount?: boolean;
     publicApiWithoutCredentials?: boolean;
   }
 ) {
   const query = filters.query?.trim().toLocaleLowerCase("en");
-  return products.filter(
-    (product) =>
-      (!filters.category || product.categorySlug === filters.category) &&
+  return products.filter((input: ProductData | ProductFilterRecord) => {
+    const p = "searchText" in input ? input : productFilterRecord(input);
+    return (
+      (!filters.category || p.categorySlug === filters.category) &&
       (filters.usefulWithoutAccount === undefined ||
-        product.unauthenticated.usefulWithoutAccount ===
-          filters.usefulWithoutAccount) &&
+        p.usefulWithoutAccount === filters.usefulWithoutAccount) &&
       (filters.publicApiWithoutCredentials === undefined ||
-        product.unauthenticated.publicApiWithoutCredentials ===
+        p.publicApiWithoutCredentials ===
           filters.publicApiWithoutCredentials) &&
-      (!query ||
-        [
-          product.title,
-          product.category,
-          product.summary,
-          product.bestFor,
-          ...product.aliases,
-          product.unauthenticated.summary,
-          product.unauthenticated.authBoundary.firstAction,
-          product.unauthenticated.authBoundary.detail,
-          ...product.unauthenticated.actions.flatMap((action) => [
-            action.name,
-            action.summary,
-            action.inputs,
-            action.outputs,
-            action.requirements ?? "",
-            UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind],
-            UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod],
-          ]),
-        ]
-          .join(" ")
-          .toLocaleLowerCase("en")
-          .includes(query)) &&
-      (filters.interfaces ?? []).every((kind) =>
-        product.integrations.some(
-          (item) =>
-            item.kind === kind &&
-            (item.status === "official" ||
-              (!filters.officialOnly && item.status === "community"))
-        )
+      (filters.observedRead === undefined ||
+        p.observedRead === filters.observedRead) &&
+      (!query || p.searchText.includes(query)) &&
+      (!filters.officialOnly || p.official.length > 0) &&
+      (filters.interfaces ?? []).every(
+        (kind) =>
+          p.official.some((k) => k === kind) ||
+          (!filters.officialOnly && p.community.some((k) => k === kind))
       )
-  );
+    );
+  });
 }
 
 /** JSON contract mirrors the serializer, replacing in-memory Date values with ISO strings. */

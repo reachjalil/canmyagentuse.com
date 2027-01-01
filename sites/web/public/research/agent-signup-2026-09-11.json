@@ -1,0 +1,1572 @@
+{
+  "id": "agent-signup-2026-09-11",
+  "capturedAt": "2026-09-11T19:44:14.299042+00:00",
+  "unit": "English product guide, not unique vendor or signup system",
+  "methodology": "Count sign-up and use-product action statuses once per guide. Documentation classifications, not live signup tests or a representative market survey. Unknown is not unsupported.",
+  "count": 40,
+  "vendorCount": 34,
+  "totals": {
+    "sign-up": {
+      "agent-ready": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "human-step": {
+        "count": 23,
+        "percent": 57.5
+      },
+      "conditional": {
+        "count": 10,
+        "percent": 25.0
+      },
+      "unknown": {
+        "count": 7,
+        "percent": 17.5
+      }
+    },
+    "use-product": {
+      "agent-ready": {
+        "count": 34,
+        "percent": 85.0
+      },
+      "human-step": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "conditional": {
+        "count": 6,
+        "percent": 15.0
+      },
+      "unknown": {
+        "count": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "items": [
+    {
+      "slug": "agentmail",
+      "title": "AgentMail",
+      "vendor": "AgentMail",
+      "guideUrl": "https://canmyagentuse.com/products/agentmail",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Register programmatically; verify email for full sending.",
+        "detail": "Agent signup accepts a human email and returns an API key and inbox. A six-digit OTP goes to the supplied email and can be submitted with agent.verify(). Before verification, sending is limited to the signup address. Access to that existing email remains a prerequisite; the documentation does not require manual OTP entry in every setup. Creating additional inboxes is a separate authenticated operation.",
+        "sourceIds": ["agent-onboarding", "quickstart", "api-key"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Provision an inbox, then read, send, receive, and reply.",
+        "detail": "The MCP catalog documents inbox, message, thread, draft, and attachment tools; it does not establish webhook-management tools. The API and CLI document inbox creation, message listing and retrieval, threaded replies, drafts, attachments, and webhook management. A first task can list a small set of messages and prepare a draft or reply for human review. Sending is an external side effect; an accepted send is not proof that the recipient saw the message.",
+        "sourceIds": [
+          "mcp",
+          "inboxes",
+          "messages",
+          "reply",
+          "list-messages",
+          "get-message",
+          "drafts",
+          "send-draft",
+          "webhooks",
+          "events",
+          "send-message",
+          "query-events"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "quickstart",
+          "title": "Quickstart",
+          "href": "https://docs.agentmail.to/quickstart",
+          "publisher": "AgentMail",
+          "reviewedAt": "2026-09-05"
+        },
+        {
+          "id": "api-key",
+          "title": "How do I get my API key?",
+          "href": "https://docs.agentmail.to/knowledge-base/getting-api-key",
+          "publisher": "AgentMail",
+          "reviewedAt": "2026-09-05"
+        },
+        {
+          "id": "agent-onboarding",
+          "title": "Agent Onboarding",
+          "href": "https://docs.agentmail.to/agent-onboarding",
+          "publisher": "AgentMail",
+          "reviewedAt": "2026-09-11"
+        }
+      ],
+      "sourceSha256": "467dea66681f9df20ecbf37d7e324980d89eaef8ce13de4c36da7e8d4776092a"
+    },
+    {
+      "slug": "airtable",
+      "title": "Airtable",
+      "vendor": "Airtable",
+      "guideUrl": "https://canmyagentuse.com/products/airtable",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create an Airtable account in the browser.",
+        "detail": "Airtable documents creating an account with email, SSO, Google credentials, or Apple ID, then Continue and on-screen instructions. Autonomous signup is not verified. Paid workspaces are billed separately; Owners manage plan changes.",
+        "sourceIds": ["signup"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read, analyze and make approved record changes through documented routes.",
+        "detail": "After connection, an agent can list or inspect records, analyze them, create records and update existing records when the user has the needed Airtable role and scopes. Commenter and Read-only users can read through MCP but cannot create or update records. Base field and table restrictions also apply to API and MCP writes. This is a documentation review, not a live agent test.",
+        "sourceIds": ["mcp", "mcp-dev", "api", "base-permissions"]
+      },
+      "signupSources": [
+        {
+          "id": "signup",
+          "title": "Creating, canceling, and deleting your Airtable account",
+          "href": "https://support.airtable.com/articles/2675548758-creating-canceling-and-deleting-your-airtable-account",
+          "publisher": "Airtable",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "e395a4d88187be952430a18a3df6e936163c88784f46bd5b8d4a6f64fd115cf0"
+    },
+    {
+      "slug": "amazon",
+      "title": "Amazon",
+      "vendor": "Amazon",
+      "guideUrl": "https://canmyagentuse.com/products/amazon",
+      "signup": {
+        "id": "sign-up",
+        "status": "unknown",
+        "summary": "Autonomous Amazon signup is not verified.",
+        "detail": "This guide reviews the documented shopping assistant, not customer account creation.",
+        "sourceIds": []
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "conditional",
+        "summary": "Research and cart actions are documented.",
+        "detail": "Alexa for Shopping supports product comparison and shopping assistance in Amazon’s experience. Do not generalize this to every third-party agent.",
+        "sourceIds": ["assistant"]
+      },
+      "signupSources": [],
+      "sourceSha256": "5a912ac29c040646cfe9c73d15d32bdeb06dc522ee5cd8609d33b4057a8834dd"
+    },
+    {
+      "slug": "amc-theatres",
+      "title": "AMC Theatres",
+      "vendor": "AMC",
+      "guideUrl": "https://canmyagentuse.com/products/amc-theatres",
+      "signup": {
+        "id": "sign-up",
+        "status": "unknown",
+        "summary": "Autonomous consumer signup is not verified.",
+        "detail": "The reviewed developer flow requests catalog API access; it is not a consumer account-creation assessment.",
+        "sourceIds": []
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "conditional",
+        "summary": "Catalog discovery is a separate capability.",
+        "detail": "The general-admission guide covers showing lookup and order creation. Its sample dates and prices are examples, not current availability.",
+        "sourceIds": ["ordering"]
+      },
+      "signupSources": [],
+      "sourceSha256": "02714fa6e03f0975020dfa773ab339d9c265bc86fb1c8dc76dfb13e49eb820c3"
+    },
+    {
+      "slug": "asana",
+      "title": "Asana",
+      "vendor": "Asana",
+      "guideUrl": "https://canmyagentuse.com/products/asana",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create a free Asana account or request a developer sandbox in the browser.",
+        "detail": "Asana’s developer overview tells people to choose a test workspace: use an existing workspace, create a free account, or request a developer sandbox for premium features not on free. Autonomous signup, email verification, and organization setup are not verified.",
+        "sourceIds": ["overview"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read, create and update permitted tasks and projects.",
+        "detail": "Use get_tasks to read incomplete work in one named project and inspect its due dates. The advanced search_tasks tool requires Premium; get_tasks is the documented alternative for non-Premium workspaces. This read plan does not make MCP authorization read-only. Approve any later task change separately and fetch the task again to verify the result.",
+        "sourceIds": ["mcp-tools", "create-task", "oauth-scopes"]
+      },
+      "signupSources": [
+        {
+          "id": "overview",
+          "title": "Build an app with Asana",
+          "href": "https://developers.asana.com/docs/overview",
+          "publisher": "Asana",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "e924b013e411474ae5f8f0d62b05322c1acfc73b4f4ee3eab4911e4bbe18c068"
+    },
+    {
+      "slug": "atom-tickets",
+      "title": "Atom Tickets",
+      "vendor": "Atom Tickets",
+      "guideUrl": "https://canmyagentuse.com/products/atom-tickets",
+      "signup": {
+        "id": "sign-up",
+        "status": "unknown",
+        "summary": "Autonomous account signup is not verified.",
+        "detail": "This review covers partner API access, not self-service creation of a consumer or partner account.",
+        "sourceIds": []
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "conditional",
+        "summary": "Find a showing and prepare a checkout.",
+        "detail": "Atom offers discovery with a checkout URL and an API ordering route. Availability must be resolved for the actual venue and showing.",
+        "sourceIds": ["agents"]
+      },
+      "signupSources": [],
+      "sourceSha256": "b5b246eb4acd9a02d68057aa6315a556672e2685f21f8ee900aa8b222182c4ae"
+    },
+    {
+      "slug": "best-buy",
+      "title": "Best Buy",
+      "vendor": "Best Buy",
+      "guideUrl": "https://canmyagentuse.com/products/best-buy",
+      "signup": {
+        "id": "sign-up",
+        "status": "unknown",
+        "summary": "Agent-created shopping accounts are unverified.",
+        "detail": "Developer registration and consumer account creation are different flows; autonomous consumer signup is not assessed.",
+        "sourceIds": []
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Research products and store availability.",
+        "detail": "The Products and Stores APIs expose catalog and store information. That is a discovery capability, not an order confirmation.",
+        "sourceIds": ["apis"]
+      },
+      "signupSources": [],
+      "sourceSha256": "6672bb4bf81d196c70b17a7a15c73303adb834d8146314ff02ff17edfc3564d4"
+    },
+    {
+      "slug": "box",
+      "title": "Box",
+      "vendor": "Box",
+      "guideUrl": "https://canmyagentuse.com/products/box",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create the Box account in a browser first.",
+        "detail": "Box’s free developer plan page describes an interactive signup: visit the developer signup page, enter name, email, and password, accept terms, and confirm the email. A free developer account includes Developer Console access, 10 GB storage, a 250 MB upload limit, and 1,000 AI units per month. Autonomous signup is not verified here.",
+        "sourceIds": ["developer-plan"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "List or search files when the token allows it; treat uploads, moves, shared links, and AI writes as a later human-approved step.",
+        "detail": "The Box Platform API documents listing folder items, including root folder ID 0, and searching files. The official CLI documents the same operations after box login. The hosted MCP server lists search, folder listing, file details, Box AI question tools, and writes such as upload and create folder. Several write and shared-link tools are Off by default until an admin enables them. This is documented capability, not a completed live agent run.",
+        "sourceIds": [
+          "folders-items",
+          "search",
+          "mcp-tools",
+          "cli",
+          "agent-tutorial"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "developer-plan",
+          "title": "Free developer plan",
+          "href": "https://developer.box.com/guides/getting-started/free-developer-plan",
+          "publisher": "Box Developers",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "0d470cc437fd837d480868089d5f4c09c6ccca1affb5dc054440516a5f6a9aa8"
+    },
+    {
+      "slug": "cloudflare",
+      "title": "Cloudflare",
+      "vendor": "Cloudflare",
+      "guideUrl": "https://canmyagentuse.com/products/cloudflare",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Start a preview before signing in.",
+        "detail": "Wrangler 4.102.0+ can provision a temporary preview after the required policy acceptance. The owner must complete the claim within 60 minutes; permanent signup and ongoing authorization remain separate.",
+        "sourceIds": ["preview"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Deploy Workers and use authorized tools.",
+        "detail": "Wrangler provides the deployment route; Cloudflare MCP exposes account operations within the granted permissions. Preview credentials have limited capabilities.",
+        "sourceIds": ["preview", "mcp"]
+      },
+      "signupSources": [
+        {
+          "id": "preview",
+          "title": "Temporary accounts and claim deployments",
+          "href": "https://developers.cloudflare.com/workers/platform/claim-deployments/",
+          "publisher": "Cloudflare",
+          "reviewedAt": "2026-09-04"
+        }
+      ],
+      "sourceSha256": "94163a4db69103ea94d989d1f10b935a7d44857fcd867207d6ed952c7ba8a267"
+    },
+    {
+      "slug": "dropbox",
+      "title": "Dropbox",
+      "vendor": "Dropbox",
+      "guideUrl": "https://canmyagentuse.com/products/dropbox",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create the Dropbox account in a browser or app first.",
+        "detail": "Dropbox documents an interactive sign-up on dropbox.com or in the desktop or mobile app, including email and password or Continue with Google or Apple, plus agreement to Dropbox terms. The flow can continue with 2 GB Dropbox Basic or a paid plan. Autonomous signup is not verified here.",
+        "sourceIds": ["create-account"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "List or search files when the token allows it; treat creates, moves, and deletes as a later human-approved step.",
+        "detail": "The Dropbox API documents list_folder, get_metadata, download, and upload under scoped OAuth. The official remote MCP beta lists browse, search, metadata, text extraction, create, copy, move, delete, shared links, file requests, and restore tools. GetFileContent and CreateFile are documented up to 5 MB. This is documented capability, not a completed live agent run.",
+        "sourceIds": [
+          "list-folder",
+          "get-metadata",
+          "download",
+          "upload",
+          "mcp"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "create-account",
+          "title": "How to create and set up a Dropbox account",
+          "href": "https://help.dropbox.com/account-access/create-account",
+          "publisher": "Dropbox Help",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "f6bcb5526c31ecfe0127cac0f9635cc51209da4a6bf88b5f16d9f3865e3218eb"
+    },
+    {
+      "slug": "evernote",
+      "title": "Evernote",
+      "vendor": "Evernote",
+      "guideUrl": "https://canmyagentuse.com/products/evernote",
+      "signup": {
+        "id": "sign-up",
+        "status": "unknown",
+        "summary": "Autonomous account signup is not verified.",
+        "detail": "MCP starts with an existing Evernote sign-in. The legacy developer FAQ says account creation is not exposed through its public API; this does not establish whether an agent can complete web signup.",
+        "sourceIds": ["mcp-auth", "legacy-faq"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "conditional",
+        "summary": "Read notes and make approved changes.",
+        "detail": "Eligible beta accounts have official tools for note retrieval, editing, organization and tasks. Check the live client tool list and account permissions; an export also supports analysis of the supplied copy.",
+        "sourceIds": ["mcp", "mcp-tools", "export"]
+      },
+      "signupSources": [
+        {
+          "id": "mcp-auth",
+          "title": "Evernote MCP OAuth 2.0 and account permissions",
+          "href": "https://dev.evernote.com/mcp/authentication",
+          "publisher": "Evernote",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "legacy-faq",
+          "title": "Evernote legacy API keys, permissions and account-creation limits",
+          "href": "https://dev.evernote.com/legacy/support/faq",
+          "publisher": "Evernote",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "e1e798aec81c4f03cb8a8d03b7607c4f2aec336c4c6d6163d83a3b843121f1ff"
+    },
+    {
+      "slug": "exa",
+      "title": "Exa",
+      "vendor": "Exa",
+      "guideUrl": "https://canmyagentuse.com/products/exa",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Try hosted search before creating an account.",
+        "detail": "Limited hosted MCP search can start without your own key. Account-backed use starts in Exa’s dashboard; the reviewed billing page documents free account credits but does not establish autonomous account creation.",
+        "sourceIds": ["mcp", "billing"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Search, read chosen URLs, and return a cited result.",
+        "detail": "Use Search for discovery and Contents for known URLs. Exa Agent can run longer research and return structured output with grounding citations. Keep a returned run ID and inspect completion before treating a running job as a finished answer.",
+        "sourceIds": ["search", "agent", "mcp"]
+      },
+      "signupSources": [
+        {
+          "id": "mcp",
+          "title": "Web Search MCP",
+          "href": "https://exa.ai/docs/reference/exa-mcp",
+          "publisher": "Exa",
+          "reviewedAt": "2026-09-11"
+        },
+        {
+          "id": "billing",
+          "title": "Billing",
+          "href": "https://exa.ai/docs/reference/billing",
+          "publisher": "Exa",
+          "reviewedAt": "2026-09-11"
+        }
+      ],
+      "sourceSha256": "e60aa3e9c407cc78eea6f36ee0a9af9ed1be238de2df54bd0bdcb1b44c8cb124"
+    },
+    {
+      "slug": "figma",
+      "title": "Figma",
+      "vendor": "Figma",
+      "guideUrl": "https://canmyagentuse.com/products/figma",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create the Figma account in a browser first.",
+        "detail": "Figma’s help describes an interactive signup at figma.com: email and password, or Continue with Google, then email verification. Anyone can create a free account. Starter teams are documented as 3 collaborative files with 3 pages each. Autonomous signup is not verified here.",
+        "sourceIds": ["signup"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read design context for one linked frame when the seat and client allow it; treat canvas writes as a later Full-seat step.",
+        "detail": "The REST API documents GET /v1/files/:key with file_content:read. The remote MCP server documents get_design_context, get_metadata, get_screenshot, and whoami. Remote MCP is link-based. Write tool use_figma is remote-only, requires a Full seat and edit permission, and is documented as beta quality. View and Collab seats have very small monthly MCP read limits. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["files", "mcp-tools", "rate-limits", "write-canvas"]
+      },
+      "signupSources": [
+        {
+          "id": "signup",
+          "title": "Create a Figma account",
+          "href": "https://help.figma.com/hc/en-us/articles/360039811114-Create-a-Figma-account",
+          "publisher": "Figma Help",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "e75f3f0ae388b48a1552626e4ae9bfae08af7a6b0e166b3c1835687e9e8e726a"
+    },
+    {
+      "slug": "firecrawl",
+      "title": "Firecrawl",
+      "vendor": "Firecrawl",
+      "guideUrl": "https://canmyagentuse.com/products/firecrawl",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Start with limited keyless work; create an account for broader access.",
+        "detail": "The keyless MCP route needs no account or API key. Firecrawl advertises a free API-key account with 1,000 credits and higher allowances. This guide does not establish autonomous durable-account creation.",
+        "sourceIds": ["keyless", "limits"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Extract one public page and verify the page outcome.",
+        "detail": "Scrape can produce Markdown or structured JSON. Confirm both the Firecrawl request result and data.metadata.statusCode: a successful API call can contain a target-page error. Larger crawls, research jobs and browser sessions need their own status and completion checks.",
+        "sourceIds": ["scrape", "tools"]
+      },
+      "signupSources": [
+        {
+          "id": "keyless",
+          "title": "MCP for agents: keyless access",
+          "href": "https://docs.firecrawl.dev/mcp-server/keyless",
+          "publisher": "Firecrawl",
+          "reviewedAt": "2026-09-11"
+        },
+        {
+          "id": "limits",
+          "title": "Rate Limits",
+          "href": "https://docs.firecrawl.dev/rate-limits",
+          "publisher": "Firecrawl",
+          "reviewedAt": "2026-09-11"
+        }
+      ],
+      "sourceSha256": "6fc7ee4af69eaf44582343a1d46091a9afae927ecea1dc60efa821539a9fdbb4"
+    },
+    {
+      "slug": "github",
+      "title": "GitHub",
+      "vendor": "GitHub",
+      "guideUrl": "https://canmyagentuse.com/products/github",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create a personal GitHub account in a browser and verify email.",
+        "detail": "GitHub documents signup at github.com/signup, including Continue with Google. Email verification is required for basic tasks such as creating a repository. Enterprise Managed Users and GitHub Enterprise Server accounts are created by the organization, not this flow. Autonomous account creation is not verified here.",
+        "sourceIds": ["signup"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read issues, files, and repositories when the token allows it; treat writes as a later human-approved step.",
+        "detail": "Official MCP default toolsets include context, repos, issues, pull_requests, and users. Read-only mode restricts tools to reads. The REST API and gh issue view can retrieve one issue. This is documented capability, not a completed live agent run. GitHub Copilot chat is a separate product from this GitHub service guide.",
+        "sourceIds": ["mcp", "cli-issue", "api"]
+      },
+      "signupSources": [
+        {
+          "id": "signup",
+          "title": "Creating an account on GitHub",
+          "href": "https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github",
+          "publisher": "GitHub Docs",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "b8f4f98777ff69cb19ddfee3b8d0129f15ea90c145bcc40411e990771be4c32b"
+    },
+    {
+      "slug": "gmail",
+      "title": "Gmail",
+      "vendor": "Google",
+      "guideUrl": "https://canmyagentuse.com/products/gmail",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create the Google account first.",
+        "detail": "Google documents an interactive account-creation flow. The Gmail API quickstart assumes you already have an account with Gmail enabled. Autonomous signup is not verified here.",
+        "sourceIds": ["account", "quickstart"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read first; add write access deliberately.",
+        "detail": "The API supports mailbox operations under OAuth scopes. gmail.readonly excludes writes; gmail.compose can draft AND send. Google’s current Gmail MCP tool list is create_draft, get_thread, label_message, label_thread, list_drafts, list_labels, search_threads, unlabel_message, and unlabel_thread. No send tool is listed.",
+        "sourceIds": ["scopes", "mcp"]
+      },
+      "signupSources": [
+        {
+          "id": "account",
+          "title": "Create a Google Account",
+          "href": "https://support.google.com/accounts/answer/27441",
+          "publisher": "Google",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "quickstart",
+          "title": "Gmail API Python quickstart",
+          "href": "https://developers.google.com/workspace/gmail/api/quickstart/python",
+          "publisher": "Google",
+          "reviewedAt": "2026-09-04"
+        }
+      ],
+      "sourceSha256": "6425a66af3af827c68503084337f482144b4ba4ee5fec8a2c1bd4b5d4b45ea5c"
+    },
+    {
+      "slug": "google-calendar",
+      "title": "Google Calendar",
+      "vendor": "Google",
+      "guideUrl": "https://canmyagentuse.com/products/google-calendar",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create or select the Google account first.",
+        "detail": "Google’s account and Calendar help pages document an interactive browser sign-up and sign-in flow. The Calendar API quickstart assumes a Google account with Calendar enabled, so autonomous account creation is not verified here.",
+        "sourceIds": ["account", "calendar-start", "quickstart"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read availability or manage events when the token and calendar role allow it.",
+        "detail": "The Calendar API documents event listing, retrieval, creation, full replacement updates, and deletion. The first-party Calendar MCP preview lists read, availability, create, update, delete, RSVP, and time-suggestion tools. Its create and update references require either https://www.googleapis.com/auth/calendar or https://www.googleapis.com/auth/calendar.events; tool existence does not grant write authority. This is documented capability, not a completed live agent run.",
+        "sourceIds": [
+          "events-list",
+          "events-get",
+          "events-insert",
+          "events-update",
+          "events-delete",
+          "freebusy",
+          "mcp",
+          "mcp-tools",
+          "mcp-update",
+          "mcp-delete"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "account",
+          "title": "Create a Google Account",
+          "href": "https://support.google.com/accounts/answer/27441?hl=en",
+          "publisher": "Google Account Help",
+          "reviewedAt": "2026-09-05"
+        },
+        {
+          "id": "calendar-start",
+          "title": "Get started with Google Calendar",
+          "href": "https://support.google.com/calendar/answer/2465776?hl=en",
+          "publisher": "Google Calendar Help",
+          "reviewedAt": "2026-09-05"
+        },
+        {
+          "id": "quickstart",
+          "title": "Python quickstart",
+          "href": "https://developers.google.com/workspace/calendar/api/quickstart/python",
+          "publisher": "Google for Developers",
+          "reviewedAt": "2026-09-05"
+        }
+      ],
+      "sourceSha256": "86a8eedc31712e265bcf9f0365259cd8b5281cedd9503cb339fda477a56031c1"
+    },
+    {
+      "slug": "google-docs",
+      "title": "Google Docs",
+      "vendor": "Google",
+      "guideUrl": "https://canmyagentuse.com/products/google-docs",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create or select the Google account first.",
+        "detail": "Google’s account help and Docs getting-started page describe an interactive browser sign-in at docs.google.com. The Docs API Python quickstart assumes a Google Cloud project and a Google Account, so autonomous account creation is not verified here.",
+        "sourceIds": ["account", "docs-start", "quickstart"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read an authorized document when the token and sharing role allow it; treat creates and batch updates as a later human-approved step.",
+        "detail": "The Docs API documents documents.get, documents.create, and documents.batchUpdate. Copying uses Drive files.copy, not the Docs API. The first-party Docs MCP preview lists read_doc and update_doc. update_doc requires documents, drive, or drive.file; it does not list documents.readonly. Drive MCP does not establish Docs MCP. This is documented capability, not a completed live agent run.",
+        "sourceIds": [
+          "documents-get",
+          "documents-create",
+          "manage-documents",
+          "mcp",
+          "mcp-read",
+          "mcp-update"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "account",
+          "title": "Create a Google Account",
+          "href": "https://support.google.com/accounts/answer/27441?hl=en",
+          "publisher": "Google Account Help",
+          "reviewedAt": "2026-09-09"
+        },
+        {
+          "id": "docs-start",
+          "title": "How to use Google Docs",
+          "href": "https://support.google.com/docs/answer/7068618?hl=en",
+          "publisher": "Google Docs Editors Help",
+          "reviewedAt": "2026-09-09"
+        },
+        {
+          "id": "quickstart",
+          "title": "Python quickstart",
+          "href": "https://developers.google.com/workspace/docs/api/quickstart/python",
+          "publisher": "Google for Developers",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "5fb0c0ca1de9553907975517b71ca08571781735758a26cae78dac5e4df5880f"
+    },
+    {
+      "slug": "google-drive",
+      "title": "Google Drive",
+      "vendor": "Google",
+      "guideUrl": "https://canmyagentuse.com/products/google-drive",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create or select the Google account first.",
+        "detail": "Google’s account help and Drive getting-started page describe an interactive browser sign-in. The Drive API Python quickstart assumes a Google Cloud project and a Google account with Drive enabled, so autonomous account creation is not verified here.",
+        "sourceIds": ["account", "drive-start", "quickstart"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Search and read files when the token and sharing role allow it; treat creates and copies as a later human-approved step.",
+        "detail": "The Drive API documents files.list, files.get, blob download, Workspace export, create, and copy. The first-party Drive MCP preview lists search_files, list_recent_files, get_file_metadata, get_file_permissions, read_file_content, download_file_content, create_file, and copy_file. MCP starter scopes include drive.readonly and the write-capable drive.file scope. Tool existence does not grant write authority, and Drive MCP does not establish Docs, Sheets, or Slides MCP. This is documented capability, not a completed live agent run.",
+        "sourceIds": [
+          "search-files",
+          "files-list",
+          "files-get",
+          "downloads",
+          "create-file",
+          "mcp",
+          "mcp-search",
+          "mcp-create",
+          "mcp-copy"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "account",
+          "title": "Create a Google Account",
+          "href": "https://support.google.com/accounts/answer/27441?hl=en",
+          "publisher": "Google Account Help",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "drive-start",
+          "title": "How to use Google Drive",
+          "href": "https://support.google.com/drive/answer/2424384?hl=en",
+          "publisher": "Google Drive Help",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "quickstart",
+          "title": "Python quickstart",
+          "href": "https://developers.google.com/workspace/drive/api/quickstart/python",
+          "publisher": "Google for Developers",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "1c7eacda5adae108369573f299864b6d13a916f7c8699c11f4d341e8ad3b8034"
+    },
+    {
+      "slug": "google-sheets",
+      "title": "Google Sheets",
+      "vendor": "Google",
+      "guideUrl": "https://canmyagentuse.com/products/google-sheets",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create or select the Google account first.",
+        "detail": "Google’s account help describes an interactive browser sign-in. The Sheets API Python quickstart assumes a Google Cloud project and a Google Account, so autonomous account creation is not verified here.",
+        "sourceIds": ["account", "quickstart"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read an authorized range when the token and sharing role allow it; treat value writes and structural changes as a later human-approved step.",
+        "detail": "The Sheets API documents spreadsheets.values.get, spreadsheets.get, spreadsheets.create, and value or batch updates. The first-party Sheets MCP preview lists get_values, get_spreadsheet, update_spreadsheet, update_values, update_formulas, and insert_dimension. Write tools require spreadsheets, drive, or drive.file; they do not list spreadsheets.readonly. Drive MCP does not establish Sheets MCP. This is documented capability, not a completed live agent run.",
+        "sourceIds": [
+          "values-get",
+          "spreadsheets-create",
+          "concepts",
+          "mcp",
+          "mcp-get-values",
+          "mcp-update-values"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "account",
+          "title": "Create a Google Account",
+          "href": "https://support.google.com/accounts/answer/27441?hl=en",
+          "publisher": "Google Account Help",
+          "reviewedAt": "2026-09-09"
+        },
+        {
+          "id": "quickstart",
+          "title": "Python quickstart",
+          "href": "https://developers.google.com/workspace/sheets/api/quickstart/python",
+          "publisher": "Google for Developers",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "f368024faf38f975d2fdf3503ea11c32836b1add77b4225d76014a62b54d4ea4"
+    },
+    {
+      "slug": "google-slides",
+      "title": "Google Slides",
+      "vendor": "Google",
+      "guideUrl": "https://canmyagentuse.com/products/google-slides",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create or select the Google account first.",
+        "detail": "Google’s account help describes an interactive browser sign-in. The Slides API Python quickstart assumes a Google Cloud project and a Google Account, so autonomous account creation is not verified here.",
+        "sourceIds": ["account", "quickstart"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read an authorized presentation when the token and sharing role allow it; treat creates, copies, and batch updates as a later human-approved step.",
+        "detail": "The Slides API documents presentations.get, presentations.create, and presentations.batchUpdate. Copying uses Drive files.copy, not the Slides API. The first-party Slides MCP preview lists read_presentation and update_presentation. update_presentation requires presentations, drive, or drive.file and is annotated as destructive. Drive MCP does not establish Slides MCP. This is documented capability, not a completed live agent run.",
+        "sourceIds": [
+          "presentations-get",
+          "manage-presentations",
+          "mcp",
+          "mcp-read",
+          "mcp-update"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "account",
+          "title": "Create a Google Account",
+          "href": "https://support.google.com/accounts/answer/27441?hl=en",
+          "publisher": "Google Account Help",
+          "reviewedAt": "2026-09-09"
+        },
+        {
+          "id": "quickstart",
+          "title": "Python quickstart",
+          "href": "https://developers.google.com/workspace/slides/api/quickstart/python",
+          "publisher": "Google for Developers",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "99de7161f611bfd709640be2dbc7447d76d4a23f5d32f9e9ffc268602b7ce292"
+    },
+    {
+      "slug": "hubspot",
+      "title": "HubSpot",
+      "vendor": "HubSpot",
+      "guideUrl": "https://canmyagentuse.com/products/hubspot",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create the first HubSpot account in a browser.",
+        "detail": "HubSpot’s help describes interactive signup with name and email, Google login, or Apple ID. Standard accounts can be free or paid. After a standard account exists, the official CLI can create a developer test account with hs test-account create. That provisions an isolated test portal; it is not autonomous new-customer signup and is not a production CRM.",
+        "sourceIds": ["setup-account", "account-types", "test-accounts"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Search permitted CRM records after authorization; treat creates and updates as a later human-approved step.",
+        "detail": "The CRM Search API documents POST /crm/objects/2026-03/{object}/search with a Bearer token. The remote MCP server, generally available as of April 13, 2026, can read CRM records, activities, marketing content, and conversations, and can write selected CRM records, activities, landing pages, blog posts, campaigns, and marketing email drafts. All MCP actions follow the authenticated user’s HubSpot permissions. If Sensitive Data is on, activity objects and conversation data are blocked on MCP only. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["search", "mcp", "mcp-ga"]
+      },
+      "signupSources": [
+        {
+          "id": "setup-account",
+          "title": "Set up your HubSpot account",
+          "href": "https://knowledge.hubspot.com/get-started/set-up-your-account",
+          "publisher": "HubSpot Knowledge Base",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "account-types",
+          "title": "HubSpot account types",
+          "href": "https://developers.hubspot.com/docs/getting-started/account-types",
+          "publisher": "HubSpot Developers",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "test-accounts",
+          "title": "Test your HubSpot apps with configurable test accounts",
+          "href": "https://developers.hubspot.com/docs/developer-tooling/local-development/configurable-test-accounts",
+          "publisher": "HubSpot Developers",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "fb424ed0b7f1ce5d6fffeeb7979764b2fb6e2495bc155be13f39199e04cca667"
+    },
+    {
+      "slug": "joplin",
+      "title": "Joplin",
+      "vendor": "Joplin",
+      "guideUrl": "https://canmyagentuse.com/products/joplin",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Start locally; choose Cloud separately.",
+        "detail": "Local desktop and terminal workflows start from the app and its profile, without requiring Joplin Cloud. Cloud has a separate account and subscription; autonomous Cloud signup is not verified.",
+        "sourceIds": ["overview", "terminal", "cloud-login", "plans"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read notes and make approved changes.",
+        "detail": "Use enabled MCP tools, authenticated Data API requests or terminal commands. Read and write capabilities depend on the route; the shared local token has no permission scopes.",
+        "sourceIds": ["mcp-spec", "data-api", "terminal"]
+      },
+      "signupSources": [
+        {
+          "id": "overview",
+          "title": "Joplin's free local applications and offline data",
+          "href": "https://joplinapp.org/help/",
+          "publisher": "Joplin",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "terminal",
+          "title": "Official terminal application and shell commands",
+          "href": "https://joplinapp.org/help/apps/terminal/",
+          "publisher": "Joplin",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "cloud-login",
+          "title": "Joplin Cloud account login and signup",
+          "href": "https://joplincloud.com/login",
+          "publisher": "Joplin",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "plans",
+          "title": "Joplin Cloud plans, storage and attachment limits",
+          "href": "https://joplinapp.org/plans/",
+          "publisher": "Joplin",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "0df46d8313dd59e0f67ac85265ff98afd9436184227ca65dcfe73de52311e8b2"
+    },
+    {
+      "slug": "linear",
+      "title": "Linear",
+      "vendor": "Linear",
+      "guideUrl": "https://canmyagentuse.com/products/linear",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Sign up with a work email and create a workspace in the browser.",
+        "detail": "Linear’s start guide tells new users to sign up with a work email and create a workspace for the organization. Creating a workspace also creates a default team with the same name. The documented demo workspace is local to the browser and is not this signup. Autonomous account creation is not verified.",
+        "sourceIds": ["start-guide"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read issues and make permitted updates.",
+        "detail": "Documented GraphQL queries and mutations support issue workflows. Confirm the target team and approved change; inspect both returned data and GraphQL errors before reporting success.",
+        "sourceIds": ["graphql"]
+      },
+      "signupSources": [
+        {
+          "id": "start-guide",
+          "title": "Linear start guide",
+          "href": "https://linear.app/docs/start-guide",
+          "publisher": "Linear",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "e47771cd64c49f21cb973f122edad3034e364298edc6238e4632d49a07db93b6"
+    },
+    {
+      "slug": "microsoft-teams",
+      "title": "Microsoft Teams",
+      "vendor": "Microsoft",
+      "guideUrl": "https://canmyagentuse.com/products/microsoft-teams",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create or join a Microsoft 365 work or school tenant in a browser.",
+        "detail": "Graph chat APIs and Teams app development require a work or school Microsoft 365 account. A personal Microsoft account can sign up for the Microsoft 365 Developer Program, but it cannot be used directly to build Teams apps or call these chat APIs. Qualifying developers can request an E5 instant sandbox after joining the program. Autonomous tenant creation is not verified here.",
+        "sourceIds": ["prereqs", "dev-program", "sandbox"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "List chats and read a small page of messages when the token allows it; treat sends and deletes as a later human-approved step.",
+        "detail": "Graph documents GET /me/chats and GET /chats/{chat-id}/messages. List messages supports $top up to 50. Compliance can hide content. Personal Microsoft accounts are not supported. The Copilot Studio Teams MCP preview lists matching tools such as mcp_graph_chat_listChats and mcp_graph_chat_listChatMessages. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["list-chats", "list-messages", "mcp-teams"]
+      },
+      "signupSources": [
+        {
+          "id": "prereqs",
+          "title": "Prerequisites to create a Teams agent or app",
+          "href": "https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/tools-prerequisites",
+          "publisher": "Microsoft Learn",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "dev-program",
+          "title": "Microsoft 365 Developer Program",
+          "href": "https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program",
+          "publisher": "Microsoft Learn",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "sandbox",
+          "title": "Set up a Microsoft 365 developer sandbox subscription",
+          "href": "https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program-get-started",
+          "publisher": "Microsoft Learn",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "a73313318c6310e520f6efbf945555bc15e0881012e4e665ea68874c11d3d723"
+    },
+    {
+      "slug": "neon",
+      "title": "Neon",
+      "vendor": "Neon",
+      "guideUrl": "https://canmyagentuse.com/products/neon",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Provision a 72-hour claimable project without an account, or create a Neon account in the Console.",
+        "detail": "Claimable Neon documents POST https://claimable.neon.tech/v1/agent/identity and neon claim create for agents when no human is present. No account or payment details are required. A human later claims the project into an organization. Unclaimed projects expire in 72 hours. A durable Neon account is a separate browser flow at console.neon.tech. Claimable Neon is not autonomous new-customer signup for a paid organization.",
+        "sourceIds": ["claimable", "claimable-page", "quickstart"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "List the project and inspect schema or run inspect_database; treat SQL writes, branch deletes, and project deletes as a later human-approved step.",
+        "detail": "After claimable credentials or an API key exist, GET https://console.neon.tech/api/v2/projects lists authorized projects. The CLI first reads are neon projects list and neon branches list. Hosted MCP can list and describe projects, inspect schema, and run SQL. Neon recommends MCP for development and testing, not production. Schema writes should go through a temporary-branch workflow. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["mcp", "api-keys", "cli-quickstart"]
+      },
+      "signupSources": [
+        {
+          "id": "claimable",
+          "title": "Claimable Neon",
+          "href": "https://neon.com/docs/reference/claimable-neon",
+          "publisher": "Neon Docs",
+          "reviewedAt": "2026-09-11"
+        },
+        {
+          "id": "claimable-page",
+          "title": "Claimable Neon for agents",
+          "href": "https://neon.com/claimable-neon",
+          "publisher": "Neon",
+          "reviewedAt": "2026-09-11"
+        },
+        {
+          "id": "quickstart",
+          "title": "Full backend quickstart",
+          "href": "https://neon.com/docs/get-started/full-backend-quickstart",
+          "publisher": "Neon Docs",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "da68669078049b71f523a929d07f5f8161c0be67849b2044a2536a9f907a1dcb"
+    },
+    {
+      "slug": "netlify",
+      "title": "Netlify",
+      "vendor": "Netlify",
+      "guideUrl": "https://canmyagentuse.com/products/netlify",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Deploy an anonymous preview first, or create a Netlify account in the browser.",
+        "detail": "The CLI documents netlify deploy --allow-anonymous for agents that need a temporary project without credentials. You have one hour to claim it by logging in or creating an account. Netlify Drop also lets you deploy first and claim later; unsigned drops get a temporary password and are published as-is (Netlify only runs a build when you are signed in). Ordinary signup is at app.netlify.com/signup. Autonomous account creation is not verified here.",
+        "sourceIds": ["cli", "drop", "import-repo"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "List authorized sites, then publish a draft deploy; treat production deploys and env-var writes as a later human-approved step.",
+        "detail": "The REST API documents GET https://api.netlify.com/api/v1/sites with a Bearer token. The CLI default for netlify deploy is a unique draft URL; --prod publishes production. Production deploys consume 15 credits on credit-based plans; deploy previews and failed deploys are not metered that way. The remote MCP server equips an agent with Netlify CLI and platform context. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["api", "cli", "mcp", "plans"]
+      },
+      "signupSources": [
+        {
+          "id": "cli",
+          "title": "Get started with the Netlify CLI",
+          "href": "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/",
+          "publisher": "Netlify Docs",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "drop",
+          "title": "Netlify Drop Quickstart",
+          "href": "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/",
+          "publisher": "Netlify Docs",
+          "reviewedAt": "2026-09-06"
+        },
+        {
+          "id": "import-repo",
+          "title": "Deploy from a repository",
+          "href": "https://docs.netlify.com/start/quickstarts/deploy-from-repository/",
+          "publisher": "Netlify Docs",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "52339739204b32ac86f0d747dabcbb72ec0abc72f69c752e28fc6476d2f65868"
+    },
+    {
+      "slug": "notion",
+      "title": "Notion",
+      "vendor": "Notion",
+      "guideUrl": "https://canmyagentuse.com/products/notion",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create a Notion account in the browser, then create or join a workspace.",
+        "detail": "Notion documents login with email verification code or password, Google, Apple, Microsoft, passkeys, or SAML SSO on Business or Enterprise. Hide My Email with Apple creates a new Notion-only address. Workspaces are created from the workspace switcher via Join or create workspace, then Create workspace. Joining someone else’s workspace needs an admin invite unless allowed email domains are enabled. Autonomous signup is not verified.",
+        "sourceIds": ["login", "workspaces"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Search, create, and edit workspace content.",
+        "detail": "Notion publishes tools to read and change accessible workspace content. Check the connected workspace and current tool access before relying on a listed tool; some capabilities depend on plan or Notion AI access. Custom Agent MCP connections are available on Business and Enterprise plans and have their own tool toggles and confirmation settings.",
+        "sourceIds": [
+          "tools",
+          "mcp-overview",
+          "custom-agents",
+          "custom-agent-mcp"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "login",
+          "title": "Log in and out of Notion",
+          "href": "https://www.notion.com/help/log-in-and-out",
+          "publisher": "Notion Help Center",
+          "reviewedAt": "2026-09-09"
+        },
+        {
+          "id": "workspaces",
+          "title": "Create, join and leave Notion workspaces",
+          "href": "https://www.notion.com/help/create-delete-and-switch-workspaces",
+          "publisher": "Notion Help Center",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "37d7221a05b912a7535891d8baed9e557c85b956902ba2617b7714307577a96d"
+    },
+    {
+      "slug": "obsidian",
+      "title": "Obsidian",
+      "vendor": "Obsidian",
+      "guideUrl": "https://canmyagentuse.com/products/obsidian",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "The local file route starts with a vault.",
+        "detail": "Obsidian stores notes in a local folder. Working with those files does not establish an account signup flow; Sync has separate account and subscription requirements.",
+        "sourceIds": ["files", "sync"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read and update notes in your vault.",
+        "detail": "Use file access or the official CLI. The CLI controls the desktop application and requires it to run; it is not a generic headless server.",
+        "sourceIds": ["files", "cli"]
+      },
+      "signupSources": [
+        {
+          "id": "files",
+          "title": "How Obsidian stores data",
+          "href": "https://obsidian.md/help/Files+and+folders/How+Obsidian+stores+data",
+          "publisher": "Obsidian",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "sync",
+          "title": "Set up Obsidian Sync",
+          "href": "https://obsidian.md/help/sync/setup",
+          "publisher": "Obsidian",
+          "reviewedAt": "2026-09-04"
+        }
+      ],
+      "sourceSha256": "b0006eb2b9a0ccba343431f040780564fb44416b9e3a7b2e509c6767d680ad51"
+    },
+    {
+      "slug": "onenote",
+      "title": "OneNote",
+      "vendor": "Microsoft",
+      "guideUrl": "https://canmyagentuse.com/products/onenote",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create a Microsoft account in a browser, or use an existing work or school account.",
+        "detail": "Microsoft Support documents creating a Microsoft account for consumer services. Child accounts need a parent or guardian to finish setup. Work or school OneNote lives in a Microsoft 365 tenant and is provisioned by an administrator, not this consumer signup. Autonomous account creation is not verified.",
+        "sourceIds": ["signup"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "List notebooks and read one page after delegated consent; treat creates and HTML updates as later human-approved steps.",
+        "detail": "GET https://graph.microsoft.com/v1.0/me/onenote/notebooks lists notebooks the signed-in user can access. GET pages/{id}/content returns page HTML. GET pages requests return the top 20 entries by default and include @odata.nextLink. Backup and restore of sections or notebooks is called out as an API limitation. Graph returns 429 with Retry-After when throttled. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["notebooks", "content", "throttling"]
+      },
+      "signupSources": [
+        {
+          "id": "signup",
+          "title": "How to create a new Microsoft account",
+          "href": "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-create-a-new-microsoft-account",
+          "publisher": "Microsoft Support",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "e5e86d4a78c7484be1d171fb2d8b6e9c1a1a1e404716a0591acac46f330f3c78"
+    },
+    {
+      "slug": "postmark",
+      "title": "Postmark",
+      "vendor": "Postmark",
+      "guideUrl": "https://canmyagentuse.com/products/postmark",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create and confirm the Postmark account yourself.",
+        "detail": "Postmark's getting-started flow assumes a free account and a confirmed email. An Account Owner must submit the account for manual approval before sending to recipients outside domains you own; the reviewed docs do not establish autonomous signup or approval.",
+        "sourceIds": ["get-started", "approval"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "conditional",
+        "summary": "Use MCP, API or SMTP, then verify delivery separately.",
+        "detail": "With an approved account, a confirmed From address, suitable server or stream credential and an explicitly approved recipient and message, an agent can prepare and submit transactional email. A 200 response and MessageID show that Postmark accepted the request; a delivery webhook means the destination server accepted it, not that it reached the inbox. Keep broadcast streams and external recipients behind the same human approval gate.",
+        "sourceIds": [
+          "get-started",
+          "email-api",
+          "smtp",
+          "delivery",
+          "mcp-repo"
+        ]
+      },
+      "signupSources": [
+        {
+          "id": "get-started",
+          "title": "Get started",
+          "href": "https://postmarkapp.com/developer/get-started",
+          "publisher": "Postmark",
+          "reviewedAt": "2026-09-05"
+        },
+        {
+          "id": "approval",
+          "title": "How does the account approval process work?",
+          "href": "https://postmarkapp.com/support/article/1084-how-does-the-account-approval-process-work",
+          "publisher": "Postmark",
+          "reviewedAt": "2026-09-05"
+        }
+      ],
+      "sourceSha256": "197e15ae924094614590a5a8b43ca5b81feb331530517103ea41458615e1aac7"
+    },
+    {
+      "slug": "resend",
+      "title": "Resend",
+      "vendor": "Resend",
+      "guideUrl": "https://canmyagentuse.com/products/resend",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "A person creates the Resend account and accepts its terms.",
+        "detail": "Resend's signup page supports email and password, Google, or GitHub. The page asks the person to accept Resend's Terms, Acceptable Use, and Privacy Policy. Resend says every account, including Free, has immediate production access with no sandbox or approval wait; DNS verification is still required before sending from a custom domain. This review found no evidence that an agent can independently complete signup, identity checks, or domain ownership.",
+        "sourceIds": ["signup", "production-approval"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "conditional",
+        "summary": "An authorized agent can prepare, send, inspect, and track email when the sender and credential permit it.",
+        "detail": "The MCP server and REST API cover sending, retrieval, domains, contacts, templates, broadcasts, logs, webhooks, and more; the official CLI exposes the API surface as structured terminal commands. A send call returns an email ID and means Resend accepted the request. It does not prove that the recipient's mail server accepted the message: `email.sent` means Resend will attempt delivery, while `email.delivered` means delivery to the recipient's mail server. Use a webhook or retrieve the email record to read the resulting `last_event`.",
+        "sourceIds": ["remote-mcp", "api-send", "api-get", "events", "webhooks"]
+      },
+      "signupSources": [
+        {
+          "id": "signup",
+          "title": "Create a Resend account",
+          "href": "https://resend.com/signup",
+          "publisher": "Resend",
+          "reviewedAt": "2026-09-05"
+        },
+        {
+          "id": "production-approval",
+          "title": "Does Resend require production approval?",
+          "href": "https://resend.com/docs/knowledge-base/does-resend-require-production-approval",
+          "publisher": "Resend",
+          "reviewedAt": "2026-09-05"
+        }
+      ],
+      "sourceSha256": "bd0ecfa3c09f90a6999816bef4a01209faee5952c55c931655a2cb5e310cad30"
+    },
+    {
+      "slug": "salesforce",
+      "title": "Salesforce",
+      "vendor": "Salesforce",
+      "guideUrl": "https://canmyagentuse.com/products/salesforce",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Create a scratch org after Dev Hub setup.",
+        "detail": "Salesforce CLI can provision an expiring development scratch org using an authorized Dev Hub with spare allocation. Initial Developer Edition signup and paid production-org creation are separate flows; this is not an autonomous new-customer signup.",
+        "sourceIds": [
+          "scratch",
+          "devhub",
+          "quickstart",
+          "scratch-lifecycle",
+          "devhub-availability"
+        ]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Query and update permitted CRM records.",
+        "detail": "Hosted SObject tools query and change CRM records under the authenticated user’s object, field, and sharing permissions. Start with SObject Reads; creation, updates, and deletion require a server that exposes those operations.",
+        "sourceIds": ["sobject", "reads", "servers"]
+      },
+      "signupSources": [
+        {
+          "id": "quickstart",
+          "title": "Connect REST API quickstart",
+          "href": "https://developer.salesforce.com/docs/platform/connect-rest-api/guide/quickstart.html",
+          "publisher": "Salesforce",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "scratch",
+          "title": "Salesforce CLI: create a scratch org",
+          "href": "https://developer.salesforce.com/docs/platform/salesforce-cli-reference/guide/cli_reference_org_create_scratch.html",
+          "publisher": "Salesforce",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "devhub",
+          "title": "Create an app with scratch orgs",
+          "href": "https://trailhead.salesforce.com/content/learn/modules/sfdx_app_dev/sfdx_app_dev_create_app",
+          "publisher": "Salesforce",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "scratch-lifecycle",
+          "title": "Scratch-org lifetime and development scope",
+          "href": "https://admin.salesforce.com/blog/2023/sandboxes-vs-scratch-orgs-and-how-to-use-them",
+          "publisher": "Salesforce",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "devhub-availability",
+          "title": "Enable Dev Hub in an eligible org",
+          "href": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-pkg-enable-devhub.html",
+          "publisher": "Salesforce",
+          "reviewedAt": "2026-09-04"
+        }
+      ],
+      "sourceSha256": "912990b2b3451da02478d53f92a9c4df11f23459eff222de9ddc832765d15362"
+    },
+    {
+      "slug": "sentry",
+      "title": "Sentry",
+      "vendor": "Sentry",
+      "guideUrl": "https://canmyagentuse.com/products/sentry",
+      "signup": {
+        "id": "sign-up",
+        "status": "unknown",
+        "summary": "Autonomous account creation is not verified.",
+        "detail": "Sentry documents web signup and organization setup. Creating a project inside an authorized organization is a separate API capability and does not prove an agent can create a new user or organization.",
+        "sourceIds": ["getting-started", "data-region", "project-create"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read issues and perform approved triage.",
+        "detail": "Official MCP and CLI routes support inspection and permitted issue updates. Confirm the organization, project and exact issue before changing status; a resolved issue is not evidence of a deployed code fix.",
+        "sourceIds": ["mcp-permissions", "cli-issues"]
+      },
+      "signupSources": [
+        {
+          "id": "project-create",
+          "title": "Create a project for an existing Sentry organization",
+          "href": "https://docs.sentry.io/api/projects/create-a-project-for-an-organization/",
+          "publisher": "Sentry",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "data-region",
+          "title": "Sentry US and EU data storage and API routing",
+          "href": "https://docs.sentry.io/organization/data-storage-location/",
+          "publisher": "Sentry",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "getting-started",
+          "title": "Sentry signup and initial product setup",
+          "href": "https://docs.sentry.io/get-started/",
+          "publisher": "Sentry",
+          "reviewedAt": "2026-09-04"
+        }
+      ],
+      "sourceSha256": "972870a172aabd835f079226f3b3ef37d46196bf729166cdf6035d3c1620b08d"
+    },
+    {
+      "slug": "slack",
+      "title": "Slack",
+      "vendor": "Slack",
+      "guideUrl": "https://canmyagentuse.com/products/slack",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create a workspace in a browser and confirm the email code.",
+        "detail": "Slack’s help sends people to slack.com/get-started#/createnew, then an email confirmation code, then Create a Workspace. The creator becomes Workspace Primary Owner. Continue with Apple or Google is documented. Autonomous workspace creation is not verified. Salesforce-linked workspace creation is a separate Salesforce-owned flow.",
+        "sourceIds": ["signup"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read a named channel or thread when history scopes are granted; treat sends, channel creation, and file uploads as later human-approved steps.",
+        "detail": "Official MCP documents search, channel and thread reads, send and draft, reactions, canvases, lists, user lookup, and a two-step file upload. Each tool lists required user scopes; search:read.public does not grant chat:write. Web API conversations.history is a bounded first read: channel ID, optional limit, cursor pagination. Marketplace and internal apps have Tier 3 limits on that method (50+ per minute); commercially distributed non-Marketplace apps created after 29 May 2025 are limited to 1 request per minute with a default and maximum limit of 15. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["mcp", "history", "api"]
+      },
+      "signupSources": [
+        {
+          "id": "signup",
+          "title": "Create a Slack workspace",
+          "href": "https://slack.com/help/articles/206845317-Create-a-Slack-workspace",
+          "publisher": "Slack Help Center",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "5f321cd4e3a0f150e7c44ba5941569aa4cf3d50b5836a3e561245d0e75266d12"
+    },
+    {
+      "slug": "stripe",
+      "title": "Stripe",
+      "vendor": "Stripe",
+      "guideUrl": "https://canmyagentuse.com/products/stripe",
+      "signup": {
+        "id": "sign-up",
+        "status": "conditional",
+        "summary": "Provision an expiring test sandbox from the CLI without a prior account, or create a live Stripe account in the Dashboard.",
+        "detail": "Stripe tells coding agents to install @stripe/cli and run stripe sandbox create --help. If the CLI is not logged in, sandbox create provisions a sandbox with working test keys, no account registration required. Pass --email or --from-git. Use --non-interactive for agents. The sandbox expires after seven days unless claimed with stripe sandbox claim. A live account is a separate human flow: create the account, complete the checklist, and verify the business. After live services are activated, the business origin country cannot be changed.",
+        "sourceIds": ["sandboxes", "cli-sandbox", "account-setup"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Build an integration, read or update permitted Stripe resources, run eligible reports, or provision supported Projects services.",
+        "detail": "MCP provides API discovery, parameter lookup, reads, writes, account identification, documentation search, and implementation planning. Start with an account check and a small sandbox customer list. Reporting availability varies by workflow: consult the preview breakdown below. Projects adds a separate CLI provisioning route. Live billing changes and paid upgrades need authorization for the specific action. These are documented capabilities, not completed agent runs.",
+        "sourceIds": ["mcp", "analytics", "projects", "sandboxes"]
+      },
+      "signupSources": [
+        {
+          "id": "sandboxes",
+          "title": "Sandboxes",
+          "href": "https://docs.stripe.com/sandboxes",
+          "publisher": "Stripe Docs",
+          "reviewedAt": "2026-09-09"
+        },
+        {
+          "id": "cli-sandbox",
+          "title": "stripe sandbox",
+          "href": "https://docs.stripe.com/cli/sandbox",
+          "publisher": "Stripe Docs",
+          "reviewedAt": "2026-09-09"
+        },
+        {
+          "id": "account-setup",
+          "title": "Set up your account",
+          "href": "https://docs.stripe.com/get-started/account/set-up",
+          "publisher": "Stripe Docs",
+          "reviewedAt": "2026-09-09"
+        }
+      ],
+      "sourceSha256": "959416da9b41999a8be9861a88ef7af383cea0b69fbbadc3a58bad101b0603c9"
+    },
+    {
+      "slug": "supabase",
+      "title": "Supabase",
+      "vendor": "Supabase",
+      "guideUrl": "https://canmyagentuse.com/products/supabase",
+      "signup": {
+        "id": "sign-up",
+        "status": "unknown",
+        "summary": "Account signup is not verified.",
+        "detail": "The documented provisioning workflow starts with an existing Supabase account and organization. Creating a database project does not establish autonomous signup of that developer account.",
+        "sourceIds": ["oauth-integration"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Inspect a schema and apply approved changes.",
+        "detail": "Official management operations and migration workflows support database development. Permission and environment selection determine which reads and writes the agent can perform.",
+        "sourceIds": ["management-api", "migrations", "personal-tokens"]
+      },
+      "signupSources": [
+        {
+          "id": "oauth-integration",
+          "title": "Supabase OAuth integrations, project creation and revocation",
+          "href": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+          "publisher": "Supabase",
+          "reviewedAt": "2026-09-04"
+        }
+      ],
+      "sourceSha256": "02ef3f67cb78f1b26fd38980d6cacea2de373694ae3f8255f831345d1a3d460d"
+    },
+    {
+      "slug": "trello",
+      "title": "Trello",
+      "vendor": "Trello",
+      "guideUrl": "https://canmyagentuse.com/products/trello",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create the first Trello account in a browser.",
+        "detail": "Trello’s help sends new invitees to https://trello.com/signup and requires email verification before an invited person can join a board. Autonomous signup is not verified here.",
+        "sourceIds": ["add-person"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Read the authorized member and a small board or card set; treat writes, archives, and Planner changes as a later human-approved step.",
+        "detail": "The REST API documents GET /1/members/me and GET /1/members/me/boards after a key and token are present. Trello MCP can view the member profile and workspace, view and create boards, view and move lists, and view, create, update, move, archive, or mark cards done. It can attach or detach labels, manage checklists, search cards and boards, and work with Inbox cards. Comments, attachments, custom fields, copy-card, member management, board edit or archive, and activity history are documented as coming soon. MCP cannot permanently delete boards, lists, cards, labels, comments, or attachments. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["api-intro", "mcp-help", "mcp-product"]
+      },
+      "signupSources": [
+        {
+          "id": "add-person",
+          "title": "Add a person to a board",
+          "href": "https://support.atlassian.com/trello/docs/adding-people-to-a-board/",
+          "publisher": "Atlassian Support",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "e9f953767de5444d900460589e67f603cec0dcbb51b73f5d635c4e48ff75b0dd"
+    },
+    {
+      "slug": "vercel",
+      "title": "Vercel",
+      "vendor": "Vercel",
+      "guideUrl": "https://canmyagentuse.com/products/vercel",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Verify an account and claim the preview.",
+        "detail": "Vercel Labs documents sandbox-specific no-auth deployment fallbacks that return preview and claim links. Normal signup uses email verification or a Git provider; the owner completes the account and ownership handoff.",
+        "sourceIds": ["accounts", "claim-skill", "claim-ownership"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Inspect projects and deploy approved changes.",
+        "detail": "Use the CLI or REST API for deployment workflows, or the available MCP tools. Choose the intended project, team and deployment target before uploading code.",
+        "sourceIds": ["cli-deploy", "api", "mcp"]
+      },
+      "signupSources": [
+        {
+          "id": "accounts",
+          "title": "Vercel account signup and login methods",
+          "href": "https://vercel.com/docs/accounts",
+          "publisher": "Vercel",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "claim-skill",
+          "title": "Vercel Labs deployment skill and no-auth fallbacks",
+          "href": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+          "publisher": "Vercel Labs",
+          "reviewedAt": "2026-09-04"
+        },
+        {
+          "id": "claim-ownership",
+          "title": "AI agent deployment ownership and claiming",
+          "href": "https://vercel.com/kb/guide/ai-agents",
+          "publisher": "Vercel",
+          "reviewedAt": "2026-09-04"
+        }
+      ],
+      "sourceSha256": "5d2deb9e68726073fd52c409a1b45182d60eb23a99392bccb5e6651d2b9c6f49"
+    },
+    {
+      "slug": "zendesk",
+      "title": "Zendesk",
+      "vendor": "Zendesk",
+      "guideUrl": "https://canmyagentuse.com/products/zendesk",
+      "signup": {
+        "id": "sign-up",
+        "status": "human-step",
+        "summary": "Create the Zendesk trial in a browser first.",
+        "detail": "Zendesk’s help describes an interactive Support trial: work email and password, company name and size, name and work phone, then agreement to the Main Services Agreement and Privacy Notice. Use a personal work email, not the customer support address. All Support trials start on the Professional plan. Autonomous signup is not verified here.",
+        "sourceIds": ["trial"]
+      },
+      "useProduct": {
+        "id": "use-product",
+        "status": "agent-ready",
+        "summary": "Search or list permitted tickets after OAuth; treat creates and updates as a later human-approved step.",
+        "detail": "The Search API documents GET /api/v2/search.json with query type:ticket status:open and a Bearer token. List Tickets is GET /api/v2/tickets, allowed for agents, 100 records per page, and has its own per-minute limit. Restricted agents only see tickets they can access. This is documented capability, not a completed live agent run.",
+        "sourceIds": ["search", "tickets", "auth"]
+      },
+      "signupSources": [
+        {
+          "id": "trial",
+          "title": "How do I create a Support trial account?",
+          "href": "https://support.zendesk.com/hc/en-us/articles/4408823799962-How-do-I-create-a-Support-trial-account",
+          "publisher": "Zendesk Help",
+          "reviewedAt": "2026-09-06"
+        }
+      ],
+      "sourceSha256": "1090ce3532a70575487ee4db207b6a7323ed0ee72cb6e6bda0391e654300228b"
+    }
+  ]
+}

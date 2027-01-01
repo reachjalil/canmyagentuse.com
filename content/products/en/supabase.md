@@ -290,7 +290,7 @@
 
 ## Account signup and project creation are separate
 
-An agent can provision a project through the Management API's `/v1/projects` operation after authorization to an existing organization. The CLI also exposes `supabase projects create`, with organization, region, database-password and size options. This review does not establish autonomous creation of the underlying developer account. Creating users inside an app backed by Supabase Auth is another task. [Integration provisioning](https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration), [CLI project creation](https://supabase.com/docs/reference/cli/supabase-projects-create).
+An agent can provision a project through the Management API's `/v1/projects` operation after authorization to an existing organization. The CLI also exposes `supabase projects create`, with organization, region, database-password and size options. This review does not establish autonomous creation of the underlying developer account. Creating users inside an app backed by Supabase Auth is another task. [Integration provisioning](https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration), [CLI project creation](https://supabase.com/docs/reference/cli/supabase-projects-create). Compare with [Neon](/products/neon) when the database already lives there.
 
 ## Connect MCP to one project
 

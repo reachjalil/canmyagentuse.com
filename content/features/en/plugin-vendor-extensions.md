@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, plugins]
-updated: 2026-08-28
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Preserve namespaced host-specific behavior without representing it as portable core support."
@@ -22,7 +22,7 @@ specification:
   maturity: published convention
   role: "vendor extension"
   authority: specification maintainers
-  canonicalUrl: https://agent-plugins.org/specification/1.0
+  canonicalUrl: https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md
 aliases: ["namespaced plugin extensions"]
 parent: plugins
 related: []
@@ -35,7 +35,7 @@ notes:
 issues: []
 resources:
   - title: Plugin vendor extensions reference
-    href: https://agent-plugins.org/specification/1.0
+    href: https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md
     kind: spec
   - id: anthropic-claude-code-plugins-reference
     title: Anthropic — Claude Code plugins reference

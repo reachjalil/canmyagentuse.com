@@ -28,5 +28,10 @@
       "cache": false,
       "persistent": true
     }
-  }
+  },
+  "globalDependencies": [
+    "content/**",
+    "plugins/can-my-agent-use/**",
+    "md/deep-dive-research-canmyagentuse-compatibility-seed-2026-08-28/data/compatibility-seed.json"
+  ]
 }

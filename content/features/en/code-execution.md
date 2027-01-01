@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2026-09-03
+updated: 2027-01-01
 published: 2026-08-28
 category: tools
 summary: Run generated code in a documented execution environment.
@@ -128,7 +128,7 @@ resources:
     kind: note
   - id: openwork-code-execution
     title: OpenWork — Architecture
-    href: https://github.com/different-ai/openwork/blob/dev/ARCHITECTURE.md
+    href: https://github.com/different-ai/openwork/blob/72010fb3992c648bf388626d3d54652db80134e3/ARCHITECTURE.md
     kind: docs
     publisher: OpenWork
     evidenceType: documented

@@ -8,8 +8,8 @@ import TaskGlyph from "../components/TaskGlyph.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { publishedCollection } from "../lib/collections";
 import "../styles/product-home.css";
-const [products, features, harnesses, specifications] = await Promise.all([
-  publishedCollection("products"), publishedCollection("features"), publishedCollection("harnesses"), publishedCollection("specifications"),
+const [products, features, harnesses] = await Promise.all([
+  publishedCollection("products"), publishedCollection("features"), publishedCollection("harnesses"),
 ]);
 const categories = [
   { label: "Notes", slug: "note-taking", icon: "notes" },
@@ -20,21 +20,28 @@ const categories = [
   { label: "Shopping", slug: "shopping", icon: "shop" },
 ];
 ---
-<BaseLayout title={`Find apps your agent can use | ${SITE.name}`} description={SITE.description} canonicalPath="/" socialTitle="Find apps your agent can actually use." socialDescription={SITE.description} jsonLd={[websiteJsonLd(), organizationJsonLd()]}>
+<BaseLayout title={`AI agent compatibility for ${products.length} apps | ${SITE.name}`} description={SITE.description} canonicalPath="/" socialTitle="Find apps your agent can actually use." socialDescription={SITE.description} jsonLd={[websiteJsonLd(), organizationJsonLd()]}>
   <SiteChrome showSearch={false} showSponsor={false}>
     <main id="main" class="discovery-home">
       <section class="discovery-hero shell" aria-labelledby="home-heading">
-        <p class="discovery-eyebrow"><span aria-hidden="true" /> The app directory for the agent era</p>
-        <h1 id="home-heading">Find apps your agent<br />can <em>actually use.</em></h1>
-        <p class="discovery-hero__lede">Know what works. See what needs you. Pick your next app.</p>
-        <div class="discovery-search"><SearchBelt variant="hero" scope="product" products={products.map((p) => p.data)} features={features.map((p) => p.data)} harnesses={harnesses.map((p) => p.data)} specifications={specifications.map((p) => p.data)} /></div>
+        <p class="discovery-eyebrow"><span aria-hidden="true" /> Independent AI agent compatibility guide</p>
+        <h1 id="home-heading">Find apps your agent <br />can <em>actually use.</em></h1>
+        <p class="discovery-hero__lede">Compare {products.length} apps by MCP, API and CLI access. See what needs your approval.</p>
+        <div class="discovery-search"><SearchBelt variant="hero" scope="product" /></div>
         <nav class="discovery-categories" aria-label="Browse apps by category">{categories.map((category) => <a href={`/products?category=${category.slug}`}><TaskGlyph kind={category.icon} />{category.label}</a>)}</nav>
       </section>
       <div class="discovery-sponsor shell"><span>Supported by</span><a href="https://openworklabs.com/" rel="sponsored noopener">OpenWork <span aria-hidden="true">↗</span></a><span class="discovery-sponsor__label">Founding sponsor</span><a class="discovery-sponsor__disclosure" href="/sponsors">Sponsored · Our policy</a></div>
       <section class="shell discovery-apps" aria-labelledby="apps-heading">
-        <div class="discovery-section-head"><div><h2 id="apps-heading">Explore apps <span>{products.length}</span></h2><p>From your work stack to your weekend plans.</p></div><a href="/products">Filter & compare <span aria-hidden="true">↗</span></a></div>
-        <ProductDirectory products={products.map((entry) => entry.data)} />
-        <p class="discovery-legend"><span><i class="discovery-dot--ready" />Ready after setup</span><span><i class="discovery-dot--limited" />Limited access</span><a href="/methodology">Based on documentation, not live tests ↗</a></p>
+        <div class="discovery-section-head"><div><h2 id="apps-heading">Explore apps <span>{products.length}</span></h2><p>Check the task, the tools and the first step.</p></div><a href="/products">Filter & compare <span aria-hidden="true">↗</span></a></div>
+        <nav class="quick-paths" aria-label="Find an integration">
+          <a href="/products?usefulWithoutAccount=1">Try without signing in</a>
+          <a href="/products?interface=mcp&official=1">Official MCP tools</a>
+          <a href="/products?observedRead=1">Tested public reads</a>
+          <a href="/mcp-registry">Search the MCP registry ↗</a>
+        </nav>
+        <ProductDirectory products={products.slice(0, 9).map((entry) => entry.data)} />
+        <a class="all-guides" href="/products">Explore all {products.length} apps <span aria-hidden="true">→</span></a>
+        <p class="discovery-legend"><span><i class="discovery-dot--ready" />Ready after setup</span><span><i class="discovery-dot--limited" />Limited access</span><a href="/methodology">How we verify access ↗</a></p>
       </section>
       <section class="shell discovery-extras" aria-label="Explore and contribute">
         <a class="discovery-story" href="/news/can-an-ai-agent-buy-my-movie-ticket"><div class="discovery-story__copy"><p class="discovery-eyebrow">Agents in everyday life</p><h2>Can your agent<br />buy the movie tickets?</h2><span>Read the app review <span aria-hidden="true">↗</span></span></div><div class="discovery-ticket" aria-hidden="true"><TaskGlyph kind="ticket" /><strong>ADMIT<br />YOUR AGENT</strong><span>SHOWTIME → CHECKOUT</span></div></a>

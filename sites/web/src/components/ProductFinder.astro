@@ -1,6 +1,6 @@
 ---
 import {
-  PRODUCT_INTERFACES,
+  PRODUCT_INTERFACES,productFilterRecord,
   PRODUCT_INTERFACE_LABELS,
   PRODUCT_INTEGRATION_LABELS,
   type ProductData,
@@ -69,6 +69,10 @@ const interfaceDescriptions = {
           <input type="checkbox" name="publicApiWithoutCredentials" value="1" />
           <span>Public API (no credentials)</span>
         </label>
+        <label class="pf-interface-option" title="A successful read without credentials has a timestamped result">
+          <input type="checkbox" name="observedRead" value="1" />
+          <span>Public read tested</span>
+        </label>
       </div>
     </fieldset>
     <a class="pf-help" href="/features/mcp-apps">What’s an MCP App? <span aria-hidden="true">↗</span></a>
@@ -76,17 +80,17 @@ const interfaceDescriptions = {
 
   <div class="pf-section-heading">
     <h2>Explore the apps <span class="pf-count" aria-live="polite" aria-atomic="true" data-product-count>{products.length} products</span></h2>
-    <a class="pf-submit" href="/submit-app">Submit your app <span aria-hidden="true">↗</span></a>
+    <a class="pf-submit" href="#connection-table" data-jump-table>Comparison table <span aria-hidden="true">↓</span></a>
   </div>
   <div class="pf-empty" data-product-empty hidden>
     <span class="pf-empty__symbol" aria-hidden="true">∅</span>
-    <div><h3>No documented match yet.</h3><p>Try removing a requirement to see more apps. Unverified support does not mean an app cannot do it.</p></div>
+    <div><h3>No documented match yet.</h3><p>Try removing a requirement or <a href="/mcp-registry">search the unreviewed MCP Registry</a>. A missing assessment leaves support unknown.</p></div>
   </div>
   <div data-product-guides>
     <ProductDirectory products={products} />
   </div>
 
-  <details class="pf-comparison" data-product-table>
+  <details class="pf-comparison" data-product-table id="connection-table">
     <summary><span>Compare connection types <small>MCP, apps, API, CLI & files</small></span><span class="pf-comparison__toggle" aria-hidden="true">+</span></summary>
     <div class="pf-comparison__body">
       <div class="pf-table-key">
@@ -119,7 +123,7 @@ const interfaceDescriptions = {
                   </a>
                 </th>
                 <td>
-                  <a href={`/products/${product.slug}#before-auth`} class={`pf-status pf-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unsupported"}`} title={product.unauthenticated.summary} aria-label={`${product.title}: Before sign-in, ${product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}. View evidence.`}>
+                  <a href={`/products/${product.slug}#before-auth`} class={`pf-status pf-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unsupported"}`} title={product.unauthenticated.summary.slice(0,150)} aria-label={`${product.title}: Before sign-in, ${product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}. View evidence.`}>
                     <span aria-hidden="true">{product.unauthenticated.usefulWithoutAccount ? "✓" : "×"}</span>
                     {product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}
                   </a>
@@ -128,7 +132,7 @@ const interfaceDescriptions = {
                   const item = product.integrations.find((entry) => entry.kind === kind);
                   return item && (
                     <td>
-                      <a href={`/products/${product.slug}#interfaces`} class={`pf-status pf-status--${item.status}`} title={item.detail} aria-label={`${product.title}: ${PRODUCT_INTERFACE_LABELS[kind]}, ${PRODUCT_INTEGRATION_LABELS[item.status]}. View evidence.`}>
+                      <a href={`/products/${product.slug}#interface-${item.kind}`} class={`pf-status pf-status--${item.status}`} title={item.detail.slice(0,150)} aria-label={`${product.title}: ${PRODUCT_INTERFACE_LABELS[kind]}, ${PRODUCT_INTEGRATION_LABELS[item.status]}. View evidence.`}>
                         <span aria-hidden="true">{item.status === "official" ? "✓" : item.status === "community" ? "+" : item.status === "unsupported" ? "×" : "—"}</span>
                         {PRODUCT_INTEGRATION_LABELS[item.status]}
                       </a>
@@ -143,17 +147,17 @@ const interfaceDescriptions = {
     </div>
   </details>
   <noscript><p class="product-note">Enable JavaScript to filter this comparison. Every app and its evidence remain available in the cards and comparison.</p></noscript>
-  <script is:inline type="application/json" data-finder-products set:html={JSON.stringify(products).replaceAll("<", "\\u003c")} />
+  <script is:inline type="application/json" data-finder-products set:html={JSON.stringify(products.map(productFilterRecord)).replaceAll("<", "\\u003c")} />
 </div>
 
 <script>
   import { filterProducts } from "@canmyagentuse/catalog";
-  import type { ProductData } from "@canmyagentuse/catalog";
+  import type { ProductFilterRecord } from "@canmyagentuse/catalog";
 
   const finder = document.querySelector("[data-product-finder]");
   const form = finder?.querySelector<HTMLFormElement>("[data-product-filters]");
   if (finder && form) {
-    const products = JSON.parse(finder.querySelector("[data-finder-products]")?.textContent ?? "[]") as ProductData[];
+    const products = JSON.parse(finder.querySelector("[data-finder-products]")?.textContent ?? "[]") as ProductFilterRecord[];
     const restore = () => {
       const params = new URLSearchParams(location.search);
       for (const control of form.elements) {
@@ -172,6 +176,7 @@ const interfaceDescriptions = {
         interfaces: data.getAll("interface").map(String),
         officialOnly: data.get("official") === "1",
         usefulWithoutAccount: data.get("usefulWithoutAccount") === "1" ? true : undefined,
+        observedRead: data.get("observedRead") === "1" ? true : undefined,
         publicApiWithoutCredentials: data.get("publicApiWithoutCredentials") === "1" ? true : undefined,
       });
       const slugs = new Set(filtered.map((product) => product.slug));
@@ -204,6 +209,10 @@ const interfaceDescriptions = {
       restore();
       update();
     });
+    const table=finder.querySelector<HTMLDetailsElement>("[data-product-table]");
+    const openTable=()=>{if(table)table.open=true;};
+    finder.querySelector("[data-jump-table]")?.addEventListener("click",openTable);
+    if(location.hash==="#connection-table")openTable();
     restore();
     update();
   }

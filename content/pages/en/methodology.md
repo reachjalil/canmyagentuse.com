@@ -3,7 +3,7 @@ title: Methodology
 description: How compatibility cells are assessed, sourced, dated, corrected, and kept separate from direct evidence coverage.
 slug: methodology
 locale: en
-seoTitle: Methodology | Can My Agent Use
+seoTitle: How we check AI agent compatibility | Can My Agent Use
 socialTitle: Methodology
 socialDescription: Best-effort compatibility assessments stay decisive, dated, transparent, and open to reviewed corrections.
 llmSummary: A support assertion is feature revision × exact harness surface target × environment profile. Status, assessment basis, confidence, and direct evidence coverage are separate.
@@ -12,10 +12,22 @@ contentKind: page
 status: published
 tags:
   - methodology
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 summary: Editorial assessment, evidence, confidence, and correction rules.
 ---
+
+## How to read a product guide
+
+A useful answer depends on the task. A service might expose public records, require sign-in to read a private workspace and need administrator consent for changes. We assess **sign-up, account connection, payment and useful work** separately. A documented MCP tool does not by itself establish support for an interactive MCP App.
+
+The dates next to the sources show when we assessed those documents. A link check only tells us how the server responded. We queue missing, restricted and changed documents for review. A successful fetch never advances a review date.
+
+Some guides show an **observed public read**. We send one HTTP GET without credentials to a specific public endpoint and check identifying fields in the response. For example, our [GitHub issue check](/products/github) verifies the issue number, title field and canonical issue link, and rejects a pull request. This does not test a signed-in agent, a write or a purchase. You can [filter to these examples](/products?observedRead=1).
+
+The [MCP server directory](/mcp-registry) contains separate, unreviewed publisher metadata. A listing never determines a support rating or an official integration label.
+
+## How we assess an agent client
 
 A support assertion answers one narrow question for a **capability revision × exact product target × environment profile**. Can My Agent Use publishes best-effort compatibility assessments using official documentation, first-party signals, maintained source code, demonstrations, industry knowledge, credible reporting, and careful editorial inference. Assessments may be corrected as products change or better evidence becomes available.
 
@@ -85,7 +97,7 @@ The legacy machine fields `sourced` and `share` remain aliases for direct review
 
 Think an assessment is wrong or outdated? Suggest a correction. We review submissions before changing the catalog.
 
-[Suggest a methodology correction](/report?targetType=methodology), [request a missing product](/report?targetType=missing-harness), or [request a missing capability](/report?targetType=missing-feature).
+[Suggest a methodology correction](/report#targetType=methodology), [request a missing product](/report#targetType=missing-harness), or [request a missing capability](/report#targetType=missing-feature).
 
 Each correction is tied to one exact feature, product surface, and track. The form captures the current assessment snapshot, proposed status, explanation, supporting URLs, optional reproduction steps, affected version/plan/platform, affiliation disclosure, optional contact details, and publication permission. Submissions enter a moderation queue; they never update the catalog automatically and unreviewed links or material are never published as facts.
 
