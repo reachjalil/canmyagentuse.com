@@ -20,19 +20,27 @@ const recording = new URL(settings.review.demo_recording_url);
 assert.equal(recording.origin, "https://canmyagentuse.com");
 assert.match(recording.pathname, /^\/research\/[a-z0-9-]+\.mp4$/);
 const file = readFileSync(
-  new URL("../public" + recording.pathname, import.meta.url)
+  new URL(`../public${recording.pathname}`, import.meta.url)
 );
-assert.equal(
-  file.toString("ascii", 4, 8),
-  "ftyp",
-  "The review URL needs an MP4 asset"
-);
+const view = new DataView(file.buffer, file.byteOffset, file.byteLength);
+const markers: string[] = [];
+for (let offset = 0; offset < file.length; ) {
+  assert.ok(offset + 8 <= file.length, "Truncated MP4 header");
+  const size = view.getUint32(offset);
+  assert.ok(
+    size >= 8 && offset + size <= file.length,
+    "Invalid or truncated video box"
+  );
+  markers.push(new TextDecoder().decode(file.subarray(offset + 4, offset + 8)));
+  offset += size;
+}
+assert.equal(markers[0], "ftyp", "The review URL needs an MP4 asset");
 assert.ok(
-  file.includes("moov") && file.includes("mdat"),
+  markers.includes("moov") && markers.includes("mdat"),
   "Missing video metadata or payload"
 );
 assert.ok(
-  file.indexOf("moov") < file.indexOf("mdat"),
+  markers.indexOf("moov") < markers.indexOf("mdat"),
   "Put video metadata before media for fast start"
 );
 assert.equal(plugin.name, "can-my-agent-use");
