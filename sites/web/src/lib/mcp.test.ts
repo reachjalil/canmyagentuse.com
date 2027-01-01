@@ -145,9 +145,22 @@ describe("public catalog MCP", () => {
       })
     ).json();
     expect(
-      result.result.structuredContent.results.map(
-        (item: { slug: string }) => item.slug
-      )
+      result.result.structuredContent.results
+        .map((item: { slug: string }) => item.slug)
+        .sort()
+    ).toEqual(["github", "notion"]);
+    const publicRead = await (
+      await rpc("tools/call", {
+        name: "search_catalog",
+        arguments: {
+          query: "",
+          client: "claude-code",
+          publicApiWithoutCredentials: true,
+        },
+      })
+    ).json();
+    expect(
+      publicRead.result.structuredContent.results.map((item) => item.slug)
     ).toEqual(["github"]);
     const both = await (
       await rpc("tools/call", {

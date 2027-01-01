@@ -176,14 +176,14 @@
       "title": "Connect to Notion MCP",
       "href": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
       "publisher": "Notion",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "tools",
       "title": "Supported MCP tools",
       "href": "https://developers.notion.com/guides/mcp/mcp-supported-tools",
       "publisher": "Notion",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "api",
@@ -343,7 +343,9 @@
     "products",
     "agent-access",
     "chatgpt",
-    "claude"
+    "claude",
+    "codex",
+    "claude-code"
   ],
   "updated": "2027-01-01",
   "published": "2026-09-04",
@@ -370,6 +372,30 @@
       "prompt": "Search Notion for [project]. Give the links to the three most relevant pages and summarize what changed across them without editing.",
       "sourceIds": [
         "claude-task"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex read a project brief from Notion?",
+      "answer": "Yes. Codex CLI can use Notion’s hosted MCP server after you authorize the relevant workspace.",
+      "setup": "Add https://mcp.notion.com/mcp as the Notion server in Codex CLI and complete the Notion OAuth sign-in.",
+      "limit": "A shared project configuration can point to the server. Each person still needs access to the content.",
+      "prompt": "Read [Notion page link] and compare its acceptance criteria with this checkout. Identify gaps with file references. Make no edits.",
+      "sourceIds": [
+        "connect",
+        "tools"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code use a Notion specification?",
+      "answer": "Yes. Claude Code can connect to Notion MCP and use an authorized page while working on your repository.",
+      "setup": "Add the hosted Notion HTTP server in Claude Code and complete OAuth through its MCP menu.",
+      "limit": "A successful connection does not make every workspace page available. Check the page permissions first.",
+      "prompt": "Use [Notion spec link] to propose three tests for the feature in this repository. Cite the relevant section and leave the page and code unchanged.",
+      "sourceIds": [
+        "connect",
+        "tools"
       ]
     }
   ]

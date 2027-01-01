@@ -149,7 +149,7 @@
       "title": "Linear MCP server",
       "href": "https://linear.app/docs/mcp",
       "publisher": "Linear",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "start-guide",
@@ -287,7 +287,8 @@
     "oauth",
     "permissions",
     "claude",
-    "codex"
+    "codex",
+    "chatgpt"
   ],
   "updated": "2027-01-01",
   "published": "2026-09-04",
@@ -314,6 +315,17 @@
       "prompt": "Group open Linear issues for [project] by team and priority. Link the five oldest and suggest next steps without editing.",
       "sourceIds": [
         "codex-task"
+      ]
+    },
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT use Linear through a managed workspace?",
+      "answer": "Yes. Linear documents managed authorization for ChatGPT Business and Enterprise members with matching Linear accounts.",
+      "setup": "Ask an admin to enable Linear in ChatGPT and configure managed authorization with the appropriate identity provider.",
+      "limit": "Members still need an active Linear account, plugin access and their own workspace permissions.",
+      "prompt": "Find [issue key] in Linear and list the remaining blockers with links. Keep the issue and project unchanged.",
+      "sourceIds": [
+        "mcp"
       ]
     }
   ]

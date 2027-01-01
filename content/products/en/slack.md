@@ -16,7 +16,7 @@
     "Slack CLI"
   ],
   "summary": "Read authorized channels and threads through Slack’s official remote MCP server or the Web API after a person creates a workspace, installs an eligible app, and consents to user OAuth scopes.",
-  "scope": "Slack workspace data reached by an external MCP host or Web API app. Slackbot acting as an MCP client of other servers is a different direction of access and is out of scope. Partner-built MCP clients (Claude.ai, Claude Code, Perplexity, Cursor) are documented hosts, not proof of compatibility with every MCP client. Documentation reviewed on 2026-09-09; no workspace, OAuth, MCP, or message operation was live-tested.",
+  "scope": "Slack workspace data accessed through Slack’s hosted MCP server, a supported agent plugin or the Web API. Slackbot connecting to another MCP server is a separate direction of access. Reviewed from documentation without signing in to a workspace.",
   "bestFor": "Summarizing one named channel or thread after a person installs an eligible app and grants history scopes, then considering later sends only with explicit approval.",
   "unauthenticated": {
     "usefulWithoutAccount": false,
@@ -29,7 +29,8 @@
       "sourceIds": [
         "mcp",
         "api",
-        "oauth"
+        "oauth",
+        "harnesses"
       ]
     }
   },
@@ -46,12 +47,13 @@
     {
       "id": "connect-account",
       "status": "human-step",
-      "summary": "Install an eligible Slack app and complete user OAuth; partner clients still require workspace admin approval.",
-      "detail": "MCP clients must be backed by a registered Slack app with a fixed app ID. Only Marketplace-published and internal apps may use MCP; unlisted apps cannot. Transport is Streamable HTTP to https://mcp.slack.com/mcp. Slack does not support SSE or Dynamic Client Registration. MCP user OAuth uses https://slack.com/oauth/v2_user/authorize and oauth.v2.user.access. Partner clients listed by Slack are Claude.ai, Claude Code, Perplexity, and Cursor; a Claude Code plugin is not the same as a custom MCP host. Web API apps use oauth.v2.access for bot and user tokens. IP allowlists on the app apply to MCP requests as well.",
+      "summary": "Install an eligible Slack app and authorize the required workspace access.",
+      "detail": "For MCP, use a Marketplace or internal app approved by the workspace. Codex CLI can connect through a preconfigured Slack app. Claude Code also has a Slack Skills Plugin option. Custom apps need their own OAuth client and the exact redirect URL for the client. Access to conversations follows the user and the scopes the app requests.",
       "sourceIds": [
         "mcp",
         "oauth",
-        "partner"
+        "partner",
+        "harnesses"
       ]
     },
     {
@@ -87,11 +89,11 @@
       ]
     },
     {
-      "name": "Partner MCP clients",
-      "description": "Slack lists Claude.ai, Claude Code, Perplexity, and Cursor as partner-built clients that can connect without writing a Slack app. Workspace admin approval still applies. A connector in one of those clients does not establish MCP for every host.",
+      "name": "Connect a coding agent",
+      "description": "Claude Code can use the Slack Skills Plugin or a custom Slack app. Codex CLI uses a configured OAuth client. Match the callback address and scopes to the client you choose.",
       "feature": "mcp-tools",
       "sourceIds": [
-        "mcp",
+        "harnesses",
         "partner"
       ]
     },
@@ -124,7 +126,7 @@
     {
       "title": "Confirm app eligibility and admin policy",
       "actor": "Admin",
-      "detail": "MCP is limited to directory-published and internal apps. Unlisted apps are prohibited. Workspace admins approve MCP client integrations. If the app uses an IP allowlist, include the MCP client’s addresses."
+      "detail": "Use a Marketplace or internal app. Check the workspace admin policy and verify that a custom app has the correct OAuth redirect URL for the client."
     },
     {
       "title": "Authorize user scopes for a read",
@@ -153,7 +155,7 @@
       "title": "Slack MCP server overview",
       "href": "https://docs.slack.dev/ai/slack-mcp-server/",
       "publisher": "Slack",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "partner",
@@ -224,14 +226,21 @@
       "href": "https://claude.com/marketplace/plugins/slack-connector",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "harnesses",
+      "title": "Connect the Slack MCP server to agent harnesses",
+      "href": "https://docs.slack.dev/ai/slack-mcp-server/connect-to-harnesses/",
+      "publisher": "Slack",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
   "seoTitle": "Slack with ChatGPT and Claude · Search, threads and actions",
   "socialTitle": "Slack with ChatGPT and Claude · Search, threads and actions",
-  "socialDescription": "Find a Slack thread from ChatGPT or Claude. See which channels your agent can read, when an admin needs to approve actions and how to cite decisions.",
-  "description": "Find a Slack thread from ChatGPT or Claude. See which channels your agent can read, when an admin needs to approve actions and how to cite decisions.",
-  "llmSummary": "Slack hosts official remote MCP at https://mcp.slack.com/mcp over Streamable HTTP. No SSE or DCR. Apps must be Marketplace-published or internal. User OAuth: oauth/v2_user/authorize and oauth.v2.user.access. Partner clients: Claude.ai, Claude Code, Perplexity, Cursor. Workspace admin approval applies. Web API uses bearer tokens. conversations.history is a first read; Free plans can limit history to 90 days. Slack CLI is an app toolchain that can also call API methods. MCP Apps unverified. Slackbot consuming other MCP servers is out of scope. Signup is a browser workspace-create flow. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test. See the sourced ChatGPT and Claude examples for setup and limits.",
+  "socialDescription": "Find a Slack thread with ChatGPT, Claude, Codex or Claude Code. Check workspace approval, history permissions and what changes when you need to post.",
+  "description": "Find a Slack thread with ChatGPT, Claude, Codex or Claude Code. Check workspace approval, history permissions and what changes when you need to post.",
+  "llmSummary": "Slack’s hosted MCP server uses Streamable HTTP and workspace-approved OAuth access. A Marketplace or internal Slack app can connect. Slack documents setup for Codex CLI and Claude Code. Ask for one thread with history scopes first. Sending a message has its own scope. Public pages give no access to workspace history.",
   "audience": "People and agents evaluating Slack channel, thread, and search access through MCP or the Web API.",
   "contentKind": "product",
   "status": "published",
@@ -243,7 +252,9 @@
     "oauth",
     "account-setup",
     "chatgpt",
-    "claude"
+    "claude",
+    "codex",
+    "claude-code"
   ],
   "updated": "2027-01-01",
   "published": "2026-09-04",
@@ -256,7 +267,8 @@
       "detail": "Slack hosts https://mcp.slack.com/mcp (JSON-RPC 2.0 over Streamable HTTP). Tools cover search, channel and thread reads, send and draft, reactions, canvases, lists, users, and a two-step file upload. Each tool has listed user scopes. Rate limits match the corresponding Web API methods. Partner clients are a separate, named list, not universal MCP support.",
       "sourceIds": [
         "mcp",
-        "partner"
+        "partner",
+        "harnesses"
       ]
     },
     {
@@ -312,6 +324,30 @@
       "sourceIds": [
         "claude-task"
       ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex search Slack for a project decision?",
+      "answer": "Yes. Slack documents a Codex CLI connection to its MCP server using a configured Slack app.",
+      "setup": "Have the app owner configure the required Slack permissions and OAuth redirect for Codex, then authorize your workspace.",
+      "limit": "The server exposes only tools allowed by the app’s scopes and your workspace access. Keep credentials out of prompts.",
+      "prompt": "In [Slack channel], find the decision about [topic] that led to this change. Link the message and list relevant files without posting.",
+      "sourceIds": [
+        "harnesses",
+        "mcp"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code use a Slack thread as implementation context?",
+      "answer": "Yes. Slack documents both its Skills Plugin and a route through your own Slack app.",
+      "setup": "Use the Slack plugin in Claude Code or ask the app owner to configure OAuth for the Slack MCP server.",
+      "limit": "Channel and message permissions still apply. Reading a thread is separate from posting a response.",
+      "prompt": "Summarize the expected behavior in [Slack thread link]. Draft a test plan for this checkout. Do not post or change files.",
+      "sourceIds": [
+        "harnesses",
+        "mcp"
+      ]
     }
   ]
 }
@@ -339,9 +375,9 @@ There is no reviewed public MCP or Web API grant without a workspace token. Publ
 
 Create a workspace at `https://slack.com/get-started#/createnew`, confirm the email code, then follow Create a Workspace. The creator is Workspace Primary Owner. [Create a Slack workspace](https://slack.com/help/articles/206845317-Create-a-Slack-workspace).
 
-MCP clients must hardcode a registered Slack app ID. **Only directory-published and internal apps** may use MCP; unlisted apps cannot. Users authorize at `https://slack.com/oauth/v2_user/authorize`; tokens come from `oauth.v2.user.access`. Slack documents that this user-token flow is the one that works out of the box with MCP. Standard `oauth.v2.access` remains the Web API install path for bot and user tokens. [Installing via OAuth](https://docs.slack.dev/authentication/installing-with-oauth/).
+Use an approved Marketplace or internal Slack app. Unlisted apps are ineligible. For a custom connection, set the Slack app’s OAuth redirect to the exact address your client expects. Grant only the scopes you need for the first read. [Slack OAuth guide](https://docs.slack.dev/authentication/installing-with-oauth/).
 
-Slack names four partner-built MCP clients that need no custom app code: Claude.ai, Claude Code, Perplexity, and Cursor. Claude Code can install a Slack plugin (`/plugin install slack` or `claude plugin install slack`) that still prompts OAuth. A connector in one of those hosts does not establish Slack MCP for every client. Workspace admins approve MCP client integrations. [Connect to Claude](https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude/).
+For [Codex CLI](https://docs.slack.dev/ai/slack-mcp-server/connect-to-harnesses/), ask the app owner to configure the pre-registered OAuth client and keep its secret outside the conversation. [Claude Code](https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude/) can use Slack’s plugin or your own app. Check the connected user and channel before asking for a thread.
 
 The Free plan documents 90 days of searchable message history. `conversations.history` can return `is_limited` on free teams that have reached that limit. Agent checkout of Pro or higher is not verified. [Slack pricing](https://slack.com/pricing).
 

@@ -171,7 +171,7 @@
       "title": "Get started with the Netlify CLI",
       "href": "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/",
       "publisher": "Netlify Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "api",

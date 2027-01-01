@@ -12,25 +12,25 @@
     "Vercel MCP",
     "preview deployment"
   ],
-  "summary": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions.",
-  "scope": "Vercel project hosting and account access. MCP is in Beta for approved clients; purchase tools have a gradual rollout. This is a documentation review, not a live deployment or checkout test.",
+  "summary": "An agent can deploy a temporary site without signing in. To inspect an existing team project, authorize Vercel MCP or give the CLI or API access.",
+  "scope": "Vercel CLI, temporary deployments and the account-based MCP and API routes. This review covers documentation. No site was deployed or purchased to test it.",
   "bestFor": "Shipping web previews and managing an existing deployment project.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
     "publicApiWithoutCredentials": false,
-    "summary": "Vercel Labs documents an experimental no-auth deployment fallback for a supported Codex sandbox, returning a preview and claim URL. Ordinary Vercel CLI project setup and remote resources have their own authentication requirements.",
+    "summary": "A signed-out CLI can deploy a temporary live site from an unlinked directory outside CI. The site targets production. You need an account to claim and keep it.",
     "actions": [
       {
-        "name": "Sandbox preview deployment fallback",
+        "name": "Deploy a temporary site from an unlinked project",
         "kind": "preview-result",
         "accessMethod": "local-tools",
-        "summary": "Deploy an ephemeral preview and generate a claim URL in supported sandbox environments.",
-        "entrypoint": "deploy-to-vercel skill fallback",
-        "inputs": "Project files and configuration",
-        "outputs": "Temporary preview URL and ownership claim link",
-        "requirements": "Experimental Vercel Labs fallback for supported Codex sandboxes, not a universal Vercel API or guarantee for every host. Review the maintained skill and claim flow.",
+        "summary": "Publish a temporary live site with the CLI and give the owner its claim link privately.",
+        "entrypoint": "vercel deploy --temporary",
+        "inputs": "Local project directory or prebuilt project output",
+        "outputs": "A public site URL, private claim link and time left to claim",
+        "requirements": "Use a signed-out CLI outside CI, in a directory that is not linked to Vercel. Temporary deploys target production. With credentials the CLI can perform a normal deployment or fail in non-interactive mode.",
         "sourceIds": [
-          "claim-skill",
+          "cli-deploy",
           "claim-ownership"
         ]
       }
@@ -48,11 +48,11 @@
     {
       "id": "sign-up",
       "status": "human-step",
-      "summary": "Verify an account and claim the preview.",
-      "detail": "Vercel Labs documents sandbox-specific no-auth deployment fallbacks that return preview and claim links. Normal signup uses email verification or a Git provider; the owner completes the account and ownership handoff.",
+      "summary": "Sign in to keep a temporary project.",
+      "detail": "The CLI can publish from an unlinked, signed-out directory outside CI. Have the project owner open the separate claim URL, sign in and select the right team before expiry.",
       "sourceIds": [
         "accounts",
-        "claim-skill",
+        "cli-deploy",
         "claim-ownership"
       ]
     },
@@ -91,7 +91,7 @@
   "routes": [
     {
       "name": "Vercel MCP",
-      "description": "Connect an approved client to https://mcp.vercel.com with OAuth over Streamable HTTP.",
+      "description": "Connect to https://mcp.vercel.com with OAuth on any plan. Use a client with a Client ID Metadata Document (CIMD) or one Vercel has approved.",
       "feature": "mcp-tools",
       "sourceIds": [
         "mcp"
@@ -99,11 +99,11 @@
     },
     {
       "name": "Vercel CLI",
-      "description": "Deploy repository files, select a preview or production target, and inspect build status from a terminal agent.",
+      "description": "Check whether the CLI is signed in. A temporary deploy requires a signed-out CLI. For a team preview, use the linked project and select the intended environment.",
       "feature": "terminal",
       "sourceIds": [
         "cli-deploy",
-        "claim-skill"
+        "claim-ownership"
       ]
     },
     {
@@ -120,7 +120,7 @@
     {
       "title": "Choose the owner and first task",
       "actor": "You",
-      "detail": "Name the team, project and preview goal. For a claimable fallback, identify who will claim ownership before treating it as an ongoing deployment workflow."
+      "detail": "Choose between an account-owned preview and a temporary public site. Verify the login state, project link and files to publish first. Identify who will claim the temporary site."
     },
     {
       "title": "Authorize a suitable connection",
@@ -152,25 +152,18 @@
       "reviewedAt": "2026-09-04"
     },
     {
-      "id": "claim-skill",
-      "title": "Vercel Labs deployment skill and no-auth fallbacks",
-      "href": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
-      "publisher": "Vercel Labs",
-      "reviewedAt": "2026-09-04"
-    },
-    {
       "id": "claim-ownership",
-      "title": "AI agent deployment ownership and claiming",
-      "href": "https://vercel.com/kb/guide/ai-agents",
+      "title": "Claim a temporary Vercel deployment",
+      "href": "https://vercel.com/docs/deployments/claim-deployments",
       "publisher": "Vercel",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "mcp",
       "title": "Vercel MCP availability, clients and authorization",
       "href": "https://vercel.com/docs/agent-resources/vercel-mcp",
       "publisher": "Vercel",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "mcp-tools",
@@ -198,7 +191,7 @@
       "title": "Vercel CLI deployment targets and build output",
       "href": "https://vercel.com/docs/cli/deploy",
       "publisher": "Vercel",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "cli-buy",
@@ -244,11 +237,11 @@
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Vercel? Accounts, deployments and purchases",
+  "seoTitle": "Can an AI agent deploy to Vercel without an account?",
   "socialTitle": "Can my agent use Vercel?",
-  "socialDescription": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions.",
-  "description": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions.",
-  "llmSummary": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions. See the sourced ChatGPT and Claude Code examples for setup and limits.",
+  "socialDescription": "How to use vercel deploy --temporary, what changes when you are signed in and when Codex or ChatGPT needs an authorized Vercel project.",
+  "description": "How to use vercel deploy --temporary, what changes when you are signed in and when Codex or ChatGPT needs an authorized Vercel project.",
+  "llmSummary": "Vercel CLI can deploy a temporary public production site from an unlinked directory outside CI when the CLI has no credentials. The CLI prints a claim URL and expiry. The team must accept ownership to keep the site. Vercel MCP uses OAuth and a compatible client for account access.",
   "audience": "People and agents evaluating product setup and account access.",
   "contentKind": "product",
   "status": "published",
@@ -259,7 +252,8 @@
     "agent-access",
     "deployment",
     "chatgpt",
-    "claude-code"
+    "claude-code",
+    "codex"
   ],
   "updated": "2027-01-01",
   "published": "2026-09-04",
@@ -269,7 +263,7 @@
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Vercel's remote MCP is in Beta on all plans, with OAuth and an approved-client requirement.",
+      "detail": "Vercel’s hosted MCP server at https://mcp.vercel.com supports OAuth on all plans. A client must support a Client ID Metadata Document (CIMD) or be reviewed and approved by Vercel. Tools operate with the connected account’s permissions.",
       "sourceIds": [
         "mcp"
       ]
@@ -326,20 +320,31 @@
       "sourceIds": [
         "claude-code-task"
       ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex inspect a Vercel deployment?",
+      "answer": "Yes. Vercel documents a Codex CLI connection to its hosted MCP server for project and deployment checks.",
+      "setup": "Add the Vercel MCP server in Codex and approve the OAuth connection in the browser.",
+      "limit": "The connection’s tool list and your project permissions determine what you can inspect or change.",
+      "prompt": "Inspect the most recent deployment for [project]. Link the deployment and identify the build stage it reached. Make no changes.",
+      "sourceIds": [
+        "mcp"
+      ]
     }
   ]
 }
 ---
 
-## Can a preview come before signup?
+## Can I publish without a Vercel login?
 
-Vercel Labs' deployment skill documents no-auth fallbacks for specific Claude and Codex sandbox situations when the normal CLI route is unavailable. They return a preview URL and a claim URL. This supports a **preview before ownership handoff**; it does not establish general autonomous account creation. [Official deployment skill](https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md)
+Yes. With **no credentials**, outside CI and in a folder that is not linked to Vercel, `vercel deploy --temporary` builds a site locally and publishes it. The target is **production**. Only use files suitable for public access. The CLI prints a claim URL and the time remaining. You can redeploy the temporary project while it is active. [Vercel CLI reference](https://vercel.com/docs/cli/deploy).
 
-Normal signup uses an emailed six-digit code or authorization through a supported Git provider. Vercel's claim workflow asks the recipient to sign in, select the destination account or team, and complete the transfer. Our suggested handoff is to review the preview first, then claim it and configure ongoing access. [Account signup](https://vercel.com/docs/accounts) · [Claiming agent deployments](https://vercel.com/kb/guide/ai-agents)
+A signed-in CLI can warn and do a normal deployment instead. In non-interactive mode, that combination fails. For an expiring project, share only the site URL with reviewers. Give the claim link privately to the person who will sign in and choose a team. [Claim a deployment](https://vercel.com/docs/deployments/claim-deployments).
 
 ## Connect the agent to the right resources
 
-The remote endpoint `https://mcp.vercel.com` uses OAuth and Streamable HTTP. It is **Beta on all Vercel plans**, with access limited to clients Vercel has approved. Check the supported-client list before selecting a harness. Public documentation tools and authenticated project tools have different access requirements. [Vercel MCP setup](https://vercel.com/docs/agent-resources/vercel-mcp)
+[Vercel MCP](https://vercel.com/docs/agent-resources/vercel-mcp) is available on all plans at `https://mcp.vercel.com`. The user authorizes with OAuth. Clients can identify themselves through a Client ID Metadata Document (CIMD) or use Vercel’s client review process. Check that the connected account can reach the right team and project.
 
 For API or CLI automation, select an expiring token for one project when the task permits. Project scope allows reads and writes within that project and denies team-level or user-level operations. Team scope covers all its projects; full-account scope reaches every team you belong to. Resource scope is not a read-only permission. A full-account API token still needs `teamId` for team resources; narrower tokens infer their scope. [Access-token boundaries](https://vercel.com/docs/accounts/access-tokens)
 
@@ -369,4 +374,4 @@ Choose [MCP tools](/features/mcp-tools) for a supported remote client or [termin
 
 ## Review boundary
 
-The Vercel MCP availability page was re-opened on **2026-09-09**. It still documents `https://mcp.vercel.com`, approved clients only, Streamable HTTP, and public versus authenticated tools. Other Vercel sources retain their earlier review dates. No Vercel account was created and no MCP, deploy, or purchase operation was executed for this refresh.
+The temporary deployment, claiming and MCP connection instructions were checked against Vercel documentation on January 1, 2027. Each source below has a review date. This guide does not report a live deployment, login or purchase test.

@@ -13,7 +13,7 @@
     "GitLab.com"
   ],
   "summary": "Read a private GitLab issue by project and issue number and return its state, labels and source URL. Private issues require project access. On GitLab.com the top-level group controls MCP access. Self-managed and Dedicated instances have an instance-level setting.",
-  "scope": "Documentation review of GitLab for this task. Findings apply to the routes and permissions listed below.",
+  "scope": "Public and private project issues via REST, glab and GitLab MCP. The ChatGPT plugin has its own release status and permissions.",
   "bestFor": "Reading a specific private issue without asking for repository changes.",
   "unauthenticated": {
     "usefulWithoutAccount": false,
@@ -72,7 +72,7 @@
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "GitLab documents OAuth with the mcp scope or a fine-grained token with MCP execution permission. Each resource also requires its own permission. Check the tools allowed for your group.",
+      "detail": "GitLab MCP became generally available in GitLab 19.5. The top-level group on GitLab.com or an instance administrator on self-managed and Dedicated installations must allow access. Tools can depend on licensing and user permissions.",
       "sourceIds": [
         "mcp"
       ]
@@ -227,3 +227,7 @@ The scope here is private issues. Public projects have different visibility rule
 ## Related guides
 
 Compare [GitHub](/products/github) for public issue access and [Jira](/products/jira) for work tracked outside a repository.
+
+## Is GitLab MCP still in beta?
+
+GitLab marks the [MCP server](https://docs.gitlab.com/user/model_context_protocol/mcp_server/) generally available from 19.5. The separate ChatGPT plugin is labeled beta. Check your server version and ask the owner whether the group or instance allows MCP. Then check the returned tool list for the specific operation you need.
