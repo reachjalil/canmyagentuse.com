@@ -7,6 +7,8 @@ import {
 } from "@canmyagentuse/catalog";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { buildDirectory } from "./build-directory";
+import { selectedSupport } from "./directory";
 
 function readMeta(path: string) {
   const file = readFileSync(
@@ -21,6 +23,50 @@ const feature = (slug: string) =>
 const harness = (slug: string) =>
   harnessSchema.parse(readMeta(`harnesses/en/${slug}`));
 
+it("uses exact current cells in both directions for all agent and feature filters", () => {
+  const slugs = (k: string) =>
+    readdirSync(new URL(`../../../../content/${k}/en/`, import.meta.url))
+      .filter((name) => name.endsWith(".md"))
+      .map((name) => name.slice(0, -3));
+  const features = slugs("features").map(feature).reverse();
+  const agents = slugs("harnesses").map(harness).reverse();
+  const byAgent = buildDirectory("harnesses", features, agents, []);
+  const byFeature = buildDirectory("features", features, agents, []);
+  const agentCards = new Map(byAgent.entries.map((c) => [c.slug, c]));
+  const featureCards = new Map(byFeature.entries.map((c) => [c.slug, c]));
+  expect(byAgent.targets).toHaveLength(
+    features.filter((f) => f.capabilityKind === "atomic").length
+  );
+  expect(byFeature.targets).toHaveLength(agents.length);
+  for (const [i, f] of byAgent.targets.entries()) {
+    const expected = new Map(
+      expandFeatureSupport(
+        features.find((x) => x.slug === f.slug) ?? features[0],
+        agents
+      ).map((c) => [
+        c.harness.slug,
+        c.versions.find((cell) => cell.track === "current")?.status ??
+          "unknown",
+      ])
+    );
+    const featureRow = featureCards.get(f.slug)?.packed ?? "";
+    expect(featureRow.length).toBe(agents.length);
+    const checks = byFeature.targets.map(({ slug }, j) => [
+      slug,
+      selectedSupport(featureRow, j),
+      selectedSupport(agentCards.get(slug)?.packed ?? "", i),
+    ]);
+    expect(checks, f.slug).toEqual(
+      byFeature.targets.map(({ slug }) => [
+        slug,
+        expected.get(slug),
+        expected.get(slug),
+      ])
+    );
+  }
+  for (const group of features.filter((f) => f.capabilityKind === "family"))
+    expect(featureCards.get(group.slug)?.counts).toBeNull();
+});
 describe("Grok Build and historical Cursor support", () => {
   it("keeps the old URL searchable while reserving its evidence for the historical track", () => {
     const desktop = harness("cursor");

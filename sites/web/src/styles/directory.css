@@ -1,0 +1,193 @@
+.dir .ex-tools > label[data-status-filter],
+.dir .ex-tools > label:has(select[name="surface"]) {
+  flex-grow: 0.75;
+}
+.dir .ex-tools > label:has([data-target]) {
+  flex-grow: 1.6;
+}
+.dir-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.dir-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.1rem 1.15rem 1rem;
+  border-radius: 0.65rem;
+  background: var(--ex-paper);
+  border: 1px solid var(--ex-line);
+  overflow-wrap: anywhere;
+}
+.dir-list [data-later] {
+  display: none;
+}
+.dir-item,
+.dir-label,
+.dir-answer,
+.dir-summary,
+.dir-context,
+.dir-stats {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.dir-item,
+.dir-answer,
+.dir-context {
+  justify-content: space-between;
+}
+.dir-label h2 {
+  font-size: 1.18rem;
+  font-weight: 630;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+}
+.dir-label h2 a:hover,
+.dir-answer:hover .ex-link {
+  color: var(--ex-link);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.dir-label p {
+  font-size: 0.815rem;
+  margin: 0.22rem 0 0;
+  color: var(--ex-muted);
+  line-height: 1.3;
+}
+.dir-label .provider-reference__token {
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: none;
+  min-width: 0;
+}
+.dir-desc {
+  font-size: 0.945rem;
+  line-height: 1.48;
+  color: var(--ex-muted);
+}
+.dir-pair {
+  font-size: 0.86rem;
+  color: var(--ex-link);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.dir-stats {
+  gap: 0.3rem 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ex-muted);
+  margin-top: auto;
+}
+.dir-stats > span {
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 0.28rem;
+  align-items: center;
+}
+.dir-stats b {
+  display: inline-block;
+  min-width: 1.65rem;
+  padding: 0.14rem 0.32rem;
+  text-align: center;
+  border-radius: 0.3rem;
+  background: var(--ex-bg);
+  color: var(--ex-badge);
+  font-variant-numeric: tabular-nums;
+  font-weight: 610;
+}
+.dir-answer {
+  margin-top: auto;
+  font-size: 0.9rem;
+  min-height: 40px;
+}
+.dir-summary {
+  gap: 0.6rem;
+}
+.dir .dir-summary select {
+  min-height: 36px;
+  width: auto;
+  max-width: 10rem;
+  color: var(--ex-link);
+  border: 0;
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.3rem 0.2rem;
+  background-color: transparent;
+}
+.dir-context {
+  background: #e9e4d9;
+  font-size: 0.9rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.48rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+.dir-context span {
+  flex: 1 1 20rem;
+}
+.dir-context a {
+  white-space: nowrap;
+  color: var(--ex-link);
+}
+.dir[data-directory="harnesses"] .dir-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1120px) {
+  .dir[data-directory="harnesses"] .dir-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .dir-list,
+  .dir[data-directory="harnesses"] .dir-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.52rem;
+  }
+  .dir-list > li {
+    padding: 0.88rem 0.9rem;
+    gap: 0.6rem;
+  }
+  .dir .ex-head .ex-link {
+    font-size: 0.86rem;
+  }
+  .dir-summary {
+    gap: 0.4rem;
+  }
+  .dir-label h2 {
+    font-size: 1.08rem;
+  }
+  .dir-label .provider-reference__token {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .dir-label {
+    gap: 0.6rem;
+  }
+  .dir .dir-summary select {
+    font-size: 0.82rem;
+  }
+  .dir-stats {
+    font-size: 0.76rem;
+    gap: 0.37rem 0.55rem;
+  }
+  .dir-stats > span {
+    gap: 0.2rem;
+  }
+  .dir-stats b {
+    min-width: 1.3rem;
+  }
+  .dir-desc {
+    font-size: 0.9rem;
+  }
+  .dir-context {
+    font-size: 0.84rem;
+    padding: 0.7rem;
+  }
+}
