@@ -1,12 +1,12 @@
 ---
 title: Subagent MCP access
-description: "Allow a child agent to use MCP tools or declare its own MCP servers. This is tracked as an independent compatibility claim."
+description: "Check which MCP connections a child agent can use, how Claude Code scopes servers and why a Grok Build cloud subagent can lose access to a local tool."
 slug: subagent-mcp-access
 locale: en
-seoTitle: "Subagent MCP access compatibility — Can My Agent Use"
+seoTitle: "Can subagents use MCP tools? Claude Code and Grok Build"
 socialTitle: Subagent MCP access
-socialDescription: "Allow a child agent to use MCP tools or declare its own MCP servers. Unreviewed product cells remain unknown."
-llmSummary: "Subagent MCP access is atomic and does not follow automatically from broader subagents support."
+socialDescription: "Check which MCP connections a child agent can use, how Claude Code scopes servers and why a Grok Build cloud subagent can lose access to a local tool."
+llmSummary: "A child agent can have different tools from its parent. Claude Code can scope servers to a child. Grok Build cloud children use the team’s server configuration."
 audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [runtime, subagents]
 updated: 2027-01-01
 published: 2026-08-28
 category: runtime
-summary: "Allow a child agent to use MCP tools or declare its own MCP servers."
+summary: "A child agent can have different tools from its parent. Claude Code can scope servers to a child. Grok Build cloud children use the team’s server configuration."
 specLabel: Common product term
 aliases: ["child agent MCP"]
 parent: subagents
@@ -261,6 +261,18 @@ support:
             observedAt: 2026-09-02
 ---
 
-Allow a child agent to use MCP tools or declare its own MCP servers.
+### Does the child inherit my tools?
 
-Support is recorded only when exact, dated evidence covers this behavior.
+Check the execution location and the child’s configuration. An agent can pass a summary to a child without passing the same account, server process or permissions.
+
+**Claude Code.** The [subagent guide](https://code.claude.com/docs/en/sub-agents) documents two options in `mcpServers`. Reference an existing server by name to reuse its configuration. Define a connection inline to scope its lifetime to the child. The trust rules for the agent file still apply.
+
+**Grok Build desktop.** A local child inherits the parent’s tools, including configured MCP tools. A cloud child runs elsewhere and reads the servers configured for the team in the web app. A server available only on your laptop can disappear at handoff. [Grok Build delegation rules](https://docs.grok.com/build/agents-window/subagents)
+
+### A read-only way to check
+
+1. Choose a harmless lookup the parent can already perform, such as retrieving the title of a public issue.
+2. Ask the child to report the tool name, the title and a source link. Check which account and runtime handled the request.
+3. If the child lacks the tool, check the declared server, [approval rules](/features/subagent-approval-boundaries) and runtime before changing any permissions.
+
+A successful lookup establishes access for that child and operation. Verify [write access](/features/subagent-write-access) and [result handoff](/features/subagent-result-handoff) separately.

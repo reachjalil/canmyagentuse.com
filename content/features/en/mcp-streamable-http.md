@@ -1,12 +1,12 @@
 ---
 title: MCP Streamable HTTP
-description: "Connect to an MCP server over the current Streamable HTTP transport. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Find clients that support Streamable HTTP, compare local and remote MCP connections and check when an older SSE endpoint needs different settings."
 slug: mcp-streamable-http
 locale: en
-seoTitle: "MCP Streamable HTTP compatibility — Can My Agent Use"
+seoTitle: "MCP Streamable HTTP support in Codex, Claude Code and VS Code"
 socialTitle: MCP Streamable HTTP
-socialDescription: "Connect to an MCP server over the current Streamable HTTP transport. Unreviewed product cells remain unknown."
-llmSummary: "MCP Streamable HTTP is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Find clients that support Streamable HTTP, compare local and remote MCP connections and check when an older SSE endpoint needs different settings."
+llmSummary: "Codex CLI, Claude Code, VS Code Copilot and Grok Build desktop support Streamable HTTP. Use the publisher’s MCP endpoint and check authorization separately."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Connect to an MCP server over the current Streamable HTTP transport."
+summary: "Codex CLI, Claude Code, VS Code Copilot and Grok Build desktop support Streamable HTTP. Use the publisher’s MCP endpoint and check authorization separately."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -674,6 +674,19 @@ support:
             observedAt: 2026-09-02
 ---
 
-Connect to an MCP server over the current Streamable HTTP transport.
+### Which URL belongs in the client?
 
-The Grok Bot cell is registry-listed. Authentication, server policy, and optional MCP primitives remain separate claims.
+Look for the MCP endpoint in the publisher’s instructions. Its path often ends in `/mcp`, but a server can choose a different path. A browser visit alone does not establish compatibility. The [July 2026 transport specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) sends requests by HTTP POST and allows a JSON response or a stream of events for that request.
+
+### How to recognize the setting
+
+- **Codex CLI** accepts a URL for a [Streamable HTTP connection](https://learn.chatgpt.com/docs/extend/mcp?surface=cli). A server configured with a command starts a local process instead.
+- **Claude Code** accepts `http` and `streamable-http` as equivalent configuration types. [Claude Code transport options](https://code.claude.com/docs/en/mcp)
+- **GitHub Copilot in VS Code** uses `http` for Streamable HTTP. Its user setup form can also configure a separate legacy SSE server. [Copilot configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+- **Grok Build desktop** lists Streamable HTTP, legacy SSE and stdio independently. The Terminal UI has its own setup. [Grok Build MCP guide](https://docs.grok.com/build/agents-window/mcp)
+
+### What if an older integration stops working?
+
+Seeing `text/event-stream` in a response does not identify the legacy transport. Confirm whether the client expects a single MCP URL or the [older SSE connection](/features/mcp-legacy-sse). Also check the protocol revision. The [2026-07-28 changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) removed protocol sessions and the session ID header for that revision. Deployments using earlier revisions can behave differently.
+
+A successful network connection can still require [OAuth](/features/mcp-oauth) or permission to call an individual [tool](/features/mcp-tools).

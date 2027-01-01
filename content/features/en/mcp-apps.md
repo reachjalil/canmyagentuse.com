@@ -1,12 +1,12 @@
 ---
 title: MCP Apps
-description: Render an interactive interface returned by an MCP server, with current-track evidence for supported hosts.
+description: "See where an MCP tool can show an interactive view in ChatGPT, Claude or VS Code. Compare rendering support and try a working example with a text fallback."
 slug: mcp-apps
 locale: en
-seoTitle: MCP Apps compatibility — Can My Agent Use
+seoTitle: "Which AI clients display interactive MCP Apps?"
 socialTitle: Can my agent use MCP Apps?
-socialDescription: Current-track MCP Apps host support, with dated public evidence.
-llmSummary: MCP Apps let tools return interactive interfaces that render inside a compatible MCP host. Selected current-track cells are sourced; all others remain unknown.
+socialDescription: "See where an MCP tool can show an interactive view in ChatGPT, Claude or VS Code. Compare rendering support and try a working example with a text fallback."
+llmSummary: "ChatGPT and Claude can render supported MCP Apps. VS Code documents experimental support. The connected tool needs to provide a view and the host must render it."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -16,7 +16,7 @@ tags:
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: Render an interactive interface returned by an MCP server inside the product.
+summary: "ChatGPT and Claude can render supported MCP Apps. VS Code documents experimental support. The connected tool needs to provide a view and the host must render it."
 specLabel: MCP Apps 2026-01-26
 specification:
   id: mcp-apps
@@ -548,6 +548,12 @@ support:
             observedAt: 2026-08-29
 ---
 
-MCP Apps is the official Model Context Protocol extension for interactive interfaces returned by tools. A compatible host fetches a declared UI resource, renders it in a sandboxed frame, and mediates communication between the interface and MCP tools.
+### Why does one chat show a table and another just text?
 
-This row is narrower than ordinary MCP tool calling. A harness can support MCP tools while leaving this UI extension unknown. The first wave sources only hosts named by current product or protocol documentation.
+[MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) let a tool provide an interface with its result. The host decides whether it can display that interface. A client may successfully call a [tool](/features/mcp-tools) and still show only the text it returned.
+
+Check the [MCP client matrix](https://modelcontextprotocol.io/extensions/client-matrix) for your exact chat or desktop client. For [VS Code](https://code.visualstudio.com/api/extension-guides/ai/mcp), check that a client capable of rendering the view is connected. Plugin access and organization settings also affect which tools appear.
+
+### Try a real result
+
+[Open the compatibility comparison demo](/plugin#try) and choose “Compare two apps” to see what each service can do. In a text-only client, the result still needs to tell you which workflow is available, which conditions apply and where to verify it. Test both outputs before relying on the interface.

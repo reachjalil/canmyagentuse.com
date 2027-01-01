@@ -1,12 +1,12 @@
 ---
 title: MCP OAuth authorization
-description: "Complete the MCP authorization flow for protected remote servers. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Compare OAuth for remote MCP servers in Codex, Claude Code, VS Code and ChatGPT. Check registration, sign-in and access to the action you need."
 slug: mcp-oauth
 locale: en
-seoTitle: "MCP OAuth authorization compatibility — Can My Agent Use"
+seoTitle: "Which MCP clients support OAuth sign-in?"
 socialTitle: MCP OAuth authorization
-socialDescription: "Complete the MCP authorization flow for protected remote servers. Unreviewed product cells remain unknown."
-llmSummary: "MCP OAuth authorization is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Compare OAuth for remote MCP servers in Codex, Claude Code, VS Code and ChatGPT. Check registration, sign-in and access to the action you need."
+llmSummary: "Codex, Claude Code and VS Code support OAuth for compatible remote MCP servers. ChatGPT availability depends on the connection and workspace permissions."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Complete the MCP authorization flow for protected remote servers."
+summary: "Codex, Claude Code and VS Code support OAuth for compatible remote MCP servers. ChatGPT availability depends on the connection and workspace permissions."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -683,6 +683,12 @@ support:
             observedAt: 2026-09-02
 ---
 
-Complete the MCP authorization flow for protected remote servers.
+### The server asks me to sign in
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+Start with the client’s connection settings. [Claude Code](https://code.claude.com/docs/en/mcp) offers sign-in through `/mcp`. [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) supports OAuth for Streamable HTTP connections. A server with a pre-registered client can require an extra setting such as [VS Code’s OAuth client ID](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
+
+### Sign-in succeeds but an action is missing
+
+Check which account authorized the connection and which workspace contains the item. Look for the [tool](/features/mcp-tools) in the connected client, then try reading one item you can already open. A successful read only establishes access to that item.
+
+For [custom connections in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), also check who can create a connection and which actions the workspace permits. See [ChatGPT workflows](/chatgpt-integrations) for examples by service.

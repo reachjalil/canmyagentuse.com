@@ -1,20 +1,20 @@
 ---
 title: MCP prompt-list notifications
-description: "Refresh prompt templates after a server announces changes. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Check when an MCP client picks up a new prompt template. Claude Code refreshes prompts in interactive terminals and behaves differently in scripted runs."
 slug: mcp-prompts-list-changed
 locale: en
-seoTitle: "MCP prompt-list notifications compatibility — Can My Agent Use"
+seoTitle: "Do new MCP prompts appear without reconnecting?"
 socialTitle: MCP prompt-list notifications
-socialDescription: "Refresh prompt templates after a server announces changes. Unreviewed product cells remain unknown."
-llmSummary: "MCP prompt-list notifications is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Check when an MCP client picks up a new prompt template. Claude Code refreshes prompts in interactive terminals and behaves differently in scripted runs."
+llmSummary: "Claude Code can refresh prompts in an interactive terminal when a server announces a change. Scripted runs and the Agent SDK refresh only tools on these notifications."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Refresh prompt templates after a server announces changes."
+summary: "Claude Code can refresh prompts in an interactive terminal when a server announces a change. Scripted runs and the Agent SDK refresh only tools on these notifications."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 84
+    text: "Claude Code · Reviewed 2027-01-01. Interactive sessions can reload the server’s prompt list after a list-change notification."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement notifications/prompts/list_changed or prompt-list refresh."
   - id: 76
@@ -36,12 +38,18 @@ notes:
     text: "Evidence checked 2026-08-29: Cline v4.1.16 handles MCP prompts/list_changed notifications and refreshes the server's prompt list after notification."
   - id: 72
     text: "Evidence checked 2026-08-29: Continue v2.0.0 initially calls listPrompts while explicitly leaving server notification-handler registration as TODO; prompt templates are not refreshed after prompts/list_changed."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code explicitly supports MCP `list_changed` notifications for prompts, tools, and resources, refreshing the available lists without reconnecting."
   - id: 2
     text: "Evidence checked 2026-08-29: goose v1.48.0's exhaustive MCP notification handler implements tool-list changes but has no prompt-list-change callback or prompt-registry refresh path."
 issues: []
 resources:
+  - id: review-clv-2027-01
+    title: "Anthropic — Claude Code MCP runtime and tasks"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "MCP 2026-07-28, compatibility mode, dynamic updates and task result handling"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -101,14 +109,6 @@ resources:
   - title: Model Context Protocol specification
     href: https://modelcontextprotocol.io/specification/2026-07-28
     kind: spec
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: MCP list_changed notifications
   - id: goose-v1-48-mcp-client-source
     title: goose v1.48.0 — MCP client implementation
     href: https://github.com/aaif-goose/goose/blob/25021517f12cab87c94bed0874fe7d28168dc264/crates/goose/src/agents/mcp_client.rs
@@ -118,6 +118,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Exhaustive notification handler, lines 350-407"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Claude Code MCP runtime and tasks"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Noninteractive runs refresh only the tool list."
+        evidence:
+          - resourceId: review-clv-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -216,23 +233,14 @@ support:
           - resourceId: goose-v1-48-mcp-client-source
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers: []
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
 ---
 
-Refresh prompt templates after a server announces changes.
+### A team added a prompt to a shared server
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+Start with [prompt support](/features/mcp-prompts). A client needs to discover the template when it connects. Updating a template in a session that is already open also requires the server to signal the change and the client to fetch the new list.
+
+### A quick way to check
+
+With the same account, compare the prompt names in an existing session and a new one. If the prompt is visible only in the new session, check the client’s refresh behavior.
+
+[Claude Code](https://code.claude.com/docs/en/mcp) handles prompt changes in the interactive terminal. A successful [tool refresh](/features/mcp-list-changed) in an unattended session does not tell you whether its templates changed.

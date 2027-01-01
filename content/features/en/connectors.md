@@ -1,12 +1,12 @@
 ---
 title: Connectors
-description: Connect to mail, chat, files, calendars, and other authorized services.
+description: "Compare built-in app connections, remote MCP connectors and local extensions in ChatGPT and Claude. See who can add a connection and which account grants access."
 slug: connectors
 locale: en
-seoTitle: "Connectors — Can My Agent Use"
+seoTitle: "AI connectors for ChatGPT and Claude — access and limits"
 socialTitle: Connectors
-socialDescription: Compare connector availability, authentication, scope, and organization policy.
-llmSummary: Connectors provide documented access to external services authorized by the user or organization. Service coverage, authentication, read/write scope, and policy are qualifiers.
+socialDescription: "Compare built-in app connections, remote MCP connectors and local extensions in ChatGPT and Claude. See who can add a connection and which account grants access."
+llmSummary: "A connector lets an agent use another service through an authorized account. Check whether you need a built-in app, a remote server or a local extension."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -15,7 +15,7 @@ tags:
 updated: 2027-01-01
 published: 2026-08-28
 category: tools
-summary: Connect to external services authorized by the user or organization.
+summary: "A connector lets an agent use another service through an authorized account. Check whether you need a built-in app, a remote server or a local extension."
 specLabel: Common product term
 highlight: false
 notes:
@@ -772,8 +772,14 @@ support:
             observedAt: 2026-08-28
 ---
 
-Reach mail, chat, files, calendars, issue trackers, and other services the user authorizes.
+### Which connection should I use?
 
-The Grok Web and Grok Bot desktop paths are separate. A connector's appearance in a catalog does not establish that every account can authenticate it, that every exposed action is writable, or that organization policy permits it.
+If an app is already available in your workspace, start there. Choose the account that holds the data and check the requested permissions. If your service has its own MCP endpoint, look for a custom connection. If it needs files or programs on your laptop, check whether your desktop or terminal client supports a local process.
 
-All other harness cells remain **unknown** until a dated note and public source support a more specific status. Use the Markdown and JSON twins if you are an agent reading this site.
+- **ChatGPT.** The [custom connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) describes workspace permissions under Plugins. An administrator may need to publish the connection before members can use it. [Browse ChatGPT integrations](/chatgpt-integrations)
+- **Claude.** A [custom remote connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) runs through Anthropic’s infrastructure. Free accounts can add one. For a local process on your computer, check [Claude Desktop extensions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop). [Browse Claude integrations](/claude-integrations)
+- **Terminal clients.** The service credentials available to a browser chat may differ from the ones available in a terminal. Review [Codex](/codex-integrations) and [Claude Code](/claude-code-integrations) separately.
+
+### Why can the agent find a file but not edit it?
+
+A service can restrict actions by account, folder, workspace policy or token scope. Check the same file with the connected account, then confirm that an edit tool is actually exposed. [Compare two apps](/compare-apps) to see which access routes and setup requirements differ.

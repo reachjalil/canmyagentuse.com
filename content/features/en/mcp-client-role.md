@@ -1,12 +1,12 @@
 ---
 title: MCP client role
-description: "Consume capabilities exposed by MCP servers. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Compare MCP clients for local commands and hosted servers. Pick a connection for Codex, Claude Code, VS Code or a web chat and check the tools it can use."
 slug: mcp-client-role
 locale: en
-seoTitle: "MCP client role compatibility — Can My Agent Use"
+seoTitle: "Which AI agents can connect to an MCP server?"
 socialTitle: MCP client role
-socialDescription: "Consume capabilities exposed by MCP servers. Unreviewed product cells remain unknown."
-llmSummary: "MCP client role is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Compare MCP clients for local commands and hosted servers. Pick a connection for Codex, Claude Code, VS Code or a web chat and check the tools it can use."
+llmSummary: "Codex CLI, Claude Code and VS Code can connect to MCP servers. Start with what the provider gives you, either a command to run or a URL to connect to."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Consume capabilities exposed by MCP servers."
+summary: "Codex CLI, Claude Code and VS Code can connect to MCP servers. Start with what the provider gives you, either a command to run or a URL to connect to."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -758,6 +758,14 @@ support:
             observedAt: 2026-09-02
 ---
 
-Consume capabilities exposed by MCP servers.
+### I have a command to run
 
-The Grok Bot claim is scoped to its hosted desktop product and inherited Cursor MCP policy. It does not prove support for MCP resources, prompts, sampling, elicitation, or every authentication flow; those remain separate rows.
+Look for [stdio support](/features/mcp-stdio). The application needs to start the server where your project and its dependencies are available. [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) and [Claude Code](https://code.claude.com/docs/en/mcp) both document this setup.
+
+### I have a server URL
+
+Check [Streamable HTTP](/features/mcp-streamable-http) and the service’s [sign-in method](/features/mcp-oauth). For a hosted chat, check the exact product and plan. A connector installed on a computer may be missing from a browser session. Start with the guides for [ChatGPT](/chatgpt-integrations) or [Claude](/claude-integrations).
+
+### How can I tell it works?
+
+Look for the particular [tool](/features/mcp-tools) you need, then try it on a public example or a document you own. A connection can work even if the connected account lacks permission to use one action. If another application needs to call the agent itself, check the [server role](/features/mcp-server-role).

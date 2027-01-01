@@ -1,12 +1,12 @@
 ---
 title: MCP elicitation
-description: "Handle structured user-input requests initiated by an MCP server. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "See how an MCP server can request missing information during a tool call. Compare interactive Claude Code with cloud sessions and unattended runs."
 slug: mcp-elicitation
 locale: en
-seoTitle: "MCP elicitation compatibility — Can My Agent Use"
+seoTitle: "Can an MCP tool ask me a follow-up question?"
 socialTitle: MCP elicitation
-socialDescription: "Handle structured user-input requests initiated by an MCP server. Unreviewed product cells remain unknown."
-llmSummary: "MCP elicitation is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "See how an MCP server can request missing information during a tool call. Compare interactive Claude Code with cloud sessions and unattended runs."
+llmSummary: "An MCP tool can ask for missing input if the client handles elicitation. Claude Code can present a question in the interactive terminal during a supported task."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Handle structured user-input requests initiated by an MCP server."
+summary: "An MCP tool can ask for missing input if the client handles elicitation. Claude Code can present a question in the interactive terminal during a supported task."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 92
+    text: "Claude Code · Reviewed 2027-01-01. In an interactive terminal, a server can request human input during a task through elicitation/create."
   - id: 91
     text: "VS Code Copilot · Reviewed 2027-01-01. During an active turn, the connected client can display both form and URL elicitation requests."
   - id: 90
@@ -42,8 +44,6 @@ notes:
     text: "Evidence checked 2026-08-29: Cline v4.1.16's exact MCP client declares an empty capability object, while its resolved SDK 1.30.0 rejects elicitation handler registration unless the client advertises elicitation."
   - id: 72
     text: "Evidence checked 2026-08-29: Continue v2.0.0 constructs its MCP client with empty client capabilities, omitting SDK 1.29.0's explicit elicitation capability, and registers no server-initiated request handler."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code automatically presents MCP elicitation requests and supports both structured form mode and URL mode, with an optional Elicitation hook for automated responses."
   - id: 2
     text: "Evidence checked 2026-08-28: Gemini CLI v0.57.0's MCP client registers only the roots client capability and contains no elicitation request handler, so it does not advertise the classic `elicitation/create` capability."
   - id: 3
@@ -54,6 +54,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 explicitly leaves the MCP elicitation client capability commented out in the released client options."
 issues: []
 resources:
+  - id: review-clv-2027-01
+    title: "Anthropic — Claude Code MCP runtime and tasks"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "MCP 2026-07-28, compatibility mode, dynamic updates and task result handling"
   - id: review-vs-2027-01
     title: "Microsoft — Copilot MCP capability table"
     href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
@@ -153,14 +161,6 @@ resources:
   - title: Model Context Protocol specification
     href: https://modelcontextprotocol.io/specification/2026-07-28
     kind: spec
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Respond to MCP elicitation requests
   - id: google-gemini-cli-mcp-client-source
     title: Google Gemini CLI v0.57.0 — MCP client implementation
     href: https://github.com/google-gemini/gemini-cli/blob/6b0ae9a6c37aa117cc8b070d8b41c5bb4fa6d253/packages/core/src/tools/mcp-client.ts
@@ -202,6 +202,23 @@ resources:
     reviewedAt: 2026-09-03
     locator: "MCP; Support for the latest MCP specification; URL mode elicitation; enum choices"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Claude Code MCP runtime and tasks"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Human interaction depends on the session. Cloud and noninteractive contexts can behave differently."
+        evidence:
+          - resourceId: review-clv-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: vscode-copilot
     versions:
       - track: current
@@ -365,23 +382,6 @@ support:
           - resourceId: goose-v1-48-elicitation-docs
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: policy
-            value: an Elicitation hook may be configured to auto-respond instead of showing the interactive dialog
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -433,6 +433,12 @@ support:
             observedAt: 2026-08-28
 ---
 
-Handle structured user-input requests initiated by an MCP server.
+### When the tool needs a decision
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+A reporting tool might know which project you mean but still need a date range. With MCP elicitation, the server can ask the host to collect that missing information as part of the operation.
+
+The [July 2026 protocol](https://modelcontextprotocol.io/specification/2026-07-28/changelog) lets a server return an input request while handling a call. During a [long-running task](/features/mcp-tasks), the client can also send a response through `tasks/update`.
+
+### Where will the question appear?
+
+[Claude Code](https://code.claude.com/docs/en/mcp) can present a task’s question in an interactive terminal. Check the session type before depending on a person to respond. For unattended work, supply required inputs at the start when the tool allows it. An [OAuth login](/features/mcp-oauth) is a separate step for connecting an account.

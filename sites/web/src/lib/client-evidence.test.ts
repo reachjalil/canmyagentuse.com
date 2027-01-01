@@ -84,6 +84,11 @@ describe("MCP roles and client versions", () => {
         ?.versions?.find((v) => v.track === track)?.status ?? "unknown"
     );
   }
+  it("keeps task progress separate from listing all tasks", () => {
+    expect(status("mcp-tasks", "claude-cli")).toBe("partial");
+    expect(status("mcp-task-listing", "claude-cli")).toBe("no");
+    expect(status("mcp-revision", "claude-cli")).toBe("yes");
+  });
   it("separates CLI client, server and rendering capabilities", () => {
     expect(status("mcp-streamable-http", "codex-cli")).toBe("yes");
     expect(status("mcp-tools", "codex-cli")).toBe("yes");

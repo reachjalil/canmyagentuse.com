@@ -1,12 +1,12 @@
 ---
 title: MCP stdio transport
-description: "Connect to a local MCP server over standard input and output. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Choose a client that can launch a local command. Check the executable, working directory and host when a stdio server runs in one app but fails in another."
 slug: mcp-stdio
 locale: en
-seoTitle: "MCP stdio transport compatibility — Can My Agent Use"
+seoTitle: "How to run a local MCP server in Codex, Claude Code or VS Code"
 socialTitle: MCP stdio transport
-socialDescription: "Connect to a local MCP server over standard input and output. Unreviewed product cells remain unknown."
-llmSummary: "MCP stdio transport is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Choose a client that can launch a local command. Check the executable, working directory and host when a stdio server runs in one app but fails in another."
+llmSummary: "Codex CLI, Claude Code and VS Code can start a local MCP server over stdio. The executable and its dependencies must be available to the process that launches it."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Connect to a local MCP server over standard input and output."
+summary: "Codex CLI, Claude Code and VS Code can start a local MCP server over stdio. The executable and its dependencies must be available to the process that launches it."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -683,6 +683,14 @@ support:
             observedAt: 2026-09-02
 ---
 
-Connect to a local MCP server over standard input and output.
+### Where should the server be installed?
 
-The Grok Bot cell is registry-listed. Server lifecycle, installation location, authorization, and security policy remain deployment-specific.
+For a command-based connection, the agent launches a process and exchanges messages through its standard input and output. “Local” refers to the environment running the command. A [VS Code remote session](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) may run on a different machine from your laptop.
+
+### It works in my terminal. Why does the agent fail?
+
+1. Check the configured command and its arguments against the provider’s instructions.
+2. Confirm the runtime is installed on the same host. A command available through a shell alias may be unavailable to a desktop client.
+3. Check the working directory and any environment settings the provider requires. Use the connection details in [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) or the [Claude Code MCP menu](https://code.claude.com/docs/en/mcp) to confirm the tools appear.
+
+If the provider gave you a hosted URL, check [remote MCP over HTTP](/features/mcp-streamable-http) instead.

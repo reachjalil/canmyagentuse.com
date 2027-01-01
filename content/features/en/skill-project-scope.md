@@ -1,12 +1,12 @@
 ---
 title: Project-scoped Agent Skills
-description: "Discover skills installed for a repository or workspace. This is tracked as an independent compatibility claim."
+description: "Compare project skill paths for Claude Code, Codex, GitHub Copilot CLI and Gemini CLI. Find which folders work across tools and in nested projects."
 slug: skill-project-scope
 locale: en
-seoTitle: "Project-scoped Agent Skills compatibility — Can My Agent Use"
+seoTitle: "Where does SKILL.md go in a Git repository?"
 socialTitle: Project-scoped Agent Skills
-socialDescription: "Discover skills installed for a repository or workspace. Unreviewed product cells remain unknown."
-llmSummary: "Project-scoped Agent Skills is atomic and does not follow automatically from broader agent-skills support."
+socialDescription: "Compare project skill paths for Claude Code, Codex, GitHub Copilot CLI and Gemini CLI. Find which folders work across tools and in nested projects."
+llmSummary: "Use .claude/skills/ for Claude Code and .agents/skills/ for Codex. Gemini CLI and GitHub Copilot CLI also recognize .agents/skills/ in a repository."
 audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [runtime, agent-skills]
 updated: 2027-01-01
 published: 2026-08-28
 category: runtime
-summary: "Discover skills installed for a repository or workspace."
+summary: "Use .claude/skills/ for Claude Code and .agents/skills/ for Codex. Gemini CLI and GitHub Copilot CLI also recognize .agents/skills/ in a repository."
 specLabel: Agent Skills specification
 specification:
   id: agent-skills
@@ -567,6 +567,15 @@ support:
             observedAt: 2026-09-02
 ---
 
-Discover skills installed for a repository or workspace.
+### A project skill your team can find
 
-Support is recorded only when exact, dated evidence covers this behavior.
+For a skill called `review`, choose a path the team’s client reads and commit that directory with the project.
+
+- [Claude Code](https://code.claude.com/docs/en/skills) reads `.claude/skills/review/SKILL.md`.
+- [Codex](https://learn.chatgpt.com/docs/build-skills) reads `.agents/skills/review/SKILL.md`. It looks from the working directory up to the repository root.
+- [Gemini CLI](https://geminicli.com/docs/cli/skills/) recognizes `.gemini/skills/` and `.agents/skills/` in a trusted workspace.
+- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) recognizes `.github/skills/`, `.claude/skills/` and `.agents/skills/`.
+
+### Choosing a shared location
+
+For a team using Codex, Gemini CLI and Copilot CLI, try one copy under `.agents/skills/`. Check discovery from the directory each person actually opens. If a skill should follow you across unrelated repositories, use a [personal skill folder](/features/skill-user-scope).

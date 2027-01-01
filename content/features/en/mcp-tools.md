@@ -1,12 +1,12 @@
 ---
 title: MCP tools
-description: Invoke tools exposed by a Model Context Protocol server, with current-track evidence for selected harnesses.
+description: "Compare ChatGPT, Claude, Codex, VS Code and Grok Build support for MCP tools. Check free-plan limits, permissions, local servers and remote connections."
 slug: mcp-tools
 locale: en
-seoTitle: MCP tools compatibility — Can My Agent Use
+seoTitle: "Which AI clients can use MCP tools? Support and setup"
 socialTitle: Can my agent use MCP tools?
-socialDescription: Current-track MCP tool support by agent harness, with dated public evidence.
-llmSummary: MCP tools let a harness invoke operations exposed by a Model Context Protocol server. Selected current-track cells are sourced; all others remain unknown.
+socialDescription: "Compare ChatGPT, Claude, Codex, VS Code and Grok Build support for MCP tools. Check free-plan limits, permissions, local servers and remote connections."
+llmSummary: "An MCP tool lets an agent take an action such as finding a ticket. The right setup depends on where the server runs and which actions your account can approve."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -16,7 +16,7 @@ tags:
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: Invoke operations exposed by a Model Context Protocol server.
+summary: "An MCP tool lets an agent take an action such as finding a ticket. The right setup depends on where the server runs and which actions your account can approve."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -1015,8 +1015,17 @@ support:
             observedAt: 2026-08-29
 ---
 
-MCP tools are operations advertised by a Model Context Protocol server and made available for a model or agent to invoke.
+### Can I use my existing server?
 
-This row asks whether the named harness can connect to an MCP server and call its tools. It does not claim support for every MCP transport, authentication flow, protocol primitive, or third-party server. Plan, rollout, and transport restrictions are marked partial when the public documentation states them.
+Start with the address or command the server publisher provides. A command usually starts a [local stdio server](/features/mcp-stdio). An HTTPS endpoint usually connects to a [Streamable HTTP server](/features/mcp-streamable-http). Some older servers provide [SSE](/features/mcp-legacy-sse) instead.
 
-Cells without directly matching first-party evidence for this exact harness surface remain unknown.
+- **ChatGPT web.** Owners or authorized members can add a connection from Plugins in eligible workspaces. The current flow checks the server and discovers its tools. Business, Enterprise and Edu have different creation permissions. [OpenAI setup guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+- **Claude web and desktop.** Free accounts can add one custom remote connector. The request originates in Anthropic’s cloud, so a server available only on your laptop needs a different path. Claude Desktop also supports locally installed extensions. [Remote connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [local extensions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+- **Codex CLI and Claude Code.** Both document command-based servers and remote HTTP. Check the exact environment running the command, especially in a container. [Codex configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) and [Claude Code configuration](https://code.claude.com/docs/en/mcp)
+- **VS Code and Grok Build.** Both can use tools in the editor. [VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) has different settings for native and older sessions. [Grok Build](https://docs.grok.com/build/agents-window/mcp) lets you inspect proposed arguments before approval in its default mode.
+
+### Test one read before a write
+
+Try a lookup whose answer you already know, such as reading the title of a public issue. Check the tool name, account, returned link and permissions. A successful read tells you little about permissions to create, edit or delete. [Compare app access](/compare-apps) to see what each service offers.
+
+[MCP tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) can return ordinary text or structured data. [Interactive apps](/features/mcp-apps) and [hosting an MCP server](/features/mcp-server-role) are independent checks.

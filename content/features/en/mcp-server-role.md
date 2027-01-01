@@ -1,12 +1,12 @@
 ---
 title: MCP server role
-description: "Expose capabilities from the harness as an MCP server. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Claude Code can serve tools over stdio. OpenAI removed the Codex MCP server command. Compare the current client and server roles before migrating."
 slug: mcp-server-role
 locale: en
-seoTitle: "MCP server role compatibility — Can My Agent Use"
+seoTitle: "Can Codex or Claude Code run as an MCP server?"
 socialTitle: MCP server role
-socialDescription: "Expose capabilities from the harness as an MCP server. Unreviewed product cells remain unknown."
-llmSummary: "MCP server role is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Claude Code can serve tools over stdio. OpenAI removed the Codex MCP server command. Compare the current client and server roles before migrating."
+llmSummary: "Claude Code can run as an MCP server with claude mcp serve. OpenAI removed the Codex server command. Codex still connects to external MCP servers."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Expose capabilities from the harness as an MCP server."
+summary: "Claude Code can run as an MCP server with claude mcp serve. OpenAI removed the Codex server command. Codex still connects to external MCP servers."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -237,6 +237,16 @@ support:
             observedAt: 2026-08-29
 ---
 
-Expose capabilities from the harness as an MCP server.
+### Which side of the connection do you need?
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+If your agent needs to call a ticket tracker or fetch documentation, start with the [MCP client role](/features/mcp-client-role). This page asks the reverse question. Can a separate application call the agent through MCP?
+
+### Claude Code can act as a server
+
+The [Claude Code MCP guide](https://code.claude.com/docs/en/mcp) documents `claude mcp serve`. The calling application starts the process and exchanges messages over [standard input and output](/features/mcp-stdio). Check the tools available to that process and the permissions in its working directory before connecting it to another application.
+
+### What changed in Codex?
+
+[OpenAI’s migration notice](https://learn.chatgpt.com/docs/mcp-server) says the `codex mcp-server` command and the separate `codex-mcp-server` executable were removed. Existing integrations that need to drive Codex programmatically must adapt to the app server’s own JSON-RPC protocol. Changing only the launch command will leave an MCP client expecting a different message format.
+
+For the other direction, `codex mcp` still manages connections to external servers. Check [Codex CLI tool support](/features/mcp-tools#cell-codex-cli-current) or browse [services that work with Codex](/codex-integrations).

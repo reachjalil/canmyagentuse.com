@@ -1,12 +1,12 @@
 ---
 title: User-scoped Agent Skills
-description: "Discover personal or global skills outside the current project. This is tracked as an independent compatibility claim."
+description: "Find user-level SKILL.md paths for Codex, Claude Code, Gemini CLI, Copilot CLI and Grok Build. See which folders carry across projects and machines."
 slug: skill-user-scope
 locale: en
-seoTitle: "User-scoped Agent Skills compatibility — Can My Agent Use"
+seoTitle: "Where to install personal skills for Codex and Claude Code"
 socialTitle: User-scoped Agent Skills
-socialDescription: "Discover personal or global skills outside the current project. Unreviewed product cells remain unknown."
-llmSummary: "User-scoped Agent Skills is atomic and does not follow automatically from broader agent-skills support."
+socialDescription: "Find user-level SKILL.md paths for Codex, Claude Code, Gemini CLI, Copilot CLI and Grok Build. See which folders carry across projects and machines."
+llmSummary: "Codex reads personal skills from ~/.agents/skills/. Claude Code uses ~/.claude/skills/. Each skill goes in its own folder with a SKILL.md file."
 audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [runtime, agent-skills]
 updated: 2027-01-01
 published: 2026-08-28
 category: runtime
-summary: "Discover personal or global skills outside the current project."
+summary: "Codex reads personal skills from ~/.agents/skills/. Claude Code uses ~/.claude/skills/. Each skill goes in its own folder with a SKILL.md file."
 specLabel: Agent Skills specification
 specification:
   id: agent-skills
@@ -653,6 +653,18 @@ support:
             observedAt: 2026-09-02
 ---
 
-Discover personal or global skills outside the current project.
+### Where should a personal skill go?
 
-Support is recorded only when exact, dated evidence covers this behavior.
+For a skill called `review-notes`, put its instructions in a folder named `review-notes` under one of these user directories. The tilde means the home directory of the user running the client.
+
+- **Codex CLI** reads `~/.agents/skills/review-notes/SKILL.md`. Check for another skill with the same name before assuming one copy overrides the other. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills)
+- **Claude Code** reads `~/.claude/skills/review-notes/SKILL.md` across projects on that machine. Cowork and cloud sessions can have different files. [Claude Code skill locations](https://code.claude.com/docs/en/skills)
+- **Gemini CLI** accepts `~/.gemini/skills/` and the `~/.agents/skills/` alias. [Gemini discovery order](https://geminicli.com/docs/cli/skills/)
+- **GitHub Copilot CLI** reads `~/.copilot/skills/` and `~/.agents/skills/`. [Copilot CLI setup](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+- **Grok Build** shares `~/.agents/skills/` across the Agents Window and Terminal UI. For one interface only, use `~/.cursor/skills/` in the editor or `~/.grok/skills/` in the terminal. [Grok Build search paths](https://docs.grok.com/build/agents-window/skills)
+
+### Why does it appear in only one project?
+
+A relative path such as `.agents/skills/` can belong to a repository. The leading home directory in `~/.agents/skills/` changes its scope. Open the client in a different repository on the same machine and look for the skill in its picker. If it disappears, check the directory, the name in the file and any organization restrictions.
+
+For instructions the whole team should share, compare [project skill folders](/features/skill-project-scope). Then check [manual invocation](/features/skill-manual-invocation) if the skill appears but the client does not select it automatically.
