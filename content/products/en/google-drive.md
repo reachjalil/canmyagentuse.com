@@ -16,7 +16,7 @@
     "documents"
   ],
   "summary": "Search and read authorized Drive files through Google’s Drive API or its first-party remote MCP server in Developer Preview.",
-  "scope": "Existing Google accounts with Drive enabled, the Google Drive API, and Google’s remote Drive MCP server. OAuth consent, file-sharing roles, Workspace administrator policy, and the selected MCP host govern access. This review covers Drive file search, metadata, content, and create or copy actions. Separate Docs, Sheets, and Slides MCP servers are out of scope. This is a documentation review, not a live account or file test.",
+  "scope": "Existing Google accounts with Drive enabled, the Google Drive API, and Google’s remote Drive MCP server. OAuth consent, file-sharing roles, Workspace administrator policy, and the selected MCP host govern access. This review covers Drive file search, metadata, content, and create or copy actions. Docs, Sheets, and Slides MCP are separate products with their own guides. Domain-wide delegation is a Workspace administrator grant for service accounts, not a consumer-account route. Documentation reviewed on 2026-09-09; no account, OAuth, MCP, or file operation was live-tested.",
   "bestFor": "Finding and summarizing authorized Drive files after a person grants scoped access.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
@@ -63,11 +63,12 @@
       "id": "connect-account",
       "status": "human-step",
       "summary": "A person must select the account and approve OAuth access.",
-      "detail": "The API route needs a Cloud project, enabled Drive API, OAuth client, consent configuration, and user authorization. The remote MCP route also needs the Drive MCP API enabled and an OAuth-capable MCP host. Google still lists Drive MCP among Developer Preview Program features. Workspace administrators can restrict third-party OAuth clients, and file-sharing roles still limit what the authorized user can read or change. Claude custom connectors require an Enterprise, Pro, Max, or Team plan.",
+      "detail": "The API route needs a Cloud project, enabled Drive API, OAuth client, consent configuration, and user authorization. The remote MCP route also needs the Drive MCP API enabled and an OAuth-capable MCP host. Google still lists Drive MCP among Developer Preview Program features. Workspace administrators can restrict third-party OAuth clients, and file-sharing roles still limit what the authorized user can read or change. Domain-wide delegation is a Workspace super-administrator grant for service accounts; it does not apply to consumer Google Accounts. Claude custom connectors require an Enterprise, Pro, Max, or Team plan. Antigravity is a separately documented host.",
       "sourceIds": [
         "quickstart",
         "oauth",
         "admin-controls",
+        "service-account",
         "mcp",
         "preview",
         "audience"
@@ -115,7 +116,7 @@
     },
     {
       "name": "Google remote Drive MCP — Developer Preview",
-      "description": "Enable both Google Drive API and Drive MCP API in a Cloud project, configure the documented starter scopes, then connect an OAuth-capable MCP host to https://drivemcp.googleapis.com/mcp/v1 over HTTP. Google announced this server as Developer Preview on April 22, 2026 and still lists it on the Developer Preview Program page.",
+      "description": "Enable both Google Drive API and Drive MCP API in a Cloud project, configure the documented starter scopes, then connect an OAuth-capable MCP host to https://drivemcp.googleapis.com/mcp/v1 over HTTP. Google announced this server as Developer Preview on April 22, 2026 and still lists it on the Developer Preview Program page. Claude custom connectors require Enterprise, Pro, Max, or Team. Antigravity is a separately documented host. Universal Search MCP is a different preview server.",
       "feature": "mcp-tools",
       "sourceIds": [
         "mcp",
@@ -145,7 +146,7 @@
     {
       "title": "Prepare the selected route",
       "actor": "You + agent",
-      "detail": "For the API, create or select a Cloud project, enable Google Drive API, configure the OAuth consent screen, and create a client of the right application type. For Google’s MCP preview, also enable Drive MCP API, add the documented starter scopes (drive.readonly and drive.file), and use a host that supports remote HTTP MCP and OAuth. Claude custom connectors require an Enterprise, Pro, Max, or Team plan."
+      "detail": "For the API, create or select a Cloud project, enable Google Drive API, configure the OAuth consent screen, and create a client of the right application type. For Google’s MCP preview, also enable Drive MCP API, add the documented starter scopes (drive.readonly and drive.file), and use a host that supports remote HTTP MCP and OAuth. Claude custom connectors require an Enterprise, Pro, Max, or Team plan. Antigravity is a separately documented host with its own OAuth redirect."
     },
     {
       "title": "Treat Drive MCP as Pre-GA",
@@ -155,7 +156,7 @@
     {
       "title": "Check organization policy and file role",
       "actor": "Admin",
-      "detail": "A Workspace security administrator may need to mark a client Trusted, Limited, Specific Google data, or Blocked. Separately check the file or folder role: Viewer, Commenter, Editor, or Owner. Folder access is inherited by files inside it. Organization policy can block Public or Anyone with the link sharing."
+      "detail": "A Workspace security administrator may need to mark a client Trusted, Limited, Specific Google data, or Blocked. Separately check the file or folder role: Viewer, Commenter, Editor, or Owner. Folder access is inherited by files inside it. Organization policy can block Public or Anyone with the link sharing. Domain-wide delegation for a service account is a super-administrator grant and does not apply to consumer accounts."
     },
     {
       "title": "Review and grant the OAuth scopes",
@@ -222,11 +223,18 @@
       "reviewedAt": "2026-09-06"
     },
     {
+      "id": "service-account",
+      "title": "Using OAuth 2.0 for Server to Server Applications",
+      "href": "https://developers.google.com/identity/protocols/oauth2/service-account",
+      "publisher": "Google for Developers",
+      "reviewedAt": "2026-09-09"
+    },
+    {
       "id": "preview",
       "title": "Google Workspace Developer Preview Program",
       "href": "https://developers.google.com/workspace/preview",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "audience",
@@ -261,7 +269,7 @@
       "title": "Configure the Google Workspace MCP servers",
       "href": "https://developers.google.com/workspace/guides/configure-mcp-servers",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "mcp-search",
@@ -367,7 +375,7 @@
   "socialTitle": "Can my agent use Google Drive?",
   "socialDescription": "Search and read authorized Drive files through Google’s API or MCP preview, after account authorization.",
   "description": "Search and read authorized Drive files through Google’s Drive API or first-party MCP preview, with human approval for creates and copies.",
-  "llmSummary": "Google Drive has a documented REST API and a first-party remote Drive MCP server announced as Developer Preview on April 22, 2026. A user must authorize OAuth access, and Workspace administrators and file-sharing roles can restrict it. The API supports list, get, download or export, create, and copy. The MCP preview lists search, recent files, metadata, permissions, read, download, create, and copy tools. MCP starter scopes include drive.readonly and write-capable drive.file. Separate Docs, Sheets, and Slides MCP servers are not established by Drive MCP. Google Workspace CLI (gws) is a community implementation and explicitly not an officially supported Google product. MCP Apps and local-file workflows are not established by the reviewed sources.",
+  "llmSummary": "Google Drive has a documented REST API and a first-party remote Drive MCP server announced as Developer Preview on April 22, 2026. A user must authorize OAuth access, and Workspace administrators and file-sharing roles can restrict it. Domain-wide delegation is a Workspace admin grant for service accounts, not a consumer-account route. The API supports list, get, download or export, create, and copy. The MCP preview lists search, recent files, metadata, permissions, read, download, create, and copy tools. MCP starter scopes include drive.readonly and write-capable drive.file. Separate Docs, Sheets, and Slides MCP servers are documented on their own product pages; Drive MCP does not establish those interfaces. Google also lists a Universal Search MCP preview as a different server. Google Workspace CLI (gws) is a community implementation and explicitly not an officially supported Google product. MCP Apps and local-file workflows are not established. Updated 2026-09-09 from documentation; Drive MCP tool pages were last opened 2026-09-06. No live test.",
   "audience": "People and agents evaluating Drive setup, authorization, file search, and file changes.",
   "contentKind": "product",
   "status": "published",
@@ -381,7 +389,7 @@
     "oauth",
     "mcp"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-06",
   "canonicalPath": "/products/google-drive",
   "previewImageAlt": "Can My Agent Use product guide for Google Drive: OAuth, file search and create or copy actions.",
@@ -435,7 +443,16 @@
 }
 ---
 
-Google Drive is a good fit for a bounded file task after a person has connected an existing account. The useful first handoff is simple: ask the agent to find one named file and report its ID, title, MIME type, and owner. Stop before upload, copy, or permission changes. This guide records documented routes, not a live test. Related Google Workspace guides: [Gmail](/products/gmail) and [Google Calendar](/products/google-calendar). Compare with [Dropbox](/products/dropbox) and [Box](/products/box) when the files already live there. Separate Docs, Sheets, and Slides MCP servers are not covered here.
+Google Drive is a good fit for a bounded file task after a person has connected an existing account. The useful first handoff is simple: ask the agent to find one named file and report its ID, title, MIME type, and owner. Stop before upload, copy, or permission changes. This guide records documented routes, not a live test. Related Google Workspace guides: [Gmail](/products/gmail), [Google Calendar](/products/google-calendar), [Google Docs](/products/google-docs), [Google Sheets](/products/google-sheets), and [Google Slides](/products/google-slides). Compare with [Dropbox](/products/dropbox) and [Box](/products/box) when the files already live there. Drive MCP does not establish Docs, Sheets, or Slides MCP.
+
+## Choose the route for the task
+
+| Your task | Documented route | Setup or limit |
+| --- | --- | --- |
+| Open a file the owner published without sign-in | Public or anyone-with-the-link URL | Organization policy can block it |
+| Find a file by name or list recent files | Drive API `files.list` or Drive MCP `search_files` | OAuth; trashed files appear unless excluded |
+| Read a Google Doc, Sheet, or Slide | Drive can export; native structure is [Docs](/products/google-docs), [Sheets](/products/google-sheets), or [Slides](/products/google-slides) | Separate MCP servers and APIs |
+| Create or copy a Drive file | Drive API create/copy or Drive MCP `create_file` / `copy_file` | Write-capable scope; human approval first |
 
 ## Account to first useful task
 
@@ -445,17 +462,19 @@ For an API integration, enable the Drive API in a Cloud project, configure the O
 
 The scope is the real data boundary. The Python quickstart uses `https://www.googleapis.com/auth/drive.metadata.readonly` to list names and IDs. `drive.file` is a non-sensitive per-file scope: it can create files or modify files the user opens with the app or shares through a picker, not the entire Drive. `drive.readonly` and `drive` are restricted Drive-wide scopes and can require additional verification or a security assessment if restricted-scope data is stored on servers. [Choose Google Drive API scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth).
 
+Consumer Google Accounts use user OAuth. A Workspace super administrator can grant a service account [domain-wide authority](https://developers.google.com/identity/protocols/oauth2/service-account) to impersonate users in that domain. That is an administrator grant, not a consumer-account shortcut, and it does not establish that Drive MCP uses service-account OAuth.
+
 The prompt supplies another boundary, but it is an application rule. Asking an agent to “look at one file” does not turn a Drive-wide OAuth grant into a one-file token. A host should enforce the smaller task in its tool arguments and display the actual granted scopes. A person can review or remove a linked app from Google Account settings; removal stops future access, while data already copied by the app may require a separate deletion request. [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en); [How user authorization works](https://developers.google.com/identity/oauth2/web/guides/how-user-authz-works).
 
 An owner can also share a file as Public or Anyone with the link so people can open it without signing in. That is a public web path for a specific URL, not API or MCP access to the rest of the Drive. Organization policy can restrict it. [Share files from Google Drive](https://support.google.com/drive/answer/2494822?hl=en).
 
 ## Google’s first-party Drive MCP preview
 
-Google documents a remote Drive MCP server at `https://drivemcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Drive API, Drive MCP API, and an MCP host. Its documented starter scopes are `https://www.googleapis.com/auth/drive.readonly` and `https://www.googleapis.com/auth/drive.file`. The second of those is write-capable. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan to add a custom connector. [Configure the Drive MCP server](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server).
+Google documents a remote Drive MCP server at `https://drivemcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Drive API, Drive MCP API, and an MCP host. Its documented starter scopes are `https://www.googleapis.com/auth/drive.readonly` and `https://www.googleapis.com/auth/drive.file`. The second of those is write-capable. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan to add a custom connector. Google also documents Antigravity as a host, with a separate OAuth redirect. [Configure the Drive MCP server](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
 
 The current Drive MCP setup page does not list a separate Developer Preview application form. Google still lists the Drive MCP server on the Developer Preview Program page, and Drive API release notes dated April 22, 2026 announced the server as Developer Preview. Treat the route as Pre-GA. Program terms can restrict sharing a Pre-GA integration outside the domain or company. [Developer Preview Program](https://developers.google.com/workspace/preview); [Google Drive API release notes](https://developers.google.com/workspace/drive/release-notes).
 
-The documented tool list is concrete: `copy_file`, `create_file`, `download_file_content`, `get_file_metadata`, `get_file_permissions`, `list_recent_files`, `read_file_content`, and `search_files`. `copy_file` was added in a May 21, 2026 Developer Preview note. `create_file` and `copy_file` require `drive`, `drive.appdata`, or `drive.file`; they do not list `drive.readonly`. `read_file_content` may return empty text when the file is not supported for text formatting. Google Workspace also documents separate Docs, Sheets, and Slides MCP servers; Drive MCP does not establish those interfaces. The reviewed sources establish MCP tools, not an interactive MCP Apps surface. [search_files](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/search_files); [create_file](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/create_file); [copy_file](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/copy_file); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
+The documented tool list is concrete: `copy_file`, `create_file`, `download_file_content`, `get_file_metadata`, `get_file_permissions`, `list_recent_files`, `read_file_content`, and `search_files`. `copy_file` was added in a May 21, 2026 Developer Preview note. `create_file` and `copy_file` require `drive`, `drive.appdata`, or `drive.file`; they do not list `drive.readonly`. `read_file_content` may return empty text when the file is not supported for text formatting. Google Workspace documents separate Docs, Sheets, and Slides MCP servers; Drive MCP does not establish those interfaces. Google also lists a Universal Search MCP server on the Developer Preview Program page; that is a different product from Drive MCP. The reviewed sources establish MCP tools, not an interactive MCP Apps surface. [search_files](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/search_files); [create_file](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/create_file); [copy_file](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/copy_file); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers); [Developer Preview Program](https://developers.google.com/workspace/preview).
 
 Google warns that file data can contain indirect prompt injection. The setup guidance recommends trusted tools, caution with untrusted documents, screening prompts and responses, and reviewing every action. For this reason, the first task should search and read one named file. A write-capable tool should show the exact proposed mutation and wait for a human decision. [Configure the Drive MCP server](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server).
 
@@ -487,4 +506,4 @@ Google Workspace pricing shows paid plans and extra storage. Those pages do not 
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date.
+Every source in the structured record was opened or read on the `reviewedAt` date shown for that source. The Drive MCP tool and quota pages retain their 2026-09-06 review dates. Editorial updates on **2026-09-09** add the Docs, Sheets, and Slides product links, Antigravity as a documented host, Universal Search MCP as a separate preview, and the consumer versus domain-wide-delegation distinction. These dates are editorial review dates; they are not claims that every page was published on that date. No Drive account, OAuth session, MCP call, or file operation was executed for this review.

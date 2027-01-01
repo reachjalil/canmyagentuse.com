@@ -15,7 +15,7 @@
     "events"
   ],
   "summary": "Read and manage an authorized calendar through Google’s Calendar API or its first-party remote MCP server in Developer Preview.",
-  "scope": "Existing Google accounts with Calendar enabled, the Google Calendar API, and Google’s remote Calendar MCP server. Google still lists Calendar MCP among Developer Preview Program features. OAuth consent, calendar sharing roles, Workspace administrator policy, and the selected MCP host govern access. This is a documentation review, not a live account or event test.",
+  "scope": "Existing Google accounts with Calendar enabled, the Google Calendar API, and Google’s remote Calendar MCP server. Google still lists Calendar MCP among Developer Preview Program features. OAuth consent, calendar sharing roles, Workspace administrator policy, and the selected MCP host govern access. Domain-wide delegation is a Workspace administrator grant for service accounts, not a consumer-account route. Gmail, Drive, Docs, Sheets, and Slides MCP are separate products. Documentation reviewed on 2026-09-09 for cross-product MCP host and account-type updates; Calendar API and MCP tool pages retain their prior review dates. This is a documentation review, not a live account or event test.",
   "bestFor": "Checking availability and managing authorized calendar events.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
@@ -227,7 +227,21 @@
       "title": "Google Workspace Developer Preview Program",
       "href": "https://developers.google.com/workspace/preview",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "workspace-mcp",
+      "title": "Configure the Google Workspace MCP servers",
+      "href": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "publisher": "Google for Developers",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "service-account",
+      "title": "Using OAuth 2.0 for Server to Server Applications",
+      "href": "https://developers.google.com/identity/protocols/oauth2/service-account",
+      "publisher": "Google for Developers",
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "audience",
@@ -396,7 +410,7 @@
   "socialTitle": "Can my agent use Google Calendar?",
   "socialDescription": "Check availability and manage calendar events through Google’s API or MCP preview, after account authorization.",
   "description": "Read availability and manage authorized calendar events through Google’s API or first-party MCP preview, with human approval for writes and invitations.",
-  "llmSummary": "Google Calendar has a documented REST API and a first-party remote Calendar MCP server. Google still lists that server as Developer Preview. A user must authorize OAuth access, and Workspace administrators and calendar ACLs can restrict it. Claude custom connectors require Enterprise, Pro, Max or Team. The API supports list, get, create, update and delete; the MCP preview additionally lists availability, RSVP and time-suggestion tools. Google Workspace CLI (gws) is a separate community implementation and explicitly not an officially supported Google product. MCP Apps and local-file workflows are not established by the reviewed sources.",
+  "llmSummary": "Google Calendar has a documented REST API and a first-party remote Calendar MCP server. Google still lists that server as Developer Preview. A user must authorize OAuth access, and Workspace administrators and calendar ACLs can restrict it. Domain-wide delegation is a Workspace admin grant for service accounts, not a consumer-account route. Claude custom connectors require Enterprise, Pro, Max or Team; Antigravity is a separately documented host. The API supports list, get, create, update and delete; the MCP preview additionally lists availability, RSVP and time-suggestion tools. Google Workspace CLI (gws) is a separate community implementation and explicitly not an officially supported Google product. MCP Apps and local-file workflows are not established. Calendar MCP does not establish Gmail or Drive MCP. Updated 2026-09-09 from documentation for host and account-type distinctions; no live test.",
   "audience": "People and agents evaluating calendar setup, authorization, scheduling, and event changes.",
   "contentKind": "product",
   "status": "published",
@@ -409,7 +423,7 @@
     "agent-access",
     "oauth"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-05",
   "canonicalPath": "/products/google-calendar",
   "previewImageAlt": "Can My Agent Use product guide for Google Calendar: OAuth, availability and event actions.",
@@ -465,7 +479,7 @@
 }
 ---
 
-Google Calendar is a good fit for a bounded scheduling task after a person has connected an existing account. The useful first handoff is simple: ask for the next three events on `primary`, or ask whether a named interval is free. The agent can report event IDs, start and end times, and the calendar time zone without creating an invitation or changing data. This guide records documented routes, not a live test. Related Google Workspace guides: [Gmail](/products/gmail) and [Google Drive](/products/google-drive).
+Google Calendar is a good fit for a bounded scheduling task after a person has connected an existing account. The useful first handoff is simple: ask for the next three events on `primary`, or ask whether a named interval is free. The agent can report event IDs, start and end times, and the calendar time zone without creating an invitation or changing data. This guide records documented routes, not a live test. Related Google Workspace guides: [Gmail](/products/gmail), [Google Drive](/products/google-drive), [Google Docs](/products/google-docs), [Google Sheets](/products/google-sheets), and [Google Slides](/products/google-slides). Calendar MCP does not establish Gmail or Drive MCP.
 
 ## Account to first useful task
 
@@ -475,11 +489,13 @@ For an API integration, enable the Calendar API in a Cloud project, configure th
 
 The scope is the real data boundary. For a read-only task on calendars the user owns, `https://www.googleapis.com/auth/calendar.events.owned.readonly` is narrower than the broad Calendar scope. `https://www.googleapis.com/auth/calendar.freebusy` is suitable for availability-only queries. `calendar.events.readonly` reads events across accessible calendars, while `calendar.events.owned` permits creating, changing, and deleting events on calendars the user owns. The broad `calendar` scope includes sharing and permanent deletion across accessible calendars. [Choose Google Calendar API scopes](https://developers.google.com/workspace/calendar/api/auth).
 
+Consumer Google Accounts use user OAuth. A Workspace super administrator can grant a service account [domain-wide authority](https://developers.google.com/identity/protocols/oauth2/service-account) to impersonate users in that domain. That is an administrator grant, not a consumer-account shortcut, and it does not establish that Calendar MCP uses service-account OAuth.
+
 The prompt supplies another boundary, but it is an application rule. Asking an agent to “look at one meeting” does not turn a mailbox-wide or calendar-wide OAuth grant into a one-event token. A host should enforce the smaller task in its tool arguments and display the actual granted scopes. A person can review or remove a linked app from Google Account settings; removal stops future access, while data already copied by the app may require a separate deletion request. [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en); [How user authorization works](https://developers.google.com/identity/oauth2/web/guides/how-user-authz-works).
 
 ## Google’s first-party Calendar MCP preview
 
-Google documents a remote Calendar MCP server at `https://calendarmcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Calendar API, Calendar MCP API, and an MCP host. Its documented starter scopes are `calendar.calendarlist.readonly`, `calendar.events.freebusy`, and `calendar.events.readonly`; those are read-only scopes. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan to add a custom connector. The current Calendar MCP setup page does not list a separate Developer Preview application form. Google still lists the Calendar MCP server on the Developer Preview Program page, so treat the route as Pre-GA. Program terms can restrict sharing a Pre-GA integration outside the domain or company. [Configure the Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server); [Developer Preview Program](https://developers.google.com/workspace/preview).
+Google documents a remote Calendar MCP server at `https://calendarmcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Calendar API, Calendar MCP API, and an MCP host. Its documented starter scopes are `calendar.calendarlist.readonly`, `calendar.events.freebusy`, and `calendar.events.readonly`; those are read-only scopes. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan to add a custom connector. Google also documents Antigravity as a host, with a separate OAuth redirect. The current Calendar MCP setup page does not list a separate Developer Preview application form. Google still lists the Calendar MCP server on the Developer Preview Program page, so treat the route as Pre-GA. Program terms can restrict sharing a Pre-GA integration outside the domain or company. [Configure the Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server); [Developer Preview Program](https://developers.google.com/workspace/preview); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
 
 The documented tool list is unusually concrete: `list_calendars`, `list_events`, `get_event`, `suggest_time`, `create_event`, `update_event`, `delete_event`, and `respond_to_event`. The create and update references require either `https://www.googleapis.com/auth/calendar` or `https://www.googleapis.com/auth/calendar.events`; the delete reference documents the same two scopes. The setup scopes do not by themselves establish write authority. The release notes date the MCP preview announcement to April 22, 2026. The reviewed sources establish MCP tools, not an interactive MCP Apps surface. [create_event](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/create_event); [update_event](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/update_event); [delete_event](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/delete_event); [Google Calendar API release notes](https://developers.google.com/workspace/calendar/release-notes).
 
@@ -515,4 +531,4 @@ Google Workspace pricing and Calendar’s appointment-schedule documentation sho
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-05. The dates below are editorial review dates; they are not claims that every page was published on that date.
+Every source in the structured record was opened or read on the `reviewedAt` date shown for that source. Editorial updates on **2026-09-09** add related Docs, Sheets, and Slides guides, Antigravity as a documented host, and the consumer versus domain-wide-delegation distinction. These dates are editorial review dates; they are not claims that every page was published on that date. No Calendar account, OAuth session, MCP call, or event operation was executed for this review.

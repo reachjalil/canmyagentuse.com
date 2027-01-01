@@ -189,7 +189,7 @@
       "title": "How to connect the Dropbox remote MCP server",
       "href": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
       "publisher": "Dropbox Help",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "dash-mcp",
@@ -295,7 +295,7 @@
     "oauth",
     "mcp"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-06",
   "canonicalPath": "/products/dropbox",
   "previewImageAlt": "Can My Agent Use product guide for Dropbox: OAuth, MCP beta and file actions.",
@@ -391,4 +391,4 @@ The Dropbox desktop app can sync a local folder. This review does not establish 
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date.
+Every source in the structured record was opened or read on 2026-09-06 except the Dropbox remote MCP help article, which was re-opened on **2026-09-09** and still describes an open beta at `https://mcp.dropbox.com/mcp` with DCR for a named client list. The dates below are editorial review dates; they are not claims that every page was published on that date.

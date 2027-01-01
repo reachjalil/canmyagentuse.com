@@ -159,7 +159,7 @@
     {
       "title": "Review SQL writes, branch deletes, and claim",
       "actor": "You + agent",
-      "detail": "MCP can apply schema changes on a temporary branch, create or delete branches, and delete projects. Functions, object storage, and AI Gateway return capability_requires_claim until a person finishes claim. neon claim accept --no-open prints the URL. Claiming rotates DATABASE_URL."
+      "detail": "MCP can apply schema changes on a temporary branch, create or delete branches, and delete projects. Functions, object storage, and AI Gateway return capability_requires_claim until a person finishes claim. neon claim accept --no-open prints the URL. Continuing from the claim page to Neon starts a 15-minute transfer window and revokes the old project key, access tokens, and database password before ownership transfer completes. Fetch fresh organization credentials after claim."
     },
     {
       "title": "Revoke keys, assertions, and MCP sessions",
@@ -180,14 +180,14 @@
       "title": "Claimable Neon",
       "href": "https://neon.com/docs/reference/claimable-neon",
       "publisher": "Neon Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-11"
     },
     {
       "id": "claimable-page",
       "title": "Claimable Neon for agents",
       "href": "https://neon.com/claimable-neon",
       "publisher": "Neon",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-11"
     },
     {
       "id": "cli-quickstart",
@@ -251,7 +251,7 @@
     "mcp",
     "cli"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-11",
   "published": "2026-09-06",
   "canonicalPath": "/products/neon",
   "previewImageAlt": "Can My Agent Use product guide for Neon: claimable Postgres, MCP, CLI and API.",
@@ -313,6 +313,8 @@ These are different jobs.
 
 Unclaimed projects expire in **72 hours** and are capped at **100 MB storage** and **1 GB transfer**. Claim codes last **15 minutes**. Those are two clocks. Functions, object storage, and AI Gateway require a human claim (`capability_requires_claim`). Claiming rotates `DATABASE_URL`; Auth and the Data API stay enabled if they were granted.
 
+**The claim handoff can interrupt the prototype before transfer finishes.** Opening the claim URL alone leaves access running. Continuing to Neon starts a separate 15-minute transfer window and revokes the old project key, access tokens, and database password before showing the Console transfer URL. If that window expires, generating another claim code does not restore the old database password. Re-exchange the identity assertion to poll claim status; the replacement token has no project scopes. After reconciliation, fetch organization credentials and reconnect the application. The 72-hour project lifetime and short claim windows need separate handling. [Claimable Neon claim reference](https://neon.com/docs/reference/claimable-neon#claim-a-project), reviewed September 11, 2026.
+
 The CLI path is `neon claim create --env-pull` (alias `neon claimable`). If `neon claim --help` does not list `create`, use the HTTP flow. `neon claim accept --no-open` prints the URL for a person. After claim reaches `reconciled`, discard the assertion and use organization credentials.
 
 A durable account is a separate browser flow. Neon’s backend quickstart says to sign up at [console.neon.tech](https://console.neon.tech) if you do not have an account. That is not autonomous paid-organization signup. [Full backend quickstart](https://neon.com/docs/get-started/full-backend-quickstart).
@@ -339,4 +341,4 @@ Neon documents Free, Launch, and Scale. Free is $0 with per-project allowances (
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Neon account was created and no claimable project, MCP, SQL, or billing operation was performed.
+The Claimable Neon reference and product page were re-read on 2026-09-11, adding detail about claim windows and credential revocation. Other sources retain their 2026-09-06 review dates. These are editorial review dates, not publication dates. No Neon account was created and no claimable project, MCP, SQL, or billing operation was performed.

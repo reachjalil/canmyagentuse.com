@@ -186,7 +186,7 @@
       "title": "Teams MCP reference (preview)",
       "href": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-teams-tools",
       "publisher": "Microsoft Learn",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "mcp-add",
@@ -230,7 +230,7 @@
     "mcp",
     "graph"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-06",
   "canonicalPath": "/products/microsoft-teams",
   "previewImageAlt": "Can My Agent Use product guide for Microsoft Teams: Graph chat read and MCP preview.",
@@ -307,4 +307,4 @@ The reviewed sources do not establish MCP Apps for arbitrary hosts.
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Microsoft 365 tenant was created and no Graph, Teams, MCP, or billing operation was performed.
+Every source in the structured record was opened or read on 2026-09-06 except the Teams MCP reference, which was re-opened on **2026-09-09** and remains a Copilot Studio / Agent 365 preview. The dates below are editorial review dates; they are not claims that every page was published on that date. No Microsoft 365 tenant was created and no Graph, Teams, MCP, or billing operation was performed.

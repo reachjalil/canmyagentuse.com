@@ -149,7 +149,7 @@
       "title": "Connect Trello to AI Assistants with Trello MCP",
       "href": "https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/",
       "publisher": "Atlassian Support",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "mcp-product",
@@ -219,7 +219,7 @@
     "oauth",
     "mcp"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-06",
   "canonicalPath": "/products/trello",
   "previewImageAlt": "Can My Agent Use product guide for Trello: MCP, REST API and board actions.",
@@ -313,4 +313,4 @@ No official Trello CLI was found in the reviewed first-party pages.
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Trello account was created and no board, MCP, or billing operation was performed.
+Every source in the structured record was opened or read on 2026-09-06 except the Trello MCP help article, which was re-opened on **2026-09-09** and still documents one workspace per connection, OAuth 2.0, and no permanent deletes. The dates below are editorial review dates; they are not claims that every page was published on that date. No Trello account was created and no board, MCP, or billing operation was performed.

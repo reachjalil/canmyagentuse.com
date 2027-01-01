@@ -110,9 +110,9 @@
   "actions": [
     {
       "id": "sign-up",
-      "status": "unknown",
-      "summary": "Web account signup is documented; autonomous signup is not verified.",
-      "detail": "Airtable documents creating an account at airtable.com/signup with email, SSO, Google or Apple credentials. The reviewed sources do not establish that an outside agent can complete identity checks, create the account and reliably receive the resulting workspace without a person.",
+      "status": "human-step",
+      "summary": "Create an Airtable account in the browser.",
+      "detail": "Airtable documents creating an account with email, SSO, Google credentials, or Apple ID, then Continue and on-screen instructions. Autonomous signup is not verified. Paid workspaces are billed separately; Owners manage plan changes.",
       "sourceIds": [
         "signup"
       ]
@@ -201,7 +201,7 @@
       "title": "MCP server overview",
       "href": "https://airtable.com/developers/agents/mcp/getting-started",
       "publisher": "Airtable",
-      "reviewedAt": "2026-09-05"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "api",
@@ -278,7 +278,7 @@
       "title": "Creating, canceling, and deleting your Airtable account",
       "href": "https://support.airtable.com/articles/2675548758-creating-canceling-and-deleting-your-airtable-account",
       "publisher": "Airtable",
-      "reviewedAt": "2026-09-05"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "billing",
@@ -307,7 +307,7 @@
   "socialTitle": "Can my agent use Airtable?",
   "socialDescription": "Inspect and update Airtable bases through the official MCP server, Web API or MCP-backed CLI.",
   "description": "Inspect and update Airtable bases through the official MCP server, Web API or MCP-backed CLI.",
-  "llmSummary": "Airtable has an official MCP server, REST API and experimental MCP-backed CLI. A human must authorize the account and choose bases and scopes; record writes require suitable Airtable permissions. Signup and paid-plan checkout are not verified, while MCP Apps and local-files remain unverified.",
+  "llmSummary": "Airtable has an official MCP server at mcp.airtable.com/mcp, REST API, and experimental MCP-backed CLI. Browser signup uses email, SSO, Google, or Apple. A human must authorize bases and scopes. Paid-plan checkout remains a workspace Owner step. MCP Apps and local-files unverified. MCP getting-started and signup sources reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test.",
   "audience": "People choosing a structured database service for scoped agent-assisted record workflows.",
   "contentKind": "product",
   "status": "published",
@@ -322,7 +322,7 @@
     "oauth",
     "personal-access-token"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-05",
   "canonicalPath": "/products/airtable",
   "previewImageAlt": "Can My Agent Use product guide for Airtable"
@@ -360,3 +360,7 @@ Remove specific bases or delete the MCP integration under Airtable's Profile →
 Airtable's official `@airtable/mcp-cli` package discovers the tools exposed by the MCP server at runtime. The documented commands include `configure`, `whoami`, `tools`, `list-bases` and `list-records`; `AIRTABLE_TOKEN` can supply a PAT in scripts, and `--input -` accepts JSON. The CLI stores profiles and its short-lived tool cache with restrictive local permissions, but that does not make Airtable a local-files product. The repository labels the CLI experimental: names, arguments and output formats can change, so discover tools before scripting against them. This guide did not install or execute the CLI. [Official CLI repository](https://github.com/Airtable/airtable-mcp-cli/tree/6847f24e318e366a2afac4967f72b1b976ea9654).
 
 The MCP tool reference describes `display_records_for_table` as rendering an interactive kanban or levels widget. That is a useful research lead, but this review has not established the MCP Apps extension contract or which clients render it. MCP Apps therefore remain unverified here. Native Airtable Interfaces are a separate surface. [MCP Tools Reference](https://airtable.com/developers/agents/mcp/tools).
+
+## Review boundary
+
+The MCP getting-started and account-signup sources were opened on **2026-09-09**. Other Airtable sources retain their earlier `reviewedAt` dates. Signup is a human browser step. No Airtable account was created, and no MCP or API operation was executed for this review.

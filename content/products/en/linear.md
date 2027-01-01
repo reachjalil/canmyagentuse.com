@@ -19,14 +19,29 @@
   "scope": "Linear hosted MCP and GraphQL for existing workspaces. Account creation and billing automation are unverified; the separate Linear for Agents platform remains a developer preview.",
   "bestFor": "Issue and project workflows through official MCP or a scoped GraphQL integration.",
   "unauthenticated": {
-    "usefulWithoutAccount": false,
+    "usefulWithoutAccount": true,
     "publicApiWithoutCredentials": false,
-    "summary": "Linear requires an authorized personal API key or OAuth 2.0 grant for all GraphQL API and MCP operations. This guide does not establish a useful workflow without account credentials for the covered route.",
-    "actions": [],
+    "summary": "Linear’s start guide documents a browser demo workspace with no account. GraphQL, MCP, and real workspace issues still need an authorized key or OAuth grant.",
+    "actions": [
+      {
+        "name": "Explore the Linear demo workspace",
+        "kind": "browse",
+        "accessMethod": "public-web",
+        "summary": "Open Linear’s documented demo workspace to see issues, projects, and workflows in the browser.",
+        "entrypoint": "https://linear.app/docs/start-guide",
+        "inputs": "The start-guide demo link",
+        "outputs": "A local-to-the-browser view of a sample workspace",
+        "requirements": "Changes stay in the browser and reset on refresh. The demo does not include settings or SLAs. It is not GraphQL or MCP access to a real workspace.",
+        "sourceIds": [
+          "start-guide"
+        ]
+      }
+    ],
     "authBoundary": {
-      "firstAction": "API key generation or OAuth connection for workspace access.",
-      "detail": "All issue tracking and project management operations require the user to log in and grant scoped access to their Linear workspace.",
+      "firstAction": "Reading or changing a real Linear workspace through MCP or GraphQL",
+      "detail": "Signup uses a work email and creating a workspace. MCP and GraphQL then need OAuth or an API key. The demo workspace does not issue credentials.",
       "sourceIds": [
+        "start-guide",
         "mcp",
         "graphql"
       ]
@@ -63,7 +78,7 @@
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Linear maintains an authenticated Streamable HTTP server, including a read-only endpoint.",
+      "detail": "Linear hosts Streamable HTTP MCP at https://mcp.linear.app/mcp, with https://mcp.linear.app/mcp/readonly exposing only read tools. OAuth 2.1 with DCR is the interactive setup; Bearer API keys are also documented. The SSE URL is a deprecated fallback. Named clients include Claude, Cursor, VS Code, Windsurf, Zed, Codex, and others; that list is not every MCP host.",
       "sourceIds": [
         "mcp"
       ]
@@ -134,7 +149,14 @@
       "title": "Linear MCP server",
       "href": "https://linear.app/docs/mcp",
       "publisher": "Linear",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "start-guide",
+      "title": "Linear start guide",
+      "href": "https://linear.app/docs/start-guide",
+      "publisher": "Linear",
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "graphql",
@@ -196,10 +218,12 @@
   "actions": [
     {
       "id": "sign-up",
-      "status": "unknown",
-      "summary": "Autonomous account creation is not assessed.",
-      "detail": "This guide begins with an existing Linear user and workspace. The reviewed integration documentation does not establish autonomous signup.",
-      "sourceIds": []
+      "status": "human-step",
+      "summary": "Sign up with a work email and create a workspace in the browser.",
+      "detail": "Linear’s start guide tells new users to sign up with a work email and create a workspace for the organization. Creating a workspace also creates a default team with the same name. The documented demo workspace is local to the browser and is not this signup. Autonomous account creation is not verified.",
+      "sourceIds": [
+        "start-guide"
+      ]
     },
     {
       "id": "connect-account",
@@ -236,7 +260,7 @@
   "socialTitle": "Can my agent use Linear?",
   "socialDescription": "Issue tracking with official MCP and GraphQL API access for an authorized agent.",
   "description": "Issue tracking with official MCP and GraphQL API access for an authorized agent.",
-  "llmSummary": "Issue tracking with official MCP and GraphQL API access for an authorized agent.",
+  "llmSummary": "Linear documents a browser-only demo before signup. Real work needs a work-email signup and workspace, then official MCP at mcp.linear.app/mcp (readonly path available) or GraphQL with a personal key or OAuth. SSE is a deprecated fallback. Each workspace needs its own MCP auth context. Linear for Agents is a separate developer-preview app-actor route. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test.",
   "audience": "People choosing SaaS tools with documented agent access.",
   "contentKind": "product",
   "status": "published",
@@ -249,7 +273,7 @@
     "oauth",
     "permissions"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-04",
   "canonicalPath": "/products/linear",
   "previewImageAlt": "Can My Agent Use guide to Linear agent access and setup."
@@ -258,7 +282,9 @@
 
 ## Choose the connection for the task
 
-For conversation-based work, Linear hosts `https://mcp.linear.app/mcp`; `/mcp/readonly` exposes only read tools. A client requesting only the `read` OAuth scope on the standard endpoint also gets a token that cannot write. MCP accepts existing OAuth tokens or personal keys through a Bearer header. Each workspace needs its own authentication context; reconnecting does not switch workspaces. [Linear MCP setup](https://linear.app/docs/mcp). Compare with [Trello](/products/trello) when the work already lives on Trello boards.
+Before signing in, Linear’s start guide documents a **browser demo workspace**. Changes stay in the browser and reset on refresh. That is not MCP or GraphQL access to a real workspace. Signup is a work-email flow, then create a workspace (which also creates a default team). [Start guide](https://linear.app/docs/start-guide).
+
+For conversation-based work, Linear hosts `https://mcp.linear.app/mcp`; `/mcp/readonly` exposes only read tools. A client requesting only the `read` OAuth scope on the standard endpoint also gets a token that cannot write. MCP accepts existing OAuth tokens or personal keys through a Bearer header. Each workspace needs its own authentication context; reconnecting does not switch workspaces. The SSE URL is a **deprecated fallback** for clients that do not support Streamable HTTP. [Linear MCP setup](https://linear.app/docs/mcp). Compare with [Trello](/products/trello) when the work already lives on Trello boards.
 
 For a custom integration, use the documented GraphQL route. On that API, a personal key uses `Authorization: <API_KEY>`, while OAuth uses `Authorization: Bearer <ACCESS_TOKEN>`. This header distinction matters when moving between GraphQL and MCP. [GraphQL authentication](https://linear.app/developers/graphql).
 
@@ -296,3 +322,7 @@ The reviewed GraphQL limits are **2,500 requests per user per hour for personal 
 ## Disconnect credentials, not just the client
 
 A routine MCP disconnect/reconnect leaves the Linear authentication session in place. [MCP connection behavior](https://linear.app/docs/mcp). To end access, revoke the personal key in Linear's API settings, or use the documented OAuth revocation endpoint, `POST https://api.linear.app/oauth/revoke`, with the credential in the request body's `token` field. An administrator can also revoke an installed app's team access. [Key revocation](https://linear.app/docs/api-and-webhooks), [OAuth revocation](https://linear.app/developers/oauth-2-0-authentication), [app access management](https://linear.app/developers/agents?noRedirect=1).
+
+## Review boundary
+
+Sources with `reviewedAt` **2026-09-09** (MCP and start guide) were opened on that date. Other Linear sources retain their earlier review dates and were not re-fetched for this refresh. These are documentation-review dates, not feature release dates. No Linear account was created, and no MCP or GraphQL operation was executed for this review.

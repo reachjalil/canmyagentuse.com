@@ -141,7 +141,7 @@
       "title": "Integrating with Asana’s MCP Server",
       "href": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server",
       "publisher": "Asana",
-      "reviewedAt": "2026-09-05"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "oauth",
@@ -239,15 +239,15 @@
       "title": "Build an app with Asana",
       "href": "https://developers.asana.com/docs/overview",
       "publisher": "Asana",
-      "reviewedAt": "2026-09-05"
+      "reviewedAt": "2026-09-09"
     }
   ],
   "actions": [
     {
       "id": "sign-up",
-      "status": "unknown",
-      "summary": "Autonomous account creation is not verified.",
-      "detail": "Asana’s developer overview says a developer can create a free account or request a sandbox, but the reviewed sources do not establish an agent completing signup, email verification or organization setup autonomously.",
+      "status": "human-step",
+      "summary": "Create a free Asana account or request a developer sandbox in the browser.",
+      "detail": "Asana’s developer overview tells people to choose a test workspace: use an existing workspace, create a free account, or request a developer sandbox for premium features not on free. Autonomous signup, email verification, and organization setup are not verified.",
       "sourceIds": [
         "overview"
       ]
@@ -291,7 +291,7 @@
   "socialTitle": "Can my agent use Asana?",
   "socialDescription": "Project and task management with official MCP and REST API access after account authorization.",
   "description": "Project and task management with official MCP and REST API access after account authorization.",
-  "llmSummary": "Asana offers official V2 MCP and REST API access for an authorized user, with interactive MCP preview tools documented in Claude and ChatGPT, plus a community CLI. Autonomous signup, subscription checkout and Asana-native local-file workflows are unverified.",
+  "llmSummary": "Asana offers official V2 MCP at mcp.asana.com/v2/mcp and REST API access for an authorized user. Signup is a browser free account or developer sandbox request. V1 SSE shuts down 5 Aug 2026. MCP tokens are MCP-only; DCR is unsupported. Interactive preview tools are documented for Claude and ChatGPT, not every client. Community CLI exists. Billing checkout unverified. MCP and overview reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test.",
   "audience": "People choosing project-management tools with documented agent access.",
   "contentKind": "product",
   "status": "published",
@@ -306,7 +306,7 @@
     "permissions",
     "cli"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-05",
   "canonicalPath": "/products/asana",
   "previewImageAlt": "Can My Agent Use guide to Asana account setup and agent access."
@@ -323,7 +323,7 @@ For a safe first request, name one workspace and one project, then ask for incom
 
 The route depends on the client. An MCP client must use a pre-registered MCP app in Asana’s developer console, an exact redirect URL and the V2 server URL. The app distribution setting must include the target workspace, either by selecting specific workspaces or by allowing any workspace. V2 MCP does not use the standard API scope list, and its token is accepted only by the MCP server. [MCP integration and permissions](https://developers.asana.com/docs/integrating-with-asanas-mcp-server).
 
-The old V1 beta endpoint, `https://mcp.asana.com/sse`, was documented for shutdown on August 5, 2026. On the review date, use V2 documentation and confirm the client supports Streamable HTTP. Asana also says dynamic client registration is not supported, so a client cannot necessarily discover and register itself at first connection.
+The old V1 beta endpoint, `https://mcp.asana.com/sse`, was documented for shutdown on August 5, 2026. This review is 9 September 2026; treat that V1 route as retired per Asana’s notice and use V2 Streamable HTTP. Asana also says dynamic client registration is not supported, so a client cannot necessarily discover and register itself at first connection.
 
 For the standard REST API, OAuth is the multi-user route. Register the app and its scopes first; the authorization request can ask for a subset of those registered scopes. Scope names use `<resource>:<action>`, such as `tasks:read`, `tasks:write` and `tasks:delete`, and actions do not inherit one another. A related field such as `assignee.email` can require `users:read`. If an endpoint has no scope mapping, Asana documents a Full permissions option, which is broader and should be treated as an escalation. [OAuth](https://developers.asana.com/docs/oauth) and [OAuth scopes](https://developers.asana.com/docs/oauth-scopes).
 
@@ -357,4 +357,4 @@ The public `pleaseai/asana` repository, maintained by Minsu Lee, documents a CLI
 
 ## Sources
 
-All sources above were opened and reviewed on 2026-09-05. This is a documentation review, not a live agent test. Human step means the reviewed route includes user or administrator setup; not verified means the evidence does not establish autonomous completion.
+All sources above were opened and reviewed on 2026-09-05 except the V2 MCP guide and developer overview, which were re-opened on **2026-09-09**. Signup is a human browser step (free account or developer sandbox). The V1 SSE endpoint remains documented for shutdown on **5 August 2026**. This is a documentation review, not a live agent test.

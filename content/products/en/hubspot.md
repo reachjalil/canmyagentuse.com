@@ -222,7 +222,7 @@
       "title": "HubSpot MCP server overview",
       "href": "https://developers.hubspot.com/ai-tools/mcp",
       "publisher": "HubSpot Developers",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "developer-mcp",
@@ -257,7 +257,7 @@
     "oauth",
     "mcp"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-06",
   "canonicalPath": "/products/hubspot",
   "previewImageAlt": "Can My Agent Use product guide for HubSpot: MCP, API and CRM actions.",
@@ -347,4 +347,4 @@ Account & Billing is an in-app surface for subscriptions, seats, credits, invoic
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No HubSpot account was created and no CRM, MCP, or billing operation was performed.
+Every source in the structured record was opened or read on 2026-09-06 except the HubSpot MCP FAQ page, which was re-opened on **2026-09-09** and still describes an older OAuth 2.0 / later-in-2025 OAuth 2.1 timeline. Prefer the April 2026 changelog and integrate guide already cited above. The dates below are editorial review dates; they are not claims that every page was published on that date. No HubSpot account was created and no CRM, MCP, or billing operation was performed.

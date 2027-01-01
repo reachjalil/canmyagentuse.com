@@ -12,16 +12,35 @@
     "billing",
     "Checkout",
     "Stripe MCP",
-    "Stripe CLI"
+    "Stripe CLI",
+    "Stripe Projects",
+    "Stripe Directory",
+    "Stripe agent plugin",
+    "Stripe skills",
+    "machine payments"
   ],
-  "summary": "Operate a Stripe sandbox or authorized live account through Stripe’s REST API, official CLI, or remote MCP server after keys or OAuth are in place.",
-  "scope": "Stripe developer tools for an existing or newly provisioned Stripe account: the REST API at api.stripe.com, the remote MCP server at mcp.stripe.com, and the official Stripe CLI. This guide is about an agent operating Stripe, not about an agent buying arbitrary goods through Stripe Checkout, and not about agentic commerce or the Stripe Directory. This is a documentation review, not a live payments or MCP test.",
-  "bestFor": "Provisioning an expiring test sandbox from the CLI, then confirming the Stripe account and listing a small sandbox customer set before any live-mode write.",
+  "summary": "Use Stripe’s official MCP server, CLI, API, plugins, and skills to build integrations, operate authorized accounts, and provision services through Stripe Projects.",
+  "scope": "Stripe developer and agent tools: the REST API, remote MCP server, CLI, agent plugins and skills, plus Stripe Projects for third-party provisioning. Related Directory and machine-payment routes are explained separately. Projects paid upgrades do not establish autonomous activation of a live Stripe merchant account or checkout at arbitrary merchants. Documentation reviewed on 2026-09-09; no account, MCP, provisioning, or payment flow was live-tested.",
+  "bestFor": "Building and testing a Stripe integration in a sandbox, operating an authorized account, or provisioning supported third-party services through Stripe Projects after setup.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
     "publicApiWithoutCredentials": false,
-    "summary": "If the Stripe CLI is not logged in, stripe sandbox create can provision an isolated test sandbox with working keys without a prior Stripe account. Live-mode APIs, Dashboard OAuth, and claimed accounts still need a person.",
+    "summary": "Read public Markdown documentation and discover agent skills before signing in. An unauthenticated Stripe CLI can also provision a temporary sandbox with test credentials; account operations then use those credentials.",
     "actions": [
+      {
+        "name": "Read documentation and discover agent skills",
+        "kind": "browse",
+        "accessMethod": "public-web",
+        "summary": "Read Stripe documentation as Markdown and inspect its machine-readable skills catalog without a private account credential.",
+        "entrypoint": "https://docs.stripe.com/.well-known/skills/index.json",
+        "inputs": "A documentation path or a skill selected from the public index",
+        "outputs": "Markdown guidance and a skills index with downloadable files",
+        "requirements": "Append .md to documentation URLs. These resources provide instructions; account operations require separate authorization.",
+        "sourceIds": [
+          "agents",
+          "skills"
+        ]
+      },
       {
         "name": "Provision an anonymous Stripe sandbox",
         "kind": "local-dev",
@@ -38,12 +57,14 @@
       }
     ],
     "authBoundary": {
-      "firstAction": "Reading live account data, completing KYC, or writing charges, refunds, or subscriptions",
-      "detail": "Live mode and Dashboard OAuth need a Stripe account. MCP can use OAuth or a restricted API key as a Bearer token. Restricted and secret keys must stay out of source. Going live requires business verification. The anonymous sandbox expires in seven days unless claimed.",
+      "firstAction": "Reading or changing private Stripe account data, including sandbox objects after temporary credentials are issued",
+      "detail": "Anonymous sandbox creation issues credentials; subsequent API requests are authenticated. Existing-account access needs an approved session or key. Projects also requires Stripe sign-in and provider associations, with payment setup for paid services. Live merchant activation requires business verification.",
       "sourceIds": [
-        "account-setup",
-        "keys",
-        "mcp"
+        "cli-sandbox",
+        "api-auth",
+        "mcp",
+        "projects",
+        "account-setup"
       ]
     }
   },
@@ -63,36 +84,50 @@
       "id": "connect-account",
       "status": "human-step",
       "summary": "A person must complete Stripe OAuth for MCP or create a restricted API key; CLI login opens a browser.",
-      "detail": "The recommended setup is npm install -g @stripe/cli@latest then stripe agent setup. The remote MCP server is https://mcp.stripe.com. Use OAuth when the client supports the MCP specification. Otherwise send a restricted API key as Authorization: Bearer. Stripe recommends restricted keys (rk_…) over secret keys (sk_…). stripe login opens the Dashboard pairing flow; stripe login --interactive accepts a key when a browser is unavailable. MCP access is configured separately for live mode and sandbox. MCP OAuth does not act on Connect connected accounts; use a platform restricted key plus the Stripe-Account header.",
+      "detail": "Run stripe agent setup to install the relevant plugin, skills, and MCP configuration; --json previews planned actions without changes. Complete MCP OAuth or supply a restricted API key. CLI browser approval is separate: stripe login --non-interactive returns a next_step command that must run after approval. For Connect resources, MCP requires a platform restricted key with connected-account permissions and the Stripe-Account header; OAuth does not cover that route.",
       "sourceIds": [
         "mcp",
         "cli-login",
-        "keys"
+        "keys",
+        "agent-setup",
+        "agent-plugin"
       ]
     },
     {
       "id": "buy-subscribe",
-      "status": "unknown",
-      "summary": "Agent checkout for Stripe’s own commercial activation is not verified.",
-      "detail": "Stripe’s commercial model is payment processing plus business verification, not a simple seat subscription an external agent completes. Live services require KYC information in the Dashboard. No reviewed page establishes that an outside agent can finish verification or take an account live. Agentic commerce and accepting payments from agents are a different product surface and are out of scope here.",
+      "status": "conditional",
+      "summary": "Stripe Projects documents paid provider upgrades after account linking and payment setup; autonomous live merchant activation remains unverified.",
+      "detail": "For supported Projects services, an authorized agent can use stripe projects upgrade after a person prepares provider access and billing. Paid-tier availability depends on country. This assessment covers third-party service upgrades through Projects. Taking a Stripe payments account live still requires Dashboard business verification.",
       "sourceIds": [
-        "account-setup",
-        "agents"
+        "projects",
+        "projects-countries",
+        "account-setup"
       ]
     },
     {
       "id": "use-product",
       "status": "agent-ready",
-      "summary": "Confirm the Stripe account and read a small sandbox customer or payment set; treat refunds, voids, subscription cancels, and Checkout Session creates as a later human-approved step.",
-      "detail": "The remote MCP server exposes get_stripe_account_info, stripe_api_search, stripe_api_details, stripe_api_read, and stripe_api_write, plus documentation search and an implementation planner. stripe_api_read and stripe_api_write cover a long official list of REST methods, including customers, charges, refunds, PaymentIntents, invoices, subscriptions, products, prices, and Checkout Sessions. Analytics tools are private preview. Treasury get_balance_summary is public preview. The REST API authenticates with HTTP Basic Auth (key as username) or a Bearer token. First task: identify the account, then list a handful of sandbox customers. This is documented capability, not a completed live agent run.",
+      "summary": "Build an integration, read or update permitted Stripe resources, run eligible reports, or provision supported Projects services.",
+      "detail": "MCP provides API discovery, parameter lookup, reads, writes, account identification, documentation search, and implementation planning. Start with an account check and a small sandbox customer list. Reporting availability varies by workflow: consult the preview breakdown below. Projects adds a separate CLI provisioning route. Live billing changes and paid upgrades need authorization for the specific action. These are documented capabilities, not completed agent runs.",
       "sourceIds": [
         "mcp",
-        "api-auth",
-        "keys"
+        "analytics",
+        "projects",
+        "sandboxes"
       ]
     }
   ],
   "routes": [
+    {
+      "name": "Agent plugin or standalone skills",
+      "description": "Use stripe agent setup for automatic plugin support in Claude Code, Codex, and Cursor. Skills can be installed separately; they supply guidance and need a separate MCP connection for account access.",
+      "feature": "agent-skills",
+      "sourceIds": [
+        "agent-plugin",
+        "skills",
+        "agent-setup"
+      ]
+    },
     {
       "name": "Remote Stripe MCP server",
       "description": "Install with stripe agent setup, or point an MCP client at https://mcp.stripe.com over HTTP. Prefer OAuth. Otherwise send a restricted API key as a Bearer token. Call get_stripe_account_info first, in a sandbox.",
@@ -122,6 +157,23 @@
         "cli-login",
         "sandboxes"
       ]
+    },
+    {
+      "name": "Stripe Projects",
+      "description": "Use the Projects CLI plugin to provision services and manage upgrades. Complete Stripe login, provider linking, and billing setup first.",
+      "feature": "terminal",
+      "sourceIds": [
+        "projects",
+        "projects-countries"
+      ]
+    },
+    {
+      "name": "Stripe Directory discovery",
+      "description": "The Directory CLI plugin returns provider records and supported connection or payment routes; search supports --format json. Availability is described as preview.",
+      "feature": "terminal",
+      "sourceIds": [
+        "directory"
+      ]
     }
   ],
   "setup": [
@@ -133,17 +185,17 @@
     {
       "title": "Install the CLI or create a restricted key",
       "actor": "You + agent",
-      "detail": "Install npm i -g @stripe/cli or @stripe/cli@latest. If no account exists, run stripe sandbox create with --email or --from-git and --non-interactive. If an account exists, run stripe login in a browser, or stripe login --interactive with a restricted key. Store keys in a secrets vault or environment variables, not in git."
+      "detail": "Install @stripe/cli@latest. For a new temporary sandbox, use stripe sandbox create with --email or --from-git and --non-interactive. For an existing account, approve stripe login in the browser. In non-interactive mode, run the returned next_step after approval to complete login. Keep private credentials in a secrets vault or environment variables."
     },
     {
       "title": "Connect the MCP client",
       "actor": "You + agent",
-      "detail": "Preferred: stripe agent setup. Manual: add https://mcp.stripe.com. Complete OAuth when the client supports it. Otherwise attach a sandbox restricted key as Authorization: Bearer. Configure MCP access separately for sandbox and live mode. Do not point a first task at live mode."
+      "detail": "Inspect stripe agent setup --json, then run stripe agent setup for the intended client. Manual MCP setup uses https://mcp.stripe.com with OAuth or a restricted key. Configure sandbox and live access separately. Installing skills alone does not authorize account access."
     },
     {
       "title": "Confirm the account and mode",
       "actor": "Agent",
-      "detail": "Call get_stripe_account_info, or retrieve the account through the API. Report the account id and whether the session is sandbox or live. If the keys are live-mode, stop and switch to a sandbox."
+      "detail": "Identify the account with get_stripe_account_info or the API. Verify the environment from the selected OAuth/CLI context or credential configuration and, where present, returned object livemode fields. Do not assume the account ID alone proves sandbox mode."
     },
     {
       "title": "Read a small sandbox result set",
@@ -156,9 +208,14 @@
       "detail": "stripe_api_write can create refunds, void invoices, cancel subscriptions, and create Checkout Sessions. Obtain an explicit human decision before the host executes those writes. Connect connected-account calls need a platform restricted key and Stripe-Account; MCP OAuth does not cover that path."
     },
     {
+      "title": "Prepare Projects separately when provisioning services",
+      "actor": "You + agent",
+      "detail": "Complete Stripe sign-in, link the intended providers, and add a payment method for paid plans. Review the service, tier, and country eligibility before authorizing an upgrade. Treat provisioned provider resources separately from Stripe payment sandboxes."
+    },
+    {
       "title": "Revoke sessions and expire unused keys",
       "actor": "You",
-      "detail": "Revoke MCP OAuth sessions in the Dashboard user settings or, as an administrator, from Team and security. Expire unused restricted keys. stripe logout clears the local CLI session. Revocation stops future access; it does not prove that an agent deleted customer or payment data it already copied."
+      "detail": "Revoke MCP OAuth sessions in Dashboard settings in each intended account or organization and environment. Revocation applies only to the current scope; other accounts can retain access. Expire unused keys. stripe logout revokes the CLI session and clears local credentials. Previously copied data is a separate cleanup task."
     }
   ],
   "sources": [
@@ -167,79 +224,156 @@
       "title": "Model Context Protocol (MCP)",
       "href": "https://docs.stripe.com/mcp",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "agents",
       "title": "Agents and AI on Stripe",
       "href": "https://docs.stripe.com/agents",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "keys",
       "title": "API keys",
       "href": "https://docs.stripe.com/keys",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "sandboxes",
       "title": "Sandboxes",
       "href": "https://docs.stripe.com/sandboxes",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "cli-sandbox",
       "title": "stripe sandbox",
       "href": "https://docs.stripe.com/cli/sandbox",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "cli-install",
       "title": "Install the Stripe CLI",
-      "href": "https://docs.stripe.com/stripe-cli/install",
+      "href": "https://docs.stripe.com/cli/install",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "cli-login",
       "title": "stripe login",
       "href": "https://docs.stripe.com/cli/login",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "account-setup",
       "title": "Set up your account",
       "href": "https://docs.stripe.com/get-started/account/set-up",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "rate-limits",
       "title": "Rate limits",
       "href": "https://docs.stripe.com/rate-limits",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "api-auth",
       "title": "Authentication",
       "href": "https://docs.stripe.com/api/authentication",
       "publisher": "Stripe Docs",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "agent-plugin",
+      "title": "Agent plugins for Stripe",
+      "href": "https://docs.stripe.com/agents/plugin",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "skills",
+      "title": "Skills for agents",
+      "href": "https://docs.stripe.com/skills",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "agent-setup",
+      "title": "stripe agent setup",
+      "href": "https://docs.stripe.com/cli/agent/setup",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "cli-docs",
+      "title": "stripe docs",
+      "href": "https://docs.stripe.com/cli/docs",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "analytics",
+      "title": "Analyze your Stripe data with AI",
+      "href": "https://docs.stripe.com/data/analyze-with-ai",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "projects",
+      "title": "Stripe Projects CLI",
+      "href": "https://docs.stripe.com/projects",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "projects-countries",
+      "title": "Projects paid tier countries",
+      "href": "https://docs.stripe.com/projects/paid-tier-countries",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "directory",
+      "title": "Stripe Directory",
+      "href": "https://docs.stripe.com/directory",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "machine-payments",
+      "title": "Machine payments",
+      "href": "https://docs.stripe.com/payments/machine",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "agentic-commerce",
+      "title": "Agentic commerce",
+      "href": "https://docs.stripe.com/agentic-commerce",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "agent-architecture",
+      "title": "How agents work with Stripe",
+      "href": "https://docs.stripe.com/agents/how-it-works",
+      "publisher": "Stripe Docs",
+      "reviewedAt": "2026-09-09"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Stripe? MCP, CLI, sandbox and API",
+  "seoTitle": "Can my agent use Stripe? MCP, plugins, CLI and Projects",
   "socialTitle": "Can my agent use Stripe?",
-  "socialDescription": "Operate a Stripe sandbox through the official CLI, REST API, or remote MCP server. Live KYC and money-moving writes stay human-owned.",
-  "description": "Operate a Stripe sandbox or authorized live account through Stripe’s REST API, official CLI, or remote MCP server after keys or OAuth are in place.",
-  "llmSummary": "Stripe documents a remote MCP server at https://mcp.stripe.com. Recommended setup is npm install -g @stripe/cli@latest then stripe agent setup. Auth is OAuth when the client supports it, otherwise a restricted API key as a Bearer token. First MCP call: get_stripe_account_info in a sandbox. stripe_api_read and stripe_api_write expose a long official REST method list. Analytics tools are private preview. The CLI can provision an anonymous seven-day sandbox with stripe sandbox create when not logged in; no prior account is required. Live accounts need Dashboard KYC. Rate limits: 100 requests per second live, 25 in sandbox. This guide is about operating Stripe, not agent checkout of arbitrary goods. MCP Apps are not established. This is a documentation review, not a live test.",
-  "audience": "People and agents evaluating Stripe sandbox setup, MCP authorization, and safe first API reads.",
+  "socialDescription": "Stripe agent access reviewed: MCP, plugins, skills, sandbox setup, reporting previews, and Projects provisioning with account and payment handoffs.",
+  "description": "Use Stripe’s official MCP server, CLI, API, plugins, and skills to build integrations, operate authorized accounts, and provision services through Stripe Projects.",
+  "llmSummary": "Stripe documents official MCP, API, CLI, agent plugins and skills. Anonymous CLI sandboxes expire after seven days unless claimed. Account access requires OAuth or credentials. Projects enables third-party provisioning and conditional paid upgrades after setup, with official local project files. Reporting has workflow-specific preview limits. MCP Apps remain unverified. Directory discovers providers; machine payments use MPP or x402, separately from merchant MCP access. Reviewed 2026-09-09 from documentation; no live test.",
+  "audience": "People and agents evaluating Stripe integration development, account operations, reporting, and third-party provisioning.",
   "contentKind": "product",
   "status": "published",
   "tags": [
@@ -250,27 +384,32 @@
     "agent-access",
     "oauth",
     "mcp",
-    "cli"
+    "cli",
+    "agent-skills",
+    "provisioning",
+    "reporting"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-06",
   "canonicalPath": "/products/stripe",
-  "previewImageAlt": "Can My Agent Use product guide for Stripe: MCP, CLI, sandbox and API.",
+  "previewImageAlt": "Can My Agent Use guide to Stripe MCP, plugins, CLI, and Projects.",
   "integrations": [
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Stripe documents a remote MCP server at https://mcp.stripe.com. Recommended setup is stripe agent setup after installing @stripe/cli@latest. Cursor, Claude Code, ChatGPT, Codex, and VS Code are documented. Use OAuth when the client supports it; otherwise a restricted API key as Authorization: Bearer. MCP OAuth does not act on Connect connected accounts.",
+      "detail": "Official remote server at https://mcp.stripe.com, authenticated with OAuth or a restricted key. Agent plugins can configure it. Connect connected-account operations require the platform-key and Stripe-Account route.",
       "sourceIds": [
         "mcp",
-        "agents"
+        "agent-plugin"
       ]
     },
     {
       "kind": "mcp-apps",
       "status": "unknown",
-      "detail": "Private-preview analytics tools include show_metric_app, and Treasury get_balance_summary is a public-preview visual summary. Those pages do not establish an interactive MCP Apps interface. Do not infer MCP Apps support from MCP support.",
-      "sourceIds": []
+      "detail": "Stripe documents visual analytics and an interactive Treasury balance tool, but the reviewed sources do not establish MCP Apps protocol support or exact client rendering compatibility.",
+      "sourceIds": [
+        "mcp"
+      ]
     },
     {
       "kind": "api",
@@ -285,62 +424,129 @@
     {
       "kind": "cli",
       "status": "official",
-      "detail": "Stripe documents an official CLI installed as npm package @stripe/cli or @stripe/cli@latest, with other install options on GitHub. stripe login uses a browser pairing flow; stripe login --interactive accepts a key. stripe sandbox create can provision an anonymous test sandbox when the CLI is not logged in. stripe agent setup configures MCP and skills.",
+      "detail": "Official @stripe/cli supports account login, anonymous sandbox creation, documentation browsing, and agent setup. Projects and Directory are separate CLI plugins.",
       "sourceIds": [
         "cli-install",
         "cli-login",
         "cli-sandbox",
-        "sandboxes"
+        "agent-setup",
+        "cli-docs",
+        "projects",
+        "directory"
       ]
     },
     {
       "kind": "local-files",
-      "status": "unknown",
-      "detail": "The CLI stores credentials in the operating system credential store when available, and sandbox docs mention keys saved to the CLI profile. That is a credential store, not evidence of an agent local-file workspace for Stripe objects.",
-      "sourceIds": []
+      "status": "official",
+      "detail": "Stripe Projects maintains local .projects state and credential files. This finding covers its development workspace; it does not establish a local-file interface to all Stripe payment objects.",
+      "sourceIds": [
+        "projects"
+      ]
     }
   ]
 }
 ---
 
-Stripe is a good fit for a bounded **sandbox** read after keys or OAuth exist. The useful first handoff is simple: ask the agent to identify the Stripe account, then list up to ten sandbox customers. Stop before refunds, invoice voids, subscription cancels, or Checkout Session creates. This guide is about an agent operating Stripe, not about an agent buying arbitrary goods, and not about agentic commerce. This is documented capability, not a live test.
+Stripe supports several distinct agent jobs: building an integration, operating an authorized payments account, analyzing account data, and provisioning third-party services. This review adds the plugin, skills, reporting, Projects, and Directory routes to the earlier sandbox/API/MCP coverage. The review date is **September 9, 2026**, not a launch date for those features.
 
-## Anonymous sandbox versus live account
+## Choose the route for the task
 
-These are different jobs.
+| Your task | Documented route | Setup or limit |
+| --- | --- | --- |
+| Learn Stripe and build an integration | Public Markdown docs, skills, agent plugin | Skills provide guidance; account access needs authorization |
+| Test without a prior Stripe account | Anonymous CLI sandbox | Temporary credentials; claim within seven days |
+| Operate an existing payments account | Remote MCP, REST API, CLI | OAuth or a permitted key; distinguish sandbox and live contexts |
+| Analyze billing or financial data | Analytics and reporting MCP tools | Workflow-specific previews and permissions; own account only |
+| Provision or upgrade third-party services | Stripe Projects CLI plugin | Stripe sign-in, provider linking, and payment setup for paid plans |
+| Discover providers and supported access routes | Stripe Directory CLI plugin | Preview; inspect the returned provider-specific requirements |
+| Accept payments from agents | Machine payments or agentic commerce integration | Separate protocol, payment-method, and regional requirements |
 
-If the Stripe CLI is **not** logged in, `stripe sandbox create` provisions a sandbox with working test API keys and **no account registration**. Stripe’s sandbox overview tells coding agents to install `@stripe/cli` and run `stripe sandbox create --help`. Pass `--email` or `--from-git`. Use `--non-interactive` for agents. A proof-of-work challenge runs, then the CLI prints test keys, a `claim_url`, an `account_id`, and an expiry. The sandbox expires after **seven days**. Claim it with `stripe sandbox claim` (or the claim URL), then `stripe login`, to keep the account and data. If the CLI is already logged in, `sandbox create` opens Dashboard sandbox management instead. [Sandboxes](https://docs.stripe.com/sandboxes), [stripe sandbox](https://docs.stripe.com/cli/sandbox).
+These routes are documented in Stripe’s [agent architecture](https://docs.stripe.com/agents/how-it-works), [Projects guide](https://docs.stripe.com/projects), and [Directory guide](https://docs.stripe.com/directory). They do not establish that every agent client can complete every task.
 
-A **live** account is a separate human flow. Create the account, complete the checklist, and verify the business. Stripe collects KYC information for regulators and financial partners. After a live service is activated, the business origin country cannot be changed. [Set up your account](https://docs.stripe.com/get-started/account/set-up).
+## Start with current guidance and a sandbox
 
-The anonymous sandbox is the Salesforce-scratch-org analog: an expiring test environment. It does not establish that an agent can finish new-customer signup, complete KYC, or take an account live.
+Read documentation by appending `.md` to a Stripe Docs URL. The public [skills index](https://docs.stripe.com/.well-known/skills/index.json) lists installable guidance and files. The CLI also provides terminal documentation browsing:
 
-## Remote MCP and official CLI
+```sh
+stripe docs /mcp --no-pager
+```
 
-The remote MCP server is `https://mcp.stripe.com`. The recommended setup is `npm install -g @stripe/cli@latest` then `stripe agent setup`, which detects local agents and configures MCP plus skills. Cursor, Claude Code, ChatGPT, Codex, and VS Code are documented. Other clients use the same URL. [Model Context Protocol](https://docs.stripe.com/mcp), [Agents and AI on Stripe](https://docs.stripe.com/agents).
+`stripe docs` supports API reference lookup and keyword search through subcommands. Stripe’s documentation advertises terminal reading with CLI **v1.43.3 or later**. [Agents and AI](https://docs.stripe.com/agents), [CLI docs reference](https://docs.stripe.com/cli/docs).
 
-Prefer OAuth when the client implements the MCP specification. Otherwise send a **restricted API key** as `Authorization: Bearer`. Stripe recommends restricted keys (`rk_…`) over secret keys (`sk_…`). Administrators manage MCP access separately for live mode and sandbox. Authorized clients appear under OAuth sessions; users and admins can revoke them. Managed networks may need to allow `mcp.stripe.com`.
+When the CLI is not logged in, `stripe sandbox create` creates a temporary environment without prior account registration. Supply an email or use `--from-git`; `--non-interactive` supports scripted output. The CLI performs proof of work, saves credentials, and returns keys, an account ID, claim URL, and expiry. Subsequent API calls use those credentials. The sandbox expires after seven days unless claimed. When already logged in, the create command opens Dashboard sandbox management. [Sandbox CLI reference](https://docs.stripe.com/cli/sandbox).
 
-MCP OAuth does **not** act on Connect connected accounts. For that path, authenticate with a platform restricted key and pass `Stripe-Account`.
+Sandbox payments are simulated. Live merchant services require a separate account checklist, business verification, and activation. A temporary sandbox does not prove an agent can complete that process. [Sandboxes](https://docs.stripe.com/sandboxes), [Account setup](https://docs.stripe.com/get-started/account/set-up).
 
-Named tools include `stripe_api_search`, `stripe_api_details`, `stripe_api_read`, `stripe_api_write`, `get_stripe_account_info`, `search_stripe_documentation`, `stripe_implementation_planner`, `send_stripe_mcp_feedback`, and `stripe_report`. Analytics tools (`stripe_analytics`, `show_metric_app`, and related) are **private preview**. Treasury `get_balance_summary` is **public preview**. Do not infer MCP Apps from those visual tools.
+## Agent plugins, skills, and login
 
-`stripe_api_read` and `stripe_api_write` expose a long official list of REST methods: customers, charges, refunds, PaymentIntents, invoices, subscriptions, products, prices, Checkout Sessions, and more. Treat refunds, voids, subscription cancels, and Checkout Session creates as later human-approved writes.
+Stripe recommends installing its CLI and running agent setup:
 
-`stripe login` opens a Dashboard pairing page. `--non-interactive` prints a browser URL and verification code. `--interactive` accepts an API key when a browser is unavailable. Credentials go to the OS store when available. [stripe login](https://docs.stripe.com/cli/login), [Install the Stripe CLI](https://docs.stripe.com/stripe-cli/install).
+```sh
+npm install -g @stripe/cli@latest
+stripe agent setup --json
+stripe agent setup
+```
 
-Plain-text Stripe docs are available by appending `.md` to a `docs.stripe.com` URL. That is documentation, not account data.
+The `--json` invocation reports planned actions without changing the installation. Automatic setup supports Claude Code, Codex, and Cursor; `--client` selects one, and `--status` inspects installed tooling. [Agent setup reference](https://docs.stripe.com/cli/agent/setup).
 
-Agentic commerce, the Stripe Directory, and “accept payments from agents” are a different job. They are out of scope here.
+The [agent plugin](https://docs.stripe.com/agents/plugin) bundles MCP configuration and maintained skills. Other clients can combine manual MCP setup with separately installed skills:
 
-## REST API, keys, and limits
+```sh
+npx skills add https://docs.stripe.com
+```
 
-Call `https://api.stripe.com` over HTTPS. Authenticate with HTTP Basic Auth (API key as the username, empty password) or `Authorization: Bearer`. Sandbox keys start with `pk_test_`, `rk_test_`, or `sk_test_`. Live keys use `pk_live_`, `rk_live_`, or `sk_live_`. Objects do not cross modes. Do not put secret or restricted keys in source or client-side code. [Authentication](https://docs.stripe.com/api/authentication), [API keys](https://docs.stripe.com/keys).
+Manually installed skills require updates; they do not automatically stay current. Skills supply integration instructions and do not grant account access. [Skills for agents](https://docs.stripe.com/skills).
 
-A first sandbox read can be `GET https://api.stripe.com/v1/customers` or the account retrieve that `get_stripe_account_info` wraps. Confirm the account id and mode before any write.
+For CLI account access, `stripe login --non-interactive` returns a browser URL, verification code, and `next_step`. Approve access in the browser, then run that returned command to finish authentication. Use `stripe login list` to inspect contexts, `stripe switch context` to select one, and `stripe reauth` to adjust access. `--interactive` instead accepts an API key. [CLI login](https://docs.stripe.com/cli/login).
 
-Global rate limits: **100 requests per second** in live mode and **25** in a sandbox. Many endpoints are 25 requests per second. The Search API is 20 reads per second. HTTP 429 includes `Stripe-Rate-Limited-Reason` (`global-rate`, `endpoint-rate`, concurrency, or resource-specific). Retry with backoff. [Rate limits](https://docs.stripe.com/rate-limits).
+## Account operations through MCP and REST
 
-## Sources
+The MCP endpoint is `https://mcp.stripe.com`. Prefer OAuth, or use a restricted key as a Bearer token. API discovery and parameter-lookup tools help choose a method before a read or write. For Connect connected-account resources, use a platform restricted key with the required connected-account permissions and `Stripe-Account`; that route does not support MCP OAuth. Revoking an OAuth session affects the account or organization and environment currently selected, not every account attached to that session. [Stripe MCP](https://docs.stripe.com/mcp).
 
-Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Stripe account was created and no sandbox, MCP, payment, or billing operation was performed.
+For a first task, ask the agent to identify the account, verify the selected environment, and list at most ten sandbox customers. An account ID alone is not proof of test mode. Check the credential or session context and object `livemode` fields where available. Authorize any later live billing changes explicitly.
+
+REST uses HTTPS at `api.stripe.com`, with the API key as the HTTP Basic Auth username and an empty password, or a Bearer token. Prefer restricted server-side keys over unrestricted secrets. Publishable keys are for client integration and cannot read private account data. Keep private keys in a secrets vault or environment variables. [Authentication](https://docs.stripe.com/api/authentication), [API keys](https://docs.stripe.com/keys).
+
+The documented global ceilings remain **100 requests/second live** and **25 in a sandbox**. Individual endpoints generally allow 25; Search allows 20 reads/second. Handle HTTP 429 with backoff and inspect `Stripe-Rate-Limited-Reason`. [Rate limits](https://docs.stripe.com/rate-limits).
+
+## Reporting: check the individual preview
+
+The MCP overview groups analytics under private preview. The dedicated reporting guide provides a more specific breakdown:
+
+| Workflow | Tool | Documented availability |
+| --- | --- | --- |
+| Stripe-defined metric queries | `stripe_analytics` | Private preview |
+| Subscription and billing templates | `stripe_analytics` | Public preview |
+| Financial report runs and CSV output | `stripe_report` | Public preview |
+| SQL against reporting tables | `stripe_analytics` | Public preview |
+
+These operations require **Write** permissions because they create POST-based queries or report runs, although Stripe says they do not modify the underlying business data. OAuth labels are Analytics, Financial Reports, and Sigma Queries; restricted-key labels are Analytics, Reporting, and Sigma. Runs can be asynchronous. These tools are limited to the authenticated account and cannot analyze Connect connected-account data. Check eligibility for the specific workflow rather than treating all analytics as generally available. [Analyze your Stripe data with AI](https://docs.stripe.com/data/analyze-with-ai).
+
+The MCP page also lists visual analytics and an interactive Treasury summary. That description alone does not establish MCP Apps protocol support or compatibility with an individual client’s renderer. [MCP tool reference](https://docs.stripe.com/mcp).
+
+## Stripe Projects: provisioning, upgrades, and local files
+
+Projects is a separate CLI plugin for supported third-party services. Prepare account access and billing before delegating provisioning; payment sandboxes do not establish that a provider resource is disposable or free.
+
+Projects stores shared state under `.projects/`, caches encrypted credentials in `.projects/vault/`, and writes local environment files. `stripe projects env --pull` refreshes local credentials; it does not configure production-host environment variables. Removing a service can deprovision its resource while leaving previously written credentials behind. This is the evidence for the guide’s **official local-files** assessment, scoped to Projects. [Stripe Projects](https://docs.stripe.com/projects).
+
+The **conditional purchase** finding applies to supported Projects upgrades after setup. It does not establish autonomous activation of a live merchant account. Check the current [paid-tier country list](https://docs.stripe.com/projects/paid-tier-countries) for eligibility and the [account setup requirements](https://docs.stripe.com/get-started/account/set-up) for live Stripe services.
+
+## Directory and payments from agents
+
+The Directory plugin discovers providers and returns structured routes to Stripe Apps, Projects services, machine-payment endpoints, and businesses. Its docs describe a preview. An example discovery workflow is:
+
+```sh
+stripe plugin install directory
+stripe directory search "serverless postgres database" --format json
+```
+
+A discovery result is evidence of a possible route; follow that provider’s setup, authorization, and payment requirements before acting. [Stripe Directory](https://docs.stripe.com/directory).
+
+For APIs charging agents per call, Stripe documents **MPP** for cards and stablecoins and **x402** for stablecoins. Card flows use scoped Shared Payment Tokens. The listed stablecoin routes are MPP on Tempo or Solana and x402 on Base. Payment-method activation and regional eligibility apply; the stablecoin guide excludes New York from its US availability and describes an access request for businesses outside the US. A merchant MCP connection is not a funded buyer wallet. [Machine payments](https://docs.stripe.com/payments/machine).
+
+Selling catalogs through agents and embedding commerce in an AI interface use separate integrations. Stripe’s overview identifies UCP or ACP for seller commerce and labels its agent-intermediary integration private preview. This does not prove an arbitrary Stripe Checkout page supports autonomous purchase. [Agentic commerce](https://docs.stripe.com/agentic-commerce).
+
+## Review boundary
+
+All sources in this record were reviewed on **2026-09-09**. These are documentation-review dates, not feature release dates. No Stripe account was created, no plugin was installed, and no sandbox, MCP, provisioning, payment, or billing operation was executed for this review. The proposed workflows have not been live-tested.

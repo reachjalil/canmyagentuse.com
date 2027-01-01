@@ -32,11 +32,12 @@
   "actions": [
     {
       "id": "sign-up",
-      "status": "unknown",
-      "summary": "Autonomous workspace signup is not verified.",
-      "detail": "The reviewed integration documentation starts from access to a Notion workspace; it does not establish autonomous account creation.",
+      "status": "human-step",
+      "summary": "Create a Notion account in the browser, then create or join a workspace.",
+      "detail": "Notion documents login with email verification code or password, Google, Apple, Microsoft, passkeys, or SAML SSO on Business or Enterprise. Hide My Email with Apple creates a new Notion-only address. Workspaces are created from the workspace switcher via Join or create workspace, then Create workspace. Joining someone else’s workspace needs an admin invite unless allowed email domains are enabled. Autonomous signup is not verified.",
       "sourceIds": [
-        "connect"
+        "login",
+        "workspaces"
       ]
     },
     {
@@ -196,7 +197,21 @@
       "title": "Notion MCP overview",
       "href": "https://developers.notion.com/guides/mcp/overview",
       "publisher": "Notion",
-      "reviewedAt": "2026-09-04"
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "login",
+      "title": "Log in and out of Notion",
+      "href": "https://www.notion.com/help/log-in-and-out",
+      "publisher": "Notion Help Center",
+      "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "workspaces",
+      "title": "Create, join and leave Notion workspaces",
+      "href": "https://www.notion.com/help/create-delete-and-switch-workspaces",
+      "publisher": "Notion Help Center",
+      "reviewedAt": "2026-09-09"
     },
     {
       "id": "mcp-security",
@@ -304,7 +319,7 @@
   "socialTitle": "Can my agent use Notion?",
   "socialDescription": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
   "description": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
-  "llmSummary": "Notion documents user-authorized MCP reads/writes, Custom Agent session tools, API and CLI routes. Custom Agents use their own granted resources, so users may receive information beyond their direct page access. Session tools require Notion AI, Custom Agent access and the relevant connection capability. Custom Agent runs use workspace credits. Reviewed September 6, 2026; documentation only, no session or data-flow test.",
+  "llmSummary": "Notion account creation is a browser login (email code, password, Google, Apple, Microsoft, passkey, or SAML). Workspaces are created or joined separately. Hosted MCP reads and writes after OAuth. Custom Agent session tools are a separate Notion-hosted route needing Notion AI. Official ntn CLI exists. Billing checkout unverified. MCP overview and signup sources reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test.",
   "audience": "People and agents choosing a note-taking service with suitable agent access.",
   "contentKind": "product",
   "status": "published",
@@ -314,7 +329,7 @@
     "products",
     "agent-access"
   ],
-  "updated": "2026-09-06",
+  "updated": "2026-09-09",
   "published": "2026-09-04",
   "canonicalPath": "/products/notion",
   "previewImageAlt": "Can My Agent Use guide to Notion account setup and agent access."
@@ -322,6 +337,8 @@
 ---
 
 ## Choosing the right connection
+
+Create or join a Notion workspace in the browser first. Login can use an email code or password, Google, Apple, Microsoft, a passkey, or SAML SSO on Business or Enterprise. Hide My Email with Apple creates a new Notion-only address. Workspaces are created from the switcher (`Join or create workspace` → `Create workspace`); joining another workspace needs an admin invite unless allowed email domains apply. [Log in](https://www.notion.com/help/log-in-and-out); [Workspaces](https://www.notion.com/help/create-delete-and-switch-workspaces).
 
 Notion is a strong fit for shared notes when an external agent should find existing knowledge and turn it into editable workspace pages. The hosted MCP route avoids operating your own server: Notion runs the service, and your client calls its tools after authorization. That is an editorial fit assessment based on the documented architecture. [Notion MCP overview](https://developers.notion.com/guides/mcp/overview).
 
@@ -392,3 +409,7 @@ Notion now documents **`ntn`**, its official CLI, for API requests, data sources
 Try this after connecting: “Confirm which Notion workspace this connection uses, read this page URL, and summarize its decisions with links. Do not change the workspace.” A `self` fetch can identify the connection, and a page fetch supplies the actual content. Starting from a chosen URL avoids guessing between similarly named pages. [Supported tools](https://developers.notion.com/guides/mcp/mcp-supported-tools).
 
 Then ask for a draft in the conversation: “Propose a short follow-up note and show its exact destination.” Once you explicitly approve the text and destination, the agent can create that one page and fetch it again to report the saved link and content. If the service returns an asynchronous job, wait for completion before treating the note as saved. This proposed workflow applies the documented read/write tools and Notion’s recommendation to review content-changing actions; **it has not been executed for this guide**. [Tool behavior](https://developers.notion.com/guides/mcp/mcp-supported-tools), [Action confirmation guidance](https://developers.notion.com/guides/mcp/mcp-security-best-practices).
+
+## Review boundary
+
+Login, workspace, and MCP overview sources were opened on **2026-09-09**. Other Notion sources retain their earlier `reviewedAt` dates and were not re-fetched for this refresh. No Notion account was created, and no MCP or API operation was executed for this review.
