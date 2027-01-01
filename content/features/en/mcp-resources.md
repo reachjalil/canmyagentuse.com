@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - interfaces
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: Read MCP resources as live context.
@@ -29,6 +29,8 @@ parent: mcp
 related: [mcp-tools, mcp-prompts]
 highlight: false
 notes:
+  - id: 85
+    text: "Grok Build desktop · Reviewed 2027-01-01. The desktop support table includes reading and referencing MCP resources."
   - id: 84
     text: "Evidence checked 2026-08-31: Chrome explicitly describes WebMCP as omitting server-side MCP concepts such as resources, so the origin-trial browser surface is not an MCP resources client."
   - id: 83
@@ -61,6 +63,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp's local MCP client lists available server resources and current release notes explicitly document MCP resource reads respecting autonomy settings."
 issues: []
 resources:
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: chrome-webmcp-compare-mcp-resources
     title: "Google Chrome — When to use WebMCP and MCP"
     href: https://developer.chrome.com/docs/ai/webmcp/compare-mcp
@@ -448,6 +458,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "Resource support alone says nothing about subscriptions or change notifications."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

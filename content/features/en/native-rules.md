@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, instructions]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Load persistent or path-scoped instructions from a documented product rule format."
@@ -21,6 +21,10 @@ parent: instructions
 related: []
 highlight: false
 notes:
+  - id: 79
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal can include rule files alongside AGENTS.md and other project instructions."
+  - id: 78
+    text: "Grok Build desktop · Reviewed 2027-01-01. The editor supports project rules in .cursor/rules/ and user rules."
   - id: 77
     text: "Evidence checked 2026-08-29: the product-native Instructions surface in a Copilot Notebook stores persistent guidance that Copilot follows for that hosted workspace. It is a Microsoft-specific Notebook setting, not a repository rule file, path-scoped rule, or portable instruction format."
   - id: 76
@@ -53,6 +57,22 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin Review discovers path-scoped REVIEW.md instructions and administrator-configured review globs, but this native-rules behavior is not established for ordinary Agent sessions."
 issues: []
 resources:
+  - id: grok-build-t-rule
+    title: "Grok Build — Terminal project rules"
+    href: https://docs.grok.com/build/features/project-rules
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Instruction files and directory loading order"
+  - id: grok-build-d-rule
+    title: "Grok Build — Project instructions"
+    href: https://docs.grok.com/build/agents-window/rules
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Project and user rules, AGENTS.md and subdirectories"
   - id: zed-v1-17-2-instructions
     title: "Zed v1.17.2 — Agent Instructions"
     href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/instructions.md#L26-L40"
@@ -177,6 +197,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Availability notes; Provide specific guidelines for Copilot"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [79]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal project rules"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "The file type and search path determine which rules load."
+        evidence:
+          - resourceId: grok-build-t-rule
+            type: documented
+            observedAt: 2027-01-01
   - harness: copilot-web
     versions:
       - track: current
@@ -332,6 +369,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [78]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Project instructions"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "The editor expects .mdc files for project rules. Plain .md files in this folder are ignored."
+        evidence:
+          - resourceId: grok-build-d-rule
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

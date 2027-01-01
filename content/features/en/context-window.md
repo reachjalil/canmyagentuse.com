@@ -11,7 +11,7 @@ audience: Engineers sizing long conversations, repositories, documents, and tool
 contentKind: feature
 status: published
 tags: [context, context-length, tokens, limits]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: models-context
 summary: Record the documented context-window limit by product, model, and mode.
@@ -337,7 +337,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

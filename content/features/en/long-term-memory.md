@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Persist notes across sessions.
@@ -383,7 +383,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

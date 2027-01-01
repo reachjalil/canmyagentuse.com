@@ -11,7 +11,7 @@ audience: Engineers balancing latency, cost, and task quality.
 contentKind: feature
 status: published
 tags: [models, reasoning, latency, cost]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: models-context
 summary: Choose a documented reasoning depth, effort, or budget for a run.
@@ -20,6 +20,8 @@ aliases: [thinking budget, reasoning mode, thinking level]
 parent: models-and-context
 related: [model-selection, usage-metering]
 notes:
+  - id: 91
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. A terminal session accepts an explicit reasoning effort option."
   - id: 90
     text: "Evidence checked 2026-09-02: JetBrains AI Assistant allows operators to configure models and select reasoning levels in Junie agent and AI Chat, adjusting multi-step planning and deep analysis depth."
   - id: 89
@@ -49,6 +51,14 @@ notes:
   - id: 60
     text: "Evidence checked 2026-08-29: Consumer Microsoft Copilot offers a Think Deeper mode that spends additional time reasoning, but does not expose a numeric token or adjustable low-to-high effort budget."
 resources:
+  - id: grok-build-t-cli
+    title: "Grok Build — CLI reference"
+    href: https://docs.grok.com/build/cli/reference
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Session, export, model and reasoning options"
   - id: github-copilot-cli-reasoning-ref
     title: "GitHub Copilot CLI — CLI command reference"
     href: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
@@ -186,6 +196,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Think Deeper"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — CLI reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The available levels depend on the selected model."
+        evidence:
+          - resourceId: grok-build-t-cli
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current

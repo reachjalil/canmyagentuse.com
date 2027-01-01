@@ -11,7 +11,7 @@ audience: Compliance, security, and procurement teams with geographic requiremen
 contentKind: feature
 status: published
 tags: [security, privacy, residency, region]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: security-privacy
 summary: Select or document geographic storage or processing regions.
@@ -20,6 +20,10 @@ aliases: [regional processing, data location, EU data residency]
 parent: data-security-controls
 related: [local-only-mode, data-retention-controls]
 notes:
+  - id: 91
+    text: "Grok Bot · Reviewed 2027-01-01. The US-only Enterprise option explicitly covers Grok Bot processing, storage and model inference for eligible teams."
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. Enterprise teams can enroll in US processing, storage including backups, and inference for eligible models. External MCP servers, SSO, shared recipients and bring-your-own-key paths can fall outside that boundary."
   - id: 89
     text: "Evidence checked 2026-09-02: Microsoft 365 Copilot stores customer content and index data at rest within the tenant's designated geographic boundary (including the EU Data Boundary and Advanced Data Residency commitments)."
   - id: 83
@@ -39,6 +43,14 @@ notes:
   - id: 53
     text: "Evidence checked 2026-08-29: Cognition's dedicated hosted deployment stores customer data in a customer-dedicated tenant with a documented AWS deployment region, but no public selectable region menu is listed."
 resources:
+  - id: grok-build-d-priv
+    title: "Grok Build — Privacy and data governance"
+    href: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Privacy Mode, model exceptions, customer-managed keys and US residency FAQ"
   - id: aider-v0860-privacy-residency
     title: "Aider v0.86.0 — Privacy policy"
     href: "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/website/docs/legal/privacy.md"
@@ -149,6 +161,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Data residency; EU Data Boundary"
 support:
+  - harness: grok-bot-desktop
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Privacy and data governance"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "External integrations and unsupported model paths need a separate region check."
+        evidence:
+          - resourceId: grok-build-d-priv
+            type: documented
+            observedAt: 2027-01-01
   - harness: copilot-web
     versions:
       - track: current
@@ -376,6 +405,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Privacy and data governance"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "Enabled per team. Check the model, external services and sharing destination."
+        evidence:
+          - resourceId: grok-build-d-priv
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

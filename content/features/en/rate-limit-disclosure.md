@@ -11,7 +11,7 @@ audience: Engineers planning production and high-volume agent workflows.
 contentKind: feature
 status: published
 tags: [operations, rate-limits, quotas, concurrency]
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: operations
 summary: Record documented product usage limits and reset periods.
@@ -298,7 +298,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [1]
         target:

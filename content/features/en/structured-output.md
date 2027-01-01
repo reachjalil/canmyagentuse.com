@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - interfaces
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: Return JSON or schema-constrained output through a documented product feature.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. Headless mode can emit a single JSON result or newline-delimited JSON events."
   - id: 89
     text: "Evidence checked 2026-09-02: OpenCode CLI provides a --format json flag for opencode run, emitting a stream of line-delimited JSON objects representing execution events, tool calls, and results for programmatic consumption."
   - id: 73
@@ -37,6 +39,14 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin Dynamic Workflow agent calls accept a JSON Schema and return a dictionary constrained to that schema."
 issues: []
 resources:
+  - id: grok-build-t-print
+    title: "Grok Build — Headless execution"
+    href: https://docs.grok.com/build/cli/headless-scripting
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Resume flags and output formats"
   - id: amp-2026-08-structured-stream
     title: "Amp — Streaming JSON"
     href: https://ampcode.com/docs/cli/streaming-json
@@ -102,6 +112,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "--format json option and JSONL event output"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Headless execution"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "The output envelope is structured. This does not guarantee an arbitrary schema for the assistant’s text."
+        evidence:
+          - resourceId: grok-build-t-print
+            type: documented
+            observedAt: 2027-01-01
   - harness: opencode
     versions:
       - track: current
@@ -192,7 +219,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

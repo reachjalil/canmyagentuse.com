@@ -11,7 +11,7 @@ audience: Privacy, legal, security, and procurement teams.
 contentKind: feature
 status: published
 tags: [security, privacy, training, data-use]
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: security-privacy
 summary: Control or document model-training and service-improvement use of product content.
@@ -20,6 +20,8 @@ aliases: [training opt-out, data use, improve models, human review]
 parent: data-security-controls
 related: [data-retention-controls, admin-policy-controls]
 notes:
+  - id: 85
+    text: "Grok Build desktop · Reviewed 2027-01-01. Privacy Mode restricts use of submitted code for training. Provider retention and model eligibility are separate settings."
   - id: 84
     text: "Evidence checked 2026-09-01: Vibe users can opt out of use of their inputs and outputs for model training in Vibe settings, while Vibe Enterprise is opted out by default and manages an opt-in at the administrator level. This setting is distinct from the Mistral Studio/API control."
   - id: 83
@@ -52,6 +54,14 @@ notes:
     text: "Evidence checked 2026-08-29: Signed-in Grok.com users can disable Improve the Model for future conversations, while Private Chat content is excluded from model training."
 issues: []
 resources:
+  - id: grok-build-d-priv
+    title: "Grok Build — Privacy and data governance"
+    href: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Privacy Mode, model exceptions, customer-managed keys and US residency FAQ"
   - id: mistral-vibe-training-opt-out
     title: "Mistral Help Center — Can I opt out of my input or output data being used for training?"
     href: https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
@@ -537,6 +547,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: partial
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Privacy and data governance"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Check team Privacy Mode and any model-specific retention terms."
+        evidence:
+          - resourceId: grok-build-d-priv
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:

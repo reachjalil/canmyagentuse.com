@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: "Discover personal or global skills outside the current project."
@@ -28,6 +28,10 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 89
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal loads personal skills from the user's Grok home directory."
+  - id: 88
+    text: "Grok Build desktop · Reviewed 2027-01-01. Desktop discovers personal skills in ~/.cursor/skills/ and ~/.agents/skills/. Only the second path is shared with the Terminal UI by default."
   - id: 87
     text: "Evidence checked 2026-09-02: Vibe Work provides personal Skills created under Context > Skills that are private to the individual user and accessible across tasks."
   - id: 86
@@ -68,6 +72,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: grok-build-t-skill
+    title: "Grok Build — Terminal skills and plugins"
+    href: https://docs.grok.com/build/features/skills-plugins-marketplaces
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skills, plugins, paths and marketplace sources"
+  - id: grok-build-d-skill
+    title: "Grok Build — Agents Window skills"
+    href: https://docs.grok.com/build/agents-window/skills
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, search paths, slash menu and supporting files"
   - id: cognition-devin-desktop-skills
     title: "Cognition — Devin Desktop Skills"
     href: https://docs.devin.ai/desktop/cascade/skills
@@ -240,6 +260,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Overview; Create a skill; Use skills for a task; Manage your skills"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal skills and plugins"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use ~/.grok/skills/ for terminal-specific skills. Additional paths can be configured."
+        evidence:
+          - resourceId: grok-build-t-skill
+            type: documented
+            observedAt: 2027-01-01
   - harness: gemini-web
     versions:
       - track: current
@@ -365,6 +402,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Local skills are not automatically copied to remote SSH sessions or cloud workers."
+        evidence:
+          - resourceId: grok-build-d-skill
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

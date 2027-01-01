@@ -19,6 +19,8 @@ summary: Run generated code in a documented execution environment.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. The agent can execute programs through the terminal in the current development environment."
   - id: 89
     text: "Evidence checked 2026-09-03: ChatGPT data analysis can write and run Python in a stateful Jupyter environment for calculations, transformations, charts, and file analysis. OpenAI's macOS release notes separately document data analysis in the desktop app; exact availability varies by model, plan, workspace settings, and account capabilities."
   - id: 88
@@ -51,6 +53,14 @@ notes:
     text: "Evidence checked 2026-08-28: Devin documents commands executed in its hosted development environment, and Grok Bot documents a persistent account-scoped cloud VM with a terminal."
 issues: []
 resources:
+  - id: grok-build-d-term
+    title: "Grok Build — Desktop terminal"
+    href: https://docs.grok.com/build/agents-window/agent/tools/terminal
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Run modes and sandboxing"
   - id: xai-python-code-execution
     title: "xAI — Python Code Execution Tool"
     href: https://docs.x.ai/developers/tools/code-execution
@@ -594,6 +604,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop terminal"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The shell, interpreter and Run Mode constrain what can execute."
+        evidence:
+          - resourceId: grok-build-d-term
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

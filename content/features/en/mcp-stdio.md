@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Connect to a local MCP server over standard input and output."
@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The grok mcp add command can launch a local server over standard input and output."
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. The desktop launches a single-user MCP process configured with a local command."
   - id: 89
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI supports local stdio MCP servers via the --transport stdio option or configuration in ~/.copilot/mcp-config.json."
   - id: 81
@@ -66,6 +70,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp launches local command-based MCP servers over stdio, including documented npx and Docker configurations."
 issues: []
 resources:
+  - id: grok-build-t-mcp
+    title: "Grok Build — Terminal UI MCP servers"
+    href: https://docs.grok.com/build/features/mcp-servers
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Local and remote servers, OAuth, project scope and compatibility"
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: github-copilot-cli-mcp-servers
     title: "GitHub — Adding MCP servers for GitHub Copilot CLI"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
@@ -254,6 +274,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; command-based examples selecting stdio"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI MCP servers"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Pass a local command and arguments after the separator."
+        evidence:
+          - resourceId: grok-build-t-mcp
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-desktop
     versions:
       - track: current
@@ -418,6 +455,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Runs locally with the command and environment supplied to the editor."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

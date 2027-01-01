@@ -11,7 +11,7 @@ audience: Engineers who need predictable model behavior and reproducible runs.
 contentKind: feature
 status: published
 tags: [models, routing, reliability, observability]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: models-context
 summary: Switch to another model after a documented failure condition.
@@ -252,7 +252,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

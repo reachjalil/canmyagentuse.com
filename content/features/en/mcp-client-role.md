@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Consume capabilities exposed by MCP servers."
@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The grok client loads configured MCP servers and makes their tools available in a terminal session."
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. The Agents Window connects to configured local and remote servers and presents their capabilities to the agent."
   - id: 89
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI operates as an MCP client, connecting to local and remote MCP servers configured via ~/.copilot/mcp-config.json or /mcp add to discover and invoke tools."
   - id: 60
@@ -70,6 +74,22 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 instantiates the official MCP SDK Client and connects configured local or remote servers for tools, prompts, resources, and server metadata."
 issues: []
 resources:
+  - id: grok-build-t-mcp
+    title: "Grok Build — Terminal UI MCP servers"
+    href: https://docs.grok.com/build/features/mcp-servers
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Local and remote servers, OAuth, project scope and compatibility"
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: github-copilot-cli-mcp-servers
     title: "GitHub — Adding MCP servers for GitHub Copilot CLI"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
@@ -282,6 +302,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP SDK Client and transport imports; createClient; connectTransport"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI MCP servers"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "Use grok mcp list to see the configured servers."
+        evidence:
+          - resourceId: grok-build-t-mcp
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-desktop
     versions:
       - track: current
@@ -492,6 +529,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "Configure the server in Customize or mcp.json."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:

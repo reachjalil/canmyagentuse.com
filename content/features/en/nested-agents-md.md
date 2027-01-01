@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, instructions]
-updated: 2026-08-28
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Apply nested AGENTS.md files with directory-sensitive precedence."
@@ -28,6 +28,10 @@ parent: instructions
 related: []
 highlight: false
 notes:
+  - id: 8
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The CLI reads rules along the directory chain from the repository root to the working directory."
+  - id: 7
+    text: "Grok Build desktop · Reviewed 2027-01-01. Subdirectories can carry their own AGENTS.md instructions for work in that part of the tree."
   - id: 1
     text: "Evidence checked 2026-08-28: Codex walks from the project root to the working directory, concatenating AGENTS.md guidance root-to-leaf so nearer files override earlier guidance."
   - id: 2
@@ -42,6 +46,22 @@ notes:
     text: "Evidence checked 2026-08-28: Windsurf converts subdirectory AGENTS.md files into directory-scoped automatic rules, but the reviewed page does not define conflict precedence between nested files."
 issues: []
 resources:
+  - id: grok-build-t-rule
+    title: "Grok Build — Terminal project rules"
+    href: https://docs.grok.com/build/features/project-rules
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Instruction files and directory loading order"
+  - id: grok-build-d-rule
+    title: "Grok Build — Project instructions"
+    href: https://docs.grok.com/build/agents-window/rules
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Project and user rules, AGENTS.md and subdirectories"
   - title: Nested AGENTS.md instructions reference
     href: https://agents.md
     kind: spec
@@ -94,6 +114,23 @@ resources:
     reviewedAt: 2026-08-28
     locator: Rules scope table
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: partial
+        noteIds: [8]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal project rules"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The shell’s starting directory determines which nested files load. The guide does not promise per-edit switching."
+        evidence:
+          - resourceId: grok-build-t-rule
+            type: documented
+            observedAt: 2027-01-01
   - harness: codex-cli
     versions:
       - track: current
@@ -112,6 +149,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [7]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Project instructions"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Check nested instructions when the same operation differs by directory."
+        evidence:
+          - resourceId: grok-build-d-rule
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

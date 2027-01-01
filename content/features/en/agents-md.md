@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, instructions]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Discover and apply the cross-agent AGENTS.md convention at repository scope."
@@ -28,6 +28,10 @@ parent: instructions
 related: []
 highlight: false
 notes:
+  - id: 55
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The CLI loads AGENTS.md as project instructions at session start."
+  - id: 54
+    text: "Grok Build desktop · Reviewed 2027-01-01. A repository-level AGENTS.md supplies project instructions in plain Markdown."
   - id: 9
     text: "Evidence checked 2026-08-29: Amp CLI automatically includes AGENTS.md guidance from the working directory or editor workspace root, parent directories, and relevant subtrees, with additional documented personal and system-wide locations."
   - id: 1
@@ -56,6 +60,22 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin discovers AGENTS.md in the project root or other project locations and reads the file before it starts coding."
 issues: []
 resources:
+  - id: grok-build-t-rule
+    title: "Grok Build — Terminal project rules"
+    href: https://docs.grok.com/build/features/project-rules
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Instruction files and directory loading order"
+  - id: grok-build-d-rule
+    title: "Grok Build — Project instructions"
+    href: https://docs.grok.com/build/agents-window/rules
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Project and user rules, AGENTS.md and subdirectories"
   - title: AGENTS.md root instructions reference
     href: https://agents.md
     kind: spec
@@ -164,6 +184,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "AGENTS.md; Creating an AGENTS.md File"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [55]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal project rules"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Place it at the repository root for a project-wide baseline."
+        evidence:
+          - resourceId: grok-build-t-rule
+            type: documented
+            observedAt: 2027-01-01
   - harness: devin-web
     versions:
       - track: current
@@ -271,6 +308,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [54]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Project instructions"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "The project root file can be used alongside editor-specific rules."
+        evidence:
+          - resourceId: grok-build-d-rule
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

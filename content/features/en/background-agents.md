@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Keep a run going after the operator leaves the session.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 84
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. Cloud send hands an open terminal session and a copy of its work to a hosted agent that can continue after the terminal closes."
   - id: 83
     text: "Evidence checked 2026-09-02: Copilot CLI supports delegating tasks to Copilot cloud agent on GitHub using /delegate (or & prompt prefix), which executes in the cloud on a dedicated branch even if the local machine is powered off."
   - id: 82
@@ -63,6 +65,14 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations run on their own after setup, including before the user is awake or when matching email arrives, then save and report results."
 issues: []
 resources:
+  - id: grok-build-t-send
+    title: "Grok Build — Cloud send"
+    href: https://docs.grok.com/build/features/cloud-send
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Repository requirements and terminal handoff"
   - id: github-copilot-cli-delegate
     title: "GitHub Copilot CLI — Delegate tasks to Copilot cloud agent"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/delegate-tasks-to-cca
@@ -242,6 +252,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Automations introduction; schedules and triggers; reporting"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: partial
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Cloud send"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Requires Grok Build 2.0 or later, connected source control and a supported repository."
+        evidence:
+          - resourceId: grok-build-t-send
+            type: documented
+            observedAt: 2027-01-01
   - harness: chrome-webmcp-preview
     versions:
       - track: current
@@ -560,7 +587,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: partial
         noteIds: [3]
         target:

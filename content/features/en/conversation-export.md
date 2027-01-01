@@ -20,6 +20,8 @@ aliases: [chat export, run export, conversation backup, data portability]
 parent: collaboration-and-portability
 related: [artifact-export, audit-logs, data-retention-controls]
 notes:
+  - id: 90
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The CLI can export a session transcript as a Markdown document."
   - id: 87
     text: "Evidence checked 2026-09-02: Visual Studio Code Copilot Chat provides the Chat: Export Chat... command (workbench.action.chat.export) to save full session history to a JSON file, and provides Copy All to copy the session as Markdown."
   - id: 88
@@ -61,6 +63,14 @@ notes:
   - id: 61
     text: "Evidence checked 2026-08-29: Grok.com Data Controls lets users download their data, but the current Consumer FAQ does not document the export format, included conversation fields, attachments, or restore support."
 resources:
+  - id: grok-build-t-cli
+    title: "Grok Build — CLI reference"
+    href: https://docs.grok.com/build/cli/reference
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Session, export, model and reasoning options"
   - id: cognition-windsurf-hooks-transcript
     title: "Cognition — Cascade hooks"
     href: https://docs.devin.ai/desktop/cascade/hooks
@@ -249,6 +259,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "/export and /share commands; events.jsonl session-state"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — CLI reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Use grok export with the saved session identifier."
+        evidence:
+          - resourceId: grok-build-t-cli
+            type: documented
+            observedAt: 2027-01-01
   - harness: chatgpt-desktop
     versions:
       - track: current
@@ -616,7 +643,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

@@ -21,6 +21,10 @@ parent: subagents
 related: [nested-subagents, subagent-concurrency, subagent-context-isolation, subagent-result-handoff]
 highlight: false
 notes:
+  - id: 88
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The CLI can delegate a task to a general-purpose, exploration or planning child."
+  - id: 87
+    text: "Grok Build desktop · Reviewed 2027-01-01. An agent can pass a bounded task to a built-in or project-defined child."
   - id: 86
     text: "Evidence checked 2026-08-31: preview-enabled Devin Local can create foreground or background child agents with separate conversations and shared tools to handle bounded subtasks."
   - id: 85
@@ -63,6 +67,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-t-child
+    title: "Grok Build — Terminal UI subagents"
+    href: https://docs.grok.com/build/features/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Independent sessions, summaries and built-in agent types"
+  - id: grok-build-d-child
+    title: "Grok Build — Agents Window subagents"
+    href: https://docs.grok.com/build/agents-window/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Context, execution modes, model selection and FAQ"
   - id: cognition-devin-local-subagents
     title: "Cognition — Devin Local"
     href: https://docs.devin.ai/desktop/devin-local
@@ -235,6 +255,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A custom definition can override a built-in child."
+        evidence:
+          - resourceId: grok-build-t-child
+            type: documented
+            observedAt: 2027-01-01
   - harness: windsurf
     versions:
       - track: current
@@ -520,6 +557,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The desktop prepares a prompt for the delegated task."
+        evidence:
+          - resourceId: grok-build-d-child
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [6]
         target:

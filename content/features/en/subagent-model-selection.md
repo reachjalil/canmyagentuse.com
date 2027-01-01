@@ -11,7 +11,7 @@ audience: Engineers balancing subagent cost, speed, specialization, and quality.
 contentKind: feature
 status: published
 tags: [runtime, subagents, models, routing]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Choose or constrain each child agent's model independently of the parent.
@@ -20,6 +20,8 @@ aliases: [child model choice, subagent model, delegated model routing]
 parent: subagents
 related: [model-selection, reasoning-effort-controls, subagent-delegation]
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. A custom child can inherit the parent model or request its own model ID."
   - id: 88
     text: "Evidence checked 2026-09-02: Each Bot participating in a Grok Bot multi-agent group chat is configured with its own model and instructions, operating independently from other Bots in the thread."
   - id: 89
@@ -44,6 +46,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-d-child
+    title: "Grok Build — Agents Window subagents"
+    href: https://docs.grok.com/build/agents-window/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Context, execution modes, model selection and FAQ"
   - id: zed-v1-17-2-agent-settings
     title: "Zed v1.17.2 — Agent Settings"
     href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/agent-settings.md#L34-L45"
@@ -284,6 +294,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The requested model must be available to the session."
+        evidence:
+          - resourceId: grok-build-d-child
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

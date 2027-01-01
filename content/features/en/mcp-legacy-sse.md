@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Connect through the superseded HTTP plus SSE transport when migration compatibility is required."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. Grok Build still lists the legacy SSE endpoint option alongside Streamable HTTP."
   - id: 88
     text: "Evidence checked 2026-09-02: Grok on the web supports remote MCP servers using Server-Sent Events (SSE) through tunneling services such as ngrok."
   - id: 89
@@ -64,6 +66,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to legacy MCP Server-Sent Events endpoints and retain current SSE configuration examples."
 issues: []
 resources:
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: xai-grok-custom-mcp-tunneling
     title: "xAI — Custom MCP Server Tunneling"
     href: https://docs.x.ai/grok/connectors/custom-mcp-tunneling
@@ -379,6 +389,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Use a server that exposes a separate SSE transport."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

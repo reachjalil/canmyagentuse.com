@@ -20,6 +20,8 @@ summary: Propose or execute shell commands in a project environment.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 903
+    text: "Grok Build desktop · Reviewed 2027-01-01. The Agents Window can run shell commands in a terminal."
   - id: 902
     text: "Evidence checked 2026-08-31: Devin Desktop provides an integrated terminal and lets agents execute commands under Cascade auto-execution levels or Devin Local allow, ask, and deny permissions."
   - id: 901
@@ -64,6 +66,14 @@ notes:
     text: "Evidence checked 2026-08-28: Aider includes a user-invoked `/run` command for executing shell commands and optionally adding output to chat, but the cited reference does not establish an autonomous model tool for proposing and running commands."
 issues: []
 resources:
+  - id: grok-build-d-term
+    title: "Grok Build — Desktop terminal"
+    href: https://docs.grok.com/build/agents-window/agent/tools/terminal
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Run modes and sandboxing"
   - id: cognition-devin-desktop-terminal
     title: "Cognition — Terminal"
     href: https://docs.devin.ai/desktop/terminal
@@ -385,6 +395,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [903]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop terminal"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The chosen Run Mode controls approval and sandbox behavior."
+        evidence:
+          - resourceId: grok-build-d-term
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

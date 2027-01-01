@@ -28,6 +28,8 @@ parent: plugins
 related: []
 highlight: false
 notes:
+  - id: 5
+    text: "Grok Build desktop · Reviewed 2027-01-01. The Agents Window identifies portable packages by a root plugin.json with the standard schema identifier."
   - id: 1
     text: "Evidence checked 2026-08-28: the Agent Plugins compatible-client registry lists Grok Bot among clients that support the portable Agent Plugins format. This is registry evidence, not an independent runtime conformance test."
   - id: 2
@@ -38,6 +40,14 @@ notes:
     text: "Devin documents the Agent Plugins 1.0 layout in both cloud and desktop sessions. The native Devin manifest takes priority over the Claude format, which in turn takes priority over a root plugin.json. Check organization policy and the selected session before relying on a plugin."
 issues: []
 resources:
+  - id: grok-build-d-plugin
+    title: "Grok Build — Plugins for the Agents Window"
+    href: https://docs.grok.com/build/agents-window/plugins
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported formats, marketplace flow and manifest locations"
   - title: Agent Plugins portable manifest reference
     href: https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md
     kind: spec
@@ -77,6 +87,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [5]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Plugins for the Agents Window"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Keep the portable manifest at the package root."
+        evidence:
+          - resourceId: grok-build-d-plugin
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         stage: stable
         noteIds: [2]

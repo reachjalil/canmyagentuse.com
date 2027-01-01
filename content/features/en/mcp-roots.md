@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Provide filesystem or workspace roots to an MCP server."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. The desktop advertises support for answering server requests about workspace roots."
   - id: 89
     text: "Evidence checked 2026-09-02: Visual Studio Code advertises the roots client capability, handles roots/list requests by returning the workspace folders as file URIs, and sends list_changed notifications upon workspace folder changes."
   - id: 83
@@ -50,6 +52,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 advertises MCP roots and answers roots/list with the active workspace directory as a file URI."
 issues: []
 resources:
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -260,6 +270,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: protocol-revision
+            value: "Check the negotiated protocol version. Roots are deprecated in MCP 2026-07-28."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

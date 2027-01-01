@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [runtime, browser, visual-interaction]
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Inspect and act on a visual interface through screenshots and input actions.
@@ -314,7 +314,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: partial
         noteIds: [2]
         target:

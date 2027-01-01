@@ -11,7 +11,7 @@ audience: Engineers evaluating long-running agent reliability.
 contentKind: feature
 status: published
 tags: [context, compaction, summarization, runtime]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: models-context
 summary: Continue long sessions by automatically summarizing or pruning older context.
@@ -289,7 +289,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:

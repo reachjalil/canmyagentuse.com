@@ -13,7 +13,7 @@ status: published
 tags:
   - interfaces
   - mcp
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: Invoke operations exposed by a Model Context Protocol server.
@@ -30,6 +30,10 @@ parent: mcp
 related: [mcp-resources, mcp-prompts, mcp-apps]
 highlight: true
 notes:
+  - id: 86
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal exposes server tools alongside built-in tools and prefixes names with the server identifier."
+  - id: 85
+    text: "Grok Build desktop · Reviewed 2027-01-01. Desktop sessions can select and invoke enabled MCP tools. Inspect the proposed arguments in the approval prompt."
   - id: 84
     text: "Evidence checked 2026-08-31: Chrome WebMCP is an MCP-inspired page API rather than an MCP client; it does not implement MCP tools/list or tools/call even though both systems expose structured tools."
   - id: 83
@@ -92,6 +96,22 @@ notes:
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
 issues: []
 resources:
+  - id: grok-build-t-mcp
+    title: "Grok Build — Terminal UI MCP servers"
+    href: https://docs.grok.com/build/features/mcp-servers
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Local and remote servers, OAuth, project scope and compatibility"
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: chrome-webmcp-compare-mcp-tools
     title: "Google Chrome — When to use WebMCP and MCP"
     href: https://developer.chrome.com/docs/ai/webmcp/compare-mcp
@@ -380,6 +400,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding a new MCP; Configuring MCP tools; General Information"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI MCP servers"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Check the source of each configuration with grok inspect."
+        evidence:
+          - resourceId: grok-build-t-mcp
+            type: documented
+            observedAt: 2027-01-01
   - harness: chrome-webmcp-preview
     versions:
       - track: current
@@ -524,6 +561,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Tools follow Run Mode and server availability in Customize."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:
@@ -927,4 +979,4 @@ MCP tools are operations advertised by a Model Context Protocol server and made 
 
 This row asks whether the named harness can connect to an MCP server and call its tools. It does not claim support for every MCP transport, authentication flow, protocol primitive, or third-party server. Plan, rollout, and transport restrictions are marked partial when the public documentation states them.
 
-Only the current track is sourced. Cells without directly matching first-party evidence for this exact harness surface remain unknown.
+Cells without directly matching first-party evidence for this exact harness surface remain unknown.

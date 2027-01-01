@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: tools
 summary: Connect to external services authorized by the user or organization.
@@ -467,7 +467,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:

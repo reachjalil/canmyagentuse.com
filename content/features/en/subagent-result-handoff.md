@@ -11,7 +11,7 @@ audience: Engineers building auditable multi-agent workflows.
 contentKind: feature
 status: published
 tags: [runtime, subagents, handoff, provenance]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Return a child agent's findings or work to the parent.
@@ -20,6 +20,10 @@ aliases: [child result, agent handoff, subagent artifacts]
 parent: subagents
 related: [subagent-delegation, artifact-export, streaming-output]
 notes:
+  - id: 903
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. A child returns a summary to the parent after completing its work."
+  - id: 902
+    text: "Grok Build desktop · Reviewed 2027-01-01. Each child sends its result back to the parent as a final message. A failed task returns an error status."
   - id: 88
     text: "Evidence checked 2026-09-02: Copilot CLI custom agents and built-in subagents (explore, task, research) report a final text summary or execution status back to the parent conversation part; command execution returns brief summaries on success and full output on failure."
   - id: 901
@@ -52,6 +56,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-t-child
+    title: "Grok Build — Terminal UI subagents"
+    href: https://docs.grok.com/build/features/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Independent sessions, summaries and built-in agent types"
+  - id: grok-build-d-child
+    title: "Grok Build — Agents Window subagents"
+    href: https://docs.grok.com/build/agents-window/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Context, execution modes, model selection and FAQ"
   - id: github-copilot-cli-subagent-handoff
     title: "GitHub Copilot CLI — CLI command reference"
     href: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
@@ -205,6 +225,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [903]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Expect a summary of findings from the child session."
+        evidence:
+          - resourceId: grok-build-t-child
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-desktop
     versions:
       - track: current
@@ -406,6 +443,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [902]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The parent can continue without waiting when the child runs in the background."
+        evidence:
+          - resourceId: grok-build-d-child
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:

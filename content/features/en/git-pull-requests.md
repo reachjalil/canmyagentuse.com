@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: tools
 summary: Open or review pull requests through a documented integration.
@@ -406,7 +406,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

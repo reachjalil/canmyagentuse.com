@@ -11,7 +11,7 @@ audience: Engineers comparing multi-agent throughput and coordination.
 contentKind: feature
 status: published
 tags: [runtime, subagents, concurrency, delegation]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Run multiple child-agent tasks concurrently with explicit queue and fan-out limits.
@@ -20,6 +20,8 @@ aliases: [parallel subagents, agent fan-out, concurrent child agents]
 parent: subagents
 related: [subagent-delegation, nested-subagents, subagent-context-isolation]
 notes:
+  - id: 902
+    text: "Grok Build desktop · Reviewed 2027-01-01. Multiple child agents can work concurrently, including background tasks that return control immediately."
   - id: 88
     text: "Evidence checked 2026-09-02: Grok Bot group chat coordinates 2 to 6 Bots executing concurrently, communicating in the shared transcript, and passing work among themselves."
   - id: 901
@@ -48,6 +50,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-d-child
+    title: "Grok Build — Agents Window subagents"
+    href: https://docs.grok.com/build/agents-window/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Context, execution modes, model selection and FAQ"
   - id: xai-grok-bot-group-chat
     title: "xAI — Grok Bot Chat and Collaboration"
     href: https://docs.x.ai/grok-bot/chat-and-collaboration
@@ -379,6 +389,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: partial
+        noteIds: [902]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The cited documentation describes parallel work without a universal numeric queue limit."
+        evidence:
+          - resourceId: grok-build-d-child
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

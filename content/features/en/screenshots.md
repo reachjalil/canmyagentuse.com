@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - perception
-updated: 2026-09-03
+updated: 2027-01-01
 published: 2026-08-28
 category: perception
 summary: Capture a screen, window, or browser page for use as model input.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. Browser actions can include page screenshots visible in chat."
   - id: 89
     text: "Evidence checked 2026-09-03: The ChatGPT desktop app for macOS provides a Take Screenshot action in the Chat Bar (+) menu to capture a specific open application window and attach it directly to a conversation; the feature requires macOS screen-recording permission."
   - id: 78
@@ -35,6 +37,14 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks captures webpage screenshots to understand and complete browser-based tasks and retains them only for a limited period."
 issues: []
 resources:
+  - id: grok-build-d-browser
+    title: "Grok Build — Browser controls"
+    href: https://docs.grok.com/build/agents-window/agent/tools/browser
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Browser actions, chat previews and Enterprise controls"
   - id: anthropic-claude-desktop-quick-entry-screenshots
     title: "Anthropic — Use quick entry with Claude Desktop on Mac"
     href: https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac
@@ -94,6 +104,23 @@ resources:
     reviewedAt: 2026-09-03
     locator: "Screenshot tool; open application windows; Screen Recording permission; attached screenshot"
 support:
+  - harness: cursor
+    versions:
+      - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Browser controls"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "This covers browser snapshots. Whole-desktop capture is separate."
+        evidence:
+          - resourceId: grok-build-d-browser
+            type: documented
+            observedAt: 2027-01-01
   - harness: chatgpt-desktop
     versions:
       - track: current

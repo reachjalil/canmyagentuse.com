@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: tools
 summary: Control a browser for navigation, clicks, forms, and page reading.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 82
+    text: "Grok Build desktop · Reviewed 2027-01-01. The editor can operate a web browser, observe page actions and review console output."
   - id: 81
     text: "Evidence checked 2026-08-31: Chrome WebMCP lets an in-browser agent invoke site-exposed, DOM-aware tools for form input, navigation, and page actions, but only while the eligible page is open and authorized."
   - id: 80
@@ -57,6 +59,14 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can browse, click, scroll, type, and navigate websites on a user's behalf with observable progress and takeover controls."
 issues: []
 resources:
+  - id: grok-build-d-browser
+    title: "Grok Build — Browser controls"
+    href: https://docs.grok.com/build/agents-window/agent/tools/browser
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Browser actions, chat previews and Enterprise controls"
   - id: chrome-webmcp-browser-actions
     title: "Google Chrome — WebMCP"
     href: https://developer.chrome.com/docs/ai/webmcp
@@ -496,6 +506,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [82]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Browser controls"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Enterprise MCP policy can restrict browser tools."
+        evidence:
+          - resourceId: grok-build-d-browser
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, subagents]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: "Allow a child agent to use MCP tools or declare its own MCP servers."
@@ -21,6 +21,8 @@ parent: subagents
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. A local child inherits the parent’s MCP tools. Cloud children connect to the team servers configured on the web."
   - id: 89
     text: "Evidence checked 2026-09-02: Copilot CLI custom subagents declare specific MCP servers to connect via the mcp-servers block in agent configuration, using the ~/.copilot/mcp-config.json schema."
   - id: 88
@@ -35,6 +37,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-d-child
+    title: "Grok Build — Agents Window subagents"
+    href: https://docs.grok.com/build/agents-window/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Context, execution modes, model selection and FAQ"
   - id: github-copilot-cli-custom-agents-mcp
     title: "GitHub Copilot CLI — CLI command reference"
     href: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#custom-agents
@@ -119,6 +129,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: cursor
+    versions:
+      - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A server configured only on your laptop does not follow a cloud child."
+        evidence:
+          - resourceId: grok-build-d-child
+            type: documented
+            observedAt: 2027-01-01
   - harness: devin-web
     versions:
       - track: current

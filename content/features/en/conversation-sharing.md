@@ -11,7 +11,7 @@ audience: Teams sharing agent findings and work history.
 contentKind: feature
 status: published
 tags: [collaboration, sharing, permissions]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: collaboration
 summary: Share a conversation through a documented link or invitation.
@@ -20,6 +20,8 @@ aliases: [share chat, conversation link, run sharing]
 parent: collaboration-and-portability
 related: [role-based-access, conversation-export, shared-projects]
 notes:
+  - id: 79
+    text: "Grok Build desktop · Reviewed 2027-01-01. Desktop chats can be published as read-only snapshots with a team or public link."
   - id: 78
     text: "Evidence checked 2026-08-29: Claude Desktop can create a revocable link to a chat snapshot. Consumer links can be public, Team and Enterprise links are organization-only, and later messages, attached files, and raw MCP tool results remain outside the snapshot unless it is shared again."
   - id: 77
@@ -45,6 +47,14 @@ notes:
   - id: 61
     text: "Evidence checked 2026-08-29: Grok.com generates public conversation share links and provides a dedicated page where signed-in users can revoke individual or all shared links."
 resources:
+  - id: grok-build-d-chat
+    title: "Grok Build — Shared transcripts"
+    href: https://docs.grok.com/build/agents-window/help/ai-features/shared-transcripts
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Link audience and sharing limits"
   - id: openai-chatgpt-web-shared-links
     title: "OpenAI — ChatGPT shared links"
     href: https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq
@@ -362,6 +372,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [79]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Shared transcripts"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Choose the audience before sharing a transcript."
+        evidence:
+          - resourceId: grok-build-d-chat
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: partial
         noteIds: [5]
         target:

@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: "Discover skills installed for a repository or workspace."
@@ -28,6 +28,10 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 89
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal searches for project skills while walking up to the repository root."
+  - id: 88
+    text: "Grok Build desktop · Reviewed 2027-01-01. Project skills can travel with an editor workspace under either supported project directory."
   - id: 87
     text: "Evidence checked 2026-09-02: Vibe Work supports Workspace Skills that are shared across an organization workspace, with admin capabilities to force-enable specific skills for all members."
   - id: 86
@@ -62,6 +66,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: grok-build-t-skill
+    title: "Grok Build — Terminal skills and plugins"
+    href: https://docs.grok.com/build/features/skills-plugins-marketplaces
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skills, plugins, paths and marketplace sources"
+  - id: grok-build-d-skill
+    title: "Grok Build — Agents Window skills"
+    href: https://docs.grok.com/build/agents-window/skills
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, search paths, slash menu and supporting files"
   - id: cognition-devin-desktop-skills
     title: "Cognition — Devin Desktop Skills"
     href: https://docs.devin.ai/desktop/cascade/skills
@@ -226,6 +246,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal skills and plugins"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use .grok/skills/ in the project or configure additional paths."
+        evidence:
+          - resourceId: grok-build-t-skill
+            type: documented
+            observedAt: 2027-01-01
   - harness: openwork-desktop
     versions:
       - track: current
@@ -323,6 +360,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use .cursor/skills/ or .agents/skills/ at the project root."
+        evidence:
+          - resourceId: grok-build-d-skill
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

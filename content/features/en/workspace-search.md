@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2026-08-28
+updated: 2027-01-01
 published: 2026-08-28
 category: tools
 summary: Search file names, text, or symbols across a workspace.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 904
+    text: "Grok Build desktop · Reviewed 2027-01-01. The editor searches files with a local index and supports regular expressions and word boundaries."
   - id: 903
     text: "Evidence checked 2026-08-29: Gemini Spark can search connected Google Drive for files, read file contents, inspect metadata, and view recent documents from the Gemini web task workflow."
   - id: 902
@@ -67,6 +69,14 @@ notes:
     text: "Evidence checked 2026-08-28: Windsurf documents Search and Analyze among Cascade's codebase tools."
 issues: []
 resources:
+  - id: grok-build-d-search
+    title: "Grok Build — Code search"
+    href: https://docs.grok.com/build/agents-window/agent/tools/search
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Instant Grep and local indexing"
   - id: openai-chatgpt-web-unified-search
     title: "OpenAI — ChatGPT release notes"
     href: https://help.openai.com/en/articles/6825453
@@ -550,6 +560,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [904]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Code search"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Search is scoped to the project files available to the agent."
+        evidence:
+          - resourceId: grok-build-d-search
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

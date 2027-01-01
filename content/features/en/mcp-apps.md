@@ -13,7 +13,7 @@ status: published
 tags:
   - interfaces
   - mcp
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: Render an interactive interface returned by an MCP server inside the product.
@@ -30,6 +30,8 @@ parent: mcp
 related: [mcp-tools, mcp-resources]
 highlight: true
 notes:
+  - id: 85
+    text: "Grok Build desktop · Reviewed 2027-01-01. MCP tools can display an interactive view in the Agents Window alongside ordinary tool output."
   - id: 84
     text: "Evidence checked 2026-08-31: WebMCP lets an agent interact with the website's existing UI, whereas MCP Apps render server-provided UI inside an agent host; Chrome WebMCP does not implement the MCP Apps extension."
   - id: 83
@@ -56,6 +58,14 @@ notes:
     text: "Evidence checked 2026-08-29: goose v1.48.0 explicitly sets MCP Apps capability off for Goose CLI while enabling it for the separate Goose Desktop path."
 issues: []
 resources:
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: chrome-webmcp-compare-mcp-apps
     title: "Google Chrome — When to use WebMCP and MCP"
     href: https://developer.chrome.com/docs/ai/webmcp/compare-mcp
@@ -427,6 +437,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A tool must provide an app resource. The terminal is a separate client."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [6]
         target:
