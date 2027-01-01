@@ -198,6 +198,15 @@ export {
   agentGuideClient,
   agentGuideMarkdown,
 } from "./agent-guides.ts";
+export {
+  comparisonColumn,
+  comparisonChoice,
+  comparisonHash,
+  comparisonRows,
+  comparisonMarkdown,
+  type AppComparisonColumn,
+  type ComparisonRowKey,
+} from "./app-comparison.ts";
 export { featureIndex, featureLetter, searchCatalog } from "./search.ts";
 export type {
   CatalogSearchFilters,
