@@ -82,7 +82,7 @@ function correctionHref(harness: HarnessData, version: VersionCell) {
       "",
     permalink: `https://canmyagentuse.com/features/${feature.slug}#cell-${harness.slug}-${version.track}`,
   });
-  return `/report?${params.toString()}`;
+  return `/report#${params.toString()}`;
 }
 ---
 
@@ -103,7 +103,7 @@ function correctionHref(harness: HarnessData, version: VersionCell) {
     </div>
     <div class="support-summary__actions">
       <a href="#known-issues">Known issues ({feature.issues.length})</a>
-      <a class="support-summary__report" href={`/report?targetType=feature&feature=${feature.slug}`}>Suggest a correction</a>
+      <a class="support-summary__report" href={`/report#targetType=feature&feature=${feature.slug}`}>Suggest a correction</a>
     </div>
   </header>
 
@@ -200,7 +200,7 @@ function correctionHref(harness: HarnessData, version: VersionCell) {
                   </div>
                   <a
                     class="support-column__report"
-                    href={`/report?targetType=cell&feature=${feature.slug}&harness=${harness.slug}&track=current`}
+                    href={`/report#targetType=cell&feature=${feature.slug}&harness=${harness.slug}&track=current`}
                   >
                     Suggest a correction
                   </a>

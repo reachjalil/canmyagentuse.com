@@ -399,4 +399,4 @@ Suggested first task: enable search and read tools, find at most five matching n
 
 Disable MCP when finished, or stop Web Clipper to stop the shared service. These are service controls; the reviewed documentation does not establish per-client token revocation. [MCP lifecycle](https://joplinapp.org/help/dev/spec/ai_mcp/)
 
-This is documentation review, with no installation, account creation or note mutation performed. Compare the alternatives in [Which notes app can my agent use?](/news/which-notes-app-can-my-agent-use).
+This is documentation review, with no installation, account creation or note mutation performed. Compare the alternatives in [the notes app directory](/products?category=note-taking).

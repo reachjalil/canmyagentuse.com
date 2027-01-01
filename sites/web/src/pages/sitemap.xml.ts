@@ -79,12 +79,10 @@ export const GET: APIRoute = async () => {
       new Date(researchAtlas.seed.research_cutoff)
     ),
     urlEntry("/coverage", "daily", latest(features)),
-    urlEntry("/search", "weekly"),
     urlEntry("/tests", "weekly"),
     urlEntry("/changes", "weekly"),
     urlEntry("/contradictions", "weekly"),
     urlEntry("/contribute", "monthly"),
-    urlEntry("/report", "monthly"),
     urlEntry("/provider-marks", "monthly"),
     urlEntry("/press", "monthly"),
     urlEntry("/prompt", "monthly"),

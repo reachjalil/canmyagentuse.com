@@ -61,7 +61,7 @@ const scopeLabels = {
   title={`${query ? `Search: ${query}` : "Search the catalog"} | ${SITE.name}`}
   description="Search products, agent capabilities, exact harnesses, and specification references from one catalog index."
   canonicalPath="/search"
-  noindex={activeSearch}
+  noindex
   jsonLd={[websiteJsonLd()]}
 >
   <SiteChrome searchValue={query} searchScope={searchScope}>

@@ -12,6 +12,7 @@ const harnesses = await publishedCollection("harnesses");
   title={`Suggest a correction | ${SITE.name}`}
   description="Submit a structured, evidence-aware catalog correction for editorial review and receive a trackable receipt."
   canonicalPath="/report"
+  noindex
   jsonLd={[websiteJsonLd()]}
 >
   <SiteChrome>
@@ -227,7 +228,7 @@ const harnesses = await publishedCollection("harnesses");
   const receiptId = receipt?.querySelector("[data-receipt-id]");
   const receiptMessage = receipt?.querySelector("[data-receipt-message]");
   const receiptLink = receipt?.querySelector("[data-receipt-link]");
-  const params = new URLSearchParams(window.location.search);
+  const formState = () => new URLSearchParams(window.location.hash.slice(1) || window.location.search);
 
   const setField = (name: string, value: string | null) => {
     if (!value || !(form instanceof HTMLFormElement)) return;
@@ -240,17 +241,6 @@ const harnesses = await publishedCollection("harnesses");
   };
 
   setField("startedAt", new Date().toISOString());
-  setField("observedAt", new Date().toISOString().slice(0, 10));
-  for (const name of ["targetType", "feature", "harness", "track", "proposedStatus"]) {
-    setField(name, params.get(name));
-  }
-  setField("submittedStatus", params.get("status"));
-  setField("submittedAssessment", params.get("assessment"));
-  setField("submittedSources", params.get("sources"));
-  setField("catalogPermalink", params.get("permalink"));
-  setField("observedAt", params.get("assessedAt"));
-  setField("surface", params.get("surface"));
-
   const harnessField = form instanceof HTMLFormElement
     ? form.elements.namedItem("harness")
     : null;
@@ -261,9 +251,29 @@ const harnesses = await publishedCollection("harnesses");
   };
   if (harnessField instanceof HTMLSelectElement) {
     harnessField.addEventListener("change", syncSurface);
-    if (!params.get("surface")) syncSurface();
   }
 
+  const applyPrefill=(initial:boolean)=>{
+    const incoming=formState();
+    if (!initial && !incoming.has("targetType") && !incoming.has("feature")) return;
+    if(!initial && form instanceof HTMLFormElement){
+      for(const key of ["feature","harness","track","proposedStatus","submittedStatus","submittedAssessment","submittedSources","catalogPermalink","surface"]){
+        const field=form.elements.namedItem(key);
+        if(field instanceof HTMLInputElement||field instanceof HTMLSelectElement)field.value="";
+      }
+    }
+    setField("targetType",incoming.get("targetType") || "cell");
+    for(const name of ["feature","harness","track","proposedStatus","surface"])setField(name,incoming.get(name));
+    setField("submittedStatus",incoming.get("status"));
+    setField("submittedAssessment",incoming.get("assessment"));
+    setField("submittedSources",incoming.get("sources"));
+    setField("catalogPermalink",incoming.get("permalink"));
+    setField("observedAt",incoming.get("assessedAt")||new Date().toISOString().slice(0,10));
+    if (!incoming.get("surface")) syncSurface();
+    if(!initial)form?.scrollIntoView({block:"start"});
+  };
+  applyPrefill(true);
+  window.addEventListener("hashchange",()=>applyPrefill(false));
   if (form instanceof HTMLFormElement) {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
