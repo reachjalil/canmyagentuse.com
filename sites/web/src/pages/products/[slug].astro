@@ -33,6 +33,7 @@ interface Props {
 }
 const { entry } = Astro.props;
 const product = entry.data;
+const comparisons=(await publishedCollection("pages")).filter(p=>p.data.slug!=="compare-apps" && p.data.compareApps?.includes(product.slug));
 const { Content } = await render(entry);
 const sourceFor = (id: string) => product.sources.find((source) => source.id === id);
 const sourceDates = product.sources.map(source => source.reviewedAt).sort();
@@ -119,6 +120,7 @@ const contents = [
             <span class="pd-review-meta__type">Documentation reviewed</span>
             <span><time datetime={sourceDates[0]}>{sourceDates[0]}</time>{sourceDates[0] !== sourceDates.at(-1) && <> to <time datetime={sourceDates.at(-1)}>{sourceDates.at(-1)}</time></>}</span>
             <a href="#sources">{product.sources.length} sources</a>
+            {comparisons.map(({data})=><a href={data.canonicalPath}>{data.title} →</a>)}
           </div>
           {product.clientTasks && <nav aria-label="Examples by agent" class="ct-paths">
            <span>Try with</span>

@@ -1,3 +1,4 @@
+import { guideBody } from "../lib/page-guides";
 import { productMarkdown } from "@canmyagentuse/catalog";
 import type { APIRoute } from "astro";
 import { SITE, toLlmsFullTxt } from "@canmyagentuse/catalog";
@@ -32,7 +33,11 @@ export const GET: APIRoute = async () => {
     })),
     pages: pages.map((entry) => ({
       data: entry.data,
-      body: entry.body ?? "",
+      body: guideBody(
+        entry.data,
+        entry.body,
+        products.map((p) => p.data)
+      ),
     })),
     news: news.map((entry) => ({
       data: entry.data,
