@@ -75,3 +75,38 @@ describe("Grok Build and historical Cursor support", () => {
     expect(cells("mcp-apps")[0]?.status).toBe("yes");
   });
 });
+
+describe("MCP roles and client versions", () => {
+  function status(capability: string, id: string, track = "current") {
+    return (
+      feature(capability)
+        .support.find((row) => row.harness === id)
+        ?.versions?.find((v) => v.track === track)?.status ?? "unknown"
+    );
+  }
+  it("separates CLI client, server and rendering capabilities", () => {
+    expect(status("mcp-streamable-http", "codex-cli")).toBe("yes");
+    expect(status("mcp-tools", "codex-cli")).toBe("yes");
+    expect(status("mcp-server-role", "codex-cli")).toBe("no");
+    expect(status("mcp-server-role", "claude-cli")).toBe("yes");
+  });
+  it("preserves VS Code evidence without carrying old Local behavior into Copilot", () => {
+    expect(harness("vscode-copilot").tracks).toContain("vscode-2026");
+    expect(status("mcp-stdio", "vscode-copilot")).toBe("yes");
+    expect(status("mcp-prompts", "vscode-copilot", "vscode-2026")).toBe("yes");
+    expect(status("mcp-prompts", "vscode-copilot")).not.toBe("yes");
+    expect(status("mcp-roots", "vscode-copilot")).not.toBe("yes");
+  });
+  it("distinguishes Claude Free custom connector limits from paid-only access", () => {
+    const f = feature("mcp-tools");
+    const cell = f.support
+      .find((row) => row.harness === "claude-web")
+      ?.versions?.find((v) => v.track === "current");
+    expect(
+      cell?.qualifiers?.some((q) => /free.*one|one.*free/i.test(q.value))
+    ).toBe(true);
+    expect(
+      cell?.qualifiers?.some((q) => /paid plan required/i.test(q.value))
+    ).toBe(false);
+  });
+});

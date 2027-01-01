@@ -28,6 +28,10 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "Codex CLI · Reviewed 2027-01-01. A terminal user can explicitly select a Codex skill in a prompt."
+  - id: 90
+    text: "Claude Code · Reviewed 2027-01-01. Select a skill by entering its slash command in the Claude Code prompt."
   - id: 89
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal exposes user-invocable skills as slash commands."
   - id: 88
@@ -44,8 +48,6 @@ notes:
     text: "Evidence checked 2026-08-29: a Replit Agent user can explicitly select a named Skill from the Use a skill picker or ask Agent to load a Skill; a chat-attached Skill applies to that message only."
   - id: 70
     text: "Evidence checked 2026-08-29: Perplexity Computer explicitly invokes an enabled named Skill by typing its slash command, selecting the Skill, and then entering the task."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code exposes discovered skills as `/skill-name` commands and supports `disable-model-invocation: true` for user-only activation."
   - id: 2
     text: "Evidence checked 2026-08-28: Cursor lets users invoke a discovered skill by selecting `/skill-name` in Agent chat and can disable automatic model invocation."
   - id: 3
@@ -64,14 +66,28 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT web supports explicit `@` selection for plugin-bundled skills."
   - id: 10
     text: "Evidence checked 2026-08-29: ChatGPT desktop supports explicit named skill selection through `@`."
-  - id: 11
-    text: "Evidence checked 2026-08-29: Codex CLI supports explicit skill invocation through `/skills` or `$` mentions."
   - id: 50
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 lets users invoke an installed Agent Skill explicitly by naming it as $skill-name in chat with a supported integrated agent."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-opk-2027-01
+    title: "OpenAI — Build skills"
+    href: "https://learn.chatgpt.com/docs/build-skills"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Progressive disclosure, skill directory, repository and user locations"
+  - id: review-clk-2027-01
+    title: "Anthropic — Extend Claude Code with skills"
+    href: "https://code.claude.com/docs/en/skills"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, invocation, supporting files and scope"
   - id: grok-build-t-skill
     title: "Grok Build — Terminal skills and plugins"
     href: https://docs.grok.com/build/features/skills-plugins-marketplaces
@@ -139,14 +155,6 @@ resources:
   - title: Agent Skills manual invocation reference
     href: https://agentskills.io/specification
     kind: spec
-  - id: anthropic-claude-code-skills
-    title: Anthropic — Extend Claude with skills
-    href: https://code.claude.com/docs/en/slash-commands
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Control who invokes a skill
   - id: cursor-agent-skills
     title: Cursor — Agent Skills
     href: https://prod.cursor.com/docs/skills
@@ -260,6 +268,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Use skills for a task; Manage Gemini's automatic use of a skill"
 support:
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Build skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Select an installed skill by its name, for example $skill-creator."
+        evidence:
+          - resourceId: review-opk-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Extend Claude Code with skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "The skill must allow user invocation. The command name normally comes from its folder."
+        evidence:
+          - resourceId: review-clk-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-build-tui
     versions:
       - track: current
@@ -381,23 +423,6 @@ support:
           - resourceId: jetbrains-ai-agent-skills
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: partial
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code skills documentation
-          observedAt: 2026-08-28
-        environmentProfile: preview-enabled
-        qualifiers:
-          - type: preview
-            value: the catalog's Claude Code Agent Skills core row remains qualified as beta
-        evidence:
-          - resourceId: anthropic-claude-code-skills
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -555,23 +580,6 @@ support:
           observedAt: 2026-08-29
         environmentProfile: local-default
         qualifiers: []
-        evidence:
-          - resourceId: openai-build-skills
-            type: documented
-            observedAt: 2026-08-29
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [11]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI Skills documentation observed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: "implicit invocation remains separately available and can be disabled per skill"
         evidence:
           - resourceId: openai-build-skills
             type: documented

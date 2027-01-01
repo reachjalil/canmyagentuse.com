@@ -30,6 +30,14 @@ parent: mcp
 related: [mcp-tools, mcp-resources]
 highlight: true
 notes:
+  - id: 89
+    text: "Claude desktop · Reviewed 2027-01-01. The MCP host matrix lists Claude Desktop as an app renderer. Local extension installation is managed in the desktop app."
+  - id: 88
+    text: "Claude web · Reviewed 2027-01-01. The protocol’s host matrix lists Claude web for interactive MCP Apps. The selected connector must supply its own view."
+  - id: 87
+    text: "ChatGPT web · Reviewed 2027-01-01. A compatible ChatGPT plugin can render an interactive view supplied by a tool. A server can also return plain tool results."
+  - id: 86
+    text: "VS Code Copilot · Reviewed 2027-01-01. The current Copilot integration can display interactive MCP tool results in a connected client that renders the extension."
   - id: 85
     text: "Grok Build desktop · Reviewed 2027-01-01. MCP tools can display an interactive view in the Agents Window alongside ordinary tool output."
   - id: 84
@@ -42,12 +50,6 @@ notes:
     text: "Evidence checked 2026-08-29: Continue v2.0.0 detects MCP App resource metadata, reads linked text content, and renders interactive HTML through the official AppBridge in a sandboxed editor iframe."
   - id: 5
     text: "Evidence checked 2026-08-29: Amp's 2026-08-19 MCP announcement explicitly says MCP Apps are not supported across the announced Amp MCP surfaces, including the TUI."
-  - id: 1
-    text: "Evidence checked 2026-08-28: ChatGPT can run MCP-backed apps with interactive in-chat UI, but developer mode and full MCP availability are limited by plan, workspace role, and beta rollout."
-  - id: 2
-    text: "Evidence checked 2026-08-28: the official MCP Apps client list names Claude, while Anthropic limits custom remote connectors to paid plans and currently labels them beta."
-  - id: 3
-    text: "Evidence checked 2026-08-28: the official MCP Apps client list names Claude Desktop as a host; connector and extension availability still depends on configuration and administrator policy."
   - id: 4
     text: "Evidence checked 2026-08-28: the VS Code MCP developer guide lists MCP Apps among the protocol features implemented for GitHub Copilot agent mode."
   - id: 6
@@ -58,6 +60,54 @@ notes:
     text: "Evidence checked 2026-08-29: goose v1.48.0 explicitly sets MCP Apps capability off for Goose CLI while enabling it for the separate Goose Desktop path."
 issues: []
 resources:
+  - id: review-cld-2027-01
+    title: "Anthropic — Local MCP servers on Claude Desktop"
+    href: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Desktop extensions and managed access"
+  - id: review-ma-2027-01
+    title: "Model Context Protocol — MCP Apps extension"
+    href: "https://modelcontextprotocol.io/extensions/apps/overview"
+    kind: docs
+    publisher: "Model Context Protocol"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Interactive resources, host support and fallback"
+  - id: review-clm-2027-01
+    title: "Anthropic — Remote MCP connectors"
+    href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, free plan limit and organization permissions"
+  - id: review-mx-2027-01
+    title: "Model Context Protocol — MCP Apps client support matrix"
+    href: "https://modelcontextprotocol.io/extensions/client-matrix"
+    kind: docs
+    publisher: "Model Context Protocol"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Host applications and MCP Apps column"
+  - id: review-opm-2027-01
+    title: "OpenAI — Custom MCP servers in ChatGPT"
+    href: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, creation permissions, plugin setup and tool discovery"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -146,34 +196,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "@modelcontextprotocol/ext-apps 1.7.4"
-  - id: openai-chatgpt-mcp-apps
-    title: OpenAI — Developer mode and MCP apps in ChatGPT
-    href: https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-connectors-in-chatgpt
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: openai-apps-sdk
-    title: OpenAI — Build with the Apps SDK
-    href: https://help.openai.com/en/articles/12515353-build-with-the-apps-sdk
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: mcp-apps-overview
-    title: Model Context Protocol — MCP Apps overview and client support
-    href: https://modelcontextprotocol.io/extensions/apps/overview
-    kind: spec
-    publisher: MCP project
-    evidenceType: listed
-    reviewedAt: 2026-08-28
-  - id: anthropic-remote-mcp-apps
-    title: Anthropic — Custom connectors using remote MCP
-    href: https://support.anthropic.com/en/articles/11175166-about-custom-integrations-using-remote-mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
   - id: vscode-mcp-apps
     title: Visual Studio Code — MCP developer guide
     href: https://code.visualstudio.com/api/extension-guides/ai/mcp
@@ -238,6 +260,69 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Goose CLI sets mcpui false while Desktop sets true, lines 407-426"
 support:
+  - harness: claude-desktop
+    versions:
+      - track: current
+        status: partial
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "MCP Apps client support matrix"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Check the tool’s UI support and the desktop extension policy."
+        evidence:
+          - resourceId: review-mx-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-ma-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-cld-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "MCP Apps client support matrix"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "One custom remote connector is available on Claude Free. Organization controls can limit connections."
+        evidence:
+          - resourceId: review-mx-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-clm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Custom MCP servers in ChatGPT"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Workspace permission to create and use a custom connection still applies."
+        evidence:
+          - resourceId: review-opm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-mx-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: chrome-webmcp-preview
     versions:
       - track: current
@@ -356,72 +441,24 @@ support:
           - resourceId: amp-mcp-unsupported-primitives
             type: documented
             observedAt: 2026-08-29
-  - harness: chatgpt-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [1]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 hosted documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: preview
-            value: developer mode and full MCP are beta
-          - type: plan
-            value: availability varies by ChatGPT plan
-          - type: policy
-            value: workspace role and administrator controls apply
-        evidence:
-          - resourceId: openai-chatgpt-mcp-apps
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: openai-apps-sdk
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [2]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 hosted documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: plan
-            value: custom connectors require a paid plan
-          - type: preview
-            value: connector workflow is beta
-        evidence:
-          - resourceId: mcp-apps-overview
-            type: listed
-            observedAt: 2026-08-28
-          - resourceId: anthropic-remote-mcp-apps
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-desktop
-    versions:
-      - track: current
-        status: partial
-        noteIds: [3]
-        target:
-          kind: dated-documentation
-          revision: current Claude Desktop documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: policy
-            value: connector and extension configuration applies
-        evidence:
-          - resourceId: mcp-apps-overview
-            type: listed
-            observedAt: 2026-08-28
   - harness: vscode-copilot
     versions:
       - track: current
+        status: partial
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: experimental
+            value: "Microsoft labels this integration experimental. The rendering client must be connected."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [4]
         target:

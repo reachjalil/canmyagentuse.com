@@ -19,6 +19,12 @@ summary: Connect to external services authorized by the user or organization.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 85
+    text: "Claude desktop · Reviewed 2027-01-01. The desktop app offers two connection paths, local extensions and cloud-hosted remote connectors."
+  - id: 84
+    text: "Claude web · Reviewed 2027-01-01. Claude web connects to remote MCP services from Anthropic’s cloud. An organizational tunnel can make a private service available."
+  - id: 83
+    text: "ChatGPT web · Reviewed 2027-01-01. ChatGPT web can connect to an MCP-backed app or plugin and use authorized tools in a conversation."
   - id: 82
     text: "Evidence checked 2026-09-01: Vibe Work can connect to Mistral's featured and custom third-party MCP services. An administrator adds the connector, while each user can choose per-function approval or pre-authorization; Mistral warns that it does not control third-party MCP servers."
   - id: 81
@@ -45,6 +51,30 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can use user-authorized email or cloud-storage connectors and lets users link or unlink them, but the reviewed page does not enumerate a stable complete connector catalog."
 issues: []
 resources:
+  - id: review-cld-2027-01
+    title: "Anthropic — Local MCP servers on Claude Desktop"
+    href: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Desktop extensions and managed access"
+  - id: review-clm-2027-01
+    title: "Anthropic — Remote MCP connectors"
+    href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, free plan limit and organization permissions"
+  - id: review-opm-2027-01
+    title: "OpenAI — Custom MCP servers in ChatGPT"
+    href: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, creation permissions, plugin setup and tool discovery"
   - id: mistral-vibe-work-mcp-connectors
     title: "Mistral Docs — MCP Connectors"
     href: https://docs.mistral.ai/vibe/work/connectors/mcp-connectors
@@ -232,6 +262,60 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Tasks works; What data Tasks uses — Connectors"
 support:
+  - harness: claude-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Local MCP servers on Claude Desktop"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Choose the connection path that can reach the service. An extension’s local access does not extend to a cloud connector."
+        evidence:
+          - resourceId: review-cld-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-clm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Remote MCP connectors"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Free allows one custom connector. Teams can restrict which connectors members can use."
+        evidence:
+          - resourceId: review-clm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [83]
+        target:
+          kind: dated-documentation
+          revision: "Custom MCP servers in ChatGPT"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Directory access and permission to create a custom plugin are separate. Check your workspace’s plugin policy."
+        evidence:
+          - resourceId: review-opm-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: le-chat
     versions:
       - track: current
@@ -366,28 +450,6 @@ support:
           - resourceId: amp-mcp-connections
             type: documented
             observedAt: 2026-08-29
-  - harness: chatgpt-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [3]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 ChatGPT web plugin documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: hosted plugins can bundle connectors and remote MCP-backed tools; ChatGPT web does not read local Codex MCP configuration
-          - type: policy
-            value: workspace administrators can control which plugins and tools are available
-        evidence:
-          - resourceId: openai-chatgpt-plugins-connectors
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: openai-codex-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: chatgpt-desktop
     versions:
       - track: current
@@ -408,44 +470,6 @@ support:
             type: documented
             observedAt: 2026-08-28
           - resourceId: openai-codex-mcp
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Claude web connector documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: remote connectors work on the web; local desktop extensions are not available on the web
-          - type: auth
-            value: connector access inherits the user's permissions in the connected service
-        evidence:
-          - resourceId: anthropic-connectors-surfaces
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-desktop
-    versions:
-      - track: current
-        status: yes
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: current Claude Desktop connector documentation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: remote connectors are account-backed; desktop extensions can additionally expose local tools and services
-          - type: auth
-            value: connector access inherits user permissions and can require service authentication
-        evidence:
-          - resourceId: anthropic-connectors-surfaces
             type: documented
             observedAt: 2026-08-28
   - harness: claude-cli

@@ -28,12 +28,14 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 88
+    text: "Codex CLI · Reviewed 2027-01-01. A Codex skill can include executable scripts in addition to its instructions."
+  - id: 87
+    text: "Claude Code · Reviewed 2027-01-01. A skill can instruct Claude Code to run a supporting script from the skill directory."
   - id: 86
     text: "Grok Build desktop · Reviewed 2027-01-01. The editor can run executable scripts referenced by relative path from SKILL.md."
   - id: 85
     text: "Evidence checked 2026-08-29: Gemini Spark skill packages accept Python and shell scripts under an explicit runtime policy that blocks scripts requiring Internet access and prevents external website actions or requests."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code skills can bundle executable scripts, reference them relative to the skill directory, and run them through Claude Code's permission-governed tools."
   - id: 2
     text: "Evidence checked 2026-08-28: Cursor documents executable `scripts/` contents in any language supported by the agent environment and shows the agent running referenced scripts."
   - id: 3
@@ -52,12 +54,26 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT web can use executable code packaged in plugin-bundled skills, subject to available tools and dependencies."
   - id: 10
     text: "Evidence checked 2026-08-29: ChatGPT desktop standalone skills may include executable scripts whose behavior depends on the active environment and permissions."
-  - id: 11
-    text: "Evidence checked 2026-08-29: Codex CLI skills support optional executable scripts for deterministic behavior or external tooling under runtime permissions."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-opk-2027-01
+    title: "OpenAI — Build skills"
+    href: "https://learn.chatgpt.com/docs/build-skills"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Progressive disclosure, skill directory, repository and user locations"
+  - id: review-clk-2027-01
+    title: "Anthropic — Extend Claude Code with skills"
+    href: "https://code.claude.com/docs/en/skills"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, invocation, supporting files and scope"
   - id: grok-build-d-skill
     title: "Grok Build — Agents Window skills"
     href: https://docs.grok.com/build/agents-window/skills
@@ -69,14 +85,6 @@ resources:
   - title: Agent Skills scripts reference
     href: https://agentskills.io/specification
     kind: spec
-  - id: anthropic-claude-code-skills
-    title: Anthropic — Extend Claude with skills
-    href: https://code.claude.com/docs/en/slash-commands
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Add supporting files; generate visual output
   - id: cursor-agent-skills
     title: Cursor — Agent Skills
     href: https://prod.cursor.com/docs/skills
@@ -190,6 +198,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Upload a file; Upload requirements — Supported file types; Security restrictions"
 support:
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Build skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "A script still depends on the execution environment and tool permissions."
+        evidence:
+          - resourceId: review-opk-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Extend Claude Code with skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The runtime and permissions required to execute the script must be available."
+        evidence:
+          - resourceId: review-clk-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: gemini-web
     versions:
       - track: current
@@ -221,25 +263,6 @@ support:
         confidence: high
         assessedAt: 2026-08-29
         humanVerificationDesired: false
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: partial
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code skills documentation
-          observedAt: 2026-08-28
-        environmentProfile: preview-enabled
-        qualifiers:
-          - type: preview
-            value: the catalog's Claude Code Agent Skills core row remains qualified as beta
-          - type: policy
-            value: script execution remains governed by the active tool permissions and workspace trust
-        evidence:
-          - resourceId: anthropic-claude-code-skills
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -410,23 +433,6 @@ support:
         qualifiers:
           - type: runtime
             value: "script behavior depends on available tooling and declared dependencies"
-        evidence:
-          - resourceId: openai-build-skills
-            type: documented
-            observedAt: 2026-08-29
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [11]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI Skills documentation observed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: policy
-            value: "execution depends on the active environment, permissions, and declared dependencies"
         evidence:
           - resourceId: openai-build-skills
             type: documented

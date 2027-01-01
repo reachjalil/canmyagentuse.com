@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "VS Code Copilot · Reviewed 2027-01-01. During an active turn, the connected client can display both form and URL elicitation requests."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop can answer requests for additional user input initiated by a connected MCP server."
   - id: 89
@@ -52,6 +54,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 explicitly leaves the MCP elicitation client capability commented out in the released client options."
 issues: []
 resources:
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -195,6 +205,21 @@ support:
   - harness: vscode-copilot
     versions:
       - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Requires a connected client that can present host-rendered input."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [89]
         target:

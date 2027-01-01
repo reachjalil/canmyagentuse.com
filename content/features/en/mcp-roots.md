@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "VS Code Copilot · Reviewed 2027-01-01. Existing VS Code integrations must inspect the negotiated roots capability and the roots returned by this session."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop advertises support for answering server requests about workspace roots."
   - id: 89
@@ -52,6 +54,30 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 advertises MCP roots and answers roots/list with the active workspace directory as a file URI."
 issues: []
 resources:
+  - id: review-chlog-2027-01
+    title: "Model Context Protocol — July 2026 protocol changes"
+    href: "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    kind: spec
+    publisher: "Model Context Protocol"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Session removal, input requests and roots notifications"
+  - id: review-root-2027-01
+    title: "Model Context Protocol — Roots lifecycle"
+    href: "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
+    kind: spec
+    publisher: "Model Context Protocol"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Deprecation and negotiated use in the July 2026 revision"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -171,6 +197,27 @@ support:
   - harness: vscode-copilot
     versions:
       - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: protocol-revision
+            value: "MCP deprecated roots in 2026-07-28. Do not assume that every open folder is returned or that list-change notifications are available."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-root-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-chlog-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [89]
         target:

@@ -20,29 +20,73 @@ aliases: [regional processing, data location, EU data residency]
 parent: data-security-controls
 related: [local-only-mode, data-retention-controls]
 notes:
+  - id: 98
+    text: "Microsoft 365 Copilot · Reviewed 2027-01-01. The Microsoft 365 service has data residency commitments for organizational customers, including its EU Data Boundary and eligible Advanced Data Residency or Multi-Geo arrangements."
+  - id: 97
+    text: "Gemini in Workspace · Reviewed 2027-01-01. Google Workspace Data Regions covers Gemini app prompts and responses for eligible editions, with a choice of the United States or Europe."
+  - id: 96
+    text: "ChatGPT desktop · Reviewed 2027-01-01. ChatGPT desktop uses the eligible workspace’s residency arrangement for covered customer content. Workspace owners can inspect the configured regions on the web."
+  - id: 95
+    text: "ChatGPT web · Reviewed 2027-01-01. New eligible ChatGPT Enterprise and Edu workspaces can choose a region for covered content at rest. OpenAI lists ten storage regions for direct customers."
+  - id: 94
+    text: "Claude desktop · Reviewed 2027-01-01. An eligible usage-based Enterprise organization can restrict Claude Desktop model inference to US servers. Anthropic separately describes US storage for commercial data."
+  - id: 93
+    text: "Claude web · Reviewed 2027-01-01. An eligible usage-based Enterprise organization can restrict Claude web model inference to US servers. Anthropic separately describes US storage for commercial data."
+  - id: 92
+    text: "Claude Code · Reviewed 2027-01-01. An eligible usage-based Enterprise organization can restrict Claude Code model inference to US servers. Anthropic separately describes US storage for commercial data."
   - id: 91
     text: "Grok Bot · Reviewed 2027-01-01. The US-only Enterprise option explicitly covers Grok Bot processing, storage and model inference for eligible teams."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. Enterprise teams can enroll in US processing, storage including backups, and inference for eligible models. External MCP servers, SSO, shared recipients and bring-your-own-key paths can fall outside that boundary."
-  - id: 89
-    text: "Evidence checked 2026-09-02: Microsoft 365 Copilot stores customer content and index data at rest within the tenant's designated geographic boundary (including the EU Data Boundary and Advanced Data Residency commitments)."
-  - id: 83
-    text: "Evidence checked 2026-08-29: Eligible Workspace administrators can select United States or Europe residency for Gemini App prompts and responses at rest and, where the edition includes it, during processing."
   - id: 82
     text: "Evidence checked 2026-08-29: Aider's policy says its Services are hosted in the United States and international-user information transfers there for storage and processing, while permitting onward transfers; selected model endpoints remain separate."
-  - id: 79
-    text: "Evidence checked 2026-08-29: eligible ChatGPT Enterprise and Edu workspace residency applies to covered conversations and files used from the desktop client, with ten storage regions and three inference regions."
-  - id: 77
-    text: "Evidence checked 2026-08-29: eligible ChatGPT Enterprise and Edu customers can select regional storage for in-scope customer content and, in three supported regions, add in-region GPU inference residency."
   - id: 73
     text: "Evidence checked 2026-08-29: Amp documents primary server, user, and thread storage on Google Cloud in the United States and offers regional endpoints for customer model-provider connections on request."
-  - id: 2
-    text: "Evidence checked 2026-08-28: Anthropic documents US storage for commercial Claude data and offers US-only inference to usage-based Enterprise organizations. The inference setting covers all Claude apps, including Claude Code and Desktop, but excludes storage, connectors, support, analytics, and other non-inference processing, so the catalog marks each applicable surface partial."
   - id: 3
     text: "Evidence checked 2026-08-28: Cursor Enterprise offers team-scoped US-only residency for supported model inference, content processing, storage, backups, and Cloud Agents, plus EU and Iceland inference-only coverage on request. Authentication, external integrations, some indexing, BYOK, shared links, and other listed paths remain outside the guarantee."
   - id: 53
     text: "Evidence checked 2026-08-29: Cognition's dedicated hosted deployment stores customer data in a customer-dedicated tenant with a documented AWS deployment region, but no public selectable region menu is listed."
 resources:
+  - id: review-mr-2027-01
+    title: "Microsoft — Microsoft 365 Copilot data residency"
+    href: "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "EU Data Boundary, data at rest and processing geography"
+  - id: review-gg-2027-01
+    title: "Google — Workspace Data Regions"
+    href: "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Covered services, data types and states for Gemini"
+  - id: review-opr-2027-01
+    title: "OpenAI — ChatGPT storage and inference residency"
+    href: "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Workspace settings, eligible plans, supported regions and exceptions"
+  - id: review-cll-2027-01
+    title: "Anthropic — Cloud hosting and data location"
+    href: "https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Storage and request routing for commercial plans"
+  - id: review-clu-2027-01
+    title: "Anthropic — US inference for Claude Enterprise"
+    href: "https://support.claude.com/en/articles/15422948-enable-us-only-inference-for-your-organization"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Usage-based plan, supported clients and processing exclusions"
   - id: grok-build-d-priv
     title: "Grok Build — Privacy and data governance"
     href: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
@@ -59,22 +103,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "International Visitors; service hosting and transfers"
-  - id: openai-chatgpt-desktop-data-residency
-    title: "OpenAI — Data residency and inference residency for ChatGPT"
-    href: https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Eligibility; Supported regions; covered conversations and files; global-processing exceptions"
-  - id: openai-chatgpt-web-data-residency
-    title: "OpenAI — Data residency and inference residency for ChatGPT"
-    href: https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Eligibility; Supported regions; Customer content stored in the selected region; Processing that may occur outside"
   - id: amp-2026-08-residency
     title: "Amp — Security Reference"
     href: https://ampcode.com/security
@@ -104,22 +132,6 @@ resources:
     kind: docs
     publisher: OpenAI
     reviewedAt: 2026-08-28
-  - id: anthropic-commercial-data-location
-    title: Anthropic Privacy Center — Server and model locations
-    href: https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Commercial products; routing; storage location
-  - id: anthropic-us-only-inference
-    title: Anthropic Help Center — Enable US-only inference
-    href: https://support.claude.com/en/articles/15422948-enable-us-only-inference-for-your-organization
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Scope; eligible plans; exclusions
   - id: cursor-residency
     title: Cursor Docs — Privacy and data governance
     href: https://prod.cursor.com/docs/enterprise/privacy-and-data-governance
@@ -144,23 +156,135 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "AWS KMS key must use the same deployment region"
-  - id: google-workspace-gemini-app-data-regions
-    title: "Google Workspace Help — Data covered by data regions"
-    href: "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions?hl=en"
-    kind: docs
-    publisher: "Google Workspace"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Overview; What are covered data and services? — Gemini App row; What about other services and data types?"
-  - id: microsoft-copilot-m365-data-residency
-    title: "Microsoft Learn — Data, Privacy, and Security for Microsoft 365 Copilot"
-    href: "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"
-    kind: docs
-    publisher: Microsoft
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Data residency; EU Data Boundary"
 support:
+  - harness: copilot-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [98]
+        target:
+          kind: dated-documentation
+          revision: "Microsoft 365 Copilot data residency"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "This evidence is for Microsoft 365. It does not establish a selectable region for personal accounts. Processing outside the EU can span regions."
+        evidence:
+          - resourceId: review-mr-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: gemini-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [97]
+        target:
+          kind: dated-documentation
+          revision: "Workspace Data Regions"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "Processing coverage needs Enterprise Data Regions or Assured Controls Data Regions. Check storage and processing separately."
+        evidence:
+          - resourceId: review-gg-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: chatgpt-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "ChatGPT storage and inference residency"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "Storage and inference are separate. Check the organization’s contract, enabled features and any external service involved."
+        evidence:
+          - resourceId: review-opr-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "ChatGPT storage and inference residency"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "Inference requires a separate matching setting in Europe (EEA and Switzerland), the US or the UAE. Model and feature limits vary by region."
+        evidence:
+          - resourceId: review-opr-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-desktop
+    versions:
+      - track: current
+        status: partial
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "US inference for Claude Enterprise"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "The US-only inference switch does not govern connected services, support or other internal processing."
+        evidence:
+          - resourceId: review-clu-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-cll-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "US inference for Claude Enterprise"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "The US-only inference switch does not govern connected services, support or other internal processing."
+        evidence:
+          - resourceId: review-clu-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-cll-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "US inference for Claude Enterprise"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: region
+            value: "The US-only inference switch does not govern connected services, support or other internal processing."
+        evidence:
+          - resourceId: review-clu-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-cll-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-bot-desktop
     versions:
       - track: current
@@ -178,51 +302,6 @@ support:
           - resourceId: grok-build-d-priv
             type: documented
             observedAt: 2027-01-01
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [89]
-        target:
-          kind: dated-documentation
-          revision: "2026-09-02 Microsoft 365 Copilot data residency documentation observation"
-          observedAt: 2026-09-02
-          url: "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: region
-            value: "customer data stored at rest within the tenant's defined geographic boundary or EU Data Boundary"
-        evidence:
-          - resourceId: microsoft-copilot-m365-data-residency
-            type: documented
-            observedAt: 2026-09-02
-  - harness: gemini-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [83]
-        target:
-          kind: hosted-observation
-          revision: "2026-08-29 Google Workspace Gemini App data-regions documentation observation"
-          observedAt: 2026-08-29
-        environmentProfile: enterprise-managed
-        qualifiers:
-          - type: plan
-            value: "Enterprise data regions are included with Frontline Plus, Enterprise Plus, or the Data Regions add-on; fundamental coverage is also listed for qualifying Frontline, Business, Education, and Enterprise Essentials editions; processing coverage varies by edition"
-          - type: region
-            value: "selectable geographic location is the United States or Europe"
-          - type: format
-            value: "covered Gemini App data is prompts and responses"
-          - type: policy
-            value: "logs, cached content, and other data types not specifically listed are outside the data-regions claim"
-        evidence:
-          - resourceId: google-workspace-gemini-app-data-regions
-            type: documented
-            observedAt: 2026-08-29
-        assessmentBasis: official-documentation
-        confidence: high
-        assessedAt: 2026-08-29
-        humanVerificationDesired: false
   - harness: aider
     versions:
       - track: current
@@ -242,48 +321,6 @@ support:
             value: "the policy collectively covers the website, programming tools, and related Services and does not enumerate every CLI data class"
         evidence:
           - resourceId: aider-v0860-privacy-residency
-            type: documented
-            observedAt: 2026-08-29
-  - harness: chatgpt-desktop
-    versions:
-      - track: current
-        status: yes
-        noteIds: [79]
-        target:
-          kind: dated-documentation
-          revision: "ChatGPT Desktop documentation reviewed 2026-08-29"
-          observedAt: 2026-08-29
-        environmentProfile: enterprise-managed
-        qualifiers:
-          - type: plan
-            value: "eligible new Enterprise and Edu workspaces; owners and administrators inspect the region through ChatGPT web workspace settings"
-          - type: runtime
-            value: "storage residency covers listed customer-content features in ten regions; GPU inference residency is available in Europe, UAE, and the US"
-          - type: policy
-            value: "metadata, CPU processing, external integrations, routing, and analytics may remain outside the selected region"
-        evidence:
-          - resourceId: openai-chatgpt-desktop-data-residency
-            type: documented
-            observedAt: 2026-08-29
-  - harness: chatgpt-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [77]
-        target:
-          kind: hosted-observation
-          revision: "ChatGPT web documentation observed 2026-08-29"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: plan
-            value: "available to eligible new ChatGPT Enterprise and Edu customers; residency is configured for the workspace and visible in web Workspace settings"
-          - type: runtime
-            value: "storage-at-rest regions are Australia, Canada, Europe, India, Japan, Singapore, South Korea, UAE, UK, and US; inference residency is limited to Europe, UAE, and US"
-          - type: policy
-            value: "coverage is limited to listed customer-content features; metadata, CPU processing, routing, analytics, and external integrations may remain outside the selected region"
-        evidence:
-          - resourceId: openai-chatgpt-web-data-residency
             type: documented
             observedAt: 2026-08-29
   - harness: amp-cli
@@ -330,78 +367,6 @@ support:
           - resourceId: cognition-devin-cmk-region
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [2]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Claude Enterprise location documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: enterprise-managed
-        qualifiers:
-          - type: plan
-            value: US-only inference is available to usage-based Enterprise organizations and applies organization-wide; contractual routing restrictions may also apply
-          - type: policy
-            value: commercial-product data is documented as stored in the US; the selectable control constrains inference to the US rather than offering multiple storage regions
-          - type: runtime
-            value: connectors, support, analytics, storage, and other non-inference processing are outside the US-only inference setting
-        evidence:
-          - resourceId: anthropic-commercial-data-location
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: anthropic-us-only-inference
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-desktop
-    versions:
-      - track: current
-        status: partial
-        noteIds: [2]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Claude Desktop inference-location documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: enterprise-managed
-        qualifiers:
-          - type: plan
-            value: the usage-based Enterprise US-only inference setting explicitly applies to Claude Desktop and the organization's other Claude apps
-          - type: policy
-            value: commercial-product data remains documented as stored in the US, while the control constrains inference only
-          - type: runtime
-            value: connectors, support, analytics, storage, and other non-inference processing are outside the setting
-        evidence:
-          - resourceId: anthropic-commercial-data-location
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: anthropic-us-only-inference
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: partial
-        noteIds: [2]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Claude Code inference-location documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: enterprise-managed
-        qualifiers:
-          - type: plan
-            value: the usage-based Enterprise US-only inference setting explicitly applies to Claude Code signed into that organization
-          - type: policy
-            value: the setting constrains inference to the US but does not establish local-only execution or multiple selectable storage regions
-          - type: runtime
-            value: connectors, support, analytics, storage, local files, and other non-inference processing have separate location boundaries
-        evidence:
-          - resourceId: anthropic-commercial-data-location
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: anthropic-us-only-inference
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current

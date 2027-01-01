@@ -28,6 +28,14 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 94
+    text: "ChatGPT web · Reviewed 2027-01-01. The ChatGPT custom MCP flow can authenticate to an OAuth-protected server while discovering tools."
+  - id: 93
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code can sign in to supported remote servers with OAuth. The /mcp menu shows the available login flow."
+  - id: 92
+    text: "Codex CLI · Reviewed 2027-01-01. Codex supports OAuth for protected Streamable HTTP connections, including dynamic registration and client ID metadata."
+  - id: 91
+    text: "VS Code Copilot · Reviewed 2027-01-01. A connected VS Code client can handle OAuth for an MCP server that requires authorization."
   - id: 90
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. For a protected remote server, the terminal can start a browser sign-in on first use."
   - id: 89
@@ -44,8 +52,6 @@ notes:
     text: "Evidence checked 2026-08-29: Replit Agent guides users through OAuth when signing in to a pre-listed MCP server and when a custom MCP endpoint requires an OAuth flow."
   - id: 73
     text: "Evidence checked 2026-08-29: Amp automatically initiates supported remote MCP OAuth flows and documents manual client registration, secure token storage, refresh, and logout."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code documents browser-based OAuth for remote HTTP MCP servers, secure token storage and refresh, revocation, callback recovery, and fixed callback-port or preconfigured-client options."
   - id: 2
     text: "Evidence checked 2026-08-28: Gemini CLI documents OAuth 2.0 for remote SSE and HTTP MCP servers, automatic discovery, browser authorization, token storage and refresh, and `/mcp auth` management."
   - id: 3
@@ -64,6 +70,46 @@ notes:
     text: "Evidence checked 2026-08-29: Warp completes browser-based OAuth for protected MCP servers, stores credentials securely on-device, reuses them, and supports revocation."
 issues: []
 resources:
+  - id: review-opm-2027-01
+    title: "OpenAI — Custom MCP servers in ChatGPT"
+    href: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, creation permissions, plugin setup and tool discovery"
+  - id: review-clc-2027-01
+    title: "Anthropic — MCP in Claude Code"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Adding MCP servers, OAuth and running Claude Code as a server"
+  - id: review-opc-2027-01
+    title: "OpenAI — MCP connections in Codex CLI"
+    href: "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported transports, authentication and CLI configuration"
+  - id: review-vsconf-2027-01
+    title: "Microsoft — Native MCP configuration reference"
+    href: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Destination, transport, authentication and configuration fields"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-t-mcp
     title: "Grok Build — Terminal UI MCP servers"
     href: https://docs.grok.com/build/features/mcp-servers
@@ -163,14 +209,6 @@ resources:
   - title: Model Context Protocol specification
     href: https://modelcontextprotocol.io/specification/2026-07-28
     kind: spec
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Authenticate with remote MCP servers
   - id: google-gemini-cli-mcp-docs
     title: Google — MCP servers with Gemini CLI
     href: https://geminicli.com/docs/tools/mcp-server/
@@ -252,6 +290,77 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Authentication in MCP servers"
 support:
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Custom MCP servers in ChatGPT"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Custom connections depend on plan and workspace permissions. Reauthorization may be necessary when credentials expire."
+        evidence:
+          - resourceId: review-opm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "MCP in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Callback, registration and scope requirements vary by server."
+        evidence:
+          - resourceId: review-clc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "MCP connections in Codex CLI"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "OAuth options depend on the server and its registration flow."
+        evidence:
+          - resourceId: review-opc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: vscode-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "The native configuration uses oauthClientId for a pre-registered client. Check the server’s registration requirements."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-vsconf-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-build-tui
     versions:
       - track: current
@@ -413,23 +522,6 @@ support:
           - resourceId: goose-v1-48-extension-manager-source
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: auth
-            value: OAuth applies to HTTP servers and requires a server-compatible redirect and client-registration flow
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current

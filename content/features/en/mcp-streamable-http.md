@@ -28,6 +28,12 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 93
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code accepts http and streamable-http as configuration names for the same MCP transport."
+  - id: 92
+    text: "Codex CLI · Reviewed 2027-01-01. Codex CLI supports URL-based Streamable HTTP servers. For protected endpoints it can use a bearer token or OAuth."
+  - id: 91
+    text: "VS Code Copilot · Reviewed 2027-01-01. Set the server type to http for Streamable HTTP. Both Copilot user and workspace forms support it."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop transport table explicitly lists Streamable HTTP for local and remote MCP endpoints."
   - id: 88
@@ -44,8 +50,6 @@ notes:
     text: "Evidence checked 2026-08-29: Amp supports hosted remote MCP servers over Streamable HTTP with OAuth or bearer-token authentication."
   - id: 1
     text: "Evidence checked 2026-08-28: the Agent Plugins compatible-client registry explicitly lists MCP Streamable HTTP for Grok Bot. This is registry evidence, not an independent transport test."
-  - id: 2
-    text: "Evidence checked 2026-08-28: Anthropic documents adding remote Claude Code MCP servers with the HTTP transport and a server URL."
   - id: 3
     text: "Evidence checked 2026-08-28: Gemini CLI documents Streamable HTTP as a supported MCP transport using HTTP streaming."
   - id: 4
@@ -66,6 +70,38 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to MCP servers over Streamable HTTP with optional custom headers."
 issues: []
 resources:
+  - id: review-clc-2027-01
+    title: "Anthropic — MCP in Claude Code"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Adding MCP servers, OAuth and running Claude Code as a server"
+  - id: review-opc-2027-01
+    title: "OpenAI — MCP connections in Codex CLI"
+    href: "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported transports, authentication and CLI configuration"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
+  - id: review-vsconf-2027-01
+    title: "Microsoft — Native MCP configuration reference"
+    href: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Destination, transport, authentication and configuration fields"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -173,14 +209,6 @@ resources:
     evidenceType: listed
     reviewedAt: 2026-08-28
     locator: Grok Bot
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Add a remote HTTP server
   - id: google-gemini-cli-mcp-docs
     title: Google — MCP servers with Gemini CLI
     href: https://geminicli.com/docs/tools/mcp-server/
@@ -270,6 +298,60 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; Streamable HTTP configuration examples"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "MCP in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "A URL-based configuration needs a type. Use http for a Streamable HTTP endpoint."
+        evidence:
+          - resourceId: review-clc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "MCP connections in Codex CLI"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Set a server URL for HTTP. The command field is for a local stdio process."
+        evidence:
+          - resourceId: review-opc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: vscode-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Native MCP configuration reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Use ~/.copilot/mcp-config.json in the default Copilot home or .mcp.json at the workspace root."
+        evidence:
+          - resourceId: review-vsconf-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -412,23 +494,6 @@ support:
           - resourceId: goose-v1-48-using-extensions
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [2]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: transport
-            value: the remote server must be reachable from the Claude Code host and may require headers or OAuth
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current

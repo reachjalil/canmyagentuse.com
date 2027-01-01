@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Handle server requests for model sampling through the client."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "VS Code Copilot · Reviewed 2027-01-01. Microsoft documents sampling during an active turn on compatible connections and requires approval for the individual server."
   - id: 89
     text: "Evidence checked 2026-09-02: Anthropic's Claude Code documentation enumerates supported MCP capabilities for tools, prompts, and resources; server-initiated sampling (sampling/createMessage) is not supported in the Claude Code MCP client."
   - id: 83
@@ -46,6 +48,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 explicitly leaves the MCP sampling client capability commented out in the released client options."
 issues: []
 resources:
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -313,6 +323,21 @@ support:
   - harness: vscode-copilot
     versions:
       - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: protocol-revision
+            value: "Sampling is deprecated. Check support for the negotiated protocol and the current turn."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [1]
         target:

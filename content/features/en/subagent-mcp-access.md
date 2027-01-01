@@ -21,14 +21,14 @@ parent: subagents
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "Claude Code · Reviewed 2027-01-01. A Claude Code child can reference an existing MCP server by name or declare a server inline through mcpServers."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. A local child inherits the parent’s MCP tools. Cloud children connect to the team servers configured on the web."
   - id: 89
     text: "Evidence checked 2026-09-02: Copilot CLI custom subagents declare specific MCP servers to connect via the mcp-servers block in agent configuration, using the ~/.copilot/mcp-config.json schema."
   - id: 88
     text: "Evidence checked 2026-09-02: Grok Bot supports tool and MCP connector invocation for Bots, subject to team MCP allowlists and policies."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code subagents inherit MCP tools by default unless restricted and can use `mcpServers` to reference parent-session servers or declare inline servers scoped to the child."
   - id: 2
     text: "Evidence checked 2026-08-28: VS Code custom agents can include individual MCP tools or complete `<server>/*` tool groups, and custom tool settings override defaults when the agent runs as a child."
   - id: 53
@@ -37,6 +37,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-cla-2027-01
+    title: "Anthropic — Custom subagents in Claude Code"
+    href: "https://code.claude.com/docs/en/sub-agents"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Scope MCP servers to a subagent"
   - id: grok-build-d-child
     title: "Grok Build — Agents Window subagents"
     href: https://docs.grok.com/build/agents-window/subagents
@@ -64,14 +72,6 @@ resources:
   - title: Methodology
     href: /methodology
     kind: note
-  - id: anthropic-claude-code-subagents
-    title: Anthropic — Create custom subagents
-    href: https://code.claude.com/docs/en/subagents
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Available tools; scope MCP servers to a subagent
   - id: vscode-custom-agents
     title: Visual Studio Code — Custom agents
     href: https://code.visualstudio.com/docs/agent-customization/custom-agents
@@ -129,6 +129,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Custom subagents in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Inline server connections follow the trust rules for the agent file and last for the child’s run."
+        evidence:
+          - resourceId: review-cla-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: cursor
     versions:
       - track: current
@@ -163,23 +180,6 @@ support:
           - resourceId: cognition-devin-security-profiles
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code subagent documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: plugin-provided subagents ignore the `mcpServers` frontmatter field for security; project, user, managed, and CLI-defined subagents can use it
-        evidence:
-          - resourceId: anthropic-claude-code-subagents
-            type: documented
-            observedAt: 2026-08-28
   - harness: vscode-copilot
     versions:
       - track: current
