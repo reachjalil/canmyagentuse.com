@@ -6,19 +6,36 @@ export function enableSupportFilters(matrix: HTMLElement) {
   const surface = matrix.querySelector("select");
   const tracks = matrix.querySelector<HTMLInputElement>("[data-tracks]");
   const choices = matrix.querySelectorAll<HTMLButtonElement>("[data-choice]");
-  const rows = matrix.querySelectorAll<HTMLDetailsElement>("[data-client-row]");
+  const rows = matrix.querySelectorAll<HTMLElement>("[data-client-row]");
   const count = matrix.querySelector<HTMLOutputElement>("[data-client-count]");
   const empty = matrix.querySelector<HTMLElement>("[data-no-client]");
   if (!controls || !query || !surface || !count || !empty) return;
 
-  controls.hidden = false;
-  const label = matrix.querySelector<HTMLElement>("[data-track-label]");
-  if (label) label.hidden = false;
+  const more = matrix.querySelector<HTMLButtonElement>("[data-more-results]");
+  const pageSize = Number(matrix.dataset.initialRows) || rows.length;
+  const profile = matrix.hasAttribute("data-profile");
+  let expanded = false;
   let selected = "";
+  if (profile) {
+    const params = new URLSearchParams(location.search);
+    query.value = params.get("q") ?? "";
+    const status = params.get("status") ?? "";
+    if ([...choices].some((choice) => choice.dataset.choice === status))
+      selected = status;
+    const category = params.get("category") ?? "";
+    if ([...surface.options].some((o) => o.value === category))
+      surface.value = category;
+  }
 
   function update() {
     if (!query || !surface || !count || !empty) return;
     let shown = 0;
+    const collapsed =
+      Boolean(more) &&
+      !expanded &&
+      !query.value.trim() &&
+      !surface.value &&
+      !selected;
     const counts = new Map<string, number>();
     for (const row of rows) {
       const { terms, kind, track, support } = row.dataset;
@@ -30,14 +47,32 @@ export function enableSupportFilters(matrix: HTMLElement) {
         counts.set("", (counts.get("") ?? 0) + 1);
         counts.set(support, (counts.get(support) ?? 0) + 1);
       }
-      row.hidden = !match || Boolean(selected && selected !== support);
-      if (!row.hidden) shown++;
+      const hit = match && (!selected || selected === support);
+      row.hidden = !hit || (collapsed && shown >= pageSize);
+      if (hit) shown++;
     }
     for (const button of choices) {
       const value = button.dataset.choice ?? "";
       button.setAttribute("aria-pressed", String(selected === value));
       const total = button.querySelector("span");
       if (total) total.textContent = String(counts.get(value) ?? 0);
+    }
+    if (more) {
+      more.hidden = !collapsed || shown <= pageSize;
+      more.textContent = `Show all ${shown} capabilities`;
+    }
+    if (profile) {
+      const url = new URL(location.href);
+      for (const [key, value] of Object.entries({
+        q: query.value.trim(),
+        status: selected,
+        category: surface.value,
+      })) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href)
+        history.replaceState(history.state, "", url);
     }
     empty.hidden = shown > 0;
     count.textContent = `${shown} ${shown === 1 ? "result" : "results"}`;
@@ -49,6 +84,7 @@ export function enableSupportFilters(matrix: HTMLElement) {
     surface.value = "";
     if (tracks) tracks.checked = includeHistory;
     selected = "";
+    expanded = false;
     update();
   }
   function revealHash() {
@@ -82,10 +118,18 @@ export function enableSupportFilters(matrix: HTMLElement) {
       reset();
       query.focus();
     });
+  more?.addEventListener("click", () => {
+    expanded = true;
+    update();
+    rows[pageSize]
+      ?.querySelector<HTMLElement>("a,summary")
+      ?.focus({ preventScroll: true });
+  });
   query.addEventListener("input", update);
   surface.addEventListener("change", update);
   tracks?.addEventListener("change", update);
   window.addEventListener("hashchange", revealHash);
   update();
+  matrix.dataset.ready = "true";
   revealHash();
 }

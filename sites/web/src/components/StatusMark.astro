@@ -21,7 +21,7 @@ const {
 const label = SUPPORT_STATUS_LABELS[status];
 ---
 
-<span class={`status-${status}`} aria-label={assessmentLabel ? `${label}. ${assessmentLabel}` : label}>
+<span class={`status-${status}`} role="img" aria-label={assessmentLabel ? `${label}. ${assessmentLabel}` : label}>
   <abbr title={label} aria-hidden="true">{SUPPORT_STATUS_MARK[status]}</abbr>
   {
     showAssessmentMarker ? (

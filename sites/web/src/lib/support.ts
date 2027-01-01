@@ -23,7 +23,7 @@ export function currentSupportSnippet(
   return `${title}: ${parts.join(", ")} across ${snapshot.total} cataloged products; ${snapshot.directEvidence} have direct reviewed evidence.`;
 }
 
-function normalize(value: string) {
+export function supportTerms(value: string) {
   return value
     .normalize("NFKC")
     .toLowerCase()
@@ -42,7 +42,7 @@ export function clientTerms(
     desktop: "desktop editor",
     web: "web browser",
   };
-  return normalize(
+  return supportTerms(
     [
       client.title,
       client.slug,
@@ -56,7 +56,7 @@ export function clientTerms(
 }
 
 export function matchesClient(terms: string, query: string) {
-  return normalize(query)
+  return supportTerms(query)
     .split(" ")
     .every((term) => terms.includes(term));
 }

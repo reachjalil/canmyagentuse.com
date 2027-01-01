@@ -4,16 +4,18 @@ import {
   SUPPORT_STATUS_LABELS,
   TRACK_LABELS,
   breadcrumbJsonLd,
-  formatPercent,
+  SUPPORT_STATUSES,
   harnessMarkdownPath,
   harnessPath,
   resolveMetadata,
   techArticleJsonLd,
 } from "@canmyagentuse/catalog";
 import { render } from "astro:content";
-import ProviderReference from "../../components/ProviderReference.astro";
+import ProviderMark from "../../components/ProviderMark.astro";
+import { supportTerms } from "../../lib/support";
+import "../../styles/capability.css";
 import SiteChrome from "../../components/SiteChrome.astro";
-import StatusMark from "../../components/StatusMark.astro";
+
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { entryBySlug, publishedCollection } from "../../lib/collections";
 import {
@@ -70,9 +72,12 @@ const publicReferences = [
   (right.reviewedAt ?? "").localeCompare(left.reviewedAt ?? "")
 );
 
-function humanize(value: string): string {
-  return value.replaceAll("-", " ");
-}
+const client=harness.data;
+const surface=HARNESS_SURFACE_LABELS[client.surface];
+const initialRows=12;
+const ranked=rows.toSorted((a,b)=>Number(a.status==="unknown")-Number(b.status==="unknown") || Number(!!b.feature.highlight)-Number(!!a.feature.highlight) || a.feature.title.localeCompare(b.feature.title));
+const symbols={yes:"✓",partial:"◐",no:"×",unknown:"?",na:"–"} as const;
+const activeCategories=[...categoryTitles].filter(([slug])=>rows.some(r=>r.feature.category===slug));
 ---
 
 <BaseLayout
@@ -96,286 +101,112 @@ function humanize(value: string): string {
     ]),
   ]}
 >
-  <SiteChrome>
-    <main id="main" class="shell harness-profile">
-      <nav class="harness-profile__breadcrumb" aria-label="Breadcrumb">
-        <a href="/harnesses">Harness index</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{harness.data.title}</span>
-      </nav>
-
-      <header class="harness-profile__hero">
-        <div class="harness-profile__intro">
-          <p class="eyebrow">
-            {HARNESS_SURFACE_LABELS[harness.data.surface]} harness · {harness.data.vendor}
-          </p>
-          <h1>{harness.data.title}</h1>
-          <p class="harness-profile__summary">{harness.data.summary}</p>
-          <nav class="harness-profile__actions" aria-label="Harness profile actions">
-            <a class="harness-action harness-action--primary" href="#capability-support">View capability support ↓</a>
-            <a class="harness-action" href={`/compare?a=${harness.data.slug}`}>Compare this product →</a>
-            <a class="harness-action" href={`/report#targetType=harness&harness=${harness.data.slug}`}>Suggest a product correction →</a>
-          </nav>
-        </div>
-        <div class="harness-profile__provider">
-          <ProviderReference
-            provider={harness.data.vendor}
-            product={harness.data.title}
-            productSlug={harness.data.slug}
-            surface={HARNESS_SURFACE_LABELS[harness.data.surface]}
-            homepage={harness.data.homepage}
-            evidenceLabel={`${support.reviewed}/${support.total} current cells reviewed`}
-          />
-          <p class="harness-profile__formats">
-            Catalog twins:
-            <a href={harnessMarkdownPath(harness.data.slug)}>Markdown</a>
-            <span aria-hidden="true">·</span>
-            <a href={`/api/v1/harnesses/${harness.data.slug}.json`}>JSON</a>
-          </p>
-        </div>
-      </header>
-
-      <dl class="harness-profile__facts" aria-label="Exact harness scope">
-        <div><dt>Surface</dt><dd>{HARNESS_SURFACE_LABELS[harness.data.surface]}</dd></div>
-        <div><dt>Execution</dt><dd>{humanize(harness.data.execution)}</dd></div>
-        <div><dt>Target type</dt><dd>{humanize(harness.data.targetKind)}</dd></div>
-        <div><dt>Default environment</dt><dd>{humanize(harness.data.defaultEnvironmentProfile)}</dd></div>
-        <div><dt>Tracks</dt><dd>{harness.data.tracks.map((track) => TRACK_LABELS[track] ?? humanize(track)).join(", ")}</dd></div>
-        <div><dt>Latest current evidence</dt><dd>{support.latestEvidenceAt ?? "Review pending"}</dd></div>
-      </dl>
-
-      <section class="harness-profile__description" aria-labelledby="about-harness-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Description and scope</p>
-            <h2 id="about-harness-title">About this harness</h2>
-          </div>
-          <p>This profile represents one exact product surface—not every product from {harness.data.vendor}.</p>
-        </div>
-        <div class="prose-page">
-          <Content />
-        </div>
-      </section>
-
-      <section class="harness-support-overview" aria-labelledby="support-overview-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Current-track snapshot</p>
-            <h2 id="support-overview-title">Support at a glance</h2>
-          </div>
-          <p>{support.reviewed} of {support.total} atomic capabilities have a reviewed current status.</p>
-        </div>
-        <div class="harness-support-overview__layout">
-          <div class="harness-support-score">
-            <span>Research coverage</span>
-            <strong>{formatPercent(support.coverage)}</strong>
-            <div
-              class="harness-support-meter"
-              aria-label={`${support.reviewed} of ${support.total} current capability cells reviewed`}
-            >
-              {(["yes", "partial", "no", "na", "unknown"] as const).map((status) => (
-                <i
-                  data-status={status}
-                  style={`width:${support.total ? (support.counts[status] / support.total) * 100 : 0}%`}
-                  title={`${SUPPORT_STATUS_LABELS[status]}: ${support.counts[status]}`}
-                />
-              ))}
-            </div>
-            <small>{support.sourceCount} unique public {support.sourceCount === 1 ? "source" : "sources"} on the current track</small>
-          </div>
-          <dl class="harness-support-totals">
-            <div data-status="yes"><dt>Supported</dt><dd>{support.counts.yes}</dd><small>Public evidence supports the current claim.</small></div>
-            <div data-status="partial"><dt>Partial</dt><dd>{support.counts.partial}</dd><small>Supported with a documented condition or limit.</small></div>
-            <div data-status="no"><dt>Unsupported</dt><dd>{support.counts.no}</dd><small>A current source explicitly says no.</small></div>
-            <div data-status="unknown"><dt>Unknown</dt><dd>{support.counts.unknown}</dd><small>No sufficiently scoped public evidence is published yet.</small></div>
-          </dl>
-        </div>
-        <div class="trust-banner">
-          <strong>Unknown is not “unsupported.”</strong> It means this exact
-          product-and-capability cell has not passed the catalog’s evidence bar.
-          Conditions such as plan, platform, preview access, policy, and runtime
-          stay attached to individual rows below.
-        </div>
-      </section>
-
-      {
-        publicReferences.length ? (
-          <section class="reference-ledger harness-reference-ledger" aria-labelledby="references-heading">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">Provider and standards provenance</p>
-                <h2 id="references-heading">Reviewed public references</h2>
-              </div>
-              <p>
-                These links support individual capability cells. They are not a
-                product-wide certification.
-              </p>
-            </div>
-            <ul>
-              {publicReferences.map((resource) => (
-                <li>
-                  <div>
-                    <a href={resource.href} rel="noopener noreferrer">
-                      {resource.title} <span aria-hidden="true">↗</span>
-                    </a>
-                    <span>{resource.publisher ?? "Public source"}</span>
-                  </div>
-                  <small>
-                    {[resource.evidenceType, resource.reviewedAt]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </small>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : (
-          <section class="harness-reference-empty" aria-labelledby="references-heading">
-            <p class="eyebrow">Provider and standards provenance</p>
-            <h2 id="references-heading">Public reference review pending</h2>
-            <p>No public source is attached to a current or preview capability cell for this exact harness yet.</p>
-            <a href="/contribute">Contribute a scoped source →</a>
-          </section>
-        )
-      }
-
-      <section id="capability-support" class="harness-capabilities" aria-labelledby="capabilities-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Atomic capability ledger</p>
-            <h2 id="capabilities-title">Capability support</h2>
-          </div>
-          <p>Open a capability record for its full notes, qualifiers, targets, and source links.</p>
-        </div>
-
-        <form class="harness-capability-filters" data-capability-filters>
-          <label>
-            <span>Find a capability</span>
-            <input type="search" name="q" placeholder="MCP, browser, files" autocomplete="off" data-capability-query />
-          </label>
-          <label>
-            <span>Current status</span>
-            <select name="status" data-capability-status>
-              <option value="">All statuses</option>
-              <option value="yes">Supported</option>
-              <option value="partial">Partial</option>
-              <option value="no">Unsupported</option>
-              <option value="unknown">Unknown</option>
-              <option value="na">Not applicable</option>
-            </select>
-          </label>
-          <output data-capability-count aria-live="polite">{rows.length} capabilities</output>
-        </form>
-
-        <div class="harness-capability-empty" data-capability-empty hidden>
-          <strong>No capabilities match these filters.</strong>
-          <p>Try a broader term or include every current status.</p>
-        </div>
-
-        <div class="table-scroll">
-          <table class="data-table harness-capability-table">
-            <thead>
-              <tr>
-                <th>Capability</th>
-                {harness.data.tracks.map((track) => <th>{TRACK_LABELS[track] ?? humanize(track)}</th>)}
-                <th>Current evidence and conditions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr
-                  data-capability-row
-                  data-status={row.status}
-                  data-search={`${row.feature.title} ${row.feature.summary} ${categoryTitles.get(row.feature.category) ?? row.feature.category}`.toLocaleLowerCase()}
-                >
-                  <th scope="row">
-                    <small>{categoryTitles.get(row.feature.category) ?? row.feature.category}</small>
-                    <a href={`/features/${row.feature.slug}`}>{row.feature.title}</a>
-                    <p>{row.feature.summary}</p>
-                  </th>
-                  {row.versions.map((version) => (
-                    <td class="harness-capability-status" data-status={version.status}>
-                      <span><StatusMark status={version.status} /><strong>{SUPPORT_STATUS_LABELS[version.status]}</strong></span>
-                      {version.stage ? <small>{humanize(version.stage)}</small> : null}
-                    </td>
-                  ))}
-                  <td class="harness-capability-evidence">
-                    {row.evidenceCount ? (
-                      <>
-                        <strong>{row.evidenceCount} public {row.evidenceCount === 1 ? "reference" : "references"}</strong>
-                        <span>{row.latestEvidenceAt ? `Latest evidence ${row.latestEvidenceAt}` : "Evidence date not recorded"}</span>
-                        {row.current?.target ? <span>{humanize(row.current.target.kind)} · {row.current.target.revision}</span> : null}
-                        {row.qualifiers.length ? (
-                          <ul>{row.qualifiers.map((qualifier) => <li><b>{humanize(qualifier.type)}</b>: {qualifier.value}</li>)}</ul>
-                        ) : <span>No additional condition recorded.</span>}
-                        <a href={`/features/${row.feature.slug}#cell-${harness.data.slug}-current`}>Evidence and notes →</a>
-                        <a href={`/report#targetType=cell&feature=${row.feature.slug}&harness=${harness.data.slug}&track=current&status=${row.current?.status ?? "unknown"}&permalink=${encodeURIComponent(`https://canmyagentuse.com/harnesses/${harness.data.slug}#capability-support`)}`}>Suggest a correction →</a>
-                      </>
-                    ) : (
-                      <>
-                        <strong>No reviewed current evidence</strong>
-                        <span>This remains unknown; it is not an unsupported claim.</span>
-                        <a href={`/features/${row.feature.slug}`}>Open capability record →</a>
-                        <a href={`/report#targetType=cell&feature=${row.feature.slug}&harness=${harness.data.slug}&track=current&status=unknown&permalink=${encodeURIComponent(`https://canmyagentuse.com/harnesses/${harness.data.slug}#capability-support`)}`}>Suggest a correction →</a>
-                      </>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <footer class="harness-profile__footer">
-        <p>Review the evidence, compare another exact surface, or suggest a correction.</p>
-        <nav aria-label="Next harness actions">
-          <a href="/harnesses">All harnesses</a>
-          <a href={`/compare?a=${harness.data.slug}`}>Compare</a>
-          <a href="/methodology">Methodology</a>
-          <a href="/harness-guide">Evaluation guide</a>
-          <a href={`/report#targetType=harness&harness=${harness.data.slug}`}>Suggest a correction</a>
-          <a href="/contribute">Contribute evidence</a>
+  <SiteChrome showSearch={false}>
+    <main id="main" class="shell feature-page cp-page cp-profile">
+      <header class="cp-intro">
+        <nav class="cp-trail" aria-label="Breadcrumb">
+          <a href="/harnesses">All clients</a>
+          <span aria-hidden="true">/</span>
+          <span>{client.vendor}</span>
+          <span aria-hidden="true">/</span>
+          <span>{surface}</span>
         </nav>
-      </footer>
+        <div class="cp-title">
+          <ProviderMark provider={client.vendor} productSlug={client.slug} />
+          <h1>{client.title}</h1>
+        </div>
+        <p>{client.summary}</p>
+        <nav class="cp-jumps" aria-label="Client actions">
+          <a href={`/compare?a=${client.slug}`}>Compare</a>
+          <a href="#about-harness-title">About this client</a>
+          {publicReferences.length>0 && <a href="#references-heading">Sources ({publicReferences.length})</a>}
+          {client.homepage && <a href={client.homepage}>Website ↗</a>}
+        </nav>
+      </header>
+      <section id="capability-support" class="cp-support" data-profile data-initial-rows={initialRows} aria-labelledby="capabilities-title">
+        <header class="cp-heading">
+          <h2 id="capabilities-title">Capabilities</h2>
+          <span>{support.reviewed} of {support.total} assessed</span>
+        </header>
+        <noscript>
+          <style is:inline>.cp-support .cp-controls, .cp-support [data-more-results]{display:none}.cp-support .cp-list .cp-feature[data-later]{display:grid}</style>
+        </noscript>
+        <div class="cp-controls" data-client-controls>
+          <div class="cp-query">
+            <label class="cp-search">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input type="search" data-client-search aria-label="Find a capability" placeholder="Find a capability" autocomplete="off" />
+            </label>
+            <select aria-label="Filter by category">
+              <option value="">All categories</option>
+              {activeCategories.map(([id,title])=><option value={id}>{title}</option>)}
+            </select>
+          </div>
+          <div class="cp-statuses" role="group" aria-label="Filter by current support">
+            <button type="button" data-choice="" aria-pressed="true">All <span>{support.total}</span></button>
+            {SUPPORT_STATUSES.filter(status=>status!=="na" || support.counts[status]>0).map(status=>(
+              <button type="button" data-choice={status} aria-pressed="false">
+                <i class="cp-dot" data-support={status} aria-hidden="true"></i>
+                {SUPPORT_STATUS_LABELS[status]} <span>{support.counts[status]}</span>
+              </button>
+            ))}
+          </div>
+          <output class="sr-only" aria-live="polite" data-client-count></output>
+        </div>
+        <div class="cp-list">
+          {ranked.map((row,i)=>{
+            const f=row.feature;
+            const past=row.versions.filter(v=>v.track!=="current" && v.status!=="unknown");
+            const category=categoryTitles.get(f.category) ?? f.category;
+            const terms=supportTerms([f.title,f.summary,f.slug,category,...f.tags,...(f.aliases??[])].join(" "));
+            return (
+              <div class="cp-feature" data-client-row data-later={i>=initialRows ? "true":undefined} data-track="current" data-kind={f.category} data-terms={terms} data-support={row.status}>
+                <a class="cp-feature-link" href={`/features/${f.slug}#cell-${client.slug}-current`}>
+                  <span><small>{category}</small><strong>{f.title}</strong></span>
+                  <span class="cp-badge"><b aria-hidden="true">{symbols[row.status]}</b>{SUPPORT_STATUS_LABELS[row.status]}</span>
+                  <span class="cp-preview">{row.qualifiers[0]?.value ?? f.summary}</span>
+                  <span class="cp-date">{row.latestEvidenceAt ?? "—"}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                {past.length>0 && <div class="cp-past">{past.map(v=><a href={`/features/${f.slug}#cell-${client.slug}-${v.track}`}>{TRACK_LABELS[v.track]??v.track} · {SUPPORT_STATUS_LABELS[v.status]}</a>)}</div>}
+              </div>
+            );
+          })}
+        </div>
+        <div class="cp-no-match" data-no-client hidden>
+          <p>No capabilities match these filters.</p>
+          <button type="button" data-reset-clients>Clear filters</button>
+        </div>
+        <button class="cp-more" type="button" data-more-results>Show all {support.total} capabilities</button>
+        <footer class="cp-foot">
+          <p>Open a capability for conditions and sources. <b>Unknown</b> means there is too little evidence to decide.</p>
+          <a href="/methodology">How we check support</a>
+        </footer>
+      </section>
+      <section class="feature-explainer" aria-labelledby="about-harness-title">
+        <p class="eyebrow">{surface} · {client.vendor}</p>
+        <h2 id="about-harness-title">About {client.title}</h2>
+        <div class="prose-page"><Content /></div>
+      </section>
+      <nav class="cp-jumps" aria-label="Client data and corrections">
+        <a href={harnessMarkdownPath(client.slug)}>Markdown</a>
+        <a href={`/api/v1/harnesses/${client.slug}.json`}>JSON</a>
+        <a href="/harness-guide">Evaluation guide</a>
+        <a href={`/report#targetType=harness&harness=${client.slug}`}>Suggest a correction</a>
+        <a href="/contribute">Contribute evidence</a>
+      </nav>
+      {publicReferences.length > 0 && <section class="cp-related" aria-labelledby="references-heading">
+        <h2 id="references-heading">Sources for {client.title}</h2>
+        <p>Each review applies to a particular capability and version. See the corresponding entry above for scope.</p>
+        <ul class="cp-references">
+          {publicReferences.map(r=><li><a href={r.href}>{r.title} <span aria-hidden="true">↗</span></a><small>{[r.publisher,r.reviewedAt].filter(Boolean).join(" · ")}</small></li>)}
+        </ul>
+      </section>}
     </main>
   </SiteChrome>
 </BaseLayout>
 
 <script>
-  const form = document.querySelector("[data-capability-filters]");
-  const query = document.querySelector("[data-capability-query]");
-  const status = document.querySelector("[data-capability-status]");
-  const count = document.querySelector("[data-capability-count]");
-  const empty = document.querySelector("[data-capability-empty]");
-  const rows = [...document.querySelectorAll("[data-capability-row]")];
-
-  function applyCapabilityFilters() {
-    if (!(query instanceof HTMLInputElement) || !(status instanceof HTMLSelectElement)) return;
-    const needle = query.value.trim().toLocaleLowerCase();
-    let visible = 0;
-    for (const row of rows) {
-      if (!(row instanceof HTMLTableRowElement)) continue;
-      const matchesQuery = !needle || (row.dataset.search ?? "").includes(needle);
-      const matchesStatus = !status.value || row.dataset.status === status.value;
-      row.hidden = !(matchesQuery && matchesStatus);
-      if (!row.hidden) visible += 1;
-    }
-    if (count) count.textContent = `${visible} ${visible === 1 ? "capability" : "capabilities"}`;
-    if (empty instanceof HTMLElement) empty.hidden = visible > 0;
-
-    const url = new URL(window.location.href);
-    needle ? url.searchParams.set("q", query.value.trim()) : url.searchParams.delete("q");
-    status.value ? url.searchParams.set("status", status.value) : url.searchParams.delete("status");
-    history.replaceState({}, "", url);
-  }
-
-  if (form instanceof HTMLFormElement && query instanceof HTMLInputElement && status instanceof HTMLSelectElement) {
-    const params = new URLSearchParams(window.location.search);
-    query.value = params.get("q") ?? "";
-    if ([...status.options].some((option) => option.value === params.get("status"))) status.value = params.get("status") ?? "";
-    form.addEventListener("input", applyCapabilityFilters);
-    form.addEventListener("change", applyCapabilityFilters);
-    applyCapabilityFilters();
-  }
+  import { enableSupportFilters } from "../../lib/support-filters";
+  for(const profile of document.querySelectorAll<HTMLElement>("[data-profile]")) enableSupportFilters(profile);
 </script>
