@@ -8,6 +8,7 @@ import {
   publicMachineOptionsResponse,
   redirectCanonicalHost,
 } from "./lib/security";
+import { serveRecording } from "./lib/media";
 import { handleRepresentations } from "./lib/representations";
 import { isRuntimeCatalogDocument } from "./lib/request-routing";
 
@@ -36,6 +37,15 @@ export default {
     if (options) return applySecurityHeaders(request, options);
     const response = await handleRepresentations(request, (upstreamRequest) => {
       const pathname = new URL(upstreamRequest.url).pathname;
+      if (
+        (upstreamRequest.method === "GET" ||
+          upstreamRequest.method === "HEAD") &&
+        /^\/research\/[\w-]+\.mp4$/.test(pathname)
+      ) {
+        return env.ASSETS.fetch(upstreamRequest).then((asset) =>
+          serveRecording(upstreamRequest, asset)
+        );
+      }
       const isDocumentAsset = Boolean(
         markdownPathForPagePath(pathname) || pagePathForMarkdownPath(pathname)
       );

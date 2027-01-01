@@ -24,6 +24,31 @@ async function download(path, accept = "*/*") {
   assert.equal(r.status, 200, `${path} responded ${r.status}`);
   return r;
 }
+if (recording) {
+  const path = new URL(recording).pathname;
+  const video = local(path);
+  for (const [range, offset] of [
+    ["bytes=0-63", 0],
+    ["bytes=-64", video.length - 64],
+  ]) {
+    const r = await fetch(target + path, {
+      headers: { Range: range },
+      signal: AbortSignal.timeout(30000),
+    });
+    assert.equal(r.status, 206, `Video preview does not support ${range}`);
+    assert.equal(
+      r.headers.get("content-range"),
+      `bytes ${offset}-${offset + 63}/${video.length}`
+    );
+    assert.ok(
+      Buffer.from(await r.arrayBuffer()).equals(
+        video.subarray(offset, offset + 64)
+      ),
+      `Seek mismatch at ${offset}`
+    );
+  }
+  console.log("PASS video playback ranges", path);
+}
 const results = [];
 const apps = JSON.parse(local("/api/v1/products.json").toString()).items;
 const clients = [
