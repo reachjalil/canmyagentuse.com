@@ -517,7 +517,7 @@ export function filterProducts<T extends ProductData | ProductFilterRecord>(
   }
 ) {
   const query = filters.query?.trim().toLocaleLowerCase("en");
-  return products.filter((input) => {
+  return products.filter((input: ProductData | ProductFilterRecord) => {
     const p = "searchText" in input ? input : productFilterRecord(input);
     return (
       (!filters.category || p.categorySlug === filters.category) &&
