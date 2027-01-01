@@ -10,6 +10,7 @@ import { generatedPageMarkdown, latestUpdatedAt } from "../lib/markdown";
 import { markdownResponse } from "../lib/security";
 import { compareRows } from "../lib/compare-data";
 import {
+  clientLabel,
   comparisonCell,
   comparisonCellUrl,
   comparisonLink,
@@ -84,7 +85,7 @@ export const GET: APIRoute = async ({ url }) => {
     )
     .map(([key]) => key);
   const body = [
-    `Comparing [${left.title}](${harnessMarkdownPath(left.slug)}) with [${right.title}](${harnessMarkdownPath(right.slug)}) on the current track.`,
+    `Comparing [${clientLabel(left)}](${harnessMarkdownPath(left.slug)}) with [${clientLabel(right)}](${harnessMarkdownPath(right.slug)}) on the current track.`,
     "",
     `[Open these results](${new URL(comparisonLink(state), SITE.url).href}) · ${views[state.lens]}${state.category ? ` · ${state.category}` : ""}`,
     ...(adjusted.length
@@ -98,7 +99,7 @@ export const GET: APIRoute = async ({ url }) => {
     "",
     `## Results (${rows.length})`,
     "",
-    `| Capability | ${cellText(left.title)} | ${cellText(right.title)} |`,
+    `| Capability | ${cellText(clientLabel(left))} | ${cellText(clientLabel(right))} |`,
     "| --- | --- | --- |",
     ...rows.map(
       (row) =>
@@ -109,7 +110,7 @@ export const GET: APIRoute = async ({ url }) => {
   ];
   return markdownResponse(
     generatedPageMarkdown({
-      title: `${left.title} vs ${right.title}`,
+      title: `${clientLabel(left)} vs ${clientLabel(right)}`,
       path: "/compare",
       description:
         "Compare current agent support for individual capabilities and check the conditions for each result.",

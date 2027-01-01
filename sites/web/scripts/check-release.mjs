@@ -93,6 +93,12 @@ const checks = [
     [`/${client}-integrations`, "text/html"],
     [`/${client}-integrations`, "text/markdown"],
   ]),
+  ["/compare", "text/html"],
+  [
+    "/compare.md?a=codex-cli&b=claude-cli&view=status&q=server+role",
+    "text/markdown",
+  ],
+  ["/compare.md?a=chatgpt-web&b=chatgpt-desktop&q=MCP", "text/markdown"],
   ["/products/notion", "text/html"],
   ["/products/google-drive", "text/html"],
   ["/api/v1/products/github.json", "application/json"],
@@ -227,6 +233,35 @@ for (const [path, type] of checks) {
           `${path} missing ${task.question}`
         );
       }
+  }
+  if (path === "/compare") {
+    const features = JSON.parse(
+      local("/api/v1/features.json").toString()
+    ).items;
+    assert.equal(
+      (text.match(/data-comparison="/g) ?? []).length,
+      features.filter((f) => f.capabilityKind === "atomic").length
+    );
+    assert.ok(
+      text.includes("#cell-codex-cli-current") &&
+        text.includes("#cell-claude-cli-current") &&
+        text.includes("data-compare-form")
+    );
+  }
+  if (path.startsWith("/compare.md?a=codex-cli")) {
+    assert.ok(
+      text.includes("#cell-codex-cli-current") &&
+        text.includes("#cell-claude-cli-current") &&
+        text.includes("mcp-server-role") &&
+        text.includes("view=status"),
+      "Comparison must preserve both cells and selected filters"
+    );
+  }
+  if (path.startsWith("/compare.md?a=chatgpt-web")) {
+    assert.ok(
+      text.includes("ChatGPT web") && text.includes("ChatGPT desktop"),
+      "Comparison must distinguish web and desktop"
+    );
   }
   if (path === "/products/google-drive")
     assert.ok(

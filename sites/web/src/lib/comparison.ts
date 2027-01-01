@@ -1,6 +1,23 @@
-import type { SupportStatus } from "@canmyagentuse/catalog";
+import type { SupportStatus, HarnessData } from "@canmyagentuse/catalog";
 
 import { supportTerms } from "./support";
+
+export function clientLabel(
+  client: Pick<HarnessData, "title" | "slug" | "surface">
+): string {
+  const aliases: Record<string, string> = {
+    cursor: "Grok Build IDE",
+    "grok-build-tui": "Grok Build TUI",
+    "vscode-copilot": "VS Code Copilot",
+    windsurf: "Devin desktop",
+    "le-chat": "Vibe web",
+    "devin-web": "Devin web",
+  };
+  if (client.slug in aliases) return aliases[client.slug];
+  if (client.title === "Claude" || client.title === "ChatGPT")
+    return `${client.title} ${client.surface}`;
+  return client.title;
+}
 
 export const views = {
   all: "All capabilities",

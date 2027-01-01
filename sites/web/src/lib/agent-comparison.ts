@@ -174,7 +174,9 @@ export function activateComparison() {
       choices = [a, b].map((field, i) => {
         const name = field.selectedOptions[0].dataset.title ?? field.value;
         profile[i].href = `/harnesses/${field.value}`;
-        profile[i].textContent = `${name} profile ↗`;
+        profile[i].textContent =
+          `${field.selectedOptions[0].dataset.surface} profile ↗`;
+        profile[i].setAttribute("aria-label", `${name} profile`);
         names[i].textContent = name;
         for (const option of field.options)
           option.disabled = option.value === (i === 0 ? b : a).value;

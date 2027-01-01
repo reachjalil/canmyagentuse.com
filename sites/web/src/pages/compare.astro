@@ -4,7 +4,7 @@ import SiteChrome from "../components/SiteChrome.astro";
 import ExploreTabs from "../components/ExploreTabs.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { publishedCollection } from "../lib/collections";
-import { compactRows,compareClients,comparisonCell,comparisonCellUrl,statusLabels,symbols,views } from "../lib/comparison";
+import { clientLabel,compactRows,compareClients,comparisonCell,comparisonCellUrl,statusLabels,symbols,views } from "../lib/comparison";
 import { compareRows } from "../lib/compare-data";
 import "../styles/agent-comparison.css";
 const [featureEntries,harnessEntries,categories]=await Promise.all([publishedCollection("features"),publishedCollection("harnesses"),publishedCollection("categories")]);
@@ -35,10 +35,13 @@ const desc="Compare Codex CLI, Claude Code, ChatGPT, Gemini and other agents sid
        <div class="pc-chooser">
         <label><span class="sr-only">{i===0?"First agent":"Second agent"}</span>
          <select name={i===0?"a":"b"} id={i===0?"compare-left":"compare-right"} data-compare-a={i===0?true:undefined} data-compare-b={i===1?true:undefined}>
-          {harnesses.map(h=><option value={h.slug} selected={h.slug===entry.slug} data-title={h.title}>{h.title} · {HARNESS_SURFACE_LABELS[h.surface]}</option>)}
+          {(["web","desktop","cli"] as const).map(surface=>
+           <optgroup label={HARNESS_SURFACE_LABELS[surface]}>
+            {harnesses.filter(h=>h.surface===surface).map(h=><option value={h.slug} selected={h.slug===entry.slug} data-title={clientLabel(h)} data-surface={HARNESS_SURFACE_LABELS[surface]}>{clientLabel(h)}</option>)}
+           </optgroup> )}
          </select>
         </label>
-        <a href={`/harnesses/${entry.slug}`} data-agent-profile>{entry.title} profile ↗</a>
+        <a href={`/harnesses/${entry.slug}`} data-agent-profile>{HARNESS_SURFACE_LABELS[entry.surface]} profile ↗</a>
        </div>
       </>
      )}
@@ -63,7 +66,7 @@ const desc="Compare Codex CLI, Claude Code, ChatGPT, Gemini and other agents sid
     <table>
      <caption class="sr-only">Current support for each feature. Unknown means insufficient evidence.</caption>
      <colgroup><col class="pc-wide"/><col/><col/></colgroup>
-     <thead><tr><th scope="col">Feature</th>{selected.map(h=><th scope="col" data-client-name>{h.title}</th>)}</tr></thead>
+     <thead><tr><th scope="col">Feature</th>{selected.map(h=><th scope="col" data-client-name>{clientLabel(h)}</th>)}</tr></thead>
      <tbody data-compare-rows>
       {rows.map((row,i)=>
       <tr data-comparison={row.slug} data-later={i>=pageSize?true:undefined}>
@@ -74,7 +77,7 @@ const desc="Compare Codex CLI, Claude Code, ChatGPT, Gemini and other agents sid
        {selected.map(h=>{
         const cell=comparisonCell(row,h.slug);
         return <td><a class="pc-answer" data-support={cell.status} href={comparisonCellUrl(row.slug,h.slug)}
-          aria-label={`${h.title}, ${row.title}, ${statusLabels[cell.status]}. Open evidence`}>
+          aria-label={`${clientLabel(h)}, ${row.title}, ${statusLabels[cell.status]}. Open evidence`}>
          <span class="ex-state"><b aria-hidden="true">{symbols[cell.status]}</b><span>{statusLabels[cell.status]}</span></span>
         </a></td>;
        })}

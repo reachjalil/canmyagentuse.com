@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   cellsDiffer,
+  clientLabel,
   comparisonCell,
   comparisonLink,
   compareClients,
@@ -38,6 +39,24 @@ const rows: ComparisonRow[] = [
 ];
 
 describe("harness comparison", () => {
+  it("disambiguates web and desktop labels without duplicating CLI", () => {
+    expect(
+      clientLabel({ slug: "chatgpt-web", title: "ChatGPT", surface: "web" })
+    ).toBe("ChatGPT web");
+    expect(
+      clientLabel({
+        slug: "chatgpt-desktop",
+        title: "ChatGPT",
+        surface: "desktop",
+      })
+    ).toBe("ChatGPT desktop");
+    expect(
+      clientLabel({ slug: "claude-cli", title: "Claude Code", surface: "cli" })
+    ).toBe("Claude Code");
+    expect(
+      clientLabel({ slug: "codex-cli", title: "Codex CLI", surface: "cli" })
+    ).toBe("Codex CLI");
+  });
   it("treats status and constraints as meaningful differences", () => {
     expect(cellsDiffer(rows[0].cells.alpha, rows[0].cells.beta)).toBe(true);
     expect(cellsDiffer(rows[1].cells.alpha, rows[1].cells.beta)).toBe(false);
