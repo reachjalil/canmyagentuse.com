@@ -1,20 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { productSchema } from "./product.ts";
+import { parse } from "yaml";
+import { guideBody, comparisonProducts } from "./page-guides";
 import {
+  markdownPathForPagePath,
+  productSchema,
+  pageSchema,
   comparisonColumn,
   comparisonChoice,
   comparisonHash,
   comparisonRows,
   comparisonMarkdown,
-} from "./app-comparison.ts";
-import { markdownPathForPagePath } from "./paths.ts";
+} from "@canmyagentuse/catalog";
 
 const apps = ["notion", "obsidian", "github", "gitlab"].map((slug) =>
   productSchema.parse(
     JSON.parse(
       readFileSync(
-        new URL(`../../../content/products/en/${slug}.md`, import.meta.url),
+        new URL(`../../../../content/products/en/${slug}.md`, import.meta.url),
         "utf8"
       )
         .split("\n---\n")[0]
@@ -55,6 +58,25 @@ describe("shared app comparisons", () => {
           /^\/products\/[a-z0-9-]+(#[-a-z]+)?$/
         );
       }
+  });
+  it("renders the published comparison order and fails on missing slugs", () => {
+    const raw = readFileSync(
+      new URL(
+        "../../../../content/pages/en/notion-vs-obsidian.md",
+        import.meta.url
+      ),
+      "utf8"
+    );
+    const page = pageSchema.parse(parse(raw.split("---")[1] ?? ""));
+    const body = guideBody(page, "Task guide", apps.toReversed());
+    expect(body.startsWith("Task guide")).toBe(true);
+    expect(body.indexOf("[Notion]")).toBeGreaterThan(0);
+    expect(body.indexOf("[Obsidian]")).toBeGreaterThan(
+      body.indexOf("[Notion]")
+    );
+    expect(() => comparisonProducts(["notion", "missing"], apps)).toThrow(
+      /missing/
+    );
   });
   it("puts the same evidence in the machine document", () => {
     const md = comparisonMarkdown(columns);
