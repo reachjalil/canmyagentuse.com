@@ -473,6 +473,14 @@
   padding: 0.62rem 0.8rem;
   gap: 0.62rem;
 }
+.discovery-categories a.discovery-compare {
+  color: var(--color-copper-deep);
+  background: transparent;
+}
+.discovery-categories a.discovery-compare:hover {
+  background: var(--color-paper);
+  border-color: currentColor;
+}
 .discovery-categories a > span {
   color: var(--color-copper-deep);
   font: 0.7rem var(--font-mono);

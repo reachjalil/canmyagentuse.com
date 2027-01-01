@@ -14,7 +14,7 @@ const [products, features, harnesses] = await Promise.all([
 const picks = ["github","notion","gmail","slack","google-drive","figma","linear","cloudflare","open-meteo"].map(slug=>products.find(p=>p.data.slug===slug)!.data);
 const counts=PRODUCT_CLIENTS.map(client=>({client,total:products.filter(p=>p.data.clientTasks?.some(t=>t.client===client)).length}));
 ---
-<BaseLayout title={`Which apps work with ChatGPT, Claude and Codex? | ${SITE.name}`} description={SITE.description} canonicalPath="/" socialTitle="Find apps your agent can actually use." socialDescription={SITE.description} jsonLd={[websiteJsonLd(), organizationJsonLd()]}>
+<BaseLayout title={`Which apps work with ChatGPT, Claude, Codex and Gemini? | ${SITE.name}`} description={SITE.description} canonicalPath="/" socialTitle="Find apps your agent can actually use." socialDescription={SITE.description} jsonLd={[websiteJsonLd(), organizationJsonLd()]}>
   <SiteChrome showSearch={false} showSponsor={false}>
     <main id="main" class="discovery-home">
       <section class="discovery-hero shell" aria-labelledby="home-heading">
@@ -24,6 +24,7 @@ const counts=PRODUCT_CLIENTS.map(client=>({client,total:products.filter(p=>p.dat
         <div class="discovery-search"><SearchBelt variant="hero" scope="product" /></div>
         <nav class="discovery-categories" aria-label="Browse by agent">
           <span>Guides for</span>{counts.map(({client,total})=><a href={`/${client}-integrations`}>{PRODUCT_CLIENT_LABELS[client]} <span>{total}<span class="sr-only"> apps</span></span></a>)}
+          <a class="discovery-compare" href="/compare">Compare agents <span aria-hidden="true">→</span></a>
         </nav>
       </section>
       <div class="discovery-sponsor shell"><span>Supported by</span><a href="https://openworklabs.com/" rel="sponsored noopener">OpenWork <span aria-hidden="true">↗</span></a><span class="discovery-sponsor__label">Founding sponsor</span><a class="discovery-sponsor__disclosure" href="/sponsors">Sponsored · Our policy</a></div>

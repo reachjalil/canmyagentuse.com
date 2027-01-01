@@ -1,0 +1,8 @@
+---
+import "../styles/explore.css";
+const path=Astro.url.pathname.replace(/\/$/,"");
+const items=[["/harnesses","Agents"],["/features","Features"],["/compare","Compare"],["/matrix","Matrix"],["/evidence","Sources"]] as const;
+---
+<nav class="ex-tabs" aria-label="Agent compatibility">
+ {items.map(([href,label])=><a href={href} aria-current={path===href?"page":undefined}>{label}</a>)}
+</nav>
