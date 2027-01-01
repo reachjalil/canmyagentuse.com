@@ -419,6 +419,13 @@
       "href": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Google Workspace in Gemini Apps",
+      "href": "https://support.google.com/gemini/answer/15229592?hl=en",
+      "id": "gemini-ws",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -528,6 +535,17 @@
       "prompt": "Use gwscli to find files named [filename] in Google Drive. Return names and modification dates without downloading them.",
       "sourceIds": [
         "workspace-cli"
+      ]
+    },
+    {
+      "client": "gemini",
+      "question": "Can Gemini find files in Google Drive?",
+      "answer": "Yes. It can locate information in accessible documents through the Google Workspace connection.",
+      "setup": "Connect Google Workspace with History enabled and choose Google Drive. Search for words from the document and specify its file type.",
+      "limit": "Gemini Apps cannot move files between folders or give a reliable total file count through this connection.",
+      "prompt": "Find the [file type] in my Google Drive that mentions [distinctive phrase]. Return likely titles and source links. Leave every file in place.",
+      "sourceIds": [
+        "gemini-ws"
       ]
     }
   ]

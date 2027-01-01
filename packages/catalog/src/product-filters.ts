@@ -6,6 +6,7 @@ export const PRODUCT_CLIENTS = [
   "claude",
   "codex",
   "claude-code",
+  "gemini",
 ] as const;
 export type ProductClient = (typeof PRODUCT_CLIENTS)[number];
 export const PRODUCT_CLIENT_LABELS = {
@@ -13,6 +14,7 @@ export const PRODUCT_CLIENT_LABELS = {
   claude: "Claude",
   codex: "Codex",
   "claude-code": "Claude Code",
+  gemini: "Gemini",
 } as const;
 export const PRODUCT_ACTIONS = [
   "sign-up",

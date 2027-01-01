@@ -177,6 +177,48 @@
       "href": "https://claude.com/marketplace/plugins/todoist",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "doist-0",
+      "title": "Use Todoist in Claude",
+      "href": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-claude-ANlg7v13q",
+      "publisher": "Doist",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "doist-1",
+      "title": "Use Todoist in Claude Code",
+      "href": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-claude-code-b1USJ4HB3",
+      "publisher": "Doist",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "doist-2",
+      "title": "Use Todoist in ChatGPT",
+      "href": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-chatgpt-ZvyCjjtmj",
+      "publisher": "Doist",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "doist-3",
+      "title": "Use Todoist in Codex",
+      "href": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-codex-XgIvA7794",
+      "publisher": "Doist",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Use Todoist in Gemini",
+      "href": "https://www.todoist.com/help/todoist/todoist-and-ai/use-todoist-in-gemini-dEb9IBNVY",
+      "id": "gemini-gem-todo",
+      "publisher": "Doist",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Custom apps for Gemini",
+      "href": "https://support.google.com/gemini/answer/17209137?hl=en",
+      "id": "gemini-custom",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -209,7 +251,58 @@
       "limit": "Completing a task changes its state. Ask for a list first to check which items match.",
       "prompt": "Find incomplete Todoist tasks due this week in [project]. Group them by day. Leave every task open.",
       "sourceIds": [
-        "claude-task"
+        "claude-task",
+        "doist-0"
+      ]
+    },
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT read Todoist without changing my tasks?",
+      "answer": "Yes. The official Todoist plugin offers a read-only option for reviewing tasks and projects in ChatGPT.",
+      "setup": "Select Todoist in ChatGPT’s plugin directory and choose read-only access on Todoist’s consent screen.",
+      "limit": "The choice applies to the whole account. Full access is selected by default. Select read-only before approving a review connection.",
+      "prompt": "Find open Todoist tasks mentioning [topic]. Group them by project, include due dates and leave each task unchanged.",
+      "sourceIds": [
+        "doist-2",
+        "connect"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "How do I use Todoist in Codex on desktop?",
+      "answer": "Connect the official Todoist plugin in ChatGPT. Codex in the ChatGPT desktop app can use that same connection.",
+      "setup": "Authorize Todoist in ChatGPT, then select Todoist with @ in a Codex conversation.",
+      "limit": "This setup applies to the desktop app. Choose read-only in Todoist if you only need a list of tasks.",
+      "prompt": "Check the Todoist project [project] and list tasks that mention [component]. Suggest an order for the work without modifying Todoist.",
+      "sourceIds": [
+        "doist-3",
+        "connect"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code use Todoist from the terminal?",
+      "answer": "Yes. Doist documents both the td command line and a remote MCP connection for Claude Code.",
+      "setup": "Install the official Todoist CLI and sign in with td auth login --read-only for a review, or configure the hosted MCP service.",
+      "limit": "Check the active account and project. The CLI and the remote connection each have their own authorization.",
+      "prompt": "Using the Todoist CLI, list open tasks for [project] and flag any that mention [component]. Keep the task list unchanged.",
+      "sourceIds": [
+        "doist-1",
+        "cli",
+        "connect"
+      ]
+    },
+    {
+      "client": "gemini",
+      "question": "How do I add Todoist to Gemini?",
+      "answer": "Add Todoist’s remote MCP server as a custom connected app in Gemini on the web. Choose read-only access in Todoist for a review.",
+      "setup": "On an eligible personal Google Account, keep History on and add https://ai.todoist.net/mcp in Gemini’s custom apps settings.",
+      "limit": "Google lists English, age 18 or older and the United States as requirements for custom apps. This connection is unavailable for work or school accounts.",
+      "prompt": "In Todoist, find unfinished tasks in [project] due before [date]. Group them by day. Do not change tasks or create reminders.",
+      "sourceIds": [
+        "gemini-gem-todo",
+        "gemini-custom",
+        "connect"
       ]
     }
   ]

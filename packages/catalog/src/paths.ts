@@ -103,6 +103,7 @@ const STATIC_MARKDOWN_PATHS = new Map<string, string>([
   ["/claude-integrations", "/claude-integrations.md"],
   ["/codex-integrations", "/codex-integrations.md"],
   ["/claude-code-integrations", "/claude-code-integrations.md"],
+  ["/gemini-integrations", "/gemini-integrations.md"],
   ["/notion-vs-obsidian", "/notion-vs-obsidian.md"],
   ["/github-vs-gitlab", "/github-vs-gitlab.md"],
   ["/gmail-vs-agentmail", "/gmail-vs-agentmail.md"],

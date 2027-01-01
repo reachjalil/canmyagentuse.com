@@ -394,6 +394,13 @@
       "href": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Google Workspace in Gemini Apps",
+      "href": "https://support.google.com/gemini/answer/15229592?hl=en",
+      "id": "gemini-ws",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -500,6 +507,17 @@
       "prompt": "Use gwscli to list the section headings in [Google Doc link]. Keep the document unchanged.",
       "sourceIds": [
         "workspace-cli"
+      ]
+    },
+    {
+      "client": "gemini",
+      "question": "Can Gemini summarize a specific Google Doc?",
+      "answer": "Yes. The Google Workspace connection can find and summarize the text of a document you can access.",
+      "setup": "Use the connected Google account with History on. Name Google Docs and include distinctive words from the document’s title or text.",
+      "limit": "Comments and embedded images are outside this lookup. If two documents match, confirm the title before relying on the summary.",
+      "prompt": "Find the Google Doc titled [title] about [topic]. Quote the line that states the deadline and give the section name. Do not edit it.",
+      "sourceIds": [
+        "gemini-ws"
       ]
     }
   ]

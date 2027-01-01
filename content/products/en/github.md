@@ -271,6 +271,13 @@
       "href": "https://claude.com/marketplace/plugins/github",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Import a GitHub repository into Gemini",
+      "href": "https://support.google.com/gemini/answer/16176929?hl=en",
+      "id": "gemini-repo",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -394,6 +401,17 @@
       "prompt": "Read pull request [URL] and compare the behavior before and after. Flag untested cases here without commenting on GitHub.",
       "sourceIds": [
         "claude-code-task"
+      ]
+    },
+    {
+      "client": "gemini",
+      "question": "Can Gemini read a GitHub repository?",
+      "answer": "Yes. Import a repository or branch in the Gemini web app on a computer. The upload is a snapshot and will not pick up later commits.",
+      "setup": "Use the GitHub attachment option with activity enabled. You must be 18 or older. Link GitHub for private code. Work accounts may need administrator approval.",
+      "limit": "One repository per chat, up to 5,000 files and 100 MB. The attachment excludes pull request history and cannot write changes back to GitHub.",
+      "prompt": "Using only the attached repository snapshot, trace what happens after [function] is called. List matching file paths and suggest one test.",
+      "sourceIds": [
+        "gemini-repo"
       ]
     }
   ]
