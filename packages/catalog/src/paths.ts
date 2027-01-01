@@ -109,6 +109,8 @@ const STATIC_MARKDOWN_PATHS = new Map<string, string>([
   ["/gmail-vs-agentmail", "/gmail-vs-agentmail.md"],
   ["/slack-vs-microsoft-teams", "/slack-vs-microsoft-teams.md"],
   ["/linear-vs-asana", "/linear-vs-asana.md"],
+  ["/google-tasks-vs-todoist", "/google-tasks-vs-todoist.md"],
+  ["/google-chat-vs-slack", "/google-chat-vs-slack.md"],
   ["/vercel-vs-netlify", "/vercel-vs-netlify.md"],
   ["/compare-apps", "/compare-apps.md"],
   ["/mcp-registry", "/mcp-registry.md"],

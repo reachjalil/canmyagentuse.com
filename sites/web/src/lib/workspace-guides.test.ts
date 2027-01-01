@@ -50,6 +50,16 @@ describe("Google Workspace access and app examples", () => {
     expect(task("todoist", "codex")?.answer).toContain("desktop");
     expect(task("todoist", "claude-code")?.setup).toContain("--read-only");
   });
+  it.each([
+    ["google-tasks", "todoist"],
+    ["google-chat", "slack"],
+  ])("publishes a portable comparison of %s and %s", (left, right) => {
+    const slug = `${left}-vs-${right}`;
+    expect(markdownPathForPagePath(`/${slug}`)).toBe(`/${slug}.md`);
+    const page = pageSchema.parse(data("pages", slug));
+    expect(page.compareApps).toEqual([left, right]);
+    expect(page.canonicalPath).toBe(`/${slug}`);
+  });
   it("makes the Gemini guide accessible in the catalog and in Markdown", () => {
     expect(agentGuideClient("gemini-integrations")).toBe("gemini");
     expect(markdownPathForPagePath("/gemini-integrations")).toBe(

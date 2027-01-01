@@ -197,7 +197,7 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     {
       title: "Check exact agent compatibility",
       description:
-        "Check one atomic feature against an exact agent harness and release track. Returns scoped status, conditions, evidence references, review/observation dates, and source URLs. Does not inspect installed tools or your account. Unknown is not unsupported. Resolve slugs with search_catalog first.",
+        "Check one atomic feature against an exact agent harness and release track. Returns the status, conditions, dates and assessmentUrl for this exact track. A resourceScope of definition provides background only and supplies no support evidence. Does not inspect installed tools or your account. Unknown is not unsupported. Resolve slugs with search_catalog first.",
       inputSchema: {
         feature: slug,
         harness: slug,
@@ -208,7 +208,13 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     async ({ feature, harness, track }) => {
       try {
         return result(
-          checkCatalogCompatibility(source.catalog, feature, harness, track)
+          checkCatalogCompatibility(
+            source.catalog,
+            feature,
+            harness,
+            track,
+            "assessment"
+          )
         );
       } catch (error) {
         return {

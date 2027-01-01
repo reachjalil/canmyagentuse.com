@@ -56,7 +56,10 @@ const clients = [
     apps.flatMap((item) => item.clientTasks?.map((t) => t.client) ?? [])
   ),
 ].sort();
-assert.ok(clients.length >= 4, "Missing agent guides");
+assert.ok(
+  clients.length >= 5 && clients.includes("gemini"),
+  "Missing agent guides"
+);
 const comparisons = readdirSync(join(root, "dist/client"))
   .filter(
     (name) =>
@@ -64,12 +67,17 @@ const comparisons = readdirSync(join(root, "dist/client"))
   )
   .map((name) => name.slice(0, -3));
 assert.ok(
-  comparisons.includes("compare-apps") && comparisons.length >= 7,
+  comparisons.includes("compare-apps") && comparisons.length >= 9,
   "Missing comparison guides"
 );
-const profiles = ["cursor", "grok-build-tui", "codex-cli", "claude-cli"].map(
-  (slug) => `/harnesses/${slug}`
-);
+const profiles = [
+  "cursor",
+  "grok-build-tui",
+  "codex-cli",
+  "claude-cli",
+  "gemini-web",
+  "gemini-cli",
+].map((slug) => `/harnesses/${slug}`);
 const checks = [
   ...profiles.flatMap((path) => [
     [path, "text/html"],
