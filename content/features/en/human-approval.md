@@ -19,6 +19,8 @@ summary: Pause before a tool action or file change until a person confirms.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 90
+    text: "Gemini web · Reviewed 2027-01-01. Gemini asks before using connected local Chrome for a browsing task. A sign-in step can require confirmation or manual takeover."
   - id: 89
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. Ask permission mode prompts before actions that have not already been allowed."
   - id: 88
@@ -79,6 +81,14 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks requires approval or user takeover for payments, personal-data submission, communications, account changes, and other sensitive actions."
 issues: []
 resources:
+  - id: review-gmtask-2027-01
+    title: "Google — Tasks and workflows in Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, browser control, files and confirmation"
   - id: grok-build-t-policy
     title: "Grok Build — Terminal permissions"
     href: https://docs.grok.com/build/features/permissions
@@ -412,6 +422,21 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Tasks and workflows in Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "This covers specific steps in eligible tasks. Other actions can continue without a separate prompt."
+        evidence:
+          - resourceId: review-gmtask-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [81]
         target:

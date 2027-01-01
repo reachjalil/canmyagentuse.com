@@ -19,6 +19,8 @@ summary: Control a browser for navigation, clicks, forms, and page reading.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 83
+    text: "Gemini web · Reviewed 2027-01-01. An eligible Gemini task can navigate and interact with a page through a remote browser or local Chrome on desktop. A person can take over."
   - id: 82
     text: "Grok Build desktop · Reviewed 2027-01-01. The editor can operate a web browser, observe page actions and review console output."
   - id: 81
@@ -59,6 +61,14 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can browse, click, scroll, type, and navigate websites on a user's behalf with observable progress and takeover controls."
 issues: []
 resources:
+  - id: review-gmtask-2027-01
+    title: "Google — Tasks and workflows in Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, browser control, files and confirmation"
   - id: grok-build-d-browser
     title: "Grok Build — Browser controls"
     href: https://docs.grok.com/build/agents-window/agent/tools/browser
@@ -279,6 +289,21 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [83]
+        target:
+          kind: dated-documentation
+          revision: "Tasks and workflows in Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Requires a personal account, History and age 18 or older. Google excludes the EEA, Nigeria, Switzerland and the UK from this task workflow."
+        evidence:
+          - resourceId: review-gmtask-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [79]
         target:

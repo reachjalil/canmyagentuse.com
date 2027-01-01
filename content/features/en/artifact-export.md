@@ -11,7 +11,7 @@ audience: Teams moving agent output into durable systems and downstream workflow
 contentKind: feature
 status: published
 tags: [collaboration, portability, artifacts, export]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: collaboration
 summary: Download generated files and other documented outputs.
@@ -20,6 +20,8 @@ aliases: [download artifacts, generated files, file export]
 parent: collaboration-and-portability
 related: [conversation-export, git-pull-requests, subagent-result-handoff]
 notes:
+  - id: 55
+    text: "Gemini web · Reviewed 2027-01-01. Gemini can generate downloadable documents, PDFs, spreadsheets and presentations in eligible task threads."
   - id: 54
     text: "Evidence checked 2026-08-29: personal-account Cowork can create or modify Office documents and PDFs, display generated files in an Output folder, offer Preview and Download for each file, and download multiple outputs together as a ZIP archive. Consumer Cowork is preview-only and requires an eligible Microsoft 365 subscription."
   - id: 1
@@ -38,6 +40,14 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin can download schema-constrained structured output and inline HTML, PDF, and SVG attachments from the session UI."
 issues: []
 resources:
+  - id: review-gmtask-2027-01
+    title: "Google — Tasks and workflows in Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, browser control, files and confirmation"
   - title: Methodology
     href: /methodology
     kind: note
@@ -290,6 +300,21 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [55]
+        target:
+          kind: dated-documentation
+          revision: "Tasks and workflows in Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Requires a personal account, History and age 18 or older. Google excludes the EEA, Nigeria, Switzerland and the UK from this task workflow."
+        evidence:
+          - resourceId: review-gmtask-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [4]
         target:

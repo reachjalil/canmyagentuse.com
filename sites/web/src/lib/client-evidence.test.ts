@@ -102,6 +102,16 @@ describe("MCP roles and client versions", () => {
     expect(status("mcp-prompts", "vscode-copilot")).not.toBe("yes");
     expect(status("mcp-roots", "vscode-copilot")).not.toBe("yes");
   });
+  it("keeps Gemini account restrictions next to its remote MCP capabilities", () => {
+    expect(status("mcp-client-role", "gemini-web")).toBe("partial");
+    expect(status("mcp-streamable-http", "gemini-web")).toBe("partial");
+    expect(status("mcp-oauth", "gemini-web")).toBe("partial");
+    const gemini = feature("mcp-tools")
+      .support.find((r) => r.harness === "gemini-web")
+      ?.versions?.find((v) => v.track === "current");
+    expect(gemini?.qualifiers?.[0]?.value).toContain("personal Google Account");
+    expect(gemini?.qualifiers?.[0]?.value).toContain("United States");
+  });
   it("distinguishes Claude Free custom connector limits from paid-only access", () => {
     const f = feature("mcp-tools");
     const cell = f.support

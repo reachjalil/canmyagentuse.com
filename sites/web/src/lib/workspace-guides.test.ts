@@ -11,10 +11,7 @@ import {
 
 function data(kind: string, slug: string) {
   const raw = readFileSync(
-    new URL(
-      `../../../../content/${kind}/en/${slug}.md`,
-      import.meta.url
-    ),
+    new URL(`../../../../content/${kind}/en/${slug}.md`, import.meta.url),
     "utf8"
   );
   return parse(raw.slice(4).split("\n---\n")[0] ?? "");

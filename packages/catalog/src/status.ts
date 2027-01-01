@@ -104,6 +104,7 @@ export const TRACK_LABELS: Record<string, string> = {
   preview: "Preview",
   "cursor-2026": "Cursor 2026",
   "vscode-2026": "VS Code 2026",
+  "gemini-2026": "Gemini 2026",
 };
 
 export const TARGET_KINDS = [

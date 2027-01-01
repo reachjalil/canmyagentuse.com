@@ -30,6 +30,8 @@ parent: mcp
 related: [mcp-resources, mcp-prompts, mcp-apps]
 highlight: true
 notes:
+  - id: 93
+    text: "Gemini web · Reviewed 2027-01-01. In Gemini web, add a custom MCP server and select the connected app with @ to use its tools in chat or tasks."
   - id: 92
     text: "Claude desktop · Reviewed 2027-01-01. Claude Desktop can run local MCP extensions and use remote connectors. Remote connections originate from Anthropic’s infrastructure."
   - id: 91
@@ -98,6 +100,22 @@ notes:
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
 issues: []
 resources:
+  - id: review-gmdev-2027-01
+    title: "Google — Gemini Apps Developer Mode"
+    href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Live tool testing and authentication"
+  - id: review-gmc-2027-01
+    title: "Google — Custom connected apps in Gemini"
+    href: "https://support.google.com/gemini/answer/17209137?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, personal account, adding a server URL and registration"
   - id: review-cld-2027-01
     title: "Anthropic — Local MCP servers on Claude Desktop"
     href: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
@@ -780,6 +798,24 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: partial
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Custom connected apps in Gemini"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Requires a personal Google Account, History on, age 18 or older, English and a location in the United States. Set up the connection on the web."
+        evidence:
+          - resourceId: review-gmc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmdev-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: partial
         noteIds: [16]
         target:

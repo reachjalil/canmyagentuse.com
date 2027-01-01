@@ -20,6 +20,8 @@ summary: Read or edit files inside a user-selected project.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 84
+    text: "Gemini web · Reviewed 2027-01-01. Gemini task threads show files read or updated during a task. A GitHub repository attached to a chat is a separate read-only snapshot."
   - id: 83
     text: "Evidence checked 2026-09-01: Vibe Work Projects store shared uploaded files as Project context, and every chat in the Project can reference those files without re-uploading. The reviewed material does not establish file editing or arbitrary local-file access."
   - id: 82
@@ -76,6 +78,22 @@ notes:
     text: "Evidence checked 2026-08-28: Replit Agent writes code and sets up a hosted project in the Project Editor, including projects imported from GitHub or uploaded files; the workspace is Replit-hosted rather than an arbitrary local directory."
 issues: []
 resources:
+  - id: review-gmhub-2027-01
+    title: "Google — Import a GitHub repository into Gemini"
+    href: "https://support.google.com/gemini/answer/16176929?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Repository attachment constraints on the web"
+  - id: review-gmtask-2027-01
+    title: "Google — Tasks and workflows in Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, browser control, files and confirmation"
   - id: mistral-vibe-work-projects
     title: "Mistral Docs — Group tasks with Projects"
     href: https://docs.mistral.ai/vibe/work/projects
@@ -347,6 +365,24 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Tasks and workflows in Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "The GitHub attachment accepts one repository up to 5,000 files and 100 MB per chat. New commits require a fresh import."
+        evidence:
+          - resourceId: review-gmtask-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmhub-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [81]
         target:

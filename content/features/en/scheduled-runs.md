@@ -19,6 +19,8 @@ summary: Start a task on a schedule without a new human prompt.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 88
+    text: "Gemini web · Reviewed 2027-01-01. Gemini can prepare responses on a schedule. Chat schedules and scheduled tasks have different availability."
   - id: 87
     text: "Grok Build desktop · Reviewed 2027-01-01. The built-in /automate skill can configure a recurring automation with a schedule."
   - id: 86
@@ -65,6 +67,22 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations on grok.com run once, daily, weekdays, weekly, monthly, or yearly at a user-selected local time, with pause, resume, edit, delete, and Run now controls."
 issues: []
 resources:
+  - id: review-gmtask-2027-01
+    title: "Google — Tasks and workflows in Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, browser control, files and confirmation"
+  - id: review-gmsched-2027-01
+    title: "Google — Gemini schedules"
+    href: "https://support.google.com/gemini/answer/16316416?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, rollout, preparation time and active schedule limit"
   - id: grok-build-d-skill
     title: "Grok Build — Agents Window skills"
     href: https://docs.grok.com/build/agents-window/skills
@@ -488,6 +506,24 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Gemini schedules"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Google lists up to ten active schedules for chats. History must be on. Availability varies across personal and managed accounts."
+        evidence:
+          - resourceId: review-gmsched-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmtask-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [62]
         target:

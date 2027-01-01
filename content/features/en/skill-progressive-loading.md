@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "Gemini web · Reviewed 2027-01-01. Gemini checks a skill’s name and description for relevance, then reads instructions and opens files as needed."
   - id: 90
     text: "Codex CLI · Reviewed 2027-01-01. Codex starts with the available skills and opens full instructions when it chooses a skill."
   - id: 89
@@ -68,6 +70,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gmskill-2027-01
+    title: "Google — Create and manage skills for Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094296?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported files and folders, scripts and invoking skills in chat"
+  - id: review-gmhow-2027-01
+    title: "Google — Writing Gemini skills"
+    href: "https://support.google.com/gemini/answer/17102773?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Discovering relevant skills and opening supporting files"
   - id: review-opk-2027-01
     title: "OpenAI — Build skills"
     href: "https://learn.chatgpt.com/docs/build-skills"
@@ -277,6 +295,24 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Writing Gemini skills"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Google documents this for adults using a personal Google account. The move from Gems is rolling out separately for work and school accounts."
+        evidence:
+          - resourceId: review-gmhow-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmskill-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [85]
         target:

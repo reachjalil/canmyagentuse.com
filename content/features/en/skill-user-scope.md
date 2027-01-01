@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 94
+    text: "Gemini web · Reviewed 2027-01-01. A person can create or import a reusable skill on the Skills page, then use it across chats and tasks."
   - id: 93
     text: "GitHub Copilot CLI · Reviewed 2027-01-01. GitHub Copilot CLI can read skills installed in a user’s home directory across projects."
   - id: 92
@@ -72,6 +74,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gmgems-2027-01
+    title: "Google — Transition from Gems to skills"
+    href: "https://support.google.com/gemini/answer/18560919?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Personal accounts, rollout and invocation"
+  - id: review-gmskill-2027-01
+    title: "Google — Create and manage skills for Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094296?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported files and folders, scripts and invoking skills in chat"
   - id: review-gc-2027-01
     title: "GitHub — Personal and project skills for GitHub Copilot CLI"
     href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
@@ -356,6 +374,24 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Create and manage skills for Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Google documents this for adults using a personal Google account. The move from Gems is rolling out separately for work and school accounts."
+        evidence:
+          - resourceId: review-gmskill-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmgems-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [85]
         target:
