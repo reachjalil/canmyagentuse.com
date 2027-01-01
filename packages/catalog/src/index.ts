@@ -299,3 +299,4 @@ export {
   checkCatalogCompatibility,
 } from "./mcp-catalog.ts";
 export type { McpCatalog } from "./mcp-catalog.ts";
+export { compareProducts, type ComparisonFocus } from "./mcp-catalog.ts";

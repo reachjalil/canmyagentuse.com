@@ -2,6 +2,9 @@ import {
   absoluteUrl,
   CATALOG_EVIDENCE_POLICY,
   checkCatalogCompatibility,
+  compareProducts,
+  PRODUCT_ACTIONS,
+  PRODUCT_INTERFACES,
   type McpCatalog,
   type SearchKind,
   searchMcpCatalog,
@@ -49,7 +52,7 @@ function result(data: Record<string, unknown>) {
 
 export function createCatalogMcpServer(source: McpCatalogSource) {
   const server = new McpServer(
-    { name: "can-my-agent-use", version: "1.0.0" },
+    { name: "can-my-agent-use", version: "1.1.0" },
     { instructions: CATALOG_EVIDENCE_POLICY }
   );
   server.registerTool(
@@ -61,6 +64,18 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
       inputSchema: {
         query: z.string().trim().max(200),
         kind: kinds.optional(),
+        integration: z
+          .enum(PRODUCT_INTERFACES)
+          .optional()
+          .describe(
+            "Products with this documented interface. MCP tools and MCP Apps are distinct."
+          ),
+        provenance: z
+          .enum(["official", "community"])
+          .optional()
+          .describe(
+            "Restrict product integrations to this provenance. Combine with integration to match the same interface."
+          ),
         usefulWithoutAccount: z
           .boolean()
           .optional()
@@ -81,6 +96,8 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     async ({
       query,
       kind,
+      integration,
+      provenance,
       usefulWithoutAccount,
       publicApiWithoutCredentials,
       limit,
@@ -88,6 +105,8 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     }) =>
       result(
         searchMcpCatalog(source.catalog, query, kind, limit, offset, {
+          integration,
+          provenance,
           usefulWithoutAccount,
           publicApiWithoutCredentials,
         })
@@ -154,6 +173,37 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
                 error instanceof Error
                   ? error.message
                   : "Unable to check compatibility.",
+            },
+          ],
+        };
+      }
+    }
+  );
+  server.registerTool(
+    "compare_products",
+    {
+      title: "Compare product evidence",
+      description:
+        "Compare one action or interface across two to four distinct services. Returns the exact finding and the dated sources for that finding in input order. Use product slugs from search_catalog. No accounts are accessed.",
+      inputSchema: {
+        products: z.array(slug).min(2).max(4),
+        focus: z.enum([...PRODUCT_ACTIONS, ...PRODUCT_INTERFACES]),
+      },
+      annotations,
+    },
+    async ({ products, focus }) => {
+      try {
+        return result(compareProducts(source.catalog, products, focus));
+      } catch (error) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text" as const,
+              text:
+                error instanceof Error
+                  ? error.message
+                  : "Unable to compare products.",
             },
           ],
         };

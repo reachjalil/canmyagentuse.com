@@ -83,7 +83,12 @@ describe("public catalog MCP", () => {
     const listed = await (await rpc("tools/list")).json();
     expect(
       listed.result.tools.map((tool: { name: string }) => tool.name)
-    ).toEqual(["search_catalog", "get_record", "check_compatibility"]);
+    ).toEqual([
+      "search_catalog",
+      "get_record",
+      "check_compatibility",
+      "compare_products",
+    ]);
     for (const tool of listed.result.tools)
       expect(tool.annotations).toMatchObject({
         readOnlyHint: true,
@@ -133,6 +138,68 @@ describe("public catalog MCP", () => {
       );
     expect(withoutAccountSlugs).toContain("notion");
     expect(withoutAccountSlugs).not.toContain("github");
+  });
+  it("compares a single action with only its own dated sources and preserves order", async () => {
+    const response = await (
+      await rpc("tools/call", {
+        name: "compare_products",
+        arguments: { products: ["github", "notion"], focus: "connect-account" },
+      })
+    ).json();
+    const answer = response.result.structuredContent as unknown as {
+      items: {
+        slug: string;
+        status: string;
+        sources: { id: string; reviewedAt: string; href: string }[];
+      }[];
+    };
+    expect(answer.items.map((p) => p.slug)).toEqual(["github", "notion"]);
+    for (const item of answer.items) {
+      const data = source.catalog.products.find((p) => p.slug === item.slug)!;
+      const action = data.actions.find((a) => a.id === "connect-account")!;
+      expect(item.status).toBe(action.status);
+      expect(item.sources).toEqual(
+        data.sources.filter((s) => action.sourceIds.includes(s.id))
+      );
+    }
+  });
+  it("rejects duplicate and missing comparison targets without guessing", async () => {
+    for (const products of [
+      ["notion", "notion"],
+      ["notion", "missing"],
+      ["github"],
+    ]) {
+      const response = await (
+        await rpc("tools/call", {
+          name: "compare_products",
+          arguments: { products, focus: "api" },
+        })
+      ).json();
+      expect(response.result.isError).toBe(true);
+    }
+  });
+  it("filters by verified interface and provenance without mixing in harnesses", async () => {
+    const response = await (
+      await rpc("tools/call", {
+        name: "search_catalog",
+        arguments: {
+          query: "",
+          integration: "mcp-apps",
+          provenance: "official",
+        },
+      })
+    ).json();
+    expect(response.result.structuredContent.results).toEqual([]);
+    const result = await (
+      await rpc("tools/call", {
+        name: "search_catalog",
+        arguments: { query: "", integration: "api", provenance: "official" },
+      })
+    ).json();
+    expect(result.result.structuredContent.results.map((r) => r.slug)).toEqual([
+      "github",
+      "notion",
+    ]);
   });
   it("returns complete records and canonical citations", async () => {
     const response = await (
