@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 89
+    text: "Gemini web · Reviewed 2027-01-01. Gemini accepts Python, shell, notebook and JavaScript files in an imported skill."
   - id: 88
     text: "Codex CLI · Reviewed 2027-01-01. A Codex skill can include executable scripts in addition to its instructions."
   - id: 87
@@ -58,6 +60,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gmskill-2027-01
+    title: "Google — Create and manage skills for Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094296?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported files and folders, scripts and invoking skills in chat"
   - id: review-opk-2027-01
     title: "OpenAI — Build skills"
     href: "https://learn.chatgpt.com/docs/build-skills"
@@ -235,6 +245,21 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: partial
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Create and manage skills for Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Scripts that require the internet or make requests to external websites are excluded. Check the uploaded file type and the available runtime."
+        evidence:
+          - resourceId: review-gmskill-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [85]
         target:

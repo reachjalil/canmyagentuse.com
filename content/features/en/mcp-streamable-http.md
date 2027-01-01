@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 94
+    text: "Gemini web · Reviewed 2027-01-01. Google’s Connected Apps Platform requires a publicly reachable HTTPS server using Streamable HTTP."
   - id: 93
     text: "Claude Code · Reviewed 2027-01-01. Claude Code accepts http and streamable-http as configuration names for the same MCP transport."
   - id: 92
@@ -70,6 +72,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to MCP servers over Streamable HTTP with optional custom headers."
 issues: []
 resources:
+  - id: review-gmc-2027-01
+    title: "Google — Custom connected apps in Gemini"
+    href: "https://support.google.com/gemini/answer/17209137?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, personal account, adding a server URL and registration"
+  - id: review-gmhttp-2027-01
+    title: "Google — Connected Apps Platform prerequisites"
+    href: "https://developers.google.com/connected-apps/gpc/prerequisites"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Public HTTPS endpoint using Streamable HTTP"
   - id: review-clc-2027-01
     title: "Anthropic — MCP in Claude Code"
     href: "https://code.claude.com/docs/en/mcp"
@@ -298,6 +316,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; Streamable HTTP configuration examples"
 support:
+  - harness: gemini-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Connected Apps Platform prerequisites"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: transport
+            value: "Requires a personal Google Account, History on, age 18 or older, English and a location in the United States. Set up the connection on the web."
+        evidence:
+          - resourceId: review-gmhttp-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmc-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-cli
     versions:
       - track: current

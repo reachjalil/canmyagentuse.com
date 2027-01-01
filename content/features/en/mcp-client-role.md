@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 95
+    text: "Gemini web · Reviewed 2027-01-01. Gemini web can connect to a remote MCP server from Connected Apps. A person adds the server URL and selects the app in a conversation."
   - id: 94
     text: "Claude Code · Reviewed 2027-01-01. Claude Code can connect to local or hosted MCP servers and use their tools."
   - id: 93
@@ -76,6 +78,22 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 instantiates the official MCP SDK Client and connects configured local or remote servers for tools, prompts, resources, and server metadata."
 issues: []
 resources:
+  - id: review-gmdev-2027-01
+    title: "Google — Gemini Apps Developer Mode"
+    href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Live tool testing and authentication"
+  - id: review-gmc-2027-01
+    title: "Google — Custom connected apps in Gemini"
+    href: "https://support.google.com/gemini/answer/17209137?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, personal account, adding a server URL and registration"
   - id: review-clc-2027-01
     title: "Anthropic — MCP in Claude Code"
     href: "https://code.claude.com/docs/en/mcp"
@@ -320,6 +338,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP SDK Client and transport imports; createClient; connectTransport"
 support:
+  - harness: gemini-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Custom connected apps in Gemini"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Requires a personal Google Account, History on, age 18 or older, English and a location in the United States. Set up the connection on the web."
+        evidence:
+          - resourceId: review-gmc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmdev-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-cli
     versions:
       - track: current

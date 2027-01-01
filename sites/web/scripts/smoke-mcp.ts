@@ -229,6 +229,62 @@ try {
       (await search({ query, kind })).results.some((item) => item.slug === slug)
     );
   }
+  const byClient = await search({
+    query: "Google Tasks",
+    client: "gemini",
+    kind: "product",
+  });
+  assert.ok(byClient.results.some((item) => item.slug === "google-tasks"));
+  // Compare exact support records against the citations carried in the response.
+  const cell = z.object({
+    assessmentUrl: z.url(),
+    resourceScope: z.enum(["assessment", "definition"]),
+    assessment: z.object({
+      track: z.string(),
+      status: z.string(),
+      noteIds: z.array(z.number()),
+      evidence: z.array(z.object({ resourceId: z.string() })).optional(),
+    }),
+    notes: z.array(z.object({ id: z.number() })),
+    resources: z
+      .array(z.object({ id: z.string().optional(), href: z.url() }))
+      .min(1),
+  });
+  for (const [feature, harness, track, expected] of [
+    ["mcp-tasks", "claude-cli", "current", "partial"],
+    ["mcp-task-listing", "claude-cli", "current", "no"],
+    ["mcp-server-role", "codex-cli", "current", "no"],
+    ["mcp-tools", "gemini-web", "current", "partial"],
+    ["mcp-tools", "gemini-web", "gemini-2026", "partial"],
+    ["mcp-apps", "claude-desktop", "preview", "unknown"],
+  ] as const) {
+    const output = cell.parse(
+      await check("check_compatibility", { feature, harness, track })
+    );
+    assert.equal(
+      output.assessmentUrl,
+      `https://canmyagentuse.com/features/${feature}#cell-${harness}-${track}`
+    );
+    assert.equal(output.assessment.status, expected);
+    assert.equal(output.assessment.track, track);
+    assert.deepEqual(
+      new Set(output.notes.map((n) => n.id)),
+      new Set(output.assessment.noteIds)
+    );
+    const refs = output.assessment.evidence?.map((e) => e.resourceId) ?? [];
+    if (refs.length) {
+      assert.equal(output.resourceScope, "assessment");
+      assert.deepEqual(
+        new Set(output.resources.map((r) => r.id)),
+        new Set(refs)
+      );
+    } else {
+      assert.equal(expected, "unknown");
+      assert.equal(output.resourceScope, "definition");
+      assert.equal(output.resources.length, 1);
+    }
+  }
+  console.log("PASS Gemini product filter and six scoped, cited assessments");
   const checked = z
     .object({
       feature: z.object({ url: z.url() }),

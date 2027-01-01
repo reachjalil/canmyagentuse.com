@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 95
+    text: "Gemini web · Reviewed 2027-01-01. Google documents OAuth 2.1 for connected MCP apps. The setup flow also covers servers without dynamic registration."
   - id: 94
     text: "ChatGPT web · Reviewed 2027-01-01. The ChatGPT custom MCP flow can authenticate to an OAuth-protected server while discovering tools."
   - id: 93
@@ -70,6 +72,30 @@ notes:
     text: "Evidence checked 2026-08-29: Warp completes browser-based OAuth for protected MCP servers, stores credentials securely on-device, reuses them, and supports revocation."
 issues: []
 resources:
+  - id: review-gmdev-2027-01
+    title: "Google — Gemini Apps Developer Mode"
+    href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Live tool testing and authentication"
+  - id: review-gmc-2027-01
+    title: "Google — Custom connected apps in Gemini"
+    href: "https://support.google.com/gemini/answer/17209137?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, personal account, adding a server URL and registration"
+  - id: review-gmauth-2027-01
+    title: "Google — OAuth for connected apps"
+    href: "https://developers.google.com/connected-apps/mcp/oauth"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Authorization flow for Connected Apps Platform MCP integrations"
   - id: review-opm-2027-01
     title: "OpenAI — Custom MCP servers in ChatGPT"
     href: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
@@ -290,6 +316,29 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Authentication in MCP servers"
 support:
+  - harness: gemini-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "OAuth for connected apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Requires a personal Google Account, History on, age 18 or older, English and a location in the United States. Set up the connection on the web."
+        evidence:
+          - resourceId: review-gmauth-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmdev-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: chatgpt-web
     versions:
       - track: current

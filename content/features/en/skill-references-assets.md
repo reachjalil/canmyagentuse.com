@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "Gemini web · Reviewed 2027-01-01. Gemini can read supporting templates and reference files included when a skill is uploaded."
   - id: 90
     text: "Codex CLI · Reviewed 2027-01-01. Codex skills can bundle documentation and reusable files in references and assets folders."
   - id: 89
@@ -66,6 +68,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gmhow-2027-01
+    title: "Google — Writing Gemini skills"
+    href: "https://support.google.com/gemini/answer/17102773?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Discovering relevant skills and opening supporting files"
+  - id: review-gmskill-2027-01
+    title: "Google — Create and manage skills for Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094296?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported files and folders, scripts and invoking skills in chat"
   - id: review-opk-2027-01
     title: "OpenAI — Build skills"
     href: "https://learn.chatgpt.com/docs/build-skills"
@@ -275,6 +293,24 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Create and manage skills for Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: format
+            value: "Include supporting files in the original skill upload. Google restricts accepted file types and requires SKILL.md at the root."
+        evidence:
+          - resourceId: review-gmskill-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmhow-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [85]
         target:

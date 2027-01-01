@@ -70,7 +70,8 @@ export function checkCatalogCompatibility(
   catalog: McpCatalog,
   featureSlug: string,
   harnessSlug: string,
-  track = "current"
+  track = "current",
+  scope: "feature" | "assessment" = "feature"
 ) {
   const feature = catalog.features.find((item) => item.slug === featureSlug);
   const harness = catalog.harnesses.find((item) => item.slug === harnessSlug);
@@ -90,12 +91,33 @@ export function checkCatalogCompatibility(
     harness,
     ...catalog.harnesses.filter((item) => item.slug !== harnessSlug),
   ])[0]?.versions.find((item) => item.track === track);
+  const featureUrl = absoluteUrl(`/features/${feature.slug}`);
+  // Preserve full catalog reads. A tool answer cites just the selected cell.
+  const citations = new Set(version?.evidence?.map((item) => item.resourceId));
+  const referenced = feature.resources.filter(
+    (item) => item.id && citations.has(item.id)
+  );
+  const resourceScope =
+    scope === "feature"
+      ? "feature"
+      : referenced.length
+        ? "assessment"
+        : "definition";
+  const definition = {
+    title: `${feature.title} definition`,
+    href: feature.specification?.canonicalUrl ?? featureUrl,
+    kind: feature.specification?.canonicalUrl
+      ? ("spec" as const)
+      : ("note" as const),
+  };
   return {
+    assessmentUrl: `${featureUrl}#cell-${harness.slug}-${encodeURIComponent(track)}`,
+    resourceScope,
     evidencePolicy: CATALOG_EVIDENCE_POLICY,
     feature: {
       slug: feature.slug,
       title: feature.title,
-      url: absoluteUrl(`/features/${feature.slug}`),
+      url: featureUrl,
       updated: feature.updated,
     },
     harness: {
@@ -106,8 +128,16 @@ export function checkCatalogCompatibility(
       updated: harness.updated,
     },
     assessment: version,
-    notes: feature.notes,
-    resources: feature.resources,
+    notes:
+      scope === "feature"
+        ? feature.notes
+        : feature.notes.filter((note) => version?.noteIds.includes(note.id)),
+    resources:
+      scope === "feature"
+        ? feature.resources
+        : referenced.length
+          ? referenced
+          : [definition],
   };
 }
 

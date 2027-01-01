@@ -453,6 +453,20 @@
       "href": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Manage calendar events in Gemini",
+      "href": "https://support.google.com/gemini/answer/15305236?hl=en",
+      "id": "gemini-gcal",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Google Workspace in Gemini Apps",
+      "href": "https://support.google.com/gemini/answer/15229592?hl=en",
+      "id": "gemini-ws",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -564,6 +578,18 @@
       "prompt": "Use gwscli to check [calendar] for open times next Monday morning in [time zone]. Leave events unchanged.",
       "sourceIds": [
         "workspace-cli"
+      ]
+    },
+    {
+      "client": "gemini",
+      "question": "Can Gemini check a shared Google Calendar?",
+      "answer": "Yes. Gemini can look up events and work with secondary or shared calendars when your account has access.",
+      "setup": "Connect Google Workspace, enable activity and name the calendar, date range and time zone.",
+      "limit": "Check the selected calendar before allowing an edit. Undoing an event change may leave guests with a notification that has already been sent.",
+      "prompt": "In Google Calendar, check [calendar] on [date] in [time zone]. Give me two free half-hour windows. Do not create an event.",
+      "sourceIds": [
+        "gemini-gcal",
+        "gemini-ws"
       ]
     }
   ]

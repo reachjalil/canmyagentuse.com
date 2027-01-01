@@ -1,31 +1,37 @@
 ---
 title: Gemini
-description: "Gemini compatibility profile for the exact web product surface."
+description: "Find which apps Gemini can access on the web, how custom MCP servers work and which features require a personal or managed Google account."
 slug: gemini-web
 locale: en
-seoTitle: "Gemini (Web) — Can My Agent Use"
-socialTitle: "Gemini (Web)"
-socialDescription: Evidence-backed capability profile for Gemini on web.
-llmSummary: "Gemini is listed as a web harness column. Selected cells are sourced; every unreviewed cell remains unknown."
-audience: Engineers comparing chat, desktop, and CLI agent harnesses.
+seoTitle: "Gemini web app support for MCP, skills and Google Workspace"
+socialTitle: "Which apps and tools work with Gemini?"
+socialDescription: "Check account and location requirements for custom apps, saved skills and browser tasks in Gemini on the web."
+llmSummary: "Gemini web offers built-in Workspace connections and a separate custom MCP route. Access varies by account, country and activity settings. Check the exact workflow before connecting."
+audience: "People setting up Gemini in a browser."
 contentKind: harness
 status: published
-tags:
-  - web
-  - gemini
-updated: 2026-08-28
+tags: [web, gemini, mcp, skills, integrations]
+updated: 2027-01-01
 published: 2026-08-28
 family: Gemini
 vendor: Google
 surface: web
-summary: Gemini in the browser.
-tracks:
-  - current
-  - preview
+summary: "Gemini can find Workspace content, use saved skills and call remote MCP tools. Your account type determines which connections appear."
+tracks: [current, gemini-2026, preview]
 order: 30
 homepage: https://gemini.google.com
 ---
 
-Gemini appears here as a **Web** column so a capability page can show this harness next to others.
+## Which Gemini connection should I use?
 
-Support cells for this surface are published only when a dated note cites reviewable public evidence; every other cell remains **unknown**.
+Start with the [Gemini app guide](/gemini-integrations) for prompts and links to individual services.
+
+- **Gmail, Drive or Tasks.** Use the Google Workspace connection. On a [work or school account](https://support.google.com/gemini/answer/14959807?hl=en), check the Workspace edition and whether the administrator enables the app.
+- **A service with an MCP URL.** [Custom apps](https://support.google.com/gemini/answer/17209137?hl=en) are added on the web. Google currently requires a personal account, age 18 or older, History on, English and a location in the United States.
+- **A GitHub project.** [Import a repository](/products/github#gemini) to ask questions about one snapshot. To see new commits, attach the latest version.
+
+## Where did Gems go?
+
+Google is [transitioning Gems to skills](https://support.google.com/gemini/answer/18560919?hl=en), starting with personal accounts. Eligible users can choose a saved skill from a chat or a task. Earlier reviews referring to Gemini Spark are available under **Gemini 2026**.
+
+For terminal workflows, check [Gemini CLI](/harnesses/gemini-cli) separately.

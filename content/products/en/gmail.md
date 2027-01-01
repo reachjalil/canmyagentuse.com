@@ -312,6 +312,13 @@
       "href": "https://claude.com/docs/connectors/google/gmail",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "title": "Google Workspace in Gemini Apps",
+      "href": "https://support.google.com/gemini/answer/15229592?hl=en",
+      "id": "gemini-ws",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -430,6 +437,17 @@
       "prompt": "Use gwscli to list the subject and date of my last three Gmail threads from [sender]. Do not fetch bodies or change mail.",
       "sourceIds": [
         "workspace-cli"
+      ]
+    },
+    {
+      "client": "gemini",
+      "question": "Can Gemini find an earlier Gmail conversation?",
+      "answer": "Yes. Connect Google Workspace to search Gmail and summarize matching email.",
+      "setup": "Choose Gmail with @ in Gemini and describe the thread by sender, subject or date. Sign in to the account holding the mail and enable History.",
+      "limit": "Gemini can miss a later reply or text inside an image. Open the cited messages to check the date before using a deadline.",
+      "prompt": "Find Gmail messages from [sender] about [project] since [date]. Identify the newest decision and link the email you used. Do not send anything.",
+      "sourceIds": [
+        "gemini-ws"
       ]
     }
   ]

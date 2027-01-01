@@ -19,6 +19,8 @@ summary: Keep a run going after the operator leaves the session.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 85
+    text: "Gemini web · Reviewed 2027-01-01. Gemini can run tasks in the background and prepare scheduled responses while a person is away. Some actions still require confirmation."
   - id: 84
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. Cloud send hands an open terminal session and a copy of its work to a hosted agent that can continue after the terminal closes."
   - id: 83
@@ -65,6 +67,22 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations run on their own after setup, including before the user is awake or when matching email arrives, then save and report results."
 issues: []
 resources:
+  - id: review-gmsched-2027-01
+    title: "Google — Gemini schedules"
+    href: "https://support.google.com/gemini/answer/16316416?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, rollout, preparation time and active schedule limit"
+  - id: review-gmtask-2027-01
+    title: "Google — Tasks and workflows in Gemini Apps"
+    href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Eligibility, browser control, files and confirmation"
   - id: grok-build-t-send
     title: "Grok Build — Cloud send"
     href: https://docs.grok.com/build/features/cloud-send
@@ -476,6 +494,24 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: partial
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Tasks and workflows in Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Requires a personal account, History and age 18 or older. Google excludes the EEA, Nigeria, Switzerland and the UK from this task workflow."
+        evidence:
+          - resourceId: review-gmtask-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmsched-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: partial
         noteIds: [62]
         target:

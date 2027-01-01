@@ -19,6 +19,8 @@ summary: "A connector lets an agent use another service through an authorized ac
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 86
+    text: "Gemini web · Reviewed 2027-01-01. Gemini can connect to Gmail, Drive, Tasks and other Google services. Custom MCP connections use a different setup."
   - id: 85
     text: "Claude desktop · Reviewed 2027-01-01. The desktop app offers two connection paths, local extensions and cloud-hosted remote connectors."
   - id: 84
@@ -51,6 +53,30 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can use user-authorized email or cloud-storage connectors and lets users link or unlink them, but the reviewed page does not enumerate a stable complete connector catalog."
 issues: []
 resources:
+  - id: review-gmc-2027-01
+    title: "Google — Custom connected apps in Gemini"
+    href: "https://support.google.com/gemini/answer/17209137?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, personal account, adding a server URL and registration"
+  - id: review-gmwork-2027-01
+    title: "Google — Gemini for work or school accounts"
+    href: "https://support.google.com/gemini/answer/14959807?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Workspace editions, admin settings and Chat access"
+  - id: review-gmws-2027-01
+    title: "Google — Google Workspace in Gemini Apps"
+    href: "https://support.google.com/gemini/answer/15229592?hl=en"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Gmail, Drive, Calendar and other connections"
   - id: review-cld-2027-01
     title: "Anthropic — Local MCP servers on Claude Desktop"
     href: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
@@ -549,6 +575,27 @@ support:
   - harness: gemini-web
     versions:
       - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Google Workspace in Gemini Apps"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "The connected account and organization settings determine availability. A managed account can have Workspace apps without access to custom MCP connections."
+        evidence:
+          - resourceId: review-gmws-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmwork-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-gmc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: gemini-2026
         status: yes
         noteIds: [6]
         target:

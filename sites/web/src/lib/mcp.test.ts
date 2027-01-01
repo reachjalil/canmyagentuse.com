@@ -75,7 +75,12 @@ async function rpc(method: string, params = {}, id: number | undefined = 1) {
             _meta?: Record<string, unknown>;
           }[];
           isError?: boolean;
+          content: { type: "text"; text: string }[];
           structuredContent: {
+            assessmentUrl: string;
+            resourceScope: "definition" | "assessment";
+            notes: { id: number; text: string }[];
+            resources: { href: string; id?: string }[];
             results: { slug: string }[];
             record: Record<string, unknown>;
             assessment: { status: string };
@@ -357,6 +362,58 @@ describe("public catalog MCP", () => {
     expect(response.result.structuredContent.assessment.status).toBe(
       authored.status
     );
+  });
+  it("returns only the cited resources and notes of the exact client assessment", async () => {
+    const args = {
+      feature: feature.slug,
+      harness: "claude-desktop",
+      track: "current",
+    };
+    const out = (
+      await (
+        await rpc("tools/call", {
+          name: "check_compatibility",
+          arguments: args,
+        })
+      ).json()
+    ).result;
+    const version = feature.support
+      .find((r) => r.harness === args.harness)
+      ?.versions?.find((v) => v.track === args.track);
+    assert.ok(version?.evidence?.length);
+    const ids = version.evidence.map((e) => e.resourceId);
+    expect(out.structuredContent.resources).toEqual(
+      feature.resources.filter((r) => r.id && ids.includes(r.id))
+    );
+    expect(out.structuredContent.notes).toEqual(
+      feature.notes.filter((n) => version.noteIds.includes(n.id))
+    );
+    expect(out.structuredContent.resourceScope).toBe("assessment");
+    expect(out.structuredContent.assessmentUrl).toBe(
+      "https://canmyagentuse.com/features/mcp-apps#cell-claude-desktop-current"
+    );
+    expect(JSON.parse(out.content[0].text)).toEqual(out.structuredContent);
+  });
+  it("gives an unknown track only definition context without borrowing another assessment", async () => {
+    const args = {
+      feature: feature.slug,
+      harness: "claude-desktop",
+      track: "preview",
+    };
+    const out = (
+      await (
+        await rpc("tools/call", {
+          name: "check_compatibility",
+          arguments: args,
+        })
+      ).json()
+    ).result.structuredContent;
+    expect(out.assessment.status).toBe("unknown");
+    expect(out.notes).toEqual([]);
+    expect(out.resourceScope).toBe("definition");
+    expect(out.resources).toHaveLength(1);
+    expect(out.resources[0].href).toBe(feature.specification?.canonicalUrl);
+    expect(out.assessmentUrl).toContain("#cell-claude-desktop-preview");
   });
   it("keeps missing evidence unknown and rejects unknown tracks and slugs", async () => {
     const empty = {
