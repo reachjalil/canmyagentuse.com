@@ -416,7 +416,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

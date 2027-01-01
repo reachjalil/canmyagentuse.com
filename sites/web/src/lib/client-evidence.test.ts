@@ -1,0 +1,77 @@
+import { readFileSync, readdirSync } from "node:fs";
+import {
+  featureSchema,
+  harnessSchema,
+  expandFeatureSupport,
+  providerMark,
+} from "@canmyagentuse/catalog";
+import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
+
+function readMeta(path: string) {
+  const file = readFileSync(
+    new URL(`../../../../content/${path}.md`, import.meta.url),
+    "utf8"
+  );
+  return parse(file.slice(4).split("\n---\n")[0] ?? "");
+}
+
+const feature = (slug: string) =>
+  featureSchema.parse(readMeta(`features/en/${slug}`));
+const harness = (slug: string) =>
+  harnessSchema.parse(readMeta(`harnesses/en/${slug}`));
+
+describe("Grok Build and historical Cursor support", () => {
+  it("keeps the old URL searchable while reserving its evidence for the historical track", () => {
+    const desktop = harness("cursor");
+    expect(desktop.title).toMatch(/Grok Build.*Cursor/);
+    expect(desktop.tracks).toContain("cursor-2026");
+    expect(providerMark(desktop.vendor, desktop.slug)?.id).not.toBe("cursor");
+    const features = readdirSync(
+      new URL("../../../../content/features/en/", import.meta.url)
+    ).filter((file) => file.endsWith(".md"));
+    let legacy = 0;
+    for (const file of features) {
+      const f = feature(file.slice(0, -3));
+      const record = f.support.find((row) => row.harness === desktop.slug);
+      for (const v of record?.versions ?? []) {
+        if (v.track === "cursor-2026") {
+          legacy++;
+          expect(v.evidence.length, f.slug).toBeGreaterThan(0);
+        } else if (v.track === "current" && v.status !== "unknown") {
+          expect(
+            v.evidence.some((e) => e.observedAt >= "2026-12-01"),
+            f.slug
+          ).toBe(true);
+        }
+      }
+    }
+    expect(legacy).toBe(67);
+  });
+
+  it("keeps the desktop and Terminal UI assessments independent", () => {
+    const clients = readdirSync(
+      new URL("../../../../content/harnesses/en/", import.meta.url)
+    )
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => harness(file.slice(0, -3)));
+    const cells = (slug: string) => {
+      const columns = expandFeatureSupport(feature(slug), clients);
+      return ["cursor", "grok-build-tui"].map((id) =>
+        columns
+          .find((c) => c.harness.slug === id)
+          ?.versions.find((v) => v.track === "current")
+      );
+    };
+    expect(cells("mcp-tools").map((c) => c?.status)).toEqual(["yes", "yes"]);
+    const project = cells("skill-project-scope");
+    expect(project[0]?.qualifiers?.[0]?.value).toContain(".cursor/skills/");
+    expect(project[1]?.qualifiers?.[0]?.value).toContain(".grok/skills/");
+    expect(project[0]?.evidence?.[0]?.resourceId).toBeTruthy();
+    expect(project[1]?.evidence?.[0]?.resourceId).toBeTruthy();
+    expect(project[0]?.evidence?.[0]?.resourceId).not.toBe(
+      project[1]?.evidence?.[0]?.resourceId
+    );
+    expect(cells("mcp-apps")[0]?.status).toBe("yes");
+  });
+});

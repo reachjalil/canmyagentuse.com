@@ -20,6 +20,8 @@ specLabel: Common product term
 parent: instructions
 highlight: false
 notes:
+  - id: 85
+    text: "Grok Build desktop · Reviewed 2027-01-01. User rules provide personal instructions across desktop projects."
   - id: 84
     text: "Evidence checked 2026-09-01: Vibe Work Projects can store Project-specific instructions that apply to every chat in that Project. The source does not establish an account-wide instruction for every Vibe chat or a Vibe Code instruction format."
   - id: 83
@@ -52,6 +54,14 @@ notes:
     text: "Evidence checked 2026-08-29: Each Grok Automation persists a named instruction message and reuses it for fresh scheduled or triggered runs, but this does not establish account-wide instructions for every ordinary Grok chat."
 issues: []
 resources:
+  - id: grok-build-d-rule
+    title: "Grok Build — Project instructions"
+    href: https://docs.grok.com/build/agents-window/rules
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Project and user rules, AGENTS.md and subdirectories"
   - id: mistral-vibe-work-projects
     title: "Mistral Docs — Group tasks with Projects"
     href: https://docs.mistral.ai/vibe/work/projects
@@ -564,6 +574,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Project instructions"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "User rules and repository instructions have different scopes."
+        evidence:
+          - resourceId: grok-build-d-rule
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

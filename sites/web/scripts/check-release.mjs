@@ -67,7 +67,15 @@ assert.ok(
   comparisons.includes("compare-apps") && comparisons.length >= 7,
   "Missing comparison guides"
 );
+const profiles = ["cursor", "grok-build-tui", "codex-cli", "claude-cli"].map(
+  (slug) => `/harnesses/${slug}`
+);
 const checks = [
+  ...profiles.flatMap((path) => [
+    [path, "text/html"],
+    [path, "text/markdown"],
+  ]),
+  ["/api/v1/harnesses.json", "application/json"],
   ...(recording ? [[new URL(recording).pathname, "video/mp4"]] : []),
   ...comparisons.flatMap((slug) => [
     [`/${slug}`, "text/html"],
@@ -117,6 +125,47 @@ for (const [path, type] of checks) {
     type === "video/mp4" || type === "application/zip" ? "" : raw.toString();
   assert.ok(raw.length > 0);
   if (type.includes("json")) JSON.parse(text);
+  if (path === "/api/v1/harnesses.json") {
+    const slugs = JSON.parse(text).items.map((client) => client.slug);
+    assert.ok(!slugs.includes("chatgpt-cli"));
+    assert.ok(
+      profiles.every((profile) => slugs.includes(profile.split("/").pop()))
+    );
+  }
+  if (type === "text/html" && profiles.includes(path)) {
+    const atomic = JSON.parse(
+      local("/api/v1/features.json").toString()
+    ).items.filter((f) => f.capabilityKind === "atomic");
+    assert.equal(
+      text.match(/data-client-row/g)?.length,
+      atomic.length,
+      `${path} prerendered capabilities`
+    );
+    assert.match(
+      text,
+      /<noscript>[\s\S]*?\.cp-feature\[data-later\]\s*\{\s*display:\s*grid/
+    );
+    assert.ok(
+      atomic.every((f) =>
+        text.includes(
+          `/features/${f.slug}#cell-${path.split("/").pop()}-current`
+        )
+      )
+    );
+  }
+  if (type === "text/html" && path.startsWith("/features/")) {
+    const harnesses = JSON.parse(
+      local("/api/v1/harnesses.json").toString()
+    ).items;
+    assert.ok(
+      harnesses.every((h) => text.includes(`id="cell-${h.slug}-current"`)),
+      `${path} prerendered clients`
+    );
+    assert.match(
+      text,
+      /<noscript>[\s\S]*?\.cp-row\[data-track\]\s*\{\s*display:\s*block/
+    );
+  }
   if (type === "text/markdown")
     assert.ok(
       raw.equals(local(path.endsWith(".md") ? path : `${path}.md`)),

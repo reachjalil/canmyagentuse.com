@@ -11,7 +11,7 @@ audience: Engineers evaluating multi-agent correctness, privacy, and token cost.
 contentKind: feature
 status: published
 tags: [runtime, subagents, context, isolation, security]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Define which conversation, instructions, files, memory, and tools a child receives.
@@ -20,6 +20,10 @@ aliases: [child context, subagent isolation, context inheritance]
 parent: subagents
 related: [context-window, subagent-approval-boundaries, secrets-management]
 notes:
+  - id: 90
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal creates a separate session context for a child agent."
+  - id: 89
+    text: "Grok Build desktop · Reviewed 2027-01-01. A child starts in its own context and receives the task information provided in the parent’s prompt."
   - id: 88
     text: "Evidence checked 2026-09-02: Grok Bot provides hardware-level VM isolation per user, and isolates personalities and workspaces among Bots sharing the dedicated computer."
   - id: 76
@@ -46,6 +50,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-t-child
+    title: "Grok Build — Terminal UI subagents"
+    href: https://docs.grok.com/build/features/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Independent sessions, summaries and built-in agent types"
+  - id: grok-build-d-child
+    title: "Grok Build — Agents Window subagents"
+    href: https://docs.grok.com/build/agents-window/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Context, execution modes, model selection and FAQ"
   - id: xai-grok-bot-teams-enterprise
     title: "xAI — Grok Bot for teams and enterprises"
     href: https://docs.x.ai/grok-bot/teams-and-enterprises
@@ -175,6 +195,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Separate conversation context does not guarantee process or filesystem isolation."
+        evidence:
+          - resourceId: grok-build-t-child
+            type: documented
+            observedAt: 2027-01-01
   - harness: zed-agent
     versions:
       - track: current
@@ -287,6 +324,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Conversation separation alone does not isolate files or tool permissions."
+        evidence:
+          - resourceId: grok-build-d-child
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

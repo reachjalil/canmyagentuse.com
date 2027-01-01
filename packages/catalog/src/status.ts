@@ -102,6 +102,7 @@ export type MatrixView = (typeof MATRIX_VIEWS)[number];
 export const TRACK_LABELS: Record<string, string> = {
   current: "Current",
   preview: "Preview",
+  "cursor-2026": "Cursor 2026",
 };
 
 export const TARGET_KINDS = [

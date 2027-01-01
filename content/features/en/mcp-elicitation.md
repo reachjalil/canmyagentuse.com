@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-09-03
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Handle structured user-input requests initiated by an MCP server."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. The desktop can answer requests for additional user input initiated by a connected MCP server."
   - id: 89
     text: "Evidence checked 2026-09-03 against the fixed VS Code 1.107 release notes: Visual Studio Code implements MCP Elicitation in Chat, including URL-mode elicitation and enum-choice enhancements for connected MCP servers."
   - id: 83
@@ -50,6 +52,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 explicitly leaves the MCP elicitation client capability commented out in the released client options."
 issues: []
 resources:
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -350,6 +360,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "The capability table does not enumerate every elicitation mode."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

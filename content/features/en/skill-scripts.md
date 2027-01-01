@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: "Resolve and execute optional scripts included with an Agent Skill under explicit runtime policy."
@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 86
+    text: "Grok Build desktop · Reviewed 2027-01-01. The editor can run executable scripts referenced by relative path from SKILL.md."
   - id: 85
     text: "Evidence checked 2026-08-29: Gemini Spark skill packages accept Python and shell scripts under an explicit runtime policy that blocks scripts requiring Internet access and prevents external website actions or requests."
   - id: 1
@@ -56,6 +58,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: grok-build-d-skill
+    title: "Grok Build — Agents Window skills"
+    href: https://docs.grok.com/build/agents-window/skills
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, search paths, slash menu and supporting files"
   - title: Agent Skills scripts reference
     href: https://agentskills.io/specification
     kind: spec
@@ -233,6 +243,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A compatible interpreter, the files and permission to execute are required."
+        evidence:
+          - resourceId: grok-build-d-skill
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

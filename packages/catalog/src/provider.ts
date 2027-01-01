@@ -607,6 +607,13 @@ export function providerMark(
   provider: string,
   productSlug?: string
 ): ProviderMarkAuthorization | undefined {
+  // The permanent Cursor URL now also identifies Grok Build. Preserve the
+  // old product mark for historical records and use an original monogram today.
+  if (
+    productSlug?.trim().toLocaleLowerCase() === "cursor" &&
+    provider.trim().toLocaleLowerCase() === "spacexsi"
+  )
+    return undefined;
   const productMarkId = productSlug
     ? PRODUCT_MARK_ALIASES[productSlug.trim().toLocaleLowerCase()]
     : undefined;

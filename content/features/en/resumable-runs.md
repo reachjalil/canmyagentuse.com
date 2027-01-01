@@ -11,7 +11,7 @@ audience: Operators relying on long-running or mobile agent workflows.
 contentKind: feature
 status: published
 tags: [operations, reliability, resume, checkpoints]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: operations
 summary: Continue a previously saved product session.
@@ -20,6 +20,8 @@ aliases: [resume agent, reconnect run, run checkpoint, session recovery]
 parent: usage-and-reliability
 related: [background-agents, conversation-export]
 notes:
+  - id: 902
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The client can resume a saved session by identifier or continue the most recent one."
   - id: 901
     text: "Evidence checked 2026-08-29: Claude Desktop Cowork sessions persist so users can leave, reopen from another Claude surface, monitor, answer, and redirect work while cloud execution continues."
   - id: 82
@@ -55,6 +57,14 @@ notes:
   - id: 61
     text: "Evidence checked 2026-08-29: Every Grok Automation run is saved as a full conversation that users can open and continue where the automation left off."
 resources:
+  - id: grok-build-t-cli
+    title: "Grok Build — CLI reference"
+    href: https://docs.grok.com/build/cli/reference
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Session, export, model and reasoning options"
   - id: aider-v0860-options-restore
     title: "Aider v0.86.0 — Command-line options"
     href: "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/website/docs/config/options.md"
@@ -224,6 +234,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [902]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — CLI reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use grok --resume with a session ID when the directory contains multiple sessions."
+        evidence:
+          - resourceId: grok-build-t-cli
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-desktop
     versions:
       - track: current
@@ -516,7 +543,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

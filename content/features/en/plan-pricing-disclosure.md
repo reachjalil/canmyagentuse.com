@@ -11,7 +11,7 @@ audience: Buyers, engineers, finance teams, and administrators comparing the tot
 contentKind: feature
 status: published
 tags: [operations, pricing, plans, billing]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: operations
 summary: Compare documented plan, seat, included-usage, credit, and overage pricing by exact product.
@@ -20,6 +20,8 @@ aliases: [pricing, subscription cost, seat price, credits, overage pricing]
 parent: usage-and-reliability
 related: [usage-metering, rate-limit-disclosure]
 notes:
+  - id: 75
+    text: "Grok Build desktop · Reviewed 2027-01-01. The provider publishes plan tiers and usage allowances and distinguishes new subscriptions from legacy plans."
   - id: 74
     text: "Evidence checked 2026-08-29: Google support documents the personal-account Gemini plan ladder and relative included usage across no plan, AI Plus, AI Pro, and AI Ultra, but the reviewed support pages delegate exact subscription prices to plan selection and Google One."
   - id: 73
@@ -39,6 +41,14 @@ notes:
   - id: 60
     text: "Evidence checked 2026-08-29: Microsoft publishes current individual Copilot subscription prices for Microsoft 365 Personal, Family, and Premium with yearly and monthly billing terms."
 resources:
+  - id: grok-build-d-cost
+    title: "Grok Build — Pricing and plans"
+    href: https://docs.grok.com/build/agents-window/help/account-and-billing/pricing
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Plan comparison, included usage and Enterprise controls"
   - id: amp-2026-08-pricing
     title: "Amp — Pricing"
     href: https://ampcode.com/docs/pricing
@@ -355,6 +365,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [75]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Pricing and plans"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: plan
+            value: "Check your subscription generation before comparing a bill with current advertised prices."
+        evidence:
+          - resourceId: grok-build-d-cost
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

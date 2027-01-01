@@ -59,6 +59,22 @@ export function redirectCanonicalHost(request: Request): Response | undefined {
     url.protocol = "https:";
   }
   const read = request.method === "GET" || request.method === "HEAD";
+  // The retired ChatGPT CLI profile had no assessments. Keep the old
+  // navigation URLs useful without treating the identifier as an MCP alias.
+  if (
+    read &&
+    /^\/(?:harnesses|agents)\/chatgpt-cli(?:\.md|\/)?$/.test(url.pathname)
+  ) {
+    url.pathname = url.pathname.endsWith(".md")
+      ? "/harnesses/codex-cli.md"
+      : "/harnesses/codex-cli";
+  }
+  if (
+    read &&
+    /^\/api\/v1\/(?:harnesses|agents)\/chatgpt-cli\.json$/.test(url.pathname)
+  ) {
+    url.pathname = "/api/v1/harnesses/codex-cli.json";
+  }
   // Old shared links keep their prefilled form. New links send only /report over HTTP.
   if (
     read &&

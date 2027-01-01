@@ -11,7 +11,7 @@ audience: Engineers and administrators controlling agent spend.
 contentKind: feature
 status: published
 tags: [operations, usage, cost, metering]
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: operations
 summary: Inspect documented product usage such as requests, tokens, or cost.
@@ -404,7 +404,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [2]
         target:

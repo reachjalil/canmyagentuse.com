@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, plugins]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Discover and install extensions through a documented registry or marketplace."
@@ -21,6 +21,10 @@ parent: plugins
 related: []
 highlight: false
 notes:
+  - id: 86
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The Marketplace tab can browse and install packages from configured sources."
+  - id: 85
+    text: "Grok Build desktop · Reviewed 2027-01-01. A team marketplace can distribute both native and portable packages through the same installation flow."
   - id: 7
     text: "Evidence checked 2026-09-02: Copilot CLI exposes copilot plugin marketplace list and browse commands to discover and install plugins, with default registered copilot-plugins and awesome-copilot registries."
   - id: 50
@@ -41,6 +45,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native or portable plugin loader, marketplace, failure-isolation contract, or vendor-extension format."
 issues: []
 resources:
+  - id: grok-build-t-skill
+    title: "Grok Build — Terminal skills and plugins"
+    href: https://docs.grok.com/build/features/skills-plugins-marketplaces
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skills, plugins, paths and marketplace sources"
+  - id: grok-build-d-plugin
+    title: "Grok Build — Plugins for the Agents Window"
+    href: https://docs.grok.com/build/agents-window/plugins
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported formats, marketplace flow and manifest locations"
   - id: github-copilot-cli-plugins-finding
     title: "GitHub Copilot CLI — Finding and installing plugins"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing
@@ -138,6 +158,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal skills and plugins"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The available packages depend on configured marketplace sources."
+        evidence:
+          - resourceId: grok-build-t-skill
+            type: documented
+            observedAt: 2027-01-01
   - harness: chatgpt-web
     versions:
       - track: current
@@ -259,6 +296,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Plugins for the Agents Window"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Availability depends on the marketplaces configured for the team."
+        evidence:
+          - resourceId: grok-build-d-plugin
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         stage: stable
         noteIds: [6]

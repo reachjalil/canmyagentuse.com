@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - interfaces
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: Invoke reusable MCP prompt templates.
@@ -29,6 +29,8 @@ parent: mcp
 related: [mcp-tools, mcp-resources]
 highlight: false
 notes:
+  - id: 84
+    text: "Grok Build desktop · Reviewed 2027-01-01. Desktop users can access prompt templates and workflows supplied by a connected server."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement MCP prompts/list or prompts/get."
   - id: 9
@@ -55,6 +57,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 pages through prompt templates from connected MCP servers and retrieves a selected prompt with optional arguments."
 issues: []
 resources:
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -338,6 +348,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "The server must publish prompts."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

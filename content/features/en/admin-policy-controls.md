@@ -11,7 +11,7 @@ audience: Enterprise administrators, security teams, and platform owners.
 contentKind: feature
 status: published
 tags: [security, governance, policy, enterprise]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: security-privacy
 summary: Centrally configure and enforce product settings for an organization.
@@ -496,7 +496,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:

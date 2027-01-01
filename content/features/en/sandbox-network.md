@@ -12,13 +12,17 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Allow, deny, or restrict outbound network access from a tool sandbox.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 79
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. Linux can limit child-process network access in sandboxed sessions. On macOS the documented strict and read-only child network settings have no effect."
+  - id: 78
+    text: "Grok Build desktop · Reviewed 2027-01-01. Terminal commands can run in a sandbox that limits outbound network activity."
   - id: 77
     text: "Evidence checked 2026-08-29: Claude Team and Enterprise owners can control outbound network access from the code and file-creation sandbox and restrict it with an approved-domain allowlist."
   - id: 76
@@ -39,6 +43,22 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin security profiles enforce outbound hostname or CIDR allowlists on managed session VMs and block every other destination across shells, browsers, packages, and scripts."
 issues: []
 resources:
+  - id: grok-build-t-sandbox
+    title: "Grok Build — Terminal sandbox"
+    href: https://docs.grok.com/build/features/sandbox
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Profiles, child process network and platform differences"
+  - id: grok-build-d-term
+    title: "Grok Build — Desktop terminal"
+    href: https://docs.grok.com/build/agents-window/agent/tools/terminal
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Run modes and sandboxing"
   - id: anthropic-claude-desktop-sandbox-network
     title: Anthropic — Create and edit files with Claude
     href: https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
@@ -112,6 +132,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Restrictions in a profile; Network policy"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: partial
+        noteIds: [79]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal sandbox"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Opt in to sandboxing. These limits exclude the in-process model API and web tools."
+        evidence:
+          - resourceId: grok-build-t-sandbox
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-web
     versions:
       - track: current
@@ -260,6 +297,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: partial
+        noteIds: [78]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop terminal"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Check platform support and the selected Run Mode. This evidence covers terminal commands."
+        evidence:
+          - resourceId: grok-build-d-term
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: partial
         noteIds: [4]
         target:

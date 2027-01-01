@@ -11,7 +11,7 @@ audience: Security engineers and teams connecting agents to real systems.
 contentKind: feature
 status: published
 tags: [security, secrets, credentials, redaction]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: security-privacy
 summary: Store and provide credentials through a documented secrets feature.
@@ -261,7 +261,7 @@ support:
             observedAt: 2026-08-29
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [1]
         target:

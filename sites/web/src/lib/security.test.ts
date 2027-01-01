@@ -7,6 +7,23 @@ import {
 } from "./security";
 
 describe("redirectCanonicalHost", () => {
+  it.each([
+    ["/harnesses/chatgpt-cli", "/harnesses/codex-cli"],
+    ["/agents/chatgpt-cli.md", "/harnesses/codex-cli.md"],
+    ["/api/v1/harnesses/chatgpt-cli.json", "/api/v1/harnesses/codex-cli.json"],
+    ["/api/v1/agents/chatgpt-cli.json", "/api/v1/harnesses/codex-cli.json"],
+  ])(
+    "retains a single-hop route from the former placeholder %s",
+    (oldPath, actualPath) => {
+      const r = redirectCanonicalHost(
+        new Request(`https://canmyagentuse.com${oldPath}`)
+      );
+      expect(r?.status).toBe(301);
+      expect(r?.headers.get("location")).toBe(
+        `https://canmyagentuse.com${actualPath}`
+      );
+    }
+  );
   it("sends www to the apex host", () => {
     const response = redirectCanonicalHost(
       new Request("https://www.canmyagentuse.com/features")

@@ -11,7 +11,7 @@ audience: Engineers comparing model access and routing control.
 contentKind: feature
 status: published
 tags: [models, routing, control]
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: models-context
 summary: Choose the model or documented model class used for a run.
@@ -20,6 +20,8 @@ aliases: [model picker, model choice, model routing]
 parent: models-and-context
 related: [local-models, reasoning-effort-controls, model-fallback]
 notes:
+  - id: 90
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The user can list available models and choose a model for a session."
   - id: 88
     text: "Evidence checked 2026-09-02: Goose CLI supports explicit provider and model configuration via the interactive 'goose configure' setup wizard, the --provider and --model command-line flags, and GOOSE_PROVIDER/GOOSE_MODEL environment variables."
   - id: 89
@@ -72,6 +74,14 @@ notes:
     text: "Evidence checked 2026-08-29: Consumer Microsoft Copilot on the web exposes selectable conversation modes, including Smart explicitly powered by GPT-5, plus Quick response, Think Deeper, Study and learn, and Search."
 issues: []
 resources:
+  - id: grok-build-t-cli
+    title: "Grok Build — CLI reference"
+    href: https://docs.grok.com/build/cli/reference
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Session, export, model and reasoning options"
   - id: xai-grok-web-models
     title: "xAI — Models"
     href: https://docs.x.ai/developers/models
@@ -288,6 +298,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Model management and custom agents"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — CLI reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use grok models to identify an available ID and --model to select it."
+        evidence:
+          - resourceId: grok-build-t-cli
+            type: documented
+            observedAt: 2027-01-01
   - harness: goose
     versions:
       - track: current
@@ -776,7 +803,7 @@ support:
             observedAt: 2026-08-28
   - harness: cursor
     versions:
-      - track: current
+      - track: cursor-2026
         status: yes
         noteIds: [7]
         target:

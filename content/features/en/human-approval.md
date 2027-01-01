@@ -12,13 +12,17 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Pause before a tool action or file change until a person confirms.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 89
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. Ask permission mode prompts before actions that have not already been allowed."
+  - id: 88
+    text: "Grok Build desktop · Reviewed 2027-01-01. The default desktop flow lets a person review tool arguments and approve an MCP action."
   - id: 87
     text: "Evidence checked 2026-09-02: Vibe Work requires confirmation before sensitive actions that touch external systems, including sending messages, creating or deleting records, and modifying shared data; users can approve once, pre-authorize a function for the session, or decline."
   - id: 84
@@ -75,6 +79,22 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks requires approval or user takeover for payments, personal-data submission, communications, account changes, and other sensitive actions."
 issues: []
 resources:
+  - id: grok-build-t-policy
+    title: "Grok Build — Terminal permissions"
+    href: https://docs.grok.com/build/features/permissions
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Permission modes and allow/deny rules"
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: mistral-vibe-work-safety-and-approvals
     title: "Mistral Docs — Safety and approvals"
     href: https://docs.mistral.ai/vibe/work/safety-and-approvals
@@ -307,6 +327,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Spark helps you keep you & your info safe; Supervise important & sensitive tasks; What Workspace actions can Gemini Spark perform?"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal permissions"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Review the permission mode and any explicit allow or deny rules."
+        evidence:
+          - resourceId: grok-build-t-policy
+            type: documented
+            observedAt: 2027-01-01
   - harness: chrome-webmcp-preview
     versions:
       - track: current
@@ -595,6 +632,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Allowlisted tools or automatic review can change the prompt behavior."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

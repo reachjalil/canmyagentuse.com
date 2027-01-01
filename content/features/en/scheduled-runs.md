@@ -19,6 +19,8 @@ summary: Start a task on a schedule without a new human prompt.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 87
+    text: "Grok Build desktop · Reviewed 2027-01-01. The built-in /automate skill can configure a recurring automation with a schedule."
   - id: 86
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI supports scheduled prompts using the /every slash command for recurring runs (intervals between 10s and 1d) and /after for delayed one-shot runs, with session or background scope."
   - id: 85
@@ -63,6 +65,14 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations on grok.com run once, daily, weekdays, weekly, monthly, or yearly at a user-selected local time, with pause, resume, edit, delete, and Run now controls."
 issues: []
 resources:
+  - id: grok-build-d-skill
+    title: "Grok Build — Agents Window skills"
+    href: https://docs.grok.com/build/agents-window/skills
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, search paths, slash menu and supporting files"
   - id: github-copilot-cli-scheduled-prompts
     title: "GitHub Copilot CLI — Schedule prompts"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/schedule-prompts
@@ -593,6 +603,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: partial
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The desktop creates an automation. Execution uses the configured automation environment."
+        evidence:
+          - resourceId: grok-build-d-skill
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

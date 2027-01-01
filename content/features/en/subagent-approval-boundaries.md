@@ -11,7 +11,7 @@ audience: Security engineers and operators supervising delegated actions.
 contentKind: feature
 status: published
 tags: [runtime, subagents, approvals, permissions, security]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Control child-agent tools, inherited permissions, and approval behavior.
@@ -20,6 +20,8 @@ aliases: [child approvals, delegated permissions, subagent least privilege]
 parent: subagents
 related: [human-approval, subagent-mcp-access, subagent-write-access, secrets-management]
 notes:
+  - id: 90
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. Built-in explore and plan children exclude shell and editing actions, while the general-purpose type has broader tools."
   - id: 89
     text: "Evidence checked 2026-09-02: Copilot CLI custom subagents configure an explicit tools list, while built-in and delegated subagents inherit tool permission dialogs unless Autopilot mode is enabled to grant autonomous execution."
   - id: 88
@@ -38,6 +40,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-t-child
+    title: "Grok Build — Terminal UI subagents"
+    href: https://docs.grok.com/build/features/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Independent sessions, summaries and built-in agent types"
   - id: github-copilot-cli-subagent-tools
     title: "GitHub Copilot CLI — Allowing and denying tool use"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools
@@ -136,6 +146,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "These are role restrictions. Per-tool approval inheritance is unspecified."
+        evidence:
+          - resourceId: grok-build-t-child
+            type: documented
+            observedAt: 2027-01-01
   - harness: warp
     versions:
       - track: current

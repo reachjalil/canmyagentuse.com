@@ -11,7 +11,7 @@ audience: Security operations, compliance, and platform teams.
 contentKind: feature
 status: published
 tags: [security, audit, observability, enterprise]
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: security-privacy
 summary: Record security-relevant activity in an administrative audit log.
@@ -20,6 +20,8 @@ aliases: [activity log, security log, admin audit]
 parent: data-security-controls
 related: [admin-policy-controls, subagent-approval-boundaries, conversation-export]
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. The plan comparison lists audit logs for Enterprise workspaces."
   - id: 89
     text: "Evidence checked 2026-09-02: Microsoft Purview Audit records Microsoft 365 Copilot activity, logging events such as Copilot prompt entered, Copilot response generated, and sensitivity labels accessed across enterprise tenants."
   - id: 82
@@ -52,6 +54,14 @@ notes:
     text: "Evidence checked 2026-08-29: Devin Enterprise exposes customer-facing security and administrative audit records with actor, action, organization, timestamp, data, filters, and pagination."
 issues: []
 resources:
+  - id: grok-build-d-cost
+    title: "Grok Build — Pricing and plans"
+    href: https://docs.grok.com/build/agents-window/help/account-and-billing/pricing
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Plan comparison, included usage and Enterprise controls"
   - id: cognition-windsurf-hooks-audit
     title: "Cognition — Cascade hooks"
     href: https://docs.devin.ai/desktop/cascade/hooks
@@ -483,6 +493,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Pricing and plans"
+          observedAt: 2027-01-01
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: plan
+            value: "Enterprise plan required. The comparison does not specify the full event set."
+        evidence:
+          - resourceId: grok-build-d-cost
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [5]
         target:

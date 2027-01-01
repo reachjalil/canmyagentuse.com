@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Complete the MCP authorization flow for protected remote servers."
@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. For a protected remote server, the terminal can start a browser sign-in on first use."
+  - id: 89
+    text: "Grok Build desktop · Reviewed 2027-01-01. The Agents Window supports OAuth for its URL-based MCP connections."
   - id: 88
     text: "Evidence checked 2026-09-02: Grok on the web and Grok Bot support OAuth authorization for remote MCP connectors, with backend token management preventing token exposure to models."
   - id: 86
@@ -60,6 +64,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp completes browser-based OAuth for protected MCP servers, stores credentials securely on-device, reuses them, and supports revocation."
 issues: []
 resources:
+  - id: grok-build-t-mcp
+    title: "Grok Build — Terminal UI MCP servers"
+    href: https://docs.grok.com/build/features/mcp-servers
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Local and remote servers, OAuth, project scope and compatibility"
+  - id: grok-build-d-mcp
+    title: "Grok Build — Desktop MCP"
+    href: https://docs.grok.com/build/agents-window/mcp
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "How it works, protocol support, available tools and approvals"
   - id: xai-grok-custom-mcp-tunneling
     title: "xAI — Custom MCP Server Tunneling"
     href: https://docs.x.ai/grok/connectors/custom-mcp-tunneling
@@ -232,6 +252,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Authentication in MCP servers"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal UI MCP servers"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "The HTTP endpoint must support OAuth and a browser must be available."
+        evidence:
+          - resourceId: grok-build-t-mcp
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -396,6 +433,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Desktop MCP"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "The server must offer a compatible flow over SSE or Streamable HTTP."
+        evidence:
+          - resourceId: grok-build-d-mcp
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [3]
         target:

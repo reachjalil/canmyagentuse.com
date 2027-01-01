@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - interfaces
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: Show text or tool events as they arrive during a run.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 903
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. Machine clients can consume JSON events as a headless run progresses."
   - id: 902
     text: "Evidence checked 2026-08-29: Gemini Spark's web work panel reports a task's completed, current, and planned steps while it works and surfaces relevant skills, Connected Apps, and files used or created."
   - id: 901
@@ -39,6 +41,14 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks displays live progress steps, websites, actions, and intermediate results while running, but token-level answer streaming is not established by this evidence."
 issues: []
 resources:
+  - id: grok-build-t-print
+    title: "Grok Build — Headless execution"
+    href: https://docs.grok.com/build/cli/headless-scripting
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Resume flags and output formats"
   - id: aider-v0860-options-stream
     title: "Aider v0.86.0 — Command-line options"
     href: "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/website/docs/config/options.md"
@@ -162,6 +172,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Monitor a task & check its progress; Check the progress & steps completed in a thread; Planning info"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [903]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Headless execution"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Choose streaming-json as the output format."
+        evidence:
+          - resourceId: grok-build-t-print
+            type: documented
+            observedAt: 2027-01-01
   - harness: gemini-web
     versions:
       - track: current

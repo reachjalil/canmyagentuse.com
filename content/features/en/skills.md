@@ -28,6 +28,10 @@ parent: agent-skills
 related: [custom-instructions, plugins]
 highlight: true
 notes:
+  - id: 89
+    text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal reads skill folders with SKILL.md metadata and instructions."
+  - id: 88
+    text: "Grok Build desktop · Reviewed 2027-01-01. Desktop scans skill folders, reads the skill description and can apply the SKILL.md workflow when relevant."
   - id: 87
     text: "Evidence checked 2026-09-02: Vibe Work adopts the open Agent Skills standard centered on SKILL.md folders with instructions and supporting assets, provides built-in productivity skills, supports custom personal and workspace skills, and invokes skills automatically or via slash command."
   - id: 86
@@ -80,6 +84,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: grok-build-t-skill
+    title: "Grok Build — Terminal skills and plugins"
+    href: https://docs.grok.com/build/features/skills-plugins-marketplaces
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skills, plugins, paths and marketplace sources"
+  - id: grok-build-d-skill
+    title: "Grok Build — Agents Window skills"
+    href: https://docs.grok.com/build/agents-window/skills
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, search paths, slash menu and supporting files"
   - id: mistral-vibe-work-skills
     title: "Mistral Docs — Reuse work with Skills"
     href: https://docs.mistral.ai/vibe/work/skills
@@ -321,6 +341,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Overview; What you need; Create a skill; Upload a file; Use skills for a task"
 support:
+  - harness: grok-build-tui
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Terminal skills and plugins"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "The desktop and terminal discovery paths differ. Some optional frontmatter keys have no effect."
+        evidence:
+          - resourceId: grok-build-t-skill
+            type: documented
+            observedAt: 2027-01-01
   - harness: claude-desktop
     versions:
       - track: current
@@ -677,6 +714,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Use a supported project or personal skills directory."
+        evidence:
+          - resourceId: grok-build-d-skill
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: yes
         noteIds: [4]
         target:

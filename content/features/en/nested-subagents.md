@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, subagents]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: "Allow a child agent to delegate further work to another child agent."
@@ -21,6 +21,8 @@ parent: subagents
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Grok Build desktop · Reviewed 2027-01-01. An immediate child can delegate one further level. The grandchild cannot create another child."
   - id: 89
     text: "Evidence checked 2026-09-02: Grok Bot group chat coordinates 2 to 6 Bots interacting in a flat group session; child Bots cannot spawn nested child Bots."
   - id: 1
@@ -37,6 +39,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: grok-build-d-child
+    title: "Grok Build — Agents Window subagents"
+    href: https://docs.grok.com/build/agents-window/subagents
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Context, execution modes, model selection and FAQ"
   - title: Methodology
     href: /methodology
     kind: note
@@ -119,6 +129,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Group chat; Bot collaboration; flat delegation model"
 support:
+  - harness: cursor
+    versions:
+      - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Agents Window subagents"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Grok Build 2.5 or later, with a two-level delegation limit."
+        evidence:
+          - resourceId: grok-build-d-child
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-bot-desktop
     versions:
       - track: current

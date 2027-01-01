@@ -11,7 +11,7 @@ audience: Privacy, compliance, and security teams evaluating agent data lifecycl
 contentKind: feature
 status: published
 tags: [security, privacy, retention, deletion]
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: security-privacy
 summary: Configure or document retention and deletion for covered product data.
@@ -20,6 +20,8 @@ aliases: [retention policy, delete chat data, zero retention, data lifecycle]
 parent: data-security-controls
 related: [conversation-export, audit-logs]
 notes:
+  - id: 82
+    text: "Grok Build desktop · Reviewed 2027-01-01. The desktop Privacy Mode policy covers provider retention for eligible models. The provider names exceptions for models that require safety reviews."
   - id: 81
     text: "Evidence checked 2026-09-01: Vibe Work and Chat do not offer Zero Data Retention because they must store state; Mistral says conversations are removed after user deletion or account deletion, typically after a short grace period, subject to monitoring and legal retention. The reviewed documentation does not establish a user-configurable general retention schedule."
   - id: 80
@@ -62,6 +64,14 @@ notes:
     text: "Evidence checked 2026-08-29: Grok.com users can delete selected conversations, all history, or the account; deleted and Private Chat conversations are removed within 30 days subject to de-identification and legal or safety exceptions."
 issues: []
 resources:
+  - id: grok-build-d-priv
+    title: "Grok Build — Privacy and data governance"
+    href: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Privacy Mode, model exceptions, customer-managed keys and US residency FAQ"
   - id: mistral-vibe-zdr
     title: "Mistral Help Center — Can I activate Zero Data Retention (ZDR)?"
     href: https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr
@@ -696,6 +706,21 @@ support:
   - harness: cursor
     versions:
       - track: current
+        status: partial
+        noteIds: [82]
+        target:
+          kind: dated-documentation
+          revision: "Grok Build — Privacy and data governance"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Check the selected model and team settings. This does not establish zero storage of workspace history."
+        evidence:
+          - resourceId: grok-build-d-priv
+            type: documented
+            observedAt: 2027-01-01
+      - track: cursor-2026
         status: partial
         noteIds: [5]
         target:
