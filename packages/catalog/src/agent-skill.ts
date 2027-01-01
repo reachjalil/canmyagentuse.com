@@ -28,6 +28,8 @@ For the broader dated research snapshot, use \`/atlas.md\` or \`/api/v1/atlas.js
 
 Read \`/api/v1/products.json\` to compare services by category and required interfaces, then open \`/products/{slug}.md\` for the complete guide. Answer signup, connection, purchase, and useful work separately. Preserve prerequisites, human handoffs, source links, and review dates. Official and community integrations are different. MCP tools do not establish MCP Apps support. Documentation reviews are not live transaction tests; sponsorship is not compatibility evidence.
 
+Use the read-only MCP tools at \`https://canmyagentuse.com/mcp\` for interactive clients. Use \`search_catalog\` and \`get_record\` to resolve a service and cite its sources. For client-specific questions, filter products by \`client\` (chatgpt, claude, codex or claude-code) and use the corresponding client task and sources. Use \`compare_products\` for two to four distinct products on one action or interface, and \`check_compatibility\` for one exact agent, feature and track. The \`search_registry\` results are unreviewed names, never evidence of support or endorsement.
+
 ## Status interpretation
 
 - \`yes\`: supported for the recorded target and conditions.

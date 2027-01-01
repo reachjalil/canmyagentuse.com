@@ -7,14 +7,14 @@ import { fileURLToPath } from "node:url";
 export function comparisonPlugin() {
   const id = "virtual:comparison-app";
   const source = (path) =>
-    fileURLToPath(new URL("../src/plugin/" + path, import.meta.url));
+    fileURLToPath(new URL(`../src/plugin/${path}`, import.meta.url));
   return {
     name: "can-my-agent-use-comparison",
     resolveId(name) {
-      if (name === id) return "\0" + id;
+      if (name === id) return `\0${id}`;
     },
     async load(name) {
-      if (name !== "\0" + id) return;
+      if (name !== `\0${id}`) return;
       const css = source("comparison.css");
       const entry = source("comparison.ts");
       this.addWatchFile(css);
@@ -44,9 +44,9 @@ export function comparisonPlugin() {
           .split("/")
           .slice(0, rest.startsWith("@") ? 2 : 1)
           .join("/");
-        const license = file.slice(0, i) + "node_modules/" + pkg + "/LICENSE";
+        const license = `${file.slice(0, i)}node_modules/${pkg}/LICENSE`;
         try {
-          notices.add(pkg + "\n" + readFileSync(license, "utf8"));
+          notices.add(`${pkg}\n${readFileSync(license, "utf8")}`);
         } catch (err) {
           if (err.code !== "ENOENT") throw err;
         }
@@ -58,7 +58,7 @@ export function comparisonPlugin() {
 <script>${body}</script>
 <!-- ${[...notices].join("\n").replaceAll("--", "—")} -->
 </body></html>`;
-      return "export default " + JSON.stringify(html);
+      return `export default ${JSON.stringify(html)}`;
     },
   };
 }

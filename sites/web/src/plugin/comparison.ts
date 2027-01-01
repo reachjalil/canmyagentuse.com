@@ -48,7 +48,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) => {
 };
 let generation = 0;
 function link(caption: string, url: string) {
-  const a = el("a", caption + " ↗");
+  const a = el("a", `${caption} ↗`);
   a.href = url;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
@@ -83,8 +83,8 @@ function draw(value: unknown, focusControl = false) {
   const title = el("h1", "Compare access");
   const byline = el("p", "Can My Agent Use");
   const heading = el("div");
-  heading.append(byline, title);
-  header.append(heading);
+  heading.replaceChildren(byline, title);
+  header.appendChild(heading);
   const select = el("select");
   const problem = el("p");
   problem.setAttribute("role", "status");
@@ -93,7 +93,7 @@ function draw(value: unknown, focusControl = false) {
     for (const [key, label] of Object.entries(labels)) {
       const option = el("option", label);
       option.value = key;
-      select.append(option);
+      select.appendChild(option);
     }
     select.value = data.focus;
     select.addEventListener("change", async () => {
@@ -117,7 +117,7 @@ function draw(value: unknown, focusControl = false) {
         select.focus();
       }
     });
-    header.append(select);
+    header.appendChild(select);
   } else title.textContent = labels[data.focus];
   const grid = el("div");
   grid.className = "grid";
@@ -131,44 +131,44 @@ function draw(value: unknown, focusControl = false) {
     const summary = el(
       "p",
       short.length > 225
-        ? short.slice(0, 215).replace(/\s+\S*$/, "") + "…"
+        ? `${short.slice(0, 215).replace(/\s+\S*$/, "")}…`
         : short
     );
-    card.append(name, state, summary);
+    card.replaceChildren(name, state, summary);
     const details = el("details");
-    details.append(
+    details.appendChild(
       el(
         "summary",
         `Details · ${item.sources.length} ${item.sources.length === 1 ? "source" : "sources"}`
       )
     );
     if (item.detail !== summary.textContent)
-      details.append(el("p", item.detail));
+      details.appendChild(el("p", item.detail));
     if (!item.sources.length)
-      details.append(
+      details.appendChild(
         el("p", "No direct evidence recorded. Treat this as unverified.")
       );
     for (const source of item.sources) {
       const sourceRow = el("div");
       sourceRow.className = "citation";
-      sourceRow.append(
+      sourceRow.replaceChildren(
         link(source.title, source.href),
-        el("small", "Reviewed " + source.reviewedAt)
+        el("small", `Reviewed ${source.reviewedAt}`)
       );
-      details.append(sourceRow);
+      details.appendChild(sourceRow);
     }
-    card.append(details);
-    grid.append(card);
+    card.appendChild(details);
+    grid.appendChild(card);
   }
   const footer = el("footer");
-  footer.append(
+  footer.replaceChildren(
     el(
       "small",
       "Based on public records. Your account permissions can differ."
     ),
     link(
       "Full comparison",
-      "https://canmyagentuse.com/compare-apps#apps=" + slugs.join(",")
+      `https://canmyagentuse.com/compare-apps#apps=${slugs.join(",")}`
     )
   );
   root.replaceChildren(header, problem, grid, footer);

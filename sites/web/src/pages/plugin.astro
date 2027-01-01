@@ -5,6 +5,8 @@ import {
   resolveMetadata,
   techArticleJsonLd,
 } from "@canmyagentuse/catalog";
+import manifest from "../../../../plugins/can-my-agent-use/plugin.json";
+import "../styles/plugin.css";
 import { render } from "astro:content";
 import SiteChrome from "../components/SiteChrome.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -16,6 +18,10 @@ if (!page) throw new Error("Missing plugin page.");
 
 const { Content } = await render(page);
 const metadata = resolveMetadata(page.data);
+const cases = manifest.extensions["com.openai"].review.test_cases;
+const labels = ["Find official MCP tools","Connect to Notion","Compare two apps","Check Codex CLI","Read a public issue","Account access","Purchase limits","Missing apps","Explore the registry"];
+const prompts = [...cases.positive, ...cases.negative, {prompt:"Which MCP Registry entries mention Notion?"}];
+const selected = 2;
 ---
 
 <BaseLayout
@@ -34,12 +40,64 @@ const metadata = resolveMetadata(page.data);
     ]),
   ]}
 >
-  <SiteChrome>
-    <main id="main" class="shell py-8">
-      <h1 class="text-4xl font-semibold tracking-tight">{page.data.title}</h1>
-      <div class="prose-page mt-8">
+  <SiteChrome showSearch={false}>
+    <main id="main" class="shell pl">
+      <header class="pl-top">
+        <div>
+          <p class="eyebrow">ChatGPT &amp; Codex · Plugin {manifest.version}</p>
+          <h1>Check app access <em>in your chat.</em></h1>
+          <p>Compare apps, check permissions and get sources without connecting a private account.</p>
+          <div class="pl-install">
+            <a class="pl-primary" href="/plugins/can-my-agent-use.zip" download>Download plugin <span aria-hidden="true">↓</span></a>
+            <a href="#use-it-in-chatgpt">Setup instructions ↓</a>
+          </div>
+        </div>
+        <div class="pl-endpoint">
+          <h2>Connect through MCP</h2>
+          <p>Choose Streamable HTTP with no authentication.</p>
+          <div>
+            <input type="text" readonly aria-label="MCP server URL" value="https://canmyagentuse.com/mcp" id="pl-url" />
+            <button type="button" data-copy="pl-url" hidden>Copy</button>
+          </div>
+          <a href="/plugins/can-my-agent-use-codex.zip" download>Older Codex clients · Download ZIP ↓</a>
+        </div>
+      </header>
+      <section class="pl-demo" aria-labelledby="try">
+        <h2 id="try">Try a live lookup</h2>
+        <p>Choose an example to run it against the public catalog. Only the preset lookup is sent.</p>
+        <div class="pl-layout">
+          <div class="pl-options" role="group" aria-label="Examples">
+            {prompts.map((item,i)=><button type="button" disabled data-example={i} data-prompt={item.prompt} aria-pressed={selected===i?"true":"false"}>
+              <span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{labels[i]}
+            </button>)}
+          </div>
+          <label class="pl-select">Example
+            <select disabled id="pl-choose">{prompts.map((_,i)=><option value={i} selected={i===selected}>{labels[i]}</option>)}</select>
+          </label>
+          <article class="pl-panel" aria-labelledby="pl-question">
+            <div class="pl-prompt"><p id="pl-question">{prompts[selected]?.prompt}</p>
+              <button type="button" data-copy="pl-question" hidden>Copy prompt</button>
+            </div>
+            <div id="pl-result">
+              <p>See who needs to sign in, inspect the sources and switch between account access and supported tools.</p>
+            </div>
+            <div class="pl-state">
+              <span role="status" id="pl-status">Ready to compare</span>
+              <button type="button" class="pl-primary" id="pl-run" disabled>Run example →</button>
+            </div>
+          </article>
+        </div>
+        <noscript><p>Enable JavaScript to run live examples. You can also use the setup guide below.</p></noscript>
+        <p class="pl-note">These examples show server responses and tool limits. A chat client decides how to answer your prompt.</p>
+      </section>
+      <div class="pl-guide prose-page">
         <Content />
       </div>
     </main>
   </SiteChrome>
 </BaseLayout>
+
+<script>
+ import {startExamples} from "../plugin/playground";
+ startExamples();
+</script>
