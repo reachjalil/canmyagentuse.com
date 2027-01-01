@@ -12,10 +12,11 @@
     "Google documents",
     "word processor",
     "Google Docs MCP",
-    "documents.get"
+    "documents.get",
+    "gwscli docs"
   ],
-  "summary": "Read and update authorized Google Docs through the Docs API or Google’s first-party remote Docs MCP server in Developer Preview.",
-  "scope": "Existing Google accounts with Docs enabled, the Google Docs API, and Google’s remote Docs MCP server. Finding files in Drive, exporting Office formats, and Sheets or Slides MCP are separate products. OAuth consent, Drive file-sharing roles, Workspace administrator policy, and the selected MCP host govern access. Documentation reviewed on 2026-09-09; no account, OAuth, MCP, or document operation was live-tested.",
+  "summary": "Agents can read a Google Doc and edit its structure or text with Docs MCP or the official CLI. Finding the right file is a separate Drive task.",
+  "scope": "Google Docs access through Google’s generally available MCP server, the official gwscli and the REST API. Individual app connections can expose a smaller set of actions.",
   "bestFor": "Reading one named document after a person grants scoped access, then considering a later human-approved batch update.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
@@ -62,73 +63,89 @@
     {
       "id": "connect-account",
       "status": "human-step",
-      "summary": "A person must select the account and approve OAuth access.",
-      "detail": "The API route needs a Cloud project, enabled Docs API, OAuth client, consent configuration, and user authorization. The remote MCP route also needs the Docs MCP API enabled and an OAuth-capable MCP host. Google announced Docs MCP as Developer Preview on July 13, 2026 and still lists it on the Developer Preview Program page. Workspace administrators can restrict third-party OAuth clients. Domain-wide delegation is a Workspace administrator grant for service accounts; it does not apply to consumer Google Accounts. Claude custom connectors require an Enterprise, Pro, Max, or Team plan.",
+      "summary": "Choose the Google account and approve access.",
+      "detail": "Authorize the connection to the account holding the data. Managed accounts can require an administrator to allow the app and its scopes. For your own MCP connection, enable the Docs API and its MCP service, configure OAuth and check support for Google’s approval prompts. For terminal use, Google provides gwscli.",
       "sourceIds": [
         "quickstart",
         "oauth",
         "admin-controls",
         "service-account",
         "mcp",
-        "preview",
-        "audience"
+        "audience",
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     },
     {
       "id": "buy-subscribe",
       "status": "unknown",
-      "summary": "Agent checkout for Google Workspace is not verified.",
-      "detail": "Standard Docs API use is documented as available at no additional cost today, with overage billing planned later in 2026. Google Workspace pricing exists, but no reviewed page establishes that an external agent can complete billing or add users. Treat subscription decisions as human-owned.",
+      "summary": "Automated purchase of a Workspace plan is unverified.",
+      "detail": "Have the billing owner review subscription access and Cloud usage separately. The CLI uses project quotas. Check the current limits and billing tier before running repeated requests.",
       "sourceIds": [
         "pricing",
-        "quota"
+        "quota",
+        "workspace-tiers",
+        "workspace-cli"
       ]
     },
     {
       "id": "use-product",
       "status": "agent-ready",
-      "summary": "Read an authorized document when the token and sharing role allow it; treat creates and batch updates as a later human-approved step.",
-      "detail": "The Docs API documents documents.get, documents.create, and documents.batchUpdate. Copying uses Drive files.copy, not the Docs API. The first-party Docs MCP preview lists read_doc and update_doc. update_doc requires documents, drive, or drive.file; it does not list documents.readonly. Drive MCP does not establish Docs MCP. This is documented capability, not a completed live agent run.",
+      "summary": "Read document content and structure, then apply a group of edits covering text, styling or layout..",
+      "detail": "Read document content and structure, then apply a group of edits covering text, styling or layout. Check that you have edit access and refresh the document after other collaborators change it. Recalculate edits that relied on text positions.",
       "sourceIds": [
         "documents-get",
         "documents-create",
         "manage-documents",
         "mcp",
         "mcp-read",
-        "mcp-update"
+        "mcp-update",
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     }
   ],
   "routes": [
     {
       "name": "Google Docs API with user OAuth",
-      "description": "Build a Google Cloud project and OAuth client, request the smallest Docs scope, and call REST. A read-only first task can GET /v1/documents/{documentId} with documents.readonly before any write scope is requested.",
+      "description": "Build a Google Cloud project and OAuth client, request the smallest Docs scope, and call REST. A read-only first task can GET /v1/documents/{documentId} with documents.readonly before any write scope is requested. Check Google’s February 2027 access rules for external agents before choosing a direct REST integration.",
       "feature": "connectors",
       "sourceIds": [
         "quickstart",
         "scopes",
-        "documents-get"
+        "documents-get",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
-      "name": "Google remote Docs MCP — Developer Preview",
-      "description": "Enable both Google Docs API and Docs MCP API in a Cloud project, configure the documented starter scopes, then connect an OAuth-capable MCP host to https://docsmcp.googleapis.com/mcp/v1 over HTTP. Google announced this server as Developer Preview on July 13, 2026 and still lists it on the Developer Preview Program page.",
+      "name": "Google Docs MCP",
+      "description": "Connect an OAuth-capable MCP client to https://docsmcp.googleapis.com/mcp/v1. Use a client that handles form elicitation for approval prompts. The limited /mcp/v1self fallback can still require approval.",
       "feature": "mcp-tools",
       "sourceIds": [
         "mcp",
-        "mcp-read",
-        "mcp-update",
-        "release-notes",
-        "preview"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
-      "name": "Google Workspace CLI (gws)",
-      "description": "The community-maintained gws repository dynamically exposes Google Discovery APIs, including Docs. It requires a local install and Google OAuth setup; its own README says it is not an officially supported Google product.",
+      "name": "Official Google Workspace CLI",
+      "description": "Use gwscli from a configured terminal for document text, structure and edits. Enable the required project services, authorize the intended account and inspect what is available before allowing changes.",
       "feature": "terminal",
       "sourceIds": [
-        "gws-cli",
-        "gws-context"
+        "workspace-cli",
+        "workspace-approvals"
+      ]
+    },
+    {
+      "name": "Community CLI (gws)",
+      "description": "The older gws tool is a separate community project. Its commands and configuration differ from Google’s supported gwscli.",
+      "feature": "terminal",
+      "sourceIds": [
+        "workspace-cli",
+        "gws-cli"
       ]
     }
   ],
@@ -139,14 +156,14 @@
       "detail": "Name the intended Google account and one document ID from its URL (docs.google.com/document/d/DOCUMENT_ID). For the first task, ask the agent to retrieve that document and report its ID and title. Do not include create, copy, or batch updates yet. Finding the file in Drive is a separate Drive task."
     },
     {
-      "title": "Prepare the selected route",
+      "title": "Choose one connection",
       "actor": "You + agent",
-      "detail": "For the API, create or select a Cloud project, enable Google Docs API, configure the OAuth consent screen, and create a client of the right application type. For Google’s MCP preview, also enable Docs MCP API, add the documented starter scopes (drive.readonly, drive.file, documents.readonly, and documents), and use a host that supports remote HTTP MCP and OAuth. Claude custom connectors require an Enterprise, Pro, Max, or Team plan. Antigravity is a separately documented host."
+      "detail": "In a connected app, start with its own setup flow. For direct MCP or CLI access, configure a Cloud project, enable the listed Docs services and set up OAuth."
     },
     {
-      "title": "Treat Docs MCP as Pre-GA",
+      "title": "Check how approvals work",
       "actor": "You",
-      "detail": "The current Docs MCP setup page documents a Cloud project, APIs, OAuth, and a compatible host. It does not list a separate preview-application form. Google’s Developer Preview Program page still lists the Docs MCP server among Pre-GA features, and Pre-GA terms can restrict sharing an integration outside your domain or company. Do not treat this route as generally available."
+      "detail": "Use an MCP client that can display Google’s approval forms or the interactive gwscli. A saved approval or workspace rule can affect whether you get a prompt."
     },
     {
       "title": "Check organization policy and file role",
@@ -156,17 +173,17 @@
     {
       "title": "Review and grant the OAuth scopes",
       "actor": "You",
-      "detail": "Select the intended account and inspect the consent screen. For a read-only first API task, the Python quickstart uses documents.readonly. drive.file is a non-sensitive per-file create and modify scope, not a Docs-wide grant, and it is still write-capable. documents is a sensitive Docs-wide write scope. Request write scopes only for an approved mutation, and check the host’s effective grant."
+      "detail": "Sign in with the intended account. Review the access requested for this task. A narrow example in chat does not narrow a broad permission grant."
     },
     {
-      "title": "Read one named document",
+      "title": "Check one result",
       "actor": "Agent",
-      "detail": "Call documents.get or read_doc with the selected document ID. Report the document ID and title. If includeTabsContent is unset, the body fields describe the first tab. Stop before create, copy, or batchUpdate. This is the proposed first task, not a live test."
+      "detail": "Supply a document link and a section heading. Ask for the first sentence under that heading and a proposed revision in chat. Check the quote against the correct tab before allowing an edit."
     },
     {
-      "title": "Review any create, copy, or update",
+      "title": "Review changes",
       "actor": "You + agent",
-      "detail": "documents.create ignores supplied body content and creates a blank document in the user’s Drive root. Copying uses Drive files.copy and does not copy published documents. update_doc / batchUpdate applies requests atomically; if any request is invalid, none apply. Obtain an explicit human decision before the host executes the change, then get the document again to verify the title or intended text."
+      "detail": "Check that you have edit access and refresh the document after other collaborators change it. Recalculate edits that relied on text positions."
     },
     {
       "title": "Revoke unused access",
@@ -218,13 +235,6 @@
       "reviewedAt": "2026-09-09"
     },
     {
-      "id": "preview",
-      "title": "Google Workspace Developer Preview Program",
-      "href": "https://developers.google.com/workspace/preview",
-      "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
-    },
-    {
       "id": "audience",
       "title": "Manage App Audience",
       "href": "https://support.google.com/cloud/answer/15549945?hl=en",
@@ -257,14 +267,14 @@
       "title": "Configure the Docs MCP server",
       "href": "https://developers.google.com/workspace/docs/api/guides/configure-mcp-server",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "workspace-mcp",
       "title": "Configure the Google Workspace MCP servers",
       "href": "https://developers.google.com/workspace/guides/configure-mcp-servers",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "mcp-read",
@@ -342,14 +352,56 @@
       "href": "https://github.com/googleworkspace/cli/blob/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd/CONTEXT.md",
       "publisher": "googleworkspace/cli maintainers",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "workspace-cli",
+      "title": "Google Workspace CLI (gwscli)",
+      "href": "https://developers.google.com/workspace/guides/workspace-cli",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-approvals",
+      "title": "How Google handles tool approvals",
+      "href": "https://developers.google.com/workspace/guides/mcp-elicitation",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-tiers",
+      "title": "Workspace API and MCP usage tiers and rollout dates",
+      "href": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-addendum",
+      "title": "Workspace AI Tools Addendum",
+      "href": "https://workspace.google.com/terms/ai-tools/",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Google Drive, Docs, Sheets and Slides in ChatGPT",
+      "href": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Google Workspace connectors in Claude",
+      "href": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Google Docs? MCP, OAuth and documents",
-  "socialTitle": "Can my agent use Google Docs?",
-  "socialDescription": "Read authorized Google Docs through the API or MCP preview after account authorization. Drive search is a separate product.",
-  "description": "Read authorized Google Docs through the Docs API or first-party MCP preview, with human approval for creates and batch updates.",
-  "llmSummary": "Google Docs has a documented REST API and a first-party remote Docs MCP server announced as Developer Preview on July 13, 2026. A user must authorize OAuth access. Workspace administrators and file-sharing roles can restrict it. Domain-wide delegation is a Workspace admin grant for service accounts, not a consumer-account route. The API supports get, create, and batchUpdate; copying uses Drive files.copy. Docs MCP tools are read_doc and update_doc. Drive MCP does not establish Docs MCP. Google Workspace CLI (gws) is a community implementation and not an officially supported Google product. MCP Apps remain unverified. Reviewed 2026-09-09 from documentation; no live test.",
+  "seoTitle": "Google Docs MCP and CLI · Read and edit a document",
+  "socialTitle": "Google Docs MCP and CLI · Read and edit a document",
+  "socialDescription": "Agents can read a Google Doc and edit its structure or text with Docs MCP or the official CLI. Finding the right file is a separate Drive task.",
+  "description": "Agents can read a Google Doc and edit its structure or text with Docs MCP or the official CLI. Finding the right file is a separate Drive task.",
+  "llmSummary": "Agents can read a Google Doc and edit its structure or text with Docs MCP or the official CLI. Finding the right file is a separate Drive task. Read document content and structure, then apply a group of edits covering text, styling or layout. Check that you have edit access and refresh the document after other collaborators change it. Recalculate edits that relied on text positions. The Google Workspace CLI (gwscli) is official. The older gws is community maintained. Check the Workspace AI Tools Addendum for external agent access from February 1, 2027. Documentation review only. See the sourced ChatGPT, Claude and Codex examples for setup and limits.",
   "audience": "People and agents evaluating Docs setup, authorization, document reads, and batch updates.",
   "contentKind": "product",
   "status": "published",
@@ -360,22 +412,25 @@
     "account-setup",
     "agent-access",
     "oauth",
-    "mcp"
+    "mcp",
+    "gwscli",
+    "chatgpt",
+    "claude",
+    "codex"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-09",
   "canonicalPath": "/products/google-docs",
-  "previewImageAlt": "Can My Agent Use guide to Google Docs MCP, OAuth, and document reads.",
+  "previewImageAlt": "Google Docs agent access guide covering document text, structure and edits.",
   "integrations": [
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Google documents a remote Docs MCP server at docsmcp.googleapis.com/mcp/v1. Release notes dated July 13, 2026 call it Developer Preview, and the Developer Preview Program page still lists it. Tools are read_doc and update_doc. The host, OAuth client, Pre-GA terms, and Workspace policy still matter. Claude custom connectors require Enterprise, Pro, Max, or Team. Docs MCP does not establish Drive, Sheets, or Slides MCP.",
+      "detail": "Google lists its Docs MCP server as generally available at https://docsmcp.googleapis.com/mcp/v1. Read document content and structure, then apply a group of edits covering text, styling or layout.",
       "sourceIds": [
         "mcp",
-        "release-notes",
-        "preview",
-        "workspace-mcp"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
@@ -387,21 +442,23 @@
     {
       "kind": "api",
       "status": "official",
-      "detail": "Google’s Docs API provides documented REST methods for documents.get, documents.create, and documents.batchUpdate at docs.googleapis.com. Copying a document uses Drive files.copy. OAuth scopes and the authenticated user’s file role determine the effective boundary.",
+      "detail": "Google’s Docs API provides documented REST methods for documents.get, documents.create, and documents.batchUpdate at docs.googleapis.com. Copying a document uses Drive files.copy. OAuth scopes and the authenticated user’s file role determine the effective boundary. Check the February 2027 requirements for external AI tools.",
       "sourceIds": [
         "scopes",
         "documents-get",
         "documents-create",
-        "manage-documents"
+        "manage-documents",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
       "kind": "cli",
-      "status": "community",
-      "detail": "The googleworkspace/cli repository documents a dynamically generated gws CLI for Google Workspace APIs, including Docs. Its README explicitly says it is not an officially supported Google product; its OAuth credentials and local execution remain the operator’s responsibility.",
+      "status": "official",
+      "detail": "Google’s official gwscli supports document text, structure and edits. The similarly named gws is maintained separately by the community.",
       "sourceIds": [
-        "gws-cli",
-        "gws-context"
+        "workspace-cli",
+        "gws-cli"
       ]
     },
     {
@@ -410,24 +467,66 @@
       "detail": "Exporting a Doc through Drive files.export, or opening a synced Drive for desktop folder, is not established here as an agent local-file workspace for Google Docs. A CLI credential file is not evidence that an agent can operate arbitrary Docs offline.",
       "sourceIds": []
     }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "How do I use Google Docs in ChatGPT?",
+      "answer": "Connect Google Drive. ChatGPT can reference Docs through that connection and may offer document actions.",
+      "setup": "Connect Google Drive in ChatGPT using the Google account that can open the file.",
+      "limit": "Editing may require additional Docs permissions and an enabled action. Start with a proposed change in chat.",
+      "prompt": "Read [Google Doc link]. Quote the sentence that sets the deadline and propose a clearer version here without editing the document.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude edit a Google Doc while I watch?",
+      "answer": "Yes. On the web and Claude Desktop, the Docs connector supports editing beside the conversation.",
+      "setup": "Connect Google Docs in Claude and sign in with the right account. An organization owner may need to enable the connector.",
+      "limit": "The Docs editor is separate from Drive search. Confirm the file and edit permission before changing shared text.",
+      "prompt": "Open [document link] in Google Docs. Find the paragraph about [topic] and suggest a shorter version in chat before editing.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex use Google Docs from the terminal?",
+      "answer": "Yes. Google’s official Workspace CLI supports Codex and includes commands for document text, structure and edits.",
+      "setup": "Set up gwscli, authorize the intended Google account and install its agent skills where Codex runs.",
+      "limit": "The terminal needs access to the configured CLI. Confirm the active account and allow for interactive prompts before any write.",
+      "prompt": "Use gwscli to list the section headings in [Google Doc link]. Keep the document unchanged.",
+      "sourceIds": [
+        "workspace-cli"
+      ]
+    }
   ]
 }
 ---
 
+## A first check in Google Docs
+
+Supply a document link and a section heading. Ask for the first sentence under that heading and a proposed revision in chat. Check the quote against the correct tab before allowing an edit.
+
+Check that you have edit access and refresh the document after other collaborators change it. Recalculate edits that relied on text positions.
+
+## Which connection should I choose?
+
+For a chat, use the client instructions above. For an agent you configure yourself, Google’s [Docs MCP server](https://developers.google.com/workspace/docs/api/guides/configure-mcp-server) is generally available. Read document content and structure, then apply a group of edits covering text, styling or layout.
+
+For a terminal, start with [Google’s official gwscli](https://developers.google.com/workspace/guides/workspace-cli). If a setup guide says `gws`, it refers to a different CLI. Check the account and enabled commands before relying on an unattended run.
+
+### When will Google ask for approval?
+
+With a personal Google account, authorized reads can run without another confirmation. Some private changes can also run immediately. Shared changes and sends can trigger prompts, and managed accounts follow organization policy. See [Google’s approval rules](https://developers.google.com/workspace/guides/mcp-elicitation).
+
+### What changes on February 1, 2027?
+
+Google’s [published timeline](https://developers.google.com/workspace/guides/quota-usage-tiers) calls for external AI tools accessing Workspace data to use Google’s MCP servers or its official CLI from that date. The [addendum](https://workspace.google.com/terms/ai-tools/) describes an exception for qualifying internal tools certified by a Workspace administrator. Review which route applies before building on REST.
+
 Google Docs is a good fit for a bounded document read after a person has connected an existing account. The useful first handoff is simple: give the agent one document ID from the URL and ask it to report the ID and title. Stop before create, copy, or batch updates. Finding the file in Drive is a [Google Drive](/products/google-drive) task; reading document structure is this product. Related guides: [Google Sheets](/products/google-sheets), [Google Slides](/products/google-slides), [Gmail](/products/gmail), and [Google Calendar](/products/google-calendar). This guide records documented routes, not a live test.
-
-## Choose the route for the task
-
-| Your task | Documented route | Setup or limit |
-| --- | --- | --- |
-| Open a file the owner published without sign-in | Public or anyone-with-the-link URL | Organization policy can block it; not API or MCP access |
-| Find a Doc by name | [Google Drive](/products/google-drive) API or Drive MCP | Drive search does not establish Docs MCP |
-| Read one authorized document | Docs API `documents.get` or Docs MCP `read_doc` | OAuth; file role still applies |
-| Create a blank Doc | Docs API `documents.create` | Lands in Drive root; content in the create body is ignored |
-| Copy an existing Doc | Drive `files.copy` | Not a Docs API method; published documents cannot be copied this way |
-| Insert text or change structure | Docs API `documents.batchUpdate` or Docs MCP `update_doc` | Write scopes; atomic batch; human approval first |
-
-These routes are documented in Google’s [Docs MCP setup](https://developers.google.com/workspace/docs/api/guides/configure-mcp-server) and [create and manage documents](https://developers.google.com/workspace/docs/api/how-tos/documents) pages. They do not establish that every agent client can complete every task.
 
 ## Account to first useful task
 
@@ -447,23 +546,9 @@ The scope is the real data boundary:
 
 The Python quickstart uses `https://www.googleapis.com/auth/documents.readonly` to print a sample document title. Asking an agent to “look at one Doc” does not turn a Docs-wide grant into a one-document token. A host should enforce the smaller task in its tool arguments and display the actual granted scopes. [Choose Google Docs API scopes](https://developers.google.com/workspace/docs/api/auth).
 
-Consumer Google Accounts use user OAuth. A Workspace super administrator can grant a service account [domain-wide authority](https://developers.google.com/identity/protocols/oauth2/service-account) to impersonate users in that domain. That is an administrator grant, not a consumer-account shortcut, and it does not establish that Docs MCP uses service-account OAuth.
-
-An owner can share a file as Public or Anyone with the link so people can open it without signing in. That is a public web path for a specific URL, not API or MCP access to the rest of the account. [Share files from Google Drive](https://support.google.com/drive/answer/2494822?hl=en).
-
-## Google’s first-party Docs MCP preview
-
-Google documents a remote Docs MCP server at `https://docsmcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Docs API, Docs MCP API, and an MCP host. Its documented starter scopes are `drive.readonly`, `drive.file`, `documents.readonly`, and `documents`. The last two include a write-capable Docs-wide scope. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan to add a custom connector. Google also documents Antigravity as a host, with a separate OAuth redirect. [Configure the Docs MCP server](https://developers.google.com/workspace/docs/api/guides/configure-mcp-server); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
-
-Google announced the Docs MCP server as Developer Preview on **July 13, 2026**. The Developer Preview Program page still lists it. Treat the route as Pre-GA. Program terms can restrict sharing a Pre-GA integration outside the domain or company. [Google Docs API release notes](https://developers.google.com/workspace/docs/release-notes); [Developer Preview Program](https://developers.google.com/workspace/preview).
-
-The documented tool list is two tools: `read_doc` and `update_doc`. `read_doc` takes a `documentId` (the same ID as a Drive file ID) and corresponds to `documents.get`. `update_doc` accepts a `documents.batchUpdate` request list and requires `documents`, `drive`, or `drive.file`. Tool existence does not grant write authority if the host only received a read-only token. Docs MCP does not establish Drive, Sheets, or Slides MCP. The reviewed sources establish MCP tools, not an interactive MCP Apps surface. [read_doc](https://developers.google.com/workspace/docs/api/reference/mcp/tools_list/read_doc); [update_doc](https://developers.google.com/workspace/docs/api/reference/mcp/tools_list/update_doc).
-
 Google warns that document data can contain indirect prompt injection. The setup guidance recommends trusted tools, caution with untrusted documents, screening prompts and responses, and reviewing every action. For this reason, the first task should read one named document. A write-capable tool should show the exact proposed mutation and wait for a human decision.
 
 ## API actions and human handoffs
-
-`GET https://docs.googleapis.com/v1/documents/{documentId}` returns the latest version of the document. If `includeTabsContent` is false or unset, the `body` fields describe the first tab and `tabs` is empty. Comments on `documents.get` are a separate Developer Preview (`commentsViewMode`). [Documents: get](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/get).
 
 `POST https://docs.googleapis.com/v1/documents` creates a blank document using the requested title. Other fields in the create body, including supplied content, are ignored. The new file is saved to the user’s Drive root; placing it in a folder requires a later Drive `files.update` or creating the file through Drive with MIME type `application/vnd.google-apps.document`. [Documents: create](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/create); [Create and manage documents](https://developers.google.com/workspace/docs/api/how-tos/documents).
 
@@ -477,18 +562,10 @@ File-sharing roles add a second boundary after OAuth. A token with a write-capab
 
 An OAuth app in Testing is limited to up to 100 listed test users. Sensitive Docs scopes face additional verification; restricted Drive scopes can require a security assessment if restricted-scope data is stored on servers. In a Workspace domain, administrators can set app access to Trusted, Limited, Specific Google data, or Blocked. [Manage App Audience](https://support.google.com/cloud/answer/15549945?hl=en); [Control which apps access Google Workspace data](https://support.google.com/a/answer/7281227?hl=en); [Configure OAuth consent](https://developers.google.com/workspace/guides/configure-oauth-consent).
 
-As of the current Docs quota documentation, API reads are **3,000 requests per minute per project** and **300 per user per project**. Writes are **600 per minute per project** and **60 per user per project**. HTTP 429 should use truncated exponential backoff. Standard Docs API use is currently available at no additional cost; overage billing is planned later in 2026. Docs MCP counts `read_doc` as one read request and `update_doc` as one write request against the same ceilings. Service-account calls count as a single user. [Usage limits](https://developers.google.com/workspace/docs/api/limits).
-
 A person can review or remove a linked app from Google Account settings. Removal stops future access; data already copied by the app may require a separate deletion request. [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
-
-## CLI and local-file boundaries
-
-The `gws` repository at reviewed commit `a3768d0e82ad83cca2da97724e46bea4ff0e6dbd` documents a dynamic Google Workspace CLI that reads Google Discovery documents at runtime. Its own README says it is not an officially supported Google product. Attribute this route to the `googleworkspace/cli` maintainers, not to Google Docs as an official CLI. [Google Workspace CLI](https://github.com/googleworkspace/cli/tree/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd).
 
 Exporting a Google Doc through Drive, or relying on Drive for desktop sync, is not established here as an agent local-file workspace. Keep local-files unverified.
 
-Google Workspace pricing shows paid plans. Those pages do not document an external agent completing checkout. Record “not verified” for subscribe/billing. [Compare Flexible Pricing Plan Options](https://workspace.google.com/pricing?hl=en).
+## Related Google Workspace guides
 
-## Review boundary
-
-All sources in this record were reviewed on **2026-09-09**. These are documentation-review dates, not feature release dates. The Docs MCP announcement date in Google’s release notes is July 13, 2026. No Google account was created, no OAuth session was authorized, and no MCP, document read, or billing operation was executed for this review. The proposed workflows have not been live-tested.
+[Gmail](/products/gmail) · [Google Calendar](/products/google-calendar) · [Google Drive](/products/google-drive) · [Google Sheets](/products/google-sheets) · [Google Slides](/products/google-slides)

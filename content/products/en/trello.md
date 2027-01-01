@@ -199,6 +199,13 @@
       "href": "https://support.atlassian.com/trello/docs/adding-people-to-a-board/",
       "publisher": "Atlassian Support",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Trello in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/trello",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -206,7 +213,7 @@
   "socialTitle": "Can my agent use Trello?",
   "socialDescription": "Read authorized Trello boards through the hosted MCP server or REST API after OAuth. Public boards can be viewed by link.",
   "description": "Read and update authorized Trello boards, lists, and cards through Trello’s REST API or the hosted Trello MCP server after a person completes OAuth.",
-  "llmSummary": "Trello documents a hosted MCP server at https://mcp.trello.com/v1 with OAuth 2.0 and one workspace per connection at launch. It works on all plans, including Free. MCP can view and create boards and cards, move lists, archive cards and lists, manage checklists, and search. It cannot permanently delete, add comments, manage members, or edit board visibility; those are coming soon or in-product only. The REST API at https://api.trello.com/1 uses a Power-Up API key plus a user token. First reads: GET /1/members/me and GET /1/members/me/boards. Rate limits: 300 requests per 10 seconds per key and 100 per 10 seconds per token. Public boards are viewable by anyone with the link and are not search-indexed. Trello MCP is not Atlassian Rovo MCP. No official Trello CLI was reviewed. This is a documentation review, not a live test.",
+  "llmSummary": "Trello documents a hosted MCP server at https://mcp.trello.com/v1 with OAuth 2.0 and one workspace per connection at launch. It works on all plans, including Free. MCP can view and create boards and cards, move lists, archive cards and lists, manage checklists, and search. It cannot permanently delete, add comments, manage members, or edit board visibility; those are coming soon or in-product only. The REST API at https://api.trello.com/1 uses a Power-Up API key plus a user token. First reads: GET /1/members/me and GET /1/members/me/boards. Rate limits: 300 requests per 10 seconds per key and 100 per 10 seconds per token. Public boards are viewable by anyone with the link and are not search-indexed. Trello MCP is not Atlassian Rovo MCP. No official Trello CLI was reviewed. This is a documentation review, not a live test. See the sourced ChatGPT example for setup and limits.",
   "audience": "People and agents evaluating Trello board access, MCP workspace scope, and REST API authorization.",
   "contentKind": "product",
   "status": "published",
@@ -217,9 +224,10 @@
     "account-setup",
     "agent-access",
     "oauth",
-    "mcp"
+    "mcp",
+    "chatgpt"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/trello",
   "previewImageAlt": "Can My Agent Use product guide for Trello: MCP, REST API and board actions.",
@@ -260,6 +268,19 @@
       "status": "unknown",
       "detail": "The reviewed Trello pages do not establish an agent local-file workspace for boards or cards.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT find Trello cards due this week?",
+      "answer": "Yes. The Trello plugin can work with boards, cards and tasks after you connect it.",
+      "setup": "Open the Trello plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Include the board and a date range. Cards without a due date need a separate check.",
+      "prompt": "In [Trello board], group this week’s cards by due date. List any undated cards in Doing separately. Keep all cards in place.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
     }
   ]
 }

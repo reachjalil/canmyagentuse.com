@@ -278,6 +278,13 @@
       "href": "https://github.com/resend/resend-cli/tree/d32d2f906334eee71b8cf3079976f5a6137d2bb9",
       "publisher": "Resend / GitHub",
       "reviewedAt": "2026-09-05"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Resend in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/resend",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -285,7 +292,7 @@
   "socialTitle": "Can my agent use Resend?",
   "socialDescription": "Send and verify application email with Resend's MCP server, API, or CLI.",
   "description": "Send and verify application email with Resend's MCP server, API, or CLI.",
-  "llmSummary": "Resend provides an official hosted MCP server with OAuth, a REST API, an official CLI, and a local MCP package. A human must create or authorize the account, verify a sender domain, choose a credential boundary, and approve sends. The API's send response is acceptance, not delivery; read the email record or webhook events for delivery status.",
+  "llmSummary": "Resend provides an official hosted MCP server with OAuth, a REST API, an official CLI, and a local MCP package. A human must create or authorize the account, verify a sender domain, choose a credential boundary, and approve sends. The API's send response is acceptance, not delivery; read the email record or webhook events for delivery status. See the sourced ChatGPT example for setup and limits.",
   "audience": "People and agents evaluating email service setup, permissions, sending, and delivery verification.",
   "contentKind": "product",
   "status": "published",
@@ -296,9 +303,10 @@
     "mcp",
     "api",
     "cli",
-    "agent-access"
+    "agent-access",
+    "chatgpt"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-05",
   "canonicalPath": "/products/resend",
   "previewImageAlt": "Can My Agent Use product guide for Resend: email setup and agent access.",
@@ -363,6 +371,19 @@
       "detail": "The official CLI accepts local HTML files, React Email files, and attachment paths for a send, but the reviewed sources do not establish a local Resend data store or offline delivery path. See the CLI route and body for the documented local-input behavior.",
       "sourceIds": [
         "cli"
+      ]
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT help explain a Resend delivery result?",
+      "answer": "Yes. The Resend plugin can inspect delivery and request logs using the connection you provide.",
+      "setup": "Open the Resend plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Log access depends on the connected credentials. This plugin can also send email, so specify whether any outbound action is intended.",
+      "prompt": "Look up [email ID] in Resend. Report the latest delivery event and time, omitting addresses and message content. Do not resend.",
+      "sourceIds": [
+        "chatgpt-task"
       ]
     }
   ]

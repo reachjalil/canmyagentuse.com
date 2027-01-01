@@ -174,6 +174,13 @@
       "href": "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-create-a-new-microsoft-account",
       "publisher": "Microsoft Support",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "OneNote in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/onenote",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -181,7 +188,7 @@
   "socialTitle": "Can my agent use OneNote?",
   "socialDescription": "Microsoft Graph exposes OneNote with delegated user consent. App-only auth is unsupported. No first-party OneNote MCP server is documented on Microsoft Learn.",
   "description": "Read authorized OneNote notebooks through Microsoft Graph after delegated user consent. App-only authentication is not supported.",
-  "llmSummary": "OneNote access for agents is Microsoft Graph /me/onenote with delegated OAuth. App-only authentication is not supported (overview) and was retired effective 2025-03-31. Personal MSA vs work/school Notes permissions differ; personal accounts have no Notes.*.All delegated set for list notebooks. List notebooks is global-cloud only. Pages GET defaults to top 20 plus nextLink. Backup/restore of notebooks is an API limitation. Graph PowerShell Get-MgUserOnenoteNotebook is documented. No Microsoft Learn product page documents an official OneNote MCP server; community wrappers are not reviewed here. MCP Apps unknown. Signup is browser Microsoft account creation or tenant provisioning. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test.",
+  "llmSummary": "OneNote access for agents is Microsoft Graph /me/onenote with delegated OAuth. App-only authentication is not supported (overview) and was retired effective 2025-03-31. Personal MSA vs work/school Notes permissions differ; personal accounts have no Notes.*.All delegated set for list notebooks. List notebooks is global-cloud only. Pages GET defaults to top 20 plus nextLink. Backup/restore of notebooks is an API limitation. Graph PowerShell Get-MgUserOnenoteNotebook is documented. No Microsoft Learn product page documents an official OneNote MCP server; community wrappers are not reviewed here. MCP Apps unknown. Signup is browser Microsoft account creation or tenant provisioning. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test. See the sourced ChatGPT example for setup and limits.",
   "audience": "People and agents evaluating OneNote notebook access through Microsoft Graph.",
   "contentKind": "product",
   "status": "published",
@@ -190,9 +197,10 @@
     "note-taking",
     "microsoft-graph",
     "oauth",
-    "account-setup"
+    "account-setup",
+    "chatgpt"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/onenote",
   "previewImageAlt": "Can My Agent Use guide to OneNote Graph API access and account setup.",
@@ -235,6 +243,19 @@
       "detail": "Graph documents backup and restore of OneNote notebooks and sections as API limitations. Desktop .one files and export UIs are not assessed here as an agent-ready local-file route.",
       "sourceIds": [
         "content"
+      ]
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT read my OneNote notebook?",
+      "answer": "Yes. The OneNote plugin supports discovering notebooks and working with their content.",
+      "setup": "Open the OneNote plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Use a connected Microsoft account that can access the notebook. Reading an existing page and updating it are separate actions.",
+      "prompt": "Find [page] in the [notebook] OneNote notebook. List unresolved questions and link the page without changing it.",
+      "sourceIds": [
+        "chatgpt-task"
       ]
     }
   ]

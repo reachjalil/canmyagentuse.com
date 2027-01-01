@@ -12,10 +12,11 @@
     "presentations",
     "Google presentation",
     "Google Slides MCP",
-    "presentations.get"
+    "presentations.get",
+    "gwscli slides"
   ],
-  "summary": "Read and update authorized Google Slides through the Slides API or Google’s first-party remote Slides MCP server in Developer Preview.",
-  "scope": "Existing Google accounts with Slides enabled, the Google Slides API, and Google’s remote Slides MCP server. Finding files in Drive and Docs or Sheets MCP are separate products. Embedded Sheets charts can require Sheets scopes in addition to Slides scopes. OAuth consent, Drive file-sharing roles, Workspace administrator policy, and the selected MCP host govern access. Documentation reviewed on 2026-09-09; no account, OAuth, MCP, or presentation operation was live-tested.",
+  "summary": "Read a Google Slides deck and propose changes to one slide. Google’s MCP server and CLI support slide content and layout edits with permission.",
+  "scope": "Google Slides access through Google’s generally available MCP server, the official gwscli and the REST API. Individual app connections can expose a smaller set of actions.",
   "bestFor": "Reading one named presentation after a person grants scoped access, then considering a later human-approved batch update.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
@@ -61,72 +62,88 @@
     {
       "id": "connect-account",
       "status": "human-step",
-      "summary": "A person must select the account and approve OAuth access.",
-      "detail": "The API route needs a Cloud project, enabled Slides API, OAuth client, consent configuration, and user authorization. The remote MCP route also needs the Slides MCP API enabled and an OAuth-capable MCP host. Google announced Slides MCP as Developer Preview on July 13, 2026 and still lists it on the Developer Preview Program page. Workspace administrators can restrict third-party OAuth clients. Domain-wide delegation is a Workspace administrator grant for service accounts; it does not apply to consumer Google Accounts. Claude custom connectors require an Enterprise, Pro, Max, or Team plan.",
+      "summary": "Choose the Google account and approve access.",
+      "detail": "Authorize the connection to the account holding the data. Managed accounts can require an administrator to allow the app and its scopes. For your own MCP connection, enable the Slides API and its MCP service, configure OAuth and check support for Google’s approval prompts. For terminal use, Google provides gwscli.",
       "sourceIds": [
         "quickstart",
         "oauth",
         "admin-controls",
         "service-account",
         "mcp",
-        "preview",
-        "audience"
+        "audience",
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     },
     {
       "id": "buy-subscribe",
       "status": "unknown",
-      "summary": "Agent checkout for Google Workspace is not verified.",
-      "detail": "Standard Slides API use is documented as available at no additional cost today, with overage billing planned later in 2026. Google Workspace pricing exists, but no reviewed page establishes that an external agent can complete billing or add users. Treat subscription decisions as human-owned.",
+      "summary": "Automated purchase of a Workspace plan is unverified.",
+      "detail": "Have the billing owner review subscription access and Cloud usage separately. The CLI uses project quotas. Check the current limits and billing tier before running repeated requests.",
       "sourceIds": [
         "pricing",
-        "quota"
+        "quota",
+        "workspace-tiers",
+        "workspace-cli"
       ]
     },
     {
       "id": "use-product",
       "status": "agent-ready",
-      "summary": "Read an authorized presentation when the token and sharing role allow it; treat creates, copies, and batch updates as a later human-approved step.",
-      "detail": "The Slides API documents presentations.get, presentations.create, and presentations.batchUpdate. Copying uses Drive files.copy, not the Slides API. The first-party Slides MCP preview lists read_presentation and update_presentation. update_presentation requires presentations, drive, or drive.file and is annotated as destructive. Drive MCP does not establish Slides MCP. This is documented capability, not a completed live agent run.",
+      "summary": "Read the deck structure, layouts and styles.",
+      "detail": "Read the deck structure, layouts and styles. Write tools can change slides and their elements in a batch. Verify the slide and element IDs against the latest deck. After changing text, check the rendered slide for clipped text and shifted elements.",
       "sourceIds": [
         "presentations-get",
         "manage-presentations",
         "mcp",
         "mcp-read",
-        "mcp-update"
+        "mcp-update",
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     }
   ],
   "routes": [
     {
       "name": "Google Slides API with user OAuth",
-      "description": "Build a Google Cloud project and OAuth client, request the smallest Slides scope, and call REST. A read-only first task can GET /v1/presentations/{presentationId} with presentations.readonly before any write scope is requested.",
+      "description": "Build a Google Cloud project and OAuth client, request the smallest Slides scope, and call REST. A read-only first task can GET /v1/presentations/{presentationId} with presentations.readonly before any write scope is requested. Check Google’s February 2027 access rules for external agents before choosing a direct REST integration.",
       "feature": "connectors",
       "sourceIds": [
         "quickstart",
         "scopes",
-        "presentations-get"
+        "presentations-get",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
-      "name": "Google remote Slides MCP — Developer Preview",
-      "description": "Enable both Google Slides API and Slides MCP API in a Cloud project, configure the documented starter scopes, then connect an OAuth-capable MCP host to https://slidesmcp.googleapis.com/mcp/v1 over HTTP. Google announced this server as Developer Preview on July 13, 2026 and still lists it on the Developer Preview Program page.",
+      "name": "Google Slides MCP",
+      "description": "Connect an OAuth-capable MCP client to https://slidesmcp.googleapis.com/mcp/v1. Use a client that handles form elicitation for approval prompts. The limited /mcp/v1self fallback can still require approval.",
       "feature": "mcp-tools",
       "sourceIds": [
         "mcp",
-        "mcp-read",
-        "mcp-update",
-        "release-notes",
-        "preview"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
-      "name": "Google Workspace CLI (gws)",
-      "description": "The community-maintained gws repository dynamically exposes Google Discovery APIs, including Slides. It requires a local install and Google OAuth setup; its own README says it is not an officially supported Google product.",
+      "name": "Official Google Workspace CLI",
+      "description": "Use gwscli from a configured terminal for presentation structure and slide edits. Enable the required project services, authorize the intended account and inspect what is available before allowing changes.",
       "feature": "terminal",
       "sourceIds": [
-        "gws-cli",
-        "gws-context"
+        "workspace-cli",
+        "workspace-approvals"
+      ]
+    },
+    {
+      "name": "Community CLI (gws)",
+      "description": "The older gws tool is a separate community project. Its commands and configuration differ from Google’s supported gwscli.",
+      "feature": "terminal",
+      "sourceIds": [
+        "workspace-cli",
+        "gws-cli"
       ]
     }
   ],
@@ -137,14 +154,14 @@
       "detail": "Name the intended Google account and one presentation ID from its URL (docs.google.com/presentation/d/presentationId). For the first task, ask the agent to retrieve that presentation and report its ID, title, and slide count. Do not include create, copy, duplicate, or batch updates yet. Finding the file in Drive is a separate Drive task."
     },
     {
-      "title": "Prepare the selected route",
+      "title": "Choose one connection",
       "actor": "You + agent",
-      "detail": "For the API, create or select a Cloud project, enable Google Slides API, configure the OAuth consent screen, and create a client of the right application type. For Google’s MCP preview, also enable Slides MCP API, add the documented starter scopes (drive.readonly, drive.file, presentations.readonly, and presentations), and use a host that supports remote HTTP MCP and OAuth. Claude custom connectors require an Enterprise, Pro, Max, or Team plan. Antigravity is a separately documented host."
+      "detail": "In a connected app, start with its own setup flow. For direct MCP or CLI access, configure a Cloud project, enable the listed Slides services and set up OAuth."
     },
     {
-      "title": "Treat Slides MCP as Pre-GA",
+      "title": "Check how approvals work",
       "actor": "You",
-      "detail": "The current Slides MCP setup page documents a Cloud project, APIs, OAuth, and a compatible host. It does not list a separate preview-application form. Google’s Developer Preview Program page still lists the Slides MCP server among Pre-GA features, and Pre-GA terms can restrict sharing an integration outside your domain or company. Do not treat this route as generally available."
+      "detail": "Use an MCP client that can display Google’s approval forms or the interactive gwscli. A saved approval or workspace rule can affect whether you get a prompt."
     },
     {
       "title": "Check organization policy and file role",
@@ -154,17 +171,17 @@
     {
       "title": "Review and grant the OAuth scopes",
       "actor": "You",
-      "detail": "Select the intended account and inspect the consent screen. For a read-only first API task, the Python quickstart uses presentations.readonly. drive.file is a non-sensitive per-file create and modify scope, not a Slides-wide grant, and it is still write-capable. presentations is a sensitive Slides-wide write scope. Request write scopes only for an approved mutation, and check the host’s effective grant."
+      "detail": "Sign in with the intended account. Review the access requested for this task. A narrow example in chat does not narrow a broad permission grant."
     },
     {
-      "title": "Read one named presentation",
+      "title": "Check one result",
       "actor": "Agent",
-      "detail": "Call presentations.get or read_presentation with the selected presentation ID. Report the presentation ID, title if present, and number of slides. Stop before create, copy, duplicateObject, deleteObject, or other batchUpdate requests. This is the proposed first task, not a live test."
+      "detail": "Provide a link and ask for the title of slide three and a shorter alternative. Check the slide number, speaker notes and visual layout in the deck before editing."
     },
     {
-      "title": "Review any create, copy, or update",
+      "title": "Review changes",
       "actor": "You + agent",
-      "detail": "presentations.create lands in Drive root; placing the file in a folder requires Drive. Copying uses Drive files.copy. update_presentation / batchUpdate applies requests atomically and is annotated as destructive on the MCP tool page. Obtain an explicit human decision before the host executes the change, then get the presentation again to verify slide count or intended text."
+      "detail": "Verify the slide and element IDs against the latest deck. After changing text, check the rendered slide for clipped text and shifted elements."
     },
     {
       "title": "Revoke unused access",
@@ -209,13 +226,6 @@
       "reviewedAt": "2026-09-09"
     },
     {
-      "id": "preview",
-      "title": "Google Workspace Developer Preview Program",
-      "href": "https://developers.google.com/workspace/preview",
-      "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
-    },
-    {
       "id": "audience",
       "title": "Manage App Audience",
       "href": "https://support.google.com/cloud/answer/15549945?hl=en",
@@ -248,14 +258,14 @@
       "title": "Configure the Slides MCP server",
       "href": "https://developers.google.com/workspace/slides/api/guides/configure-mcp-server",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "workspace-mcp",
       "title": "Configure the Google Workspace MCP servers",
       "href": "https://developers.google.com/workspace/guides/configure-mcp-servers",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "mcp-read",
@@ -333,14 +343,56 @@
       "href": "https://github.com/googleworkspace/cli/blob/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd/CONTEXT.md",
       "publisher": "googleworkspace/cli maintainers",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "workspace-cli",
+      "title": "Google Workspace CLI (gwscli)",
+      "href": "https://developers.google.com/workspace/guides/workspace-cli",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-approvals",
+      "title": "How Google handles tool approvals",
+      "href": "https://developers.google.com/workspace/guides/mcp-elicitation",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-tiers",
+      "title": "Workspace API and MCP usage tiers and rollout dates",
+      "href": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-addendum",
+      "title": "Workspace AI Tools Addendum",
+      "href": "https://workspace.google.com/terms/ai-tools/",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Google Drive, Docs, Sheets and Slides in ChatGPT",
+      "href": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Google Workspace connectors in Claude",
+      "href": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Google Slides? MCP, OAuth and decks",
-  "socialTitle": "Can my agent use Google Slides?",
-  "socialDescription": "Read authorized Google Slides through the API or MCP preview after account authorization. Drive search is a separate product.",
-  "description": "Read authorized Google Slides through the Slides API or first-party MCP preview, with human approval for creates and batch updates.",
-  "llmSummary": "Google Slides has a documented REST API and a first-party remote Slides MCP server announced as Developer Preview on July 13, 2026. A user must authorize OAuth access. Workspace administrators and file-sharing roles can restrict it. Domain-wide delegation is a Workspace admin grant for service accounts, not a consumer-account route. Embedded Sheets charts can require Sheets scopes. The API supports get, create, and batchUpdate; copying uses Drive files.copy. Slides MCP tools are read_presentation and update_presentation; the update tool is annotated as destructive. Drive MCP does not establish Slides MCP. Google Workspace CLI (gws) is a community implementation. MCP Apps remain unverified. Reviewed 2026-09-09 from documentation; no live test.",
+  "seoTitle": "Google Slides MCP and CLI · Read and edit a presentation",
+  "socialTitle": "Google Slides MCP and CLI · Read and edit a presentation",
+  "socialDescription": "Read a Google Slides deck and propose changes to one slide. Google’s MCP server and CLI support slide content and layout edits with permission.",
+  "description": "Read a Google Slides deck and propose changes to one slide. Google’s MCP server and CLI support slide content and layout edits with permission.",
+  "llmSummary": "Read a Google Slides deck and propose changes to one slide. Google’s MCP server and CLI support slide content and layout edits with permission. Read the deck structure, layouts and styles. Write tools can change slides and their elements in a batch. Verify the slide and element IDs against the latest deck. After changing text, check the rendered slide for clipped text and shifted elements. The Google Workspace CLI (gwscli) is official. The older gws is community maintained. Check the Workspace AI Tools Addendum for external agent access from February 1, 2027. Documentation review only. See the sourced ChatGPT, Claude and Codex examples for setup and limits.",
   "audience": "People and agents evaluating Slides setup, authorization, presentation reads, and batch updates.",
   "contentKind": "product",
   "status": "published",
@@ -351,22 +403,25 @@
     "account-setup",
     "agent-access",
     "oauth",
-    "mcp"
+    "mcp",
+    "gwscli",
+    "chatgpt",
+    "claude",
+    "codex"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-09",
   "canonicalPath": "/products/google-slides",
-  "previewImageAlt": "Can My Agent Use guide to Google Slides MCP, OAuth, and presentation reads.",
+  "previewImageAlt": "Google Slides agent access guide covering presentation structure and slide edits.",
   "integrations": [
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Google documents a remote Slides MCP server at slidesmcp.googleapis.com/mcp/v1. Release notes dated July 13, 2026 call it Developer Preview, and the Developer Preview Program page still lists it. Tools are read_presentation and update_presentation. The update tool is annotated as destructive. The host, OAuth client, Pre-GA terms, and Workspace policy still matter. Claude custom connectors require Enterprise, Pro, Max, or Team. Slides MCP does not establish Drive, Docs, or Sheets MCP.",
+      "detail": "Google lists its Slides MCP server as generally available at https://slidesmcp.googleapis.com/mcp/v1. Read the deck structure, layouts and styles. Write tools can change slides and their elements in a batch.",
       "sourceIds": [
         "mcp",
-        "release-notes",
-        "preview",
-        "workspace-mcp"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
@@ -378,21 +433,23 @@
     {
       "kind": "api",
       "status": "official",
-      "detail": "Google’s Slides API provides documented REST methods for presentations.get, presentations.create, and presentations.batchUpdate at slides.googleapis.com. Copying a presentation uses Drive files.copy. OAuth scopes and the authenticated user’s file role determine the effective boundary. Embedded Sheets charts can require Sheets scopes.",
+      "detail": "Google’s Slides API provides documented REST methods for presentations.get, presentations.create, and presentations.batchUpdate at slides.googleapis.com. Copying a presentation uses Drive files.copy. OAuth scopes and the authenticated user’s file role determine the effective boundary. Embedded Sheets charts can require Sheets scopes. Check the February 2027 requirements for external AI tools.",
       "sourceIds": [
         "scopes",
         "presentations-get",
         "manage-presentations",
-        "overview"
+        "overview",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
       "kind": "cli",
-      "status": "community",
-      "detail": "The googleworkspace/cli repository documents a dynamically generated gws CLI for Google Workspace APIs, including Slides. Its README explicitly says it is not an officially supported Google product; its OAuth credentials and local execution remain the operator’s responsibility.",
+      "status": "official",
+      "detail": "Google’s official gwscli supports presentation structure and slide edits. The similarly named gws is maintained separately by the community.",
       "sourceIds": [
-        "gws-cli",
-        "gws-context"
+        "workspace-cli",
+        "gws-cli"
       ]
     },
     {
@@ -401,25 +458,66 @@
       "detail": "Exporting a presentation through Drive files.export, or opening a synced Drive for desktop folder, is not established here as an agent local-file workspace for Google Slides. A CLI credential file is not evidence that an agent can operate arbitrary Slides offline.",
       "sourceIds": []
     }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT review a Google Slides deck?",
+      "answer": "Yes. Use the Google Drive connection to reference an accessible presentation and discuss its contents.",
+      "setup": "Connect Google Drive in ChatGPT using the Google account that can open the file.",
+      "limit": "Writing to Slides may need additional permissions. Check the deck visually before sharing it.",
+      "prompt": "Review [Google Slides link]. Which slide states the main recommendation? Suggest a clearer headline here and keep the deck unchanged.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude edit my Google Slides presentation?",
+      "answer": "Yes. On the web and Claude Desktop, use the Slides connector for live work alongside the chat.",
+      "setup": "Connect Google Slides in Claude and sign in with the right account. An organization owner may need to enable the connector.",
+      "limit": "Drive search alone does not enable the live editor. Review layout changes in the presentation before sharing.",
+      "prompt": "Open [deck link] in Google Slides. Suggest a clearer title for each of the first three slides here and wait before editing.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex use Google Slides from the terminal?",
+      "answer": "Yes. Google’s official Workspace CLI supports Codex and includes commands for presentation structure and slide edits.",
+      "setup": "Set up gwscli, authorize the intended Google account and install its agent skills where Codex runs.",
+      "limit": "The terminal needs access to the configured CLI. Confirm the active account and allow for interactive prompts before any write.",
+      "prompt": "Use gwscli to list slide titles from [Google Slides link]. Identify duplicate titles without changing the presentation.",
+      "sourceIds": [
+        "workspace-cli"
+      ]
+    }
   ]
 }
 ---
 
+## A first check in Google Slides
+
+Provide a link and ask for the title of slide three and a shorter alternative. Check the slide number, speaker notes and visual layout in the deck before editing.
+
+Verify the slide and element IDs against the latest deck. After changing text, check the rendered slide for clipped text and shifted elements.
+
+## Which connection should I choose?
+
+For a chat, use the client instructions above. For an agent you configure yourself, Google’s [Slides MCP server](https://developers.google.com/workspace/slides/api/guides/configure-mcp-server) is generally available. Read the deck structure, layouts and styles. Write tools can change slides and their elements in a batch.
+
+For a terminal, start with [Google’s official gwscli](https://developers.google.com/workspace/guides/workspace-cli). If a setup guide says `gws`, it refers to a different CLI. Check the account and enabled commands before relying on an unattended run.
+
+### When will Google ask for approval?
+
+With a personal Google account, authorized reads can run without another confirmation. Some private changes can also run immediately. Shared changes and sends can trigger prompts, and managed accounts follow organization policy. See [Google’s approval rules](https://developers.google.com/workspace/guides/mcp-elicitation).
+
+### What changes on February 1, 2027?
+
+Google’s [published timeline](https://developers.google.com/workspace/guides/quota-usage-tiers) calls for external AI tools accessing Workspace data to use Google’s MCP servers or its official CLI from that date. The [addendum](https://workspace.google.com/terms/ai-tools/) describes an exception for qualifying internal tools certified by a Workspace administrator. Review which route applies before building on REST.
+
 Google Slides is a good fit for a bounded presentation read after a person has connected an existing account. The useful first handoff is simple: give the agent one presentation ID from the URL and ask it to report the ID, title, and slide count. Stop before create, copy, duplicate, or batch updates. Finding the file in Drive is a [Google Drive](/products/google-drive) task; reading slide structure is this product. Related guides: [Google Docs](/products/google-docs), [Google Sheets](/products/google-sheets), [Gmail](/products/gmail), and [Google Calendar](/products/google-calendar). This guide records documented routes, not a live test.
-
-## Choose the route for the task
-
-| Your task | Documented route | Setup or limit |
-| --- | --- | --- |
-| Open a file the owner published without sign-in | Public or anyone-with-the-link URL | Organization policy can block it; not API or MCP access |
-| Find a deck by name | [Google Drive](/products/google-drive) API or Drive MCP | Drive search does not establish Slides MCP |
-| Read one authorized presentation | Slides API `presentations.get` or Slides MCP `read_presentation` | OAuth; file role still applies |
-| Create a blank presentation | Slides API `presentations.create` | Lands in Drive root |
-| Copy an existing presentation | Drive `files.copy` | Not a Slides API method |
-| Add slides, text, or charts | Slides API `presentations.batchUpdate` or Slides MCP `update_presentation` | Write scopes; atomic batch; MCP update is annotated as destructive |
-| Embed or refresh a Sheets chart | Batch update plus Sheets scopes | Slides MCP does not establish Sheets MCP |
-
-These routes are documented in Google’s [Slides MCP setup](https://developers.google.com/workspace/slides/api/guides/configure-mcp-server) and [create and manage presentations](https://developers.google.com/workspace/slides/api/guides/presentations) pages. They do not establish that every agent client can complete every task.
 
 ## Account to first useful task
 
@@ -441,27 +539,13 @@ Asking an agent to “look at one deck” does not turn a Slides-wide grant into
 
 Consumer Google Accounts use user OAuth. A Workspace super administrator can grant a service account [domain-wide authority](https://developers.google.com/identity/protocols/oauth2/service-account) to impersonate users in that domain. That is an administrator grant, not a consumer-account shortcut.
 
-An owner can share a file as Public or Anyone with the link so people can open it without signing in. That is a public web path for a specific URL, not API or MCP access to the rest of the account. [Share files from Google Drive](https://support.google.com/drive/answer/2494822?hl=en).
-
-## Google’s first-party Slides MCP preview
-
-Google documents a remote Slides MCP server at `https://slidesmcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Slides API, Slides MCP API, and an MCP host. Its documented starter scopes are `drive.readonly`, `drive.file`, `presentations.readonly`, and `presentations`. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan. Google also documents Antigravity as a host. [Configure the Slides MCP server](https://developers.google.com/workspace/slides/api/guides/configure-mcp-server); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
-
-Google announced the Slides MCP server as Developer Preview on **July 13, 2026**. The Developer Preview Program page still lists it. Treat the route as Pre-GA. [Google Slides API release notes](https://developers.google.com/workspace/slides/release-notes); [Developer Preview Program](https://developers.google.com/workspace/preview).
-
-The documented tool list is two tools: `read_presentation` and `update_presentation`. `read_presentation` takes a `presentationId` and corresponds to `presentations.get`. `update_presentation` accepts a `presentations.batchUpdate` request list, requires `presentations`, `drive`, or `drive.file`, and is annotated with a destructive hint. Google’s example write prompt duplicates a slide. Tool existence does not grant write authority. Slides MCP does not establish Drive, Docs, or Sheets MCP. The reviewed sources establish MCP tools, not an interactive MCP Apps surface. [read_presentation](https://developers.google.com/workspace/slides/api/reference/mcp/tools_list/read_presentation); [update_presentation](https://developers.google.com/workspace/slides/api/reference/mcp/tools_list/update_presentation).
-
 Presentation data can contain indirect prompt injection. Start with one named read. A write-capable tool should show the exact proposed mutation and wait for a human decision.
 
 ## API actions and human handoffs
 
 The presentation ID comes from `https://docs.google.com/presentation/d/presentationId/edit` and matches the Drive file ID. A presentation contains pages (masters, layouts, slides, notes) and page elements (shapes, images, tables, Sheets charts). [Introduction](https://developers.google.com/workspace/slides/api/guides/overview).
 
-`GET https://slides.googleapis.com/v1/presentations/{presentationId}` returns the latest version. Comments on `presentations.get` are a separate Developer Preview (`commentsViewMode`). [Presentations: get](https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/get).
-
 Creating a presentation uses `presentations.create` with a title. The new file is saved to the user’s Drive root; placing it in a folder requires Drive `files.update` or creating the file through Drive with MIME type `application/vnd.google-apps.presentation`. Copying uses Drive `files.copy`. [Create and manage presentations](https://developers.google.com/workspace/slides/api/guides/presentations).
-
-`presentations.batchUpdate` applies a list of requests atomically. Object IDs are unique within a presentation but can change after UI copy-paste, so Google recommends not storing them as long-term identifiers. Thumbnail reads use a separate, more expensive quota. [Introduction](https://developers.google.com/workspace/slides/api/guides/overview); [Usage limits](https://developers.google.com/workspace/slides/api/limits).
 
 File-sharing roles add a second boundary after OAuth. A token with a write-capable scope cannot bypass a Viewer role or a Workspace policy. [Share files from Google Drive](https://support.google.com/drive/answer/2494822?hl=en).
 
@@ -469,18 +553,10 @@ File-sharing roles add a second boundary after OAuth. A token with a write-capab
 
 An OAuth app in Testing is limited to up to 100 listed test users. Sensitive Slides scopes face additional verification; restricted Drive scopes can require a security assessment if restricted-scope data is stored on servers. [Manage App Audience](https://support.google.com/cloud/answer/15549945?hl=en); [Control which apps access Google Workspace data](https://support.google.com/a/answer/7281227?hl=en).
 
-As of the current Slides quota documentation, ordinary reads are **3,000 requests per minute per project** and **600 per user per project**. Expensive reads (`presentations.pages.getThumbnail`) are **300 per minute per project** and **60 per user per project**. Writes are **600 per minute per project** and **60 per user per project**. HTTP 429 should use truncated exponential backoff. Standard Slides API use is currently available at no additional cost; overage billing is planned later in 2026. Service-account calls count as a single user. The Slides MCP quota table was not listed on the reviewed Slides limits page; do not apply Docs or Sheets MCP unit costs unchanged. [Usage limits](https://developers.google.com/workspace/slides/api/limits).
-
 A person can review or remove a linked app from Google Account settings. [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
-
-## CLI and local-file boundaries
-
-The `gws` repository at reviewed commit `a3768d0e82ad83cca2da97724e46bea4ff0e6dbd` documents a dynamic Google Workspace CLI. Its own README says it is not an officially supported Google product. Attribute this route to the `googleworkspace/cli` maintainers, not to Google Slides as an official CLI. [Google Workspace CLI](https://github.com/googleworkspace/cli/tree/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd).
 
 Exporting a presentation through Drive, or relying on Drive for desktop sync, is not established here as an agent local-file workspace. Keep local-files unverified.
 
-Google Workspace pricing shows paid plans. Those pages do not document an external agent completing checkout. [Compare Flexible Pricing Plan Options](https://workspace.google.com/pricing?hl=en).
+## Related Google Workspace guides
 
-## Review boundary
-
-All sources in this record were reviewed on **2026-09-09**. These are documentation-review dates, not feature release dates. The Slides MCP announcement date in Google’s release notes is July 13, 2026. No Google account was created, no OAuth session was authorized, and no MCP, presentation read, or billing operation was executed for this review. The proposed workflows have not been live-tested.
+[Gmail](/products/gmail) · [Google Calendar](/products/google-calendar) · [Google Docs](/products/google-docs) · [Google Drive](/products/google-drive) · [Google Sheets](/products/google-sheets)

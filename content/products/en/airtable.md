@@ -300,6 +300,20 @@
       "href": "https://airtable.com/developers/agents/mcp/tools",
       "publisher": "Airtable",
       "reviewedAt": "2026-09-05"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Airtable in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/airtable",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Airtable for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/airtable",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -307,7 +321,7 @@
   "socialTitle": "Can my agent use Airtable?",
   "socialDescription": "Inspect and update Airtable bases through the official MCP server, Web API or MCP-backed CLI.",
   "description": "Inspect and update Airtable bases through the official MCP server, Web API or MCP-backed CLI.",
-  "llmSummary": "Airtable has an official MCP server at mcp.airtable.com/mcp, REST API, and experimental MCP-backed CLI. Browser signup uses email, SSO, Google, or Apple. A human must authorize bases and scopes. Paid-plan checkout remains a workspace Owner step. MCP Apps and local-files unverified. MCP getting-started and signup sources reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test.",
+  "llmSummary": "Airtable has an official MCP server at mcp.airtable.com/mcp, REST API, and experimental MCP-backed CLI. Browser signup uses email, SSO, Google, or Apple. A human must authorize bases and scopes. Paid-plan checkout remains a workspace Owner step. MCP Apps and local-files unverified. MCP getting-started and signup sources reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test. See the sourced ChatGPT and Claude Code examples for setup and limits.",
   "audience": "People choosing a structured database service for scoped agent-assisted record workflows.",
   "contentKind": "product",
   "status": "published",
@@ -320,12 +334,38 @@
     "cli",
     "permissions",
     "oauth",
-    "personal-access-token"
+    "personal-access-token",
+    "chatgpt",
+    "claude-code"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-05",
   "canonicalPath": "/products/airtable",
-  "previewImageAlt": "Can My Agent Use product guide for Airtable"
+  "previewImageAlt": "Can My Agent Use product guide for Airtable",
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT analyze Airtable records?",
+      "answer": "Yes. The plugin can read records, answer questions and make changes to connected data.",
+      "setup": "Open the Airtable plugin in ChatGPT and connect the account you want to use.",
+      "limit": "A new or updated record changes the base. Ask for a preview if you want to review the proposed changes first.",
+      "prompt": "In [base and table], group the open records by status. Show the record IDs for missing statuses and make no updates.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code help me understand an Airtable base?",
+      "answer": "Yes. The Airtable plugin includes the official MCP server and supports bases, schemas and records.",
+      "setup": "Install the Airtable plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "Choose the intended base. Avoid record contents when the structure alone answers the question.",
+      "prompt": "Summarize the fields and linked tables in [Airtable base]. Work from the schema alone and do not edit any records.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
+    }
+  ]
 }
 ---
 

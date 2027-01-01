@@ -275,6 +275,13 @@
       "href": "https://support.box.com/hc/en-us/articles/360043697094-Creating-Shared-Links",
       "publisher": "Box Support",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Box setup in ChatGPT",
+      "href": "https://help.openai.com/en/articles/12368225-box-app-and-setup-in-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -282,7 +289,7 @@
   "socialTitle": "Can my agent use Box?",
   "socialDescription": "Search and manage authorized Box files through the official API, CLI, or hosted MCP server after account authorization.",
   "description": "Search, list, and manage authorized Box files through the Box Platform API, official CLI, or hosted MCP server, with human approval for writes.",
-  "llmSummary": "Box documents a hosted MCP server at mcp.box.com, the Box Platform API, and an official CLI (@box/cli). A user must complete OAuth. Admins enable MCP integrations and can disable tools enterprise-wide. MCP does not support Dynamic Client Registration. Official MCP tools include search, folder listing, file details, Box AI Q&A, upload, and create folder; several move, shared-link, and metadata tools are Off by default. API listing uses folder ID 0 for the root. A People with the link shared link can be opened without an account. Self-hosted MCP is deprecated. MCP Apps are not established.",
+  "llmSummary": "Box documents a hosted MCP server at mcp.box.com, the Box Platform API, and an official CLI (@box/cli). A user must complete OAuth. Admins enable MCP integrations and can disable tools enterprise-wide. MCP does not support Dynamic Client Registration. Official MCP tools include search, folder listing, file details, Box AI Q&A, upload, and create folder; several move, shared-link, and metadata tools are Off by default. API listing uses folder ID 0 for the root. A People with the link shared link can be opened without an account. Self-hosted MCP is deprecated. MCP Apps are not established. See the sourced ChatGPT example for setup and limits.",
   "audience": "People and agents evaluating Box setup, authorization, file search, and file changes.",
   "contentKind": "product",
   "status": "published",
@@ -295,9 +302,10 @@
     "agent-access",
     "oauth",
     "mcp",
-    "cli"
+    "cli",
+    "chatgpt"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/box",
   "previewImageAlt": "Can My Agent Use product guide for Box: OAuth, hosted MCP and file actions.",
@@ -344,6 +352,19 @@
       "status": "unknown",
       "detail": "Box Drive can sync a local folder, but no reviewed first-party source establishes that sync folder as an agent local-file workspace. A CLI credential cache is not evidence of offline Box file operations.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT compare two Box files?",
+      "answer": "Yes. It can compare documents available to your Box connection without setting up individual sync.",
+      "setup": "Connect Box in ChatGPT and give it the two file names or links.",
+      "limit": "If one file is missing, open it in Box using the same account. Your existing file permissions still apply.",
+      "prompt": "Compare [Box link A] and [Box link B]. List only changes to dates and commitments and cite the page for each.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
     }
   ]
 }

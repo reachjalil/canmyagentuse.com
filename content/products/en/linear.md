@@ -213,6 +213,20 @@
       "href": "https://linear.app/docs/third-party-application-approvals",
       "publisher": "Linear",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "claude-task",
+      "title": "Linear in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/linear-connector",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "codex-task",
+      "title": "Linear for Codex",
+      "href": "https://chatgpt.com/plugins/linear",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "actions": [
@@ -256,11 +270,11 @@
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Linear? MCP, GraphQL, permissions and setup",
-  "socialTitle": "Can my agent use Linear?",
-  "socialDescription": "Issue tracking with official MCP and GraphQL API access for an authorized agent.",
-  "description": "Issue tracking with official MCP and GraphQL API access for an authorized agent.",
-  "llmSummary": "Linear documents a browser-only demo before signup. Real work needs a work-email signup and workspace, then official MCP at mcp.linear.app/mcp (readonly path available) or GraphQL with a personal key or OAuth. SSE is a deprecated fallback. Each workspace needs its own MCP auth context. Linear for Agents is a separate developer-preview app-actor route. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test.",
+  "seoTitle": "Linear for Claude and Codex · Connect and triage issues",
+  "socialTitle": "Linear for Claude and Codex · Connect and triage issues",
+  "socialDescription": "Use Linear with Claude or Codex to triage issues and review project progress. See what to authorize, how to connect MCP and when an update changes the backlog.",
+  "description": "Use Linear with Claude or Codex to triage issues and review project progress. See what to authorize, how to connect MCP and when an update changes the backlog.",
+  "llmSummary": "Linear documents a browser-only demo before signup. Real work needs a work-email signup and workspace, then official MCP at mcp.linear.app/mcp (readonly path available) or GraphQL with a personal key or OAuth. SSE is a deprecated fallback. Each workspace needs its own MCP auth context. Linear for Agents is a separate developer-preview app-actor route. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test. See the sourced Claude and Codex examples for setup and limits.",
   "audience": "People choosing SaaS tools with documented agent access.",
   "contentKind": "product",
   "status": "published",
@@ -271,12 +285,38 @@
     "mcp",
     "api",
     "oauth",
-    "permissions"
+    "permissions",
+    "claude",
+    "codex"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/linear",
-  "previewImageAlt": "Can My Agent Use guide to Linear agent access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Linear agent access and setup.",
+  "clientTasks": [
+    {
+      "client": "claude",
+      "question": "Can Claude organize Linear issues?",
+      "answer": "Yes. The Linear connector can track project progress and create or update issues.",
+      "setup": "Add Linear in Claude and authorize the account for the work you want to review.",
+      "limit": "Specify the team and cycle. A proposed change in chat is easier to review than a bulk update to the backlog.",
+      "prompt": "In [Linear team], group open issues for [project] by status. Identify those with no owner, link them and make no changes.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex triage Linear issues?",
+      "answer": "Yes. Linear’s plugin brings its issue and project tools into Codex via MCP.",
+      "setup": "Install Linear in Codex and authorize access to the appropriate team.",
+      "limit": "A triage report can be read-only. Changing an assignee or status needs an update operation.",
+      "prompt": "Group open Linear issues for [project] by team and priority. Link the five oldest and suggest next steps without editing.",
+      "sourceIds": [
+        "codex-task"
+      ]
+    }
+  ]
 }
 ---
 

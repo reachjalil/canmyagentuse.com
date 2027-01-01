@@ -174,6 +174,13 @@
       "href": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/",
       "publisher": "Atlassian",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Atlassian MCP in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/atlassian",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -181,7 +188,7 @@
   "description": "Read a Jira ticket by key, summarize its status and assignee, and draft a follow-up without posting it.",
   "socialTitle": "Can my agent use Jira Cloud?",
   "socialDescription": "Read a Jira ticket by key, summarize its status and assignee, and draft a follow-up without posting it.",
-  "llmSummary": "Read a Jira ticket by key, summarize its status and assignee, and draft a follow-up without posting it. The connected user needs access to the project and permission to see the issue. Rovo honors existing restrictions. Return the issue key, current status, assignee and link. An inaccessible issue and a nonexistent key can look alike. Ask the project owner before treating a missing result as deleted.",
+  "llmSummary": "Read a Jira ticket by key, summarize its status and assignee, and draft a follow-up without posting it. The connected user needs access to the project and permission to see the issue. Rovo honors existing restrictions. Return the issue key, current status, assignee and link. An inaccessible issue and a nonexistent key can look alike. Ask the project owner before treating a missing result as deleted. See the sourced Claude example for setup and limits.",
   "audience": "People connecting AI assistants to Jira Cloud and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
@@ -189,12 +196,26 @@
     "jira",
     "project-management",
     "mcp",
-    "api"
+    "api",
+    "claude"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/jira",
-  "previewImageAlt": "Can My Agent Use guide to Jira Cloud access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Jira Cloud access and setup.",
+  "clientTasks": [
+    {
+      "client": "claude",
+      "question": "Can Claude search Jira issues?",
+      "answer": "Yes. The Atlassian integration supports finding and summarizing Jira work and creating issues.",
+      "setup": "Add Atlassian MCP in Claude and authorize the account for the work you want to review.",
+      "limit": "Choose the right Atlassian site and project. A recommendation does not require creating or updating a ticket.",
+      "prompt": "Read Jira issue [key]. List unresolved dependencies, link the issues and leave all statuses unchanged.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -209,4 +230,3 @@ A short tool list can be normal. The [Rovo setup guide](https://developer.atlass
 ## Related guides
 
 Compare [Linear](/products/linear) for issues and [Confluence Cloud](/products/confluence) for the project brief.
-

@@ -310,16 +310,30 @@
       "href": "https://developers.notion.com/guides/notion-agent-apis/overview",
       "publisher": "Notion",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Notion access and sync in ChatGPT",
+      "href": "https://help.openai.com/en/articles/12532955-notion-app-and-setup-in-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Notion in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/notion-connector",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "category": "Notes & knowledge",
   "categorySlug": "note-taking",
   "locale": "en",
-  "seoTitle": "Can my agent use Notion? MCP, API and account setup",
-  "socialTitle": "Can my agent use Notion?",
-  "socialDescription": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
-  "description": "Use a hosted MCP connection to search and edit workspace content after OAuth authorization.",
-  "llmSummary": "Notion account creation is a browser login (email code, password, Google, Apple, Microsoft, passkey, or SAML). Workspaces are created or joined separately. Hosted MCP reads and writes after OAuth. Custom Agent session tools are a separate Notion-hosted route needing Notion AI. Official ntn CLI exists. Billing checkout unverified. MCP overview and signup sources reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test.",
+  "seoTitle": "Notion with ChatGPT and Claude · Page access, sync and MCP",
+  "socialTitle": "Notion with ChatGPT and Claude · Page access, sync and MCP",
+  "socialDescription": "Search authorized Notion pages in ChatGPT or Claude. Check which workspace to connect, what replaced individual sync and when an agent can edit.",
+  "description": "Search authorized Notion pages in ChatGPT or Claude. Check which workspace to connect, what replaced individual sync and when an agent can edit.",
+  "llmSummary": "Notion account creation is a browser login (email code, password, Google, Apple, Microsoft, passkey, or SAML). Workspaces are created or joined separately. Hosted MCP reads and writes after OAuth. Custom Agent session tools are a separate Notion-hosted route needing Notion AI. Official ntn CLI exists. Billing checkout unverified. MCP overview and signup sources reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test. See the sourced ChatGPT and Claude examples for setup and limits.",
   "audience": "People and agents choosing a note-taking service with suitable agent access.",
   "contentKind": "product",
   "status": "published",
@@ -327,12 +341,38 @@
     "notion",
     "note-taking",
     "products",
-    "agent-access"
+    "agent-access",
+    "chatgpt",
+    "claude"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/notion",
-  "previewImageAlt": "Can My Agent Use guide to Notion account setup and agent access."
+  "previewImageAlt": "Can My Agent Use guide to Notion account setup and agent access.",
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT search my Notion pages?",
+      "answer": "Yes. ChatGPT can find and summarize pages that your connected Notion account has authorized.",
+      "setup": "Connect Notion in ChatGPT and choose the workspace containing the page. Confirm which content you’re sharing.",
+      "limit": "Individual sync has ended. A workspace admin enabling the app does not grant access to a private page.",
+      "prompt": "Find the latest Notion page titled “Launch plan”. Link to it and list three unresolved decisions. If you find several pages, ask me which to use.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude find and update a Notion page?",
+      "answer": "Yes. The Notion connector supports searching workspace content and making updates.",
+      "setup": "Add Notion in Claude and authorize the account for the work you want to review.",
+      "limit": "A title can match more than one page. Verify the workspace and the page link before writing.",
+      "prompt": "Search Notion for [project]. Give the links to the three most relevant pages and summarize what changed across them without editing.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    }
+  ]
 }
 ---
 

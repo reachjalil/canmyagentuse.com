@@ -200,6 +200,13 @@
       "href": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
       "publisher": "Netlify Docs",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "claude-task",
+      "title": "Netlify in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/netlify",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -207,7 +214,7 @@
   "socialTitle": "Can my agent use Netlify?",
   "socialDescription": "Deploy a draft or one-hour anonymous preview through the official CLI, REST API, or remote MCP server.",
   "description": "Deploy a draft or claimable preview through Netlify’s official CLI, REST API, or remote MCP server. Permanent team projects and paid credits stay on a later human path.",
-  "llmSummary": "Netlify documents a remote MCP server at https://netlify-mcp.netlify.app/mcp and a local fallback via npx -y @netlify/mcp. The official CLI (netlify-cli, Node.js 18.14.0+) can run netlify deploy --allow-anonymous: a live URL with a one-hour claim window and no prior account. Draft deploys are the default; --prod publishes production and consumes 15 credits on credit-based plans. REST is https://api.netlify.com/api/v1 with a Bearer PAT. Limits: 500 requests per minute, 3 API deploys per minute, 100 per day. New accounts use credit-based Free, Personal, and Pro plans. MCP Apps are not established. This is a documentation review, not a live test.",
+  "llmSummary": "Netlify documents a remote MCP server at https://netlify-mcp.netlify.app/mcp and a local fallback via npx -y @netlify/mcp. The official CLI (netlify-cli, Node.js 18.14.0+) can run netlify deploy --allow-anonymous: a live URL with a one-hour claim window and no prior account. Draft deploys are the default; --prod publishes production and consumes 15 credits on credit-based plans. REST is https://api.netlify.com/api/v1 with a Bearer PAT. Limits: 500 requests per minute, 3 API deploys per minute, 100 per day. New accounts use credit-based Free, Personal, and Pro plans. MCP Apps are not established. This is a documentation review, not a live test. See the sourced Claude example for setup and limits.",
   "audience": "People and agents evaluating Netlify deploy setup, anonymous previews, and MCP or API authorization.",
   "contentKind": "product",
   "status": "published",
@@ -218,9 +225,10 @@
     "account-setup",
     "agent-access",
     "mcp",
-    "cli"
+    "cli",
+    "claude"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/netlify",
   "previewImageAlt": "Can My Agent Use product guide for Netlify: MCP, CLI, API and anonymous deploys.",
@@ -262,6 +270,19 @@
       "status": "unknown",
       "detail": "netlify.toml and .netlify/state.json are project configuration. The CLI config.json is a credential store. That is not evidence of an agent local-file workspace for hosted Netlify sites.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "claude",
+      "question": "Can Claude manage a Netlify site?",
+      "answer": "Yes. The Netlify connector exposes tools for creating, deploying and managing sites.",
+      "setup": "Connect Netlify in Claude and choose the team that owns the site.",
+      "limit": "A deployment can affect visitors. Specify an inspection first and confirm the site and deploy target before publishing.",
+      "prompt": "Review [Netlify site] and explain its current deployment configuration. Do not trigger a build or change settings.",
+      "sourceIds": [
+        "claude-task"
+      ]
     }
   ]
 }

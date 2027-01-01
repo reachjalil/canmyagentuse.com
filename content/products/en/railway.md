@@ -172,6 +172,13 @@
       "href": "https://docs.railway.com/integrations/api",
       "publisher": "Railway",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Railway in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/railway",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -179,7 +186,7 @@
   "description": "Inspect a Railway deployment and report its ID, environment and status without starting a redeploy.",
   "socialTitle": "Can my agent use Railway?",
   "socialDescription": "Inspect a Railway deployment and report its ID, environment and status without starting a redeploy.",
-  "llmSummary": "Inspect a Railway deployment and report its ID, environment and status without starting a redeploy. A hosted client can connect with OAuth. A local client with Railway CLI access can reuse its signed-in session. Access depends on the chosen workspace and project. Confirm that the result belongs to the requested service and environment. Keep the deployment ID with the status and only include relevant, redacted log excerpts.",
+  "llmSummary": "Inspect a Railway deployment and report its ID, environment and status without starting a redeploy. A hosted client can connect with OAuth. A local client with Railway CLI access can reuse its signed-in session. Access depends on the chosen workspace and project. Confirm that the result belongs to the requested service and environment. Keep the deployment ID with the status and only include relevant, redacted log excerpts. See the sourced ChatGPT example for setup and limits.",
   "audience": "People connecting AI assistants to Railway and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
@@ -188,12 +195,26 @@
     "cloud-deployment",
     "mcp",
     "cli",
-    "api"
+    "api",
+    "chatgpt"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/railway",
-  "previewImageAlt": "Can My Agent Use guide to Railway access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Railway access and setup.",
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT help troubleshoot a Railway app?",
+      "answer": "Yes. The Railway plugin can help inspect a project and investigate how its services are running.",
+      "setup": "Open the Railway plugin in ChatGPT and connect the account you want to use.",
+      "limit": "A new deployment is separate from diagnosis. Specify the environment and whether changes are allowed.",
+      "prompt": "Review [Railway project and environment]. Identify the last deployment status and any signs of a startup failure. Suggest next steps without making changes.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -208,4 +229,3 @@ For repeated reports, select the narrowest token that can read the target. An ac
 ## Related guides
 
 Compare [Vercel](/products/vercel), [Netlify](/products/netlify) and [Cloudflare](/products/cloudflare) for deployment workflows.
-

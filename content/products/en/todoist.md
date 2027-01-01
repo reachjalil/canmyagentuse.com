@@ -170,6 +170,13 @@
       "href": "https://github.com/Doist/todoist-cli",
       "publisher": "Doist",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Todoist in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/todoist",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -177,7 +184,7 @@
   "description": "Read upcoming Todoist tasks and build a daily plan with a read-only grant that prevents task changes.",
   "socialTitle": "Can my agent use Todoist?",
   "socialDescription": "Read upcoming Todoist tasks and build a daily plan with a read-only grant that prevents task changes.",
-  "llmSummary": "Read upcoming Todoist tasks and build a daily plan with a read-only grant that prevents task changes. Todoist offers read-only consent for the entire account. Full access is the default. Naming one project in a prompt does not restrict the token to that project. Return project names, dates, overdue items and tasks with no due date separately. A read-only grant blocks completion and rescheduling.",
+  "llmSummary": "Read upcoming Todoist tasks and build a daily plan with a read-only grant that prevents task changes. Todoist offers read-only consent for the entire account. Full access is the default. Naming one project in a prompt does not restrict the token to that project. Return project names, dates, overdue items and tasks with no due date separately. A read-only grant blocks completion and rescheduling. See the sourced Claude example for setup and limits.",
   "audience": "People connecting AI assistants to Todoist and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
@@ -186,12 +193,26 @@
     "project-management",
     "mcp",
     "api",
-    "cli"
+    "cli",
+    "claude"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/todoist",
-  "previewImageAlt": "Can My Agent Use guide to Todoist access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Todoist access and setup.",
+  "clientTasks": [
+    {
+      "client": "claude",
+      "question": "Can Claude search and complete Todoist tasks?",
+      "answer": "Yes. The Todoist connector supports finding, managing and completing tasks.",
+      "setup": "Add Todoist in Claude and authorize the account with the project you want to check.",
+      "limit": "Completing a task changes its state. Ask for a list first to check which items match.",
+      "prompt": "Find incomplete Todoist tasks due this week in [project]. Group them by day. Leave every task open.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -206,4 +227,3 @@ If the CLI reports an unknown mode, resolve it before asking for changes. A succ
 ## Related guides
 
 Compare [Asana](/products/asana) for team planning and [Google Calendar](/products/google-calendar) for availability.
-

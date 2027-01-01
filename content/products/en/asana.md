@@ -240,6 +240,20 @@
       "href": "https://developers.asana.com/docs/overview",
       "publisher": "Asana",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Asana in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/asana",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Asana in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/asana-connector",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "actions": [
@@ -287,11 +301,11 @@
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Asana? MCP, API, CLI and permissions",
-  "socialTitle": "Can my agent use Asana?",
-  "socialDescription": "Project and task management with official MCP and REST API access after account authorization.",
-  "description": "Project and task management with official MCP and REST API access after account authorization.",
-  "llmSummary": "Asana offers official V2 MCP at mcp.asana.com/v2/mcp and REST API access for an authorized user. Signup is a browser free account or developer sandbox request. V1 SSE shuts down 5 Aug 2026. MCP tokens are MCP-only; DCR is unsupported. Interactive preview tools are documented for Claude and ChatGPT, not every client. Community CLI exists. Billing checkout unverified. MCP and overview reviewed 2026-09-09; upgrade and quick-start sources reviewed 2027-01-01. Documentation only; no live test.",
+  "seoTitle": "Asana with ChatGPT and Claude · Tasks, permissions and MCP",
+  "socialTitle": "Asana with ChatGPT and Claude · Tasks, permissions and MCP",
+  "socialDescription": "Turn Asana tasks into a status update in ChatGPT or Claude. Compare account setup, task access and the MCP connection, with prompts you can try.",
+  "description": "Turn Asana tasks into a status update in ChatGPT or Claude. Compare account setup, task access and the MCP connection, with prompts you can try.",
+  "llmSummary": "Asana offers official V2 MCP at mcp.asana.com/v2/mcp and REST API access for an authorized user. Signup is a browser free account or developer sandbox request. V1 SSE shuts down 5 Aug 2026. MCP tokens are MCP-only; DCR is unsupported. Interactive preview tools are documented for Claude and ChatGPT, not every client. Community CLI exists. Billing checkout unverified. MCP and overview reviewed 2026-09-09; upgrade and quick-start sources reviewed 2027-01-01. Documentation only; no live test. See the sourced ChatGPT and Claude examples for setup and limits.",
   "audience": "People choosing project-management tools with documented agent access.",
   "contentKind": "product",
   "status": "published",
@@ -304,12 +318,38 @@
     "api",
     "oauth",
     "permissions",
-    "cli"
+    "cli",
+    "chatgpt",
+    "claude"
   ],
   "updated": "2027-01-01",
   "published": "2026-09-05",
   "canonicalPath": "/products/asana",
-  "previewImageAlt": "Can My Agent Use guide to Asana account setup and agent access."
+  "previewImageAlt": "Can My Agent Use guide to Asana account setup and agent access.",
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT prepare an Asana status update?",
+      "answer": "Yes. The Asana plugin can use task details, comments, due dates and subtasks to draft a project update.",
+      "setup": "Open the Asana plugin in ChatGPT and connect the account you want to use.",
+      "limit": "A summary may miss tasks outside the connected account’s access. Check the project and reporting period.",
+      "prompt": "Review [Asana project] for the past week. Draft a status update with finished work, blockers and overdue tasks. Link the tasks and leave them unchanged.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude track progress in an Asana project?",
+      "answer": "Yes. The Asana connector can search and update tasks, projects and goals.",
+      "setup": "Add Asana in Claude and authorize the account for the work you want to review.",
+      "limit": "A progress report does not require changing task owners or due dates. Check the project scope before acting.",
+      "prompt": "Review [Asana project] and list milestones at risk. Link the tasks behind each assessment. Do not update the project.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    }
+  ]
 }
 ---
 

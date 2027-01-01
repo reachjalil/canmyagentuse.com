@@ -237,6 +237,20 @@
       "href": "https://knowledge.hubspot.com/account/manage-your-hubspot-subscription",
       "publisher": "HubSpot Knowledge Base",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "HubSpot in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/hubspot",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "HubSpot in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/hubspot",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -244,7 +258,7 @@
   "socialTitle": "Can my agent use HubSpot?",
   "socialDescription": "Read authorized HubSpot CRM records through the official API or generally available remote MCP server after OAuth.",
   "description": "Read and update authorized HubSpot CRM records through HubSpot’s REST APIs or the generally available remote MCP server, after a person completes OAuth.",
-  "llmSummary": "HubSpot documents CRM REST APIs at api.hubapi.com and a generally available remote MCP server at mcp.hubspot.com as of April 13, 2026. A person must create an MCP auth app and complete OAuth 2.1 with PKCE. Call get_user_details first, then a small CRM search. Writes exist for selected CRM records, activities, and some marketing content. Sensitive Data blocks activities and conversations on MCP only. The local Developer MCP server and official @hubspot/cli are for app and CMS work, not a substitute for the CRM MCP route. MCP Apps are not established. This is a documentation review, not a live test.",
+  "llmSummary": "HubSpot documents CRM REST APIs at api.hubapi.com and a generally available remote MCP server at mcp.hubspot.com as of April 13, 2026. A person must create an MCP auth app and complete OAuth 2.1 with PKCE. Call get_user_details first, then a small CRM search. Writes exist for selected CRM records, activities, and some marketing content. Sensitive Data blocks activities and conversations on MCP only. The local Developer MCP server and official @hubspot/cli are for app and CMS work, not a substitute for the CRM MCP route. MCP Apps are not established. This is a documentation review, not a live test. See the sourced ChatGPT and Claude examples for setup and limits.",
   "audience": "People and agents evaluating HubSpot CRM setup, authorization, search, and writes.",
   "contentKind": "product",
   "status": "published",
@@ -255,9 +269,11 @@
     "account-setup",
     "agent-access",
     "oauth",
-    "mcp"
+    "mcp",
+    "chatgpt",
+    "claude"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/hubspot",
   "previewImageAlt": "Can My Agent Use product guide for HubSpot: MCP, API and CRM actions.",
@@ -302,6 +318,30 @@
       "status": "unknown",
       "detail": "The CLI stores account configuration in ~/.hscli/config.yml. That file is a credential store, not evidence of an agent local-file workspace for HubSpot CRM records.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT summarize HubSpot deals?",
+      "answer": "Yes. The HubSpot plugin can read deal stages and other CRM records the connected user can access.",
+      "setup": "Open the HubSpot plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Available records and writes depend on HubSpot permissions. A pipeline review does not require updating deals.",
+      "prompt": "Group open deals in [pipeline] by stage. Flag missing next steps and link each relevant deal. Make no edits.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude search HubSpot contacts and deals?",
+      "answer": "Yes. The HubSpot connector supports searching and updating CRM data, including contacts and deals.",
+      "setup": "Add HubSpot in Claude and authorize the account for the work you want to review.",
+      "limit": "Name the account when several companies have similar names. Confirm the record before approving any update.",
+      "prompt": "Find [company] in HubSpot. List open deals by stage with links and note any missing follow-up. Make no edits.",
+      "sourceIds": [
+        "claude-task"
+      ]
     }
   ]
 }

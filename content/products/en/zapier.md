@@ -161,6 +161,13 @@
       "href": "https://docs.zapier.com/mcp/get-started/connect/chatgpt",
       "publisher": "Zapier",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Zapier for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/zapier",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -168,19 +175,33 @@
   "description": "Find a record through a connected app in Zapier and verify the account and action before allowing any follow-up.",
   "socialTitle": "Can my agent use Zapier?",
   "socialDescription": "Find a record through a connected app in Zapier and verify the account and action before allowing any follow-up.",
-  "llmSummary": "Find a record through a connected app in Zapier and verify the account and action before allowing any follow-up. Zapier relies on the app connections in the chosen account. Managed mode gives you a fixed list of actions. Agentic mode can discover and enable tools as the task changes. Return the app, selected connection, action and matching record ID. Confirm the call in server history. A successful lookup is separate from a downstream write.",
+  "llmSummary": "Find a record through a connected app in Zapier and verify the account and action before allowing any follow-up. Zapier relies on the app connections in the chosen account. Managed mode gives you a fixed list of actions. Agentic mode can discover and enable tools as the task changes. Return the app, selected connection, action and matching record ID. Confirm the call in server history. A successful lookup is separate from a downstream write. See the sourced Claude Code example for setup and limits.",
   "audience": "People connecting AI assistants to Zapier and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
   "tags": [
     "zapier",
     "automation",
-    "mcp"
+    "mcp",
+    "claude-code"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/zapier",
-  "previewImageAlt": "Can My Agent Use guide to Zapier access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Zapier access and setup.",
+  "clientTasks": [
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code help plan a Zapier workflow?",
+      "answer": "Yes. The Zapier plugin supports building workflows using triggers and actions.",
+      "setup": "Install the Zapier plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "Running an action or enabling a trigger can affect connected apps. Review a plan before building or running it.",
+      "prompt": "Outline a Zapier workflow for [task]. Identify its trigger, actions and required accounts. Keep it as a plan without creating or running anything.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -195,4 +216,3 @@ Zapier’s [tool guide](https://docs.zapier.com/mcp/overview/how-tools-work) exp
 ## Related guides
 
 Look at [HubSpot](/products/hubspot) and [Salesforce](/products/salesforce) for direct CRM routes.
-

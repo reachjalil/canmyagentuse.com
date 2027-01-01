@@ -3,11 +3,18 @@ import { seoSchema } from "./schema.ts";
 import { productPath, productMarkdownPath, productJsonPath } from "./paths.ts";
 import { toEntryMarkdown } from "./llms.ts";
 
-export const PRODUCT_CLIENTS = ["chatgpt", "claude"] as const;
+export const PRODUCT_CLIENTS = [
+  "chatgpt",
+  "claude",
+  "codex",
+  "claude-code",
+] as const;
 export type ProductClient = (typeof PRODUCT_CLIENTS)[number];
 export const PRODUCT_CLIENT_LABELS = {
   chatgpt: "ChatGPT",
   claude: "Claude",
+  codex: "Codex",
+  "claude-code": "Claude Code",
 } as const;
 const clientTaskSchema = z.object({
   client: z.enum(PRODUCT_CLIENTS),

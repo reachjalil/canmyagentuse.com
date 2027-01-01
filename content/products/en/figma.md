@@ -262,14 +262,28 @@
       "href": "https://developers.figma.com/docs/code-connect/quickstart-guide/",
       "publisher": "Figma Developers",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Figma in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/figma",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Figma in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/figma-connector",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Figma? MCP, API, seats and design context",
-  "socialTitle": "Can my agent use Figma?",
-  "socialDescription": "Read design context through Figma’s official MCP or REST API after OAuth. Canvas writes need a Full seat on a supported remote client.",
-  "description": "Read authorized Figma design context through the official remote MCP server or REST API, with Full-seat review before canvas writes.",
-  "llmSummary": "Figma documents a remote MCP server at mcp.figma.com/mcp and a desktop MCP server in the Figma desktop app. Only MCP Catalog clients can connect to the remote server. Remote MCP is link-based. get_design_context is the default read tool. use_figma writes to the canvas, is remote-only, needs a Full seat and edit permission, and is beta quality. View and Collab seats have very small monthly MCP read limits. The REST API is at api.figma.com with file_content:read for GET /v1/files/:key. @figma/code-connect is an official Code Connect CLI, not a general file CLI. MCP Apps are not established.",
+  "seoTitle": "Figma with ChatGPT and Claude · FigJam, code and MCP",
+  "socialTitle": "Figma with ChatGPT and Claude · FigJam, code and MCP",
+  "socialDescription": "Start a FigJam board in ChatGPT or use a Figma frame as context in Claude. Compare the setup and file permissions for each task.",
+  "description": "Start a FigJam board in ChatGPT or use a Figma frame as context in Claude. Compare the setup and file permissions for each task.",
+  "llmSummary": "Figma documents a remote MCP server at mcp.figma.com/mcp and a desktop MCP server in the Figma desktop app. Only MCP Catalog clients can connect to the remote server. Remote MCP is link-based. get_design_context is the default read tool. use_figma writes to the canvas, is remote-only, needs a Full seat and edit permission, and is beta quality. View and Collab seats have very small monthly MCP read limits. The REST API is at api.figma.com with file_content:read for GET /v1/files/:key. @figma/code-connect is an official Code Connect CLI, not a general file CLI. MCP Apps are not established. See the sourced ChatGPT and Claude examples for setup and limits.",
   "audience": "People and agents evaluating Figma setup, seats, design-to-code reads, and canvas writes.",
   "contentKind": "product",
   "status": "published",
@@ -281,9 +295,11 @@
     "agent-access",
     "oauth",
     "mcp",
-    "dev-mode"
+    "dev-mode",
+    "chatgpt",
+    "claude"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/figma",
   "previewImageAlt": "Can My Agent Use product guide for Figma: MCP, seats and design context.",
@@ -329,6 +345,30 @@
       "status": "unknown",
       "detail": "The desktop MCP server runs locally, but it still reads Figma cloud files through the desktop app. Viewers can save .fig copies when sharing settings allow it. Neither fact establishes an agent local-file workspace for arbitrary Figma documents.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT brainstorm on a FigJam board?",
+      "answer": "Yes. The Figma plugin supports working with a FigJam board, presentations and design files.",
+      "setup": "Open the Figma plugin in ChatGPT and connect the account you want to use.",
+      "limit": "A shared canvas is collaborative. Use a new draft if the existing board should stay intact.",
+      "prompt": "Start a new FigJam board for [topic] with three groups of sticky notes for user problems, assumptions and questions. Keep it private.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude use a Figma frame as context for code?",
+      "answer": "Yes. The Figma connector exposes design context that can inform implementation.",
+      "setup": "Add Figma in Claude and authorize the account for the work you want to review.",
+      "limit": "Use a link to the exact selection. Generated code still needs to be checked against the design and project conventions.",
+      "prompt": "Inspect [Figma frame link]. List the components, spacing and typography I should use in my implementation. Flag anything you cannot determine.",
+      "sourceIds": [
+        "claude-task"
+      ]
     }
   ]
 }
