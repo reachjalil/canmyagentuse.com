@@ -624,7 +624,6 @@
   place-items: center;
   border: 1px solid var(--cp-line);
   border-radius: 9px;
-  background: var(--cp-paper);
   font-family: var(--font-mono);
 }
 .cp-profile .cp-title img {
