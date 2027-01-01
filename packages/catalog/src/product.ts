@@ -3,6 +3,22 @@ import { seoSchema } from "./schema.ts";
 import { productPath, productMarkdownPath, productJsonPath } from "./paths.ts";
 import { toEntryMarkdown } from "./llms.ts";
 
+export const PRODUCT_CLIENTS = ["chatgpt", "claude"] as const;
+export type ProductClient = (typeof PRODUCT_CLIENTS)[number];
+export const PRODUCT_CLIENT_LABELS = {
+  chatgpt: "ChatGPT",
+  claude: "Claude",
+} as const;
+const clientTaskSchema = z.object({
+  client: z.enum(PRODUCT_CLIENTS),
+  question: z.string().trim().min(1),
+  answer: z.string().trim().min(1),
+  setup: z.string().trim().min(1),
+  limit: z.string().trim().min(1),
+  prompt: z.string().trim().min(1),
+  sourceIds: z.array(z.string().min(1)).min(1),
+});
+export type ClientTask = z.infer<typeof clientTaskSchema>;
 export const PRODUCT_ACTIONS = [
   "sign-up",
   "connect-account",
@@ -185,6 +201,13 @@ export const productSchema = seoSchema("product")
       )
       .min(1),
     unauthenticated: unauthenticatedSchema,
+    clientTasks: z
+      .array(clientTaskSchema)
+      .min(1)
+      .optional()
+      .describe(
+        "Documented tasks in specific agent clients, with prerequisites, limits and primary sources. No task means unreviewed."
+      ),
     publicRead: z
       .object({
         task: z.string().min(1),
@@ -255,8 +278,23 @@ export const productSchema = seoSchema("product")
           message: "An integration claim needs a dated source.",
         });
     }
-    for (const collection of ["actions", "routes", "integrations"] as const) {
-      for (const [index, item] of product[collection].entries()) {
+    if (
+      product.clientTasks &&
+      new Set(product.clientTasks.map((t) => t.client)).size !==
+        product.clientTasks.length
+    )
+      context.addIssue({
+        code: "custom",
+        path: ["clientTasks"],
+        message: "One reviewed task per client.",
+      });
+    for (const collection of [
+      "actions",
+      "routes",
+      "integrations",
+      "clientTasks",
+    ] as const) {
+      for (const [index, item] of (product[collection] ?? []).entries()) {
         for (const id of item.sourceIds)
           if (!ids.has(id))
             context.addIssue({
@@ -375,6 +413,20 @@ export function productMarkdown(product: ProductData, body = ""): string {
       "",
       PRODUCT_REVIEW_NOTE,
       "",
+      ...(product.clientTasks ?? []).flatMap((task) => [
+        `## ${task.question}`,
+        "",
+        task.answer,
+        "",
+        `**Setup** — ${task.setup}`,
+        "",
+        `**Limit** — ${task.limit}`,
+        "",
+        `**Try in ${PRODUCT_CLIENT_LABELS[task.client]}** — ${task.prompt}`,
+        "",
+        `Sources: ${sourcesFor(task.sourceIds)}`,
+        "",
+      ]),
       ...(product.publicRead
         ? [
             "## Observed public read",
@@ -467,6 +519,7 @@ export function productFilterRecord(product: ProductData) {
     publicApiWithoutCredentials:
       product.unauthenticated.publicApiWithoutCredentials,
     usefulWithoutAccount: product.unauthenticated.usefulWithoutAccount,
+    clients: product.clientTasks?.map((task) => task.client) ?? [],
     observedRead: Boolean(product.publicRead),
     official: product.integrations
       .filter((i) => i.status === "official")
@@ -485,6 +538,11 @@ export function productFilterRecord(product: ProductData) {
         .filter((i) => i.status === "official" || i.status === "community")
         .map((i) => PRODUCT_INTERFACE_LABELS[i.kind]),
       ...product.aliases,
+      ...(product.clientTasks ?? []).flatMap((task) => [
+        task.client,
+        task.question,
+        task.answer,
+      ]),
       product.unauthenticated.summary,
       product.unauthenticated.authBoundary.firstAction,
       product.unauthenticated.authBoundary.detail,
@@ -511,6 +569,7 @@ export function filterProducts<T extends ProductData | ProductFilterRecord>(
     interfaces?: readonly string[];
     officialOnly?: boolean;
     query?: string;
+    client?: ProductClient;
     observedRead?: boolean;
     usefulWithoutAccount?: boolean;
     publicApiWithoutCredentials?: boolean;
@@ -520,6 +579,7 @@ export function filterProducts<T extends ProductData | ProductFilterRecord>(
   return products.filter((input: ProductData | ProductFilterRecord) => {
     const p = "searchText" in input ? input : productFilterRecord(input);
     return (
+      (!filters.client || p.clients.includes(filters.client)) &&
       (!filters.category || p.categorySlug === filters.category) &&
       (filters.usefulWithoutAccount === undefined ||
         p.usefulWithoutAccount === filters.usefulWithoutAccount) &&

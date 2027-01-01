@@ -1,4 +1,8 @@
-import { PRODUCT_INTERFACE_LABELS, type ProductData } from "./product.ts";
+import {
+  PRODUCT_INTERFACE_LABELS,
+  type ProductData,
+  type ProductClient,
+} from "./product.ts";
 import type { FeatureData, HarnessData, SpecificationData } from "./schema.ts";
 import type { CapabilityKind, SupportStage, SupportStatus } from "./status.ts";
 import { supportStatusForFeature } from "./capability.ts";
@@ -23,6 +27,7 @@ export interface CatalogSearchFilters {
   support?: SupportStatus;
   stage?: SupportStage;
   track?: string;
+  client?: ProductClient;
   usefulWithoutAccount?: boolean;
   publicApiWithoutCredentials?: boolean;
 }
@@ -158,6 +163,11 @@ export function searchCatalog(
   const productScores = (input.products ?? [])
     .filter((product) => {
       if (
+        filters.client &&
+        !product.clientTasks?.some((t) => t.client === filters.client)
+      )
+        return false;
+      if (
         filters.usefulWithoutAccount !== undefined &&
         product.unauthenticated.usefulWithoutAccount !==
           filters.usefulWithoutAccount
@@ -179,6 +189,11 @@ export function searchCatalog(
         product.title,
         product.slug,
         ...product.aliases,
+        ...(product.clientTasks ?? []).flatMap((task) => [
+          task.client,
+          task.question,
+          task.answer,
+        ]),
         product.category,
         product.vendor,
         ...product.integrations
@@ -293,6 +308,7 @@ export function searchCatalog(
   );
 
   const isProductFilterActive =
+    filters.client !== undefined ||
     filters.usefulWithoutAccount !== undefined ||
     filters.publicApiWithoutCredentials !== undefined;
 

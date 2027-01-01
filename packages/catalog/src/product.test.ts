@@ -299,3 +299,30 @@ it("filters official integrations even without a selected interface", () => {
   const data = productSchema.parse(fixture());
   expect(filterProducts([data], { officialOnly: true })).toHaveLength(0);
 });
+
+it("makes specific agent tasks discoverable and ties the prompt to a reviewed source", () => {
+  const task = {
+    client: "chatgpt",
+    question: "Can ChatGPT find this note?",
+    answer: "Yes, within your workspace.",
+    setup: "Connect your account.",
+    limit: "Check sharing permissions.",
+    prompt: "Find the agenda and link to it.",
+    sourceIds: ["docs"],
+  };
+  const item = productSchema.parse({ ...fixture(), clientTasks: [task] });
+  expect(productMarkdown(item)).toContain(task.question);
+  expect(productMarkdown(item)).toContain(task.prompt);
+  expect(productRecord(item).clientTasks).toEqual([task]);
+  expect(filterProducts([item], { client: "chatgpt" })).toHaveLength(1);
+  expect(filterProducts([item], { client: "claude" })).toHaveLength(0);
+  expect(
+    productSchema.safeParse({
+      ...fixture(),
+      clientTasks: [{ ...task, sourceIds: ["missing"] }],
+    }).success
+  ).toBe(false);
+  expect(
+    productSchema.safeParse({ ...fixture(), clientTasks: [task, task] }).success
+  ).toBe(false);
+});
