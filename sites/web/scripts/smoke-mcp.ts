@@ -118,7 +118,7 @@ try {
   );
   const { contents } = await client.readResource({ uri: COMPARISON_URI });
   const widget = contents[0];
-  assert.ok(widget && typeof widget.text === "string");
+  assert.ok(widget && "text" in widget && typeof widget.text === "string");
   assert.equal(widget.mimeType, COMPARISON_MIME);
   assert.ok(
     widget.text.includes("ui/initialize") &&
