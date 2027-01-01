@@ -32,7 +32,17 @@ const html = (path: string) =>
 const exists = (path: string) =>
   dynamic.has(path) || all.has(html(path)) || all.has(path);
 const abs = (path: string) => new URL(path, SITE.url).href;
-const urls = [...read("/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+const sitemap = read("/sitemap.xml");
+if (
+  !sitemap.includes(
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+  )
+) {
+  throw Error(
+    "Invalid sitemap namespace. Use the Sitemap Protocol 0.9 urlset declaration."
+  );
+}
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (m) => new URL(m[1] ?? "", SITE.url)
 );
 const paths = new Set(urls.map((u) => u.pathname));
