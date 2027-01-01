@@ -101,8 +101,8 @@ const guides=(await publishedCollection("products")).filter(({data})=>data.integ
        link.href=hit.url;name.textContent=hit.name;
        detail.textContent=[hit.version,hit.updated,hit.httpsHosts?`${hit.httpsHosts} HTTPS host${hit.httpsHosts===1?"":"s"}`:"No fixed HTTPS host"].join(" · ");
        const label=document.createElement("small");label.textContent="Registry record ↗";
-       link.append(name,detail,label);
-       item.append(link);results.append(item);
+       link.appendChild(name);link.appendChild(detail);link.appendChild(label);
+       item.appendChild(link);results.appendChild(item);
      }
      message.textContent=page.total?`${results.childElementCount} of ${page.total.toLocaleString("en-US")} unreviewed listings · registry data from ${cache.partition.retrieved.slice(0,10)}`:"No matching names in this snapshot. Try a shorter prefix or check the product guide.";
      next=page.nextOffset;more.hidden=next===null;
