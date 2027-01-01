@@ -29,6 +29,8 @@ parent: mcp
 related: [mcp-tools, mcp-prompts]
 highlight: false
 notes:
+  - id: 86
+    text: "VS Code Copilot · Reviewed 2027-01-01. Copilot can read resources used by MCP Apps. Native servers may be absent from the editor’s resource browser."
   - id: 85
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop support table includes reading and referencing MCP resources."
   - id: 84
@@ -63,6 +65,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp's local MCP client lists available server resources and current release notes explicitly document MCP resource reads respecting autonomy settings."
 issues: []
 resources:
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -441,6 +451,21 @@ support:
   - harness: vscode-copilot
     versions:
       - track: current
+        status: partial
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "Verify the specific resource workflow. Rendering an app and browsing arbitrary server resources are different operations."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [2]
         target:

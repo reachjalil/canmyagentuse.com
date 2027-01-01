@@ -1,12 +1,12 @@
 ---
 title: MCP client role
-description: "Consume capabilities exposed by MCP servers. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Compare MCP clients for local commands and hosted servers. Pick a connection for Codex, Claude Code, VS Code or a web chat and check the tools it can use."
 slug: mcp-client-role
 locale: en
-seoTitle: "MCP client role compatibility — Can My Agent Use"
+seoTitle: "Which AI agents can connect to an MCP server?"
 socialTitle: MCP client role
-socialDescription: "Consume capabilities exposed by MCP servers. Unreviewed product cells remain unknown."
-llmSummary: "MCP client role is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Compare MCP clients for local commands and hosted servers. Pick a connection for Codex, Claude Code, VS Code or a web chat and check the tools it can use."
+llmSummary: "Codex CLI, Claude Code and VS Code can connect to MCP servers. Start with what the provider gives you, either a command to run or a URL to connect to."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Consume capabilities exposed by MCP servers."
+summary: "Codex CLI, Claude Code and VS Code can connect to MCP servers. Start with what the provider gives you, either a command to run or a URL to connect to."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,14 +28,18 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 94
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code can connect to local or hosted MCP servers and use their tools."
+  - id: 93
+    text: "Codex CLI · Reviewed 2027-01-01. Codex still connects to external MCP servers as a client. The removal of its own MCP server command did not remove this behavior."
+  - id: 92
+    text: "VS Code Copilot · Reviewed 2027-01-01. Copilot in VS Code can connect to MCP servers configured for the host running the session."
   - id: 91
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The grok client loads configured MCP servers and makes their tools available in a terminal session."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The Agents Window connects to configured local and remote servers and presents their capabilities to the agent."
   - id: 89
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI operates as an MCP client, connecting to local and remote MCP servers configured via ~/.copilot/mcp-config.json or /mcp add to discover and invoke tools."
-  - id: 60
-    text: "Evidence checked 2026-09-02: OpenAI Codex CLI operates as an MCP client, connecting to configured MCP servers and executing server tools."
   - id: 86
     text: "Evidence checked 2026-09-02: Devin Desktop Cascade acts as an MCP client, connecting to configured MCP servers to request and execute tools, access resources, and consume prompts."
   - id: 84
@@ -54,8 +58,6 @@ notes:
     text: "Evidence checked 2026-08-28: xAI documents Grok Bot connecting to tools through MCP servers and following Cursor team MCP policy; the Agent Plugins compatible-client registry independently lists Grok Bot's supported MCP transports."
   - id: 2
     text: "Evidence checked 2026-08-28: xAI documents custom MCP connectors in Grok Web, including server URL and authentication setup, tool discovery, and making the server's tools available in conversations."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Anthropic documents Claude Code connecting to local and remote MCP servers, discovering their tools, prompts, and resources, and managing those servers through `claude mcp`."
   - id: 4
     text: "Evidence checked 2026-08-28: Google documents Gemini CLI connecting to configured MCP servers as a client, discovering tools, prompts, and resources, and executing server-provided tools."
   - id: 5
@@ -74,6 +76,38 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 instantiates the official MCP SDK Client and connects configured local or remote servers for tools, prompts, resources, and server metadata."
 issues: []
 resources:
+  - id: review-clc-2027-01
+    title: "Anthropic — MCP in Claude Code"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Adding MCP servers, OAuth and running Claude Code as a server"
+  - id: review-opc-2027-01
+    title: "OpenAI — MCP connections in Codex CLI"
+    href: "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported transports, authentication and CLI configuration"
+  - id: review-ops-2027-01
+    title: "OpenAI — Codex MCP server removal"
+    href: "https://learn.chatgpt.com/docs/mcp-server"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Removed commands, migration to the app server and continuing MCP client support"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-t-mcp
     title: "Grok Build — Terminal UI MCP servers"
     href: https://docs.grok.com/build/features/mcp-servers
@@ -98,14 +132,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "Adding MCP servers for GitHub Copilot CLI; /mcp add and ~/.copilot/mcp-config.json"
-  - id: openai-codex-mcp
-    title: "OpenAI — Introducing upgrades to Codex"
-    href: https://openai.com/index/introducing-upgrades-to-codex/
-    kind: note
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Model Context Protocol support in Codex"
   - id: cognition-devin-desktop-mcp
     title: "Cognition — Model Context Protocol (MCP)"
     href: https://docs.devin.ai/desktop/cascade/mcp
@@ -229,14 +255,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Custom MCP connectors
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Add MCP servers; use MCP resources and prompts
   - id: google-gemini-cli-mcp-docs
     title: Google — MCP servers with Gemini CLI
     href: https://geminicli.com/docs/tools/mcp-server/
@@ -302,6 +320,60 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP SDK Client and transport imports; createClient; connectTransport"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "MCP in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The active project, configuration scope and policy determine which servers load."
+        evidence:
+          - resourceId: review-clc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Codex MCP server removal"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "Manage connections with codex mcp."
+        evidence:
+          - resourceId: review-ops-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-opc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: vscode-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "Choose the current Copilot runtime. The older Local runtime has its own configuration."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-build-tui
     versions:
       - track: current
@@ -509,23 +581,6 @@ support:
           - resourceId: goose-v1-48-using-extensions
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [3]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: policy
-            value: configured server scope, enterprise managed configuration, tool permissions, and server health determine which MCP capabilities are available in a session
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -701,25 +756,16 @@ support:
           - resourceId: github-copilot-cli-mcp-servers
             type: documented
             observedAt: 2026-09-02
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [60]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI documentation
-          observedAt: 2026-09-02
-        environmentProfile: local-default
-        qualifiers:
-          - type: host-role
-            value: "Codex CLI acts as an MCP client discovering and calling configured server tools"
-        evidence:
-          - resourceId: openai-codex-mcp
-            type: documented
-            observedAt: 2026-09-02
 ---
 
-Consume capabilities exposed by MCP servers.
+### I have a command to run
 
-The Grok Bot claim is scoped to its hosted desktop product and inherited Cursor MCP policy. It does not prove support for MCP resources, prompts, sampling, elicitation, or every authentication flow; those remain separate rows.
+Look for [stdio support](/features/mcp-stdio). The application needs to start the server where your project and its dependencies are available. [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) and [Claude Code](https://code.claude.com/docs/en/mcp) both document this setup.
+
+### I have a server URL
+
+Check [Streamable HTTP](/features/mcp-streamable-http) and the service’s [sign-in method](/features/mcp-oauth). For a hosted chat, check the exact product and plan. A connector installed on a computer may be missing from a browser session. Start with the guides for [ChatGPT](/chatgpt-integrations) or [Claude](/claude-integrations).
+
+### How can I tell it works?
+
+Look for the particular [tool](/features/mcp-tools) you need, then try it on a public example or a document you own. A connection can work even if the connected account lacks permission to use one action. If another application needs to call the agent itself, check the [server role](/features/mcp-server-role).

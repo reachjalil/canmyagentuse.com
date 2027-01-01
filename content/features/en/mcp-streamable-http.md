@@ -1,12 +1,12 @@
 ---
 title: MCP Streamable HTTP
-description: "Connect to an MCP server over the current Streamable HTTP transport. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Find clients that support Streamable HTTP, compare local and remote MCP connections and check when an older SSE endpoint needs different settings."
 slug: mcp-streamable-http
 locale: en
-seoTitle: "MCP Streamable HTTP compatibility — Can My Agent Use"
+seoTitle: "MCP Streamable HTTP support in Codex, Claude Code and VS Code"
 socialTitle: MCP Streamable HTTP
-socialDescription: "Connect to an MCP server over the current Streamable HTTP transport. Unreviewed product cells remain unknown."
-llmSummary: "MCP Streamable HTTP is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Find clients that support Streamable HTTP, compare local and remote MCP connections and check when an older SSE endpoint needs different settings."
+llmSummary: "Codex CLI, Claude Code, VS Code Copilot and Grok Build desktop support Streamable HTTP. Use the publisher’s MCP endpoint and check authorization separately."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Connect to an MCP server over the current Streamable HTTP transport."
+summary: "Codex CLI, Claude Code, VS Code Copilot and Grok Build desktop support Streamable HTTP. Use the publisher’s MCP endpoint and check authorization separately."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,12 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 93
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code accepts http and streamable-http as configuration names for the same MCP transport."
+  - id: 92
+    text: "Codex CLI · Reviewed 2027-01-01. Codex CLI supports URL-based Streamable HTTP servers. For protected endpoints it can use a bearer token or OAuth."
+  - id: 91
+    text: "VS Code Copilot · Reviewed 2027-01-01. Set the server type to http for Streamable HTTP. Both Copilot user and workspace forms support it."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop transport table explicitly lists Streamable HTTP for local and remote MCP endpoints."
   - id: 88
@@ -44,8 +50,6 @@ notes:
     text: "Evidence checked 2026-08-29: Amp supports hosted remote MCP servers over Streamable HTTP with OAuth or bearer-token authentication."
   - id: 1
     text: "Evidence checked 2026-08-28: the Agent Plugins compatible-client registry explicitly lists MCP Streamable HTTP for Grok Bot. This is registry evidence, not an independent transport test."
-  - id: 2
-    text: "Evidence checked 2026-08-28: Anthropic documents adding remote Claude Code MCP servers with the HTTP transport and a server URL."
   - id: 3
     text: "Evidence checked 2026-08-28: Gemini CLI documents Streamable HTTP as a supported MCP transport using HTTP streaming."
   - id: 4
@@ -66,6 +70,38 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to MCP servers over Streamable HTTP with optional custom headers."
 issues: []
 resources:
+  - id: review-clc-2027-01
+    title: "Anthropic — MCP in Claude Code"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Adding MCP servers, OAuth and running Claude Code as a server"
+  - id: review-opc-2027-01
+    title: "OpenAI — MCP connections in Codex CLI"
+    href: "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported transports, authentication and CLI configuration"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
+  - id: review-vsconf-2027-01
+    title: "Microsoft — Native MCP configuration reference"
+    href: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Destination, transport, authentication and configuration fields"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -173,14 +209,6 @@ resources:
     evidenceType: listed
     reviewedAt: 2026-08-28
     locator: Grok Bot
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Add a remote HTTP server
   - id: google-gemini-cli-mcp-docs
     title: Google — MCP servers with Gemini CLI
     href: https://geminicli.com/docs/tools/mcp-server/
@@ -270,6 +298,60 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; Streamable HTTP configuration examples"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "MCP in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "A URL-based configuration needs a type. Use http for a Streamable HTTP endpoint."
+        evidence:
+          - resourceId: review-clc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "MCP connections in Codex CLI"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Set a server URL for HTTP. The command field is for a local stdio process."
+        evidence:
+          - resourceId: review-opc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: vscode-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Native MCP configuration reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Use ~/.copilot/mcp-config.json in the default Copilot home or .mcp.json at the workspace root."
+        evidence:
+          - resourceId: review-vsconf-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -412,23 +494,6 @@ support:
           - resourceId: goose-v1-48-using-extensions
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [2]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: transport
-            value: the remote server must be reachable from the Claude Code host and may require headers or OAuth
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -609,6 +674,19 @@ support:
             observedAt: 2026-09-02
 ---
 
-Connect to an MCP server over the current Streamable HTTP transport.
+### Which URL belongs in the client?
 
-The Grok Bot cell is registry-listed. Authentication, server policy, and optional MCP primitives remain separate claims.
+Look for the MCP endpoint in the publisher’s instructions. Its path often ends in `/mcp`, but a server can choose a different path. A browser visit alone does not establish compatibility. The [July 2026 transport specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) sends requests by HTTP POST and allows a JSON response or a stream of events for that request.
+
+### How to recognize the setting
+
+- **Codex CLI** accepts a URL for a [Streamable HTTP connection](https://learn.chatgpt.com/docs/extend/mcp?surface=cli). A server configured with a command starts a local process instead.
+- **Claude Code** accepts `http` and `streamable-http` as equivalent configuration types. [Claude Code transport options](https://code.claude.com/docs/en/mcp)
+- **GitHub Copilot in VS Code** uses `http` for Streamable HTTP. Its user setup form can also configure a separate legacy SSE server. [Copilot configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+- **Grok Build desktop** lists Streamable HTTP, legacy SSE and stdio independently. The Terminal UI has its own setup. [Grok Build MCP guide](https://docs.grok.com/build/agents-window/mcp)
+
+### What if an older integration stops working?
+
+Seeing `text/event-stream` in a response does not identify the legacy transport. Confirm whether the client expects a single MCP URL or the [older SSE connection](/features/mcp-legacy-sse). Also check the protocol revision. The [2026-07-28 changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) removed protocol sessions and the session ID header for that revision. Deployments using earlier revisions can behave differently.
+
+A successful network connection can still require [OAuth](/features/mcp-oauth) or permission to call an individual [tool](/features/mcp-tools).

@@ -28,6 +28,10 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Codex CLI · Reviewed 2027-01-01. Codex skills can bundle documentation and reusable files in references and assets folders."
+  - id: 89
+    text: "Claude Code · Reviewed 2027-01-01. A Claude Code skill can include templates, examples and files referenced by its instructions."
   - id: 88
     text: "Grok Build desktop · Reviewed 2027-01-01. A skill can bundle reference documents, templates and assets in its folder."
   - id: 50
@@ -40,8 +44,6 @@ notes:
     text: "Evidence checked 2026-08-29: A Gemini Spark skill package can include supporting templates, style guides, spreadsheets, and other supported plain-text files, which Spark opens only as needed."
   - id: 75
     text: "Evidence checked 2026-08-29: Replit defines a Skill as a SKILL.md folder plus supporting files that Agent can reference, establishing ancillary reference and asset resolution beyond the primary Skill body."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code skills may include templates, examples, scripts, and detailed references addressed from `SKILL.md`; supporting files load only when needed."
   - id: 2
     text: "Evidence checked 2026-08-28: Cursor documents optional `references/` and `assets/` directories and loads referenced resources progressively."
   - id: 3
@@ -60,12 +62,26 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT web skills support references, templates, and assets when bundled inside plugins."
   - id: 10
     text: "Evidence checked 2026-08-29: ChatGPT desktop skills support bundled references, templates, resources, and presentation assets."
-  - id: 11
-    text: "Evidence checked 2026-08-29: Codex CLI skills support bundled references, templates, resources, and optional presentation assets."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-opk-2027-01
+    title: "OpenAI — Build skills"
+    href: "https://learn.chatgpt.com/docs/build-skills"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Progressive disclosure, skill directory, repository and user locations"
+  - id: review-clk-2027-01
+    title: "Anthropic — Extend Claude Code with skills"
+    href: "https://code.claude.com/docs/en/skills"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, invocation, supporting files and scope"
   - id: grok-build-d-skill
     title: "Grok Build — Agents Window skills"
     href: https://docs.grok.com/build/agents-window/skills
@@ -109,14 +125,6 @@ resources:
   - title: Agent Skills references and assets reference
     href: https://agentskills.io/specification
     kind: spec
-  - id: anthropic-claude-code-skills
-    title: Anthropic — Extend Claude with skills
-    href: https://code.claude.com/docs/en/slash-commands
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Add supporting files
   - id: cursor-agent-skills
     title: Cursor — Agent Skills
     href: https://prod.cursor.com/docs/skills
@@ -230,6 +238,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Upload requirements — Supported file types; Structure and naming"
 support:
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Build skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Include the file in the skill folder and explain when it should be read."
+        evidence:
+          - resourceId: review-opk-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Extend Claude Code with skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Keep related supporting files in the skill directory and point to them from SKILL.md."
+        evidence:
+          - resourceId: review-clk-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: gemini-web
     versions:
       - track: current
@@ -279,23 +321,6 @@ support:
           - resourceId: replit-agent-skills-current
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: partial
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code skills documentation
-          observedAt: 2026-08-28
-        environmentProfile: preview-enabled
-        qualifiers:
-          - type: preview
-            value: the catalog's Claude Code Agent Skills core row remains qualified as beta
-        evidence:
-          - resourceId: anthropic-claude-code-skills
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -455,23 +480,6 @@ support:
         qualifiers:
           - type: format
             value: "optional assets can also configure desktop presentation metadata"
-        evidence:
-          - resourceId: openai-build-skills
-            type: documented
-            observedAt: 2026-08-29
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [11]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI Skills documentation observed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: format
-            value: "references and assets are optional package components and metadata can reference skill-local appearance assets"
         evidence:
           - resourceId: openai-build-skills
             type: documented

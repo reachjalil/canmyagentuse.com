@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 92
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code still accepts the sse transport for servers that require the older event-stream interface."
+  - id: 91
+    text: "VS Code Copilot · Reviewed 2027-01-01. Copilot accepts a legacy SSE endpoint in user configuration. The workspace setup form offers stdio and HTTP."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. Grok Build still lists the legacy SSE endpoint option alongside Streamable HTTP."
   - id: 88
@@ -44,8 +48,6 @@ notes:
     text: "Evidence checked 2026-08-29: Amp's current MCP documentation includes remote server URLs ending in /sse in both CLI and configuration examples."
   - id: 1
     text: "Evidence checked 2026-08-28: the Agent Plugins compatible-client registry explicitly lists legacy MCP SSE for Grok Bot. This is registry evidence, not an independent transport test."
-  - id: 2
-    text: "Evidence checked 2026-08-28: Anthropic documents the `sse` transport for legacy remote Claude Code MCP servers while recommending HTTP for current servers."
   - id: 3
     text: "Evidence checked 2026-08-28: Gemini CLI documents SSE endpoints as one of its three supported MCP transport types."
   - id: 4
@@ -66,6 +68,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to legacy MCP Server-Sent Events endpoints and retain current SSE configuration examples."
 issues: []
 resources:
+  - id: review-clc-2027-01
+    title: "Anthropic — MCP in Claude Code"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Adding MCP servers, OAuth and running Claude Code as a server"
+  - id: review-vsconf-2027-01
+    title: "Microsoft — Native MCP configuration reference"
+    href: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Destination, transport, authentication and configuration fields"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -157,14 +175,6 @@ resources:
     evidenceType: listed
     reviewedAt: 2026-08-28
     locator: Grok Bot
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Add a remote SSE server
   - id: google-gemini-cli-mcp-docs
     title: Google — MCP servers with Gemini CLI
     href: https://geminicli.com/docs/tools/mcp-server/
@@ -254,6 +264,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Streamable HTTP or SSE Server; SSE examples"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "MCP in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Use the matching legacy endpoint. For new servers the documented preference is HTTP."
+        evidence:
+          - resourceId: review-clc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: vscode-copilot
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Native MCP configuration reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "For an SSE-only server use the Copilot user configuration form. Prefer Streamable HTTP when the server supports it."
+        evidence:
+          - resourceId: review-vsconf-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -369,23 +413,6 @@ support:
           - resourceId: goose-v1-48-extension-source
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [2]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: transport
-            value: SSE is retained for legacy compatibility; Anthropic recommends the HTTP transport where the server supports it
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current

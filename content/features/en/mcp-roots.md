@@ -1,12 +1,12 @@
 ---
 title: MCP roots
-description: "Provide filesystem or workspace roots to an MCP server. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Compare roots/list in Claude Code and VS Code. Learn what a workspace root tells an MCP server and what changed in the July 2026 protocol."
 slug: mcp-roots
 locale: en
-seoTitle: "MCP roots compatibility — Can My Agent Use"
+seoTitle: "Do MCP clients share project folders with servers?"
 socialTitle: MCP roots
-socialDescription: "Provide filesystem or workspace roots to an MCP server. Unreviewed product cells remain unknown."
-llmSummary: "MCP roots is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Compare roots/list in Claude Code and VS Code. Learn what a workspace root tells an MCP server and what changed in the July 2026 protocol."
+llmSummary: "An MCP root identifies a folder the client wants the server to work with. Roots are deprecated as of MCP 2026-07-28. File access still depends on the host."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Provide filesystem or workspace roots to an MCP server."
+summary: "An MCP root identifies a folder the client wants the server to work with. Roots are deprecated as of MCP 2026-07-28. File access still depends on the host."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,14 +28,16 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 92
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code can answer roots/list requests outside the cloud, including input requests attached to tasks."
+  - id: 91
+    text: "VS Code Copilot · Reviewed 2027-01-01. Existing VS Code integrations must inspect the negotiated roots capability and the roots returned by this session."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop advertises support for answering server requests about workspace roots."
   - id: 89
     text: "Evidence checked 2026-09-02: Visual Studio Code advertises the roots client capability, handles roots/list requests by returning the workspace folders as file URIs, and sends list_changed notifications upon workspace folder changes."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement MCP roots/list or notifications/roots/list_changed; local repository context is not an MCP roots primitive."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code documents the MCP `roots/list` request returning the directory from which Claude Code was launched."
   - id: 2
     text: "Evidence checked 2026-08-28: Gemini CLI v0.57.0 advertises the roots capability, handles `roots/list` from its current workspace directories, and sends `roots/list_changed` when those directories change."
   - id: 3
@@ -52,6 +54,38 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 advertises MCP roots and answers roots/list with the active workspace directory as a file URI."
 issues: []
 resources:
+  - id: review-clv-2027-01
+    title: "Anthropic — Claude Code MCP runtime and tasks"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "MCP 2026-07-28, compatibility mode, dynamic updates and task result handling"
+  - id: review-chlog-2027-01
+    title: "Model Context Protocol — July 2026 protocol changes"
+    href: "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    kind: spec
+    publisher: "Model Context Protocol"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Session removal, input requests and roots notifications"
+  - id: review-root-2027-01
+    title: "Model Context Protocol — Roots lifecycle"
+    href: "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
+    kind: spec
+    publisher: "Model Context Protocol"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Deprecation and negotiated use in the July 2026 revision"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -95,14 +129,6 @@ resources:
   - title: Model Context Protocol specification
     href: https://modelcontextprotocol.io/specification/2026-07-28
     kind: spec
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: MCP installation scopes and roots/list
   - id: google-gemini-cli-mcp-client-source
     title: Google Gemini CLI v0.57.0 — MCP client implementation
     href: https://github.com/google-gemini/gemini-cli/blob/6b0ae9a6c37aa117cc8b070d8b41c5bb4fa6d253/packages/core/src/tools/mcp-client.ts
@@ -168,9 +194,50 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Model Context Protocol; workspace folder roots"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Claude Code MCP runtime and tasks"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Do not rely on this behavior in hosted sessions. Check the negotiated protocol. Roots are deprecated in the July 2026 revision."
+        evidence:
+          - resourceId: review-clv-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-root-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: vscode-copilot
     versions:
       - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: protocol-revision
+            value: "MCP deprecated roots in 2026-07-28. Do not assume that every open folder is returned or that list-change notifications are available."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-root-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-chlog-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [89]
         target:
@@ -250,23 +317,6 @@ support:
           - resourceId: goose-v1-48-roots-docs
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: the documented root is the directory Claude Code was launched from
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -371,6 +421,12 @@ support:
             observedAt: 2026-08-28
 ---
 
-Provide filesystem or workspace roots to an MCP server.
+### When a server picks the wrong folder
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+A workspace with more than one repository can have more than one root. An MCP server that supports roots can ask for the folders offered by the current client. The response uses `file://` addresses. It does not transfer the files to a remote process.
+
+Check which machine runs the server and whether it can actually read the folder. [Claude Code](https://code.claude.com/docs/en/mcp) can answer root requests outside its cloud environment. In [VS Code](https://code.visualstudio.com/api/extension-guides/ai/mcp), check what the connected client advertises for that session.
+
+### Planning a new integration
+
+The [MCP roots specification](https://modelcontextprotocol.io/specification/2026-07-28/client/roots) marks this feature as deprecated. Make the intended project explicit when the client supplies no roots. For a process running on the same machine, also check [local server support](/features/mcp-stdio).

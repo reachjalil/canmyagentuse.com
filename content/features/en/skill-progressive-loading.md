@@ -28,6 +28,10 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 90
+    text: "Codex CLI · Reviewed 2027-01-01. Codex starts with the available skills and opens full instructions when it chooses a skill."
+  - id: 89
+    text: "Claude Code · Reviewed 2027-01-01. The session uses the skill’s description to decide when to read its full instructions and referenced material."
   - id: 88
     text: "Grok Build desktop · Reviewed 2027-01-01. The agent chooses an applicable skill and loads supporting resources when the workflow needs them."
   - id: 50
@@ -40,8 +44,6 @@ notes:
     text: "Evidence checked 2026-08-29: Gemini Spark first checks a skill's name and description, reads full instructions only when the skill is relevant, and opens supporting files only when needed for the current step."
   - id: 75
     text: "Evidence checked 2026-08-29: Replit Agent reads every installed Skill's name and description on each chat but defers the full Skill body until it determines that Skill is relevant."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code keeps skill descriptions available for discovery, loads the full `SKILL.md` body only on invocation, and reads supporting files on demand."
   - id: 2
     text: "Evidence checked 2026-08-28: Cursor documents on-demand loading for skill resources, keeping the main `SKILL.md` focused and loading optional resources only when needed."
   - id: 3
@@ -62,12 +64,26 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT web loads skill metadata before full instructions, but the web surface receives skills only through plugins."
   - id: 11
     text: "Evidence checked 2026-08-29: ChatGPT desktop begins with skill metadata and loads the full SKILL.md only when it selects a skill."
-  - id: 12
-    text: "Evidence checked 2026-08-29: Codex CLI begins with names, descriptions, and paths, then loads full SKILL.md instructions only for selected skills."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-opk-2027-01
+    title: "OpenAI — Build skills"
+    href: "https://learn.chatgpt.com/docs/build-skills"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Progressive disclosure, skill directory, repository and user locations"
+  - id: review-clk-2027-01
+    title: "Anthropic — Extend Claude Code with skills"
+    href: "https://code.claude.com/docs/en/skills"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, invocation, supporting files and scope"
   - id: grok-build-d-skill
     title: "Grok Build — Agents Window skills"
     href: https://docs.grok.com/build/agents-window/skills
@@ -111,14 +127,6 @@ resources:
   - title: Agent Skills progressive loading reference
     href: https://agentskills.io/specification
     kind: spec
-  - id: anthropic-claude-code-skills
-    title: Anthropic — Extend Claude with skills
-    href: https://code.claude.com/docs/en/slash-commands
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Control who invokes a skill; add supporting files
   - id: cursor-agent-skills
     title: Cursor — Agent Skills
     href: https://prod.cursor.com/docs/skills
@@ -232,6 +240,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Skills basics — How skills work"
 support:
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Build skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use an accurate name and description so the right skill is selected."
+        evidence:
+          - resourceId: review-opk-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Extend Claude Code with skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Instruction loading and automatic selection depend on the skill’s invocation settings."
+        evidence:
+          - resourceId: review-clk-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: gemini-web
     versions:
       - track: current
@@ -276,23 +318,6 @@ support:
           - resourceId: replit-agent-skills-current
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: partial
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code skills documentation
-          observedAt: 2026-08-28
-        environmentProfile: preview-enabled
-        qualifiers:
-          - type: preview
-            value: the catalog's Claude Code Agent Skills core row remains qualified as beta
-        evidence:
-          - resourceId: anthropic-claude-code-skills
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -463,23 +488,6 @@ support:
           observedAt: 2026-08-29
         environmentProfile: local-default
         qualifiers: []
-        evidence:
-          - resourceId: openai-build-skills
-            type: documented
-            observedAt: 2026-08-29
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [12]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI Skills documentation observed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: "initial skill metadata is bounded by a documented context-budget limit"
         evidence:
           - resourceId: openai-build-skills
             type: documented

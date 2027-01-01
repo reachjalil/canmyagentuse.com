@@ -1,20 +1,20 @@
 ---
 title: MCP list-changed notifications
-description: "Refresh capability lists when a server announces dynamic changes. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "See when Claude Code refreshes MCP tools, prompts and resources. Compare interactive sessions, the -p flag and the Agent SDK before restarting a server."
 slug: mcp-list-changed
 locale: en
-seoTitle: "MCP list-changed notifications compatibility — Can My Agent Use"
+seoTitle: "Why is my new MCP tool missing in Claude Code?"
 socialTitle: MCP list-changed notifications
-socialDescription: "Refresh capability lists when a server announces dynamic changes. Unreviewed product cells remain unknown."
-llmSummary: "MCP list-changed notifications is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "See when Claude Code refreshes MCP tools, prompts and resources. Compare interactive sessions, the -p flag and the Agent SDK before restarting a server."
+llmSummary: "Claude Code can refresh the tools a server announces during a session. Interactive terminals can also refresh prompts and resources. A failed refresh can leave the old list visible."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Refresh capability lists when a server announces dynamic changes."
+summary: "Claude Code can refresh the tools a server announces during a session. Interactive terminals can also refresh prompts and resources. A failed refresh can leave the old list visible."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 84
+    text: "Claude Code · Reviewed 2027-01-01. An interactive Claude Code terminal refreshes tools, prompts and resources after the server announces changes."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement MCP tool, resource, or prompt list_changed notifications."
   - id: 76
@@ -36,8 +38,6 @@ notes:
     text: "Evidence checked 2026-08-29: Cline v4.1.16 registers MCP list-changed handlers for tools, resources, and prompts and schedules refreshed list retrieval when each notification arrives."
   - id: 72
     text: "Evidence checked 2026-08-29: Continue v2.0.0 lists resources, tools, and prompts during connection, but explicitly leaves all server notification-handler registration as TODO and therefore does not refresh changed lists."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code explicitly supports MCP `list_changed` notifications and refreshes available tools, prompts, and resources without reconnecting."
   - id: 2
     text: "Evidence checked 2026-08-28: Gemini CLI v0.57.0 registers tool, resource, and prompt list-change notification handlers and refreshes each corresponding registry."
   - id: 3
@@ -46,6 +46,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 refreshes cached tools after tools/list_changed, but equivalent prompt- and resource-list refresh handling is not established."
 issues: []
 resources:
+  - id: review-clv-2027-01
+    title: "Anthropic — Claude Code MCP runtime and tasks"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "MCP 2026-07-28, compatibility mode, dynamic updates and task result handling"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -113,14 +121,6 @@ resources:
   - title: Model Context Protocol specification
     href: https://modelcontextprotocol.io/specification/2026-07-28
     kind: spec
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: MCP list_changed notifications
   - id: google-gemini-cli-mcp-client-source
     title: Google Gemini CLI v0.57.0 — MCP client implementation
     href: https://github.com/google-gemini/gemini-cli/blob/6b0ae9a6c37aa117cc8b070d8b41c5bb4fa6d253/packages/core/src/tools/mcp-client.ts
@@ -146,6 +146,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "watch; ToolListChangedNotificationSchema handler"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Claude Code MCP runtime and tasks"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Noninteractive and Agent SDK sessions refresh only tools. A failed refresh can leave an older list in place."
+        evidence:
+          - resourceId: review-clv-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -270,21 +287,6 @@ support:
           - resourceId: goose-v1-48-mcp-client-source
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers: []
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: gemini-cli
     versions:
       - track: current
@@ -304,6 +306,12 @@ support:
             observedAt: 2026-08-28
 ---
 
-Refresh capability lists when a server announces dynamic changes.
+### A tool was just added to the server
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+After a provider adds a tool, an already connected client has to learn about the change. A server can send a `list_changed` notification so the client knows to ask for an updated list. Check that the tool is available to the account you connected.
+
+### What refreshes in Claude Code?
+
+In an interactive terminal, [Claude Code](https://code.claude.com/docs/en/mcp) can refresh tools, prompts and resources. Under `-p` and in the Agent SDK, only the tool list updates this way. If a refresh fails, the previous list stays in place.
+
+For a server on [MCP 2026-07-28](/features/mcp-revision), a disconnected notification stream can delay updates. Open `/mcp` and reconnect the affected server, then look for the specific [tool](/features/mcp-tools) again. If the missing item is a template, check [prompt notifications](/features/mcp-prompts-list-changed).

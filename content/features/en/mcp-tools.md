@@ -1,12 +1,12 @@
 ---
 title: MCP tools
-description: Invoke tools exposed by a Model Context Protocol server, with current-track evidence for selected harnesses.
+description: "Compare ChatGPT, Claude, Codex, VS Code and Grok Build support for MCP tools. Check free-plan limits, permissions, local servers and remote connections."
 slug: mcp-tools
 locale: en
-seoTitle: MCP tools compatibility — Can My Agent Use
+seoTitle: "Which AI clients can use MCP tools? Support and setup"
 socialTitle: Can my agent use MCP tools?
-socialDescription: Current-track MCP tool support by agent harness, with dated public evidence.
-llmSummary: MCP tools let a harness invoke operations exposed by a Model Context Protocol server. Selected current-track cells are sourced; all others remain unknown.
+socialDescription: "Compare ChatGPT, Claude, Codex, VS Code and Grok Build support for MCP tools. Check free-plan limits, permissions, local servers and remote connections."
+llmSummary: "An MCP tool lets an agent take an action such as finding a ticket. The right setup depends on where the server runs and which actions your account can approve."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -16,7 +16,7 @@ tags:
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: Invoke operations exposed by a Model Context Protocol server.
+summary: "An MCP tool lets an agent take an action such as finding a ticket. The right setup depends on where the server runs and which actions your account can approve."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -30,6 +30,18 @@ parent: mcp
 related: [mcp-resources, mcp-prompts, mcp-apps]
 highlight: true
 notes:
+  - id: 92
+    text: "Claude desktop · Reviewed 2027-01-01. Claude Desktop can run local MCP extensions and use remote connectors. Remote connections originate from Anthropic’s infrastructure."
+  - id: 91
+    text: "Claude web · Reviewed 2027-01-01. Claude web can call tools from a custom remote connector, including on a Free account."
+  - id: 90
+    text: "ChatGPT web · Reviewed 2027-01-01. In ChatGPT web, add a custom MCP server through Plugins and review the tools it exposes. The current setup no longer requires a separate Developer Mode switch."
+  - id: 89
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code can call tools from local processes or remote servers. Use /mcp to check the configured connection."
+  - id: 88
+    text: "Codex CLI · Reviewed 2027-01-01. Codex CLI can use tools from configured external servers. A server supplies the functions and executes their requests."
+  - id: 87
+    text: "VS Code Copilot · Reviewed 2027-01-01. Copilot can discover and call server tools inside VS Code."
   - id: 86
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal exposes server tools alongside built-in tools and prefixes names with the server identifier."
   - id: 85
@@ -40,18 +52,8 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement MCP tools/list or tools/call; shell commands and model-provider APIs are not MCP tools."
   - id: 28
     text: "Evidence checked 2026-08-29: current Devin Desktop documentation says both default Devin Local and legacy Cascade discover and invoke tools from configured MCP servers, with permission and organization controls."
-  - id: 1
-    text: "Evidence checked 2026-08-28: ChatGPT developer mode can scan and invoke tools from custom remote MCP apps on ChatGPT web, but full MCP is a beta rollout limited by plan and workspace controls."
-  - id: 2
-    text: "Evidence checked 2026-08-28: Claude web supports tools from custom remote MCP connectors on paid plans, and Anthropic labels the feature beta."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Claude Desktop supports local MCP servers through desktop extensions and remote MCP connectors, with beta and administrator controls documented."
-  - id: 4
-    text: "Evidence checked 2026-08-28: the Claude Code CLI reference exposes `claude mcp` for configuring MCP servers and documents MCP tools in its permission surface."
   - id: 5
     text: "Evidence checked 2026-08-28: Cursor documents local and remote MCP transports and automatic use of discovered MCP tools by Agent."
-  - id: 6
-    text: "Evidence checked 2026-08-28: OpenAI documents MCP as a Codex CLI tool for connecting the local agent to external systems."
   - id: 7
     text: "Evidence checked 2026-08-28: Gemini CLI documents configured MCP server discovery and invocation of the tools those servers expose."
   - id: 8
@@ -96,6 +98,62 @@ notes:
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
 issues: []
 resources:
+  - id: review-cld-2027-01
+    title: "Anthropic — Local MCP servers on Claude Desktop"
+    href: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Desktop extensions and managed access"
+  - id: review-clm-2027-01
+    title: "Anthropic — Remote MCP connectors"
+    href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, free plan limit and organization permissions"
+  - id: review-opm-2027-01
+    title: "OpenAI — Custom MCP servers in ChatGPT"
+    href: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Availability, creation permissions, plugin setup and tool discovery"
+  - id: review-clc-2027-01
+    title: "Anthropic — MCP in Claude Code"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Adding MCP servers, OAuth and running Claude Code as a server"
+  - id: review-ops-2027-01
+    title: "OpenAI — Codex MCP server removal"
+    href: "https://learn.chatgpt.com/docs/mcp-server"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Removed commands, migration to the app server and continuing MCP client support"
+  - id: review-opc-2027-01
+    title: "OpenAI — MCP connections in Codex CLI"
+    href: "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported transports, authentication and CLI configuration"
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-t-mcp
     title: "Grok Build — Terminal UI MCP servers"
     href: https://docs.grok.com/build/features/mcp-servers
@@ -152,46 +210,11 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
-  - id: openai-chatgpt-mcp
-    title: OpenAI — Developer mode and MCP apps in ChatGPT
-    href: https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-connectors-in-chatgpt
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: anthropic-remote-mcp
-    title: Anthropic — Custom connectors using remote MCP
-    href: https://support.anthropic.com/en/articles/11175166-about-custom-integrations-using-remote-mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: anthropic-desktop-mcp
-    title: Anthropic — Local MCP servers on Claude Desktop
-    href: https://support.anthropic.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: anthropic-claude-code-cli
-    title: Anthropic — Claude Code CLI reference
-    href: https://docs.anthropic.com/en/docs/claude-code/cli-usage
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
   - id: cursor-mcp
     title: Cursor — Model Context Protocol
     href: https://docs.cursor.com/context/model-context-protocol
     kind: docs
     publisher: Cursor
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: openai-codex-mcp
-    title: OpenAI — Introducing upgrades to Codex
-    href: https://openai.com/index/introducing-upgrades-to-codex/
-    kind: note
-    publisher: OpenAI
     evidenceType: documented
     reviewedAt: 2026-08-28
   - id: gemini-cli-mcp
@@ -400,6 +423,97 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding a new MCP; Configuring MCP tools; General Information"
 support:
+  - harness: claude-desktop
+    versions:
+      - track: current
+        status: partial
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Local MCP servers on Claude Desktop"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A remote connector cannot reach a private localhost server by default. Local extensions have a distinct install and policy path."
+        evidence:
+          - resourceId: review-cld-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-clm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Remote MCP connectors"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Free users can add one custom remote connector. Team and Enterprise access depends on organization settings."
+        evidence:
+          - resourceId: review-clm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Custom MCP servers in ChatGPT"
+          observedAt: 2027-01-01
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Full custom MCP is documented for Business and Enterprise/Edu. Workspace owners control creation and access."
+        evidence:
+          - resourceId: review-opm-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "MCP in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Authentication, project trust and tool permissions still apply."
+        evidence:
+          - resourceId: review-clc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "MCP connections in Codex CLI"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Confirm the server is enabled and available to the current CLI session."
+        evidence:
+          - resourceId: review-opc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-ops-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-build-tui
     versions:
       - track: current
@@ -484,80 +598,6 @@ support:
           - resourceId: xai-grok-web-mcp
             type: documented
             observedAt: 2026-08-28
-  - harness: chatgpt-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [1]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 hosted documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: preview
-            value: developer mode and full MCP are beta
-          - type: plan
-            value: availability varies by ChatGPT plan
-          - type: policy
-            value: workspace role and administrator controls apply
-        evidence:
-          - resourceId: openai-chatgpt-mcp
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [2]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 hosted documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: preview
-            value: custom connectors are beta
-          - type: plan
-            value: paid plan required
-        evidence:
-          - resourceId: anthropic-remote-mcp
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-desktop
-    versions:
-      - track: current
-        status: partial
-        noteIds: [3]
-        target:
-          kind: dated-documentation
-          revision: current Claude Desktop documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: policy
-            value: extension installation and administrator controls apply
-          - type: transport
-            value: local extensions and remote connectors use different setup paths
-        evidence:
-          - resourceId: anthropic-desktop-mcp
-            type: documented
-            observedAt: 2026-08-28
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [4]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code CLI documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers: []
-        evidence:
-          - resourceId: anthropic-claude-code-cli
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -588,21 +628,6 @@ support:
           - resourceId: cursor-mcp
             type: documented
             observedAt: 2026-08-28
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [6]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers: []
-        evidence:
-          - resourceId: openai-codex-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: gemini-cli
     versions:
       - track: current
@@ -621,6 +646,21 @@ support:
   - harness: vscode-copilot
     versions:
       - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The server tool filter, session settings and approval rules determine which tools can run."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [8]
         target:
@@ -975,8 +1015,17 @@ support:
             observedAt: 2026-08-29
 ---
 
-MCP tools are operations advertised by a Model Context Protocol server and made available for a model or agent to invoke.
+### Can I use my existing server?
 
-This row asks whether the named harness can connect to an MCP server and call its tools. It does not claim support for every MCP transport, authentication flow, protocol primitive, or third-party server. Plan, rollout, and transport restrictions are marked partial when the public documentation states them.
+Start with the address or command the server publisher provides. A command usually starts a [local stdio server](/features/mcp-stdio). An HTTPS endpoint usually connects to a [Streamable HTTP server](/features/mcp-streamable-http). Some older servers provide [SSE](/features/mcp-legacy-sse) instead.
 
-Cells without directly matching first-party evidence for this exact harness surface remain unknown.
+- **ChatGPT web.** Owners or authorized members can add a connection from Plugins in eligible workspaces. The current flow checks the server and discovers its tools. Business, Enterprise and Edu have different creation permissions. [OpenAI setup guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+- **Claude web and desktop.** Free accounts can add one custom remote connector. The request originates in Anthropic’s cloud, so a server available only on your laptop needs a different path. Claude Desktop also supports locally installed extensions. [Remote connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [local extensions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+- **Codex CLI and Claude Code.** Both document command-based servers and remote HTTP. Check the exact environment running the command, especially in a container. [Codex configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) and [Claude Code configuration](https://code.claude.com/docs/en/mcp)
+- **VS Code and Grok Build.** Both can use tools in the editor. [VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) has different settings for native and older sessions. [Grok Build](https://docs.grok.com/build/agents-window/mcp) lets you inspect proposed arguments before approval in its default mode.
+
+### Test one read before a write
+
+Try a lookup whose answer you already know, such as reading the title of a public issue. Check the tool name, account, returned link and permissions. A successful read tells you little about permissions to create, edit or delete. [Compare app access](/compare-apps) to see what each service offers.
+
+[MCP tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) can return ordinary text or structured data. [Interactive apps](/features/mcp-apps) and [hosting an MCP server](/features/mcp-server-role) are independent checks.

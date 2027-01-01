@@ -1,20 +1,20 @@
 ---
 title: MCP tasks
-description: "Create, inspect, and manage long-running MCP tasks. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "See how an MCP tool can return a task ID, how Claude Code follows progress and where to look when a slow tool keeps a conversation waiting."
 slug: mcp-tasks
 locale: en
-seoTitle: "MCP tasks compatibility — Can My Agent Use"
+seoTitle: "Can Claude Code run long MCP tasks in the background?"
 socialTitle: MCP tasks
-socialDescription: "Create, inspect, and manage long-running MCP tasks. Unreviewed product cells remain unknown."
-llmSummary: "MCP tasks is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "See how an MCP tool can return a task ID, how Claude Code follows progress and where to look when a slow tool keeps a conversation waiting."
+llmSummary: "Claude Code can follow eligible MCP calls by task ID. Both sides need the Tasks extension, and the server decides whether to return a task."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Create, inspect, and manage long-running MCP tasks."
+summary: "Claude Code can follow eligible MCP calls by task ID. Both sides need the Tasks extension, and the server decides whether to return a task."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 84
+    text: "Claude Code · Reviewed 2027-01-01. An eligible tool call can return a task ID. Claude Code polls tasks/get and can update or cancel supported tasks."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement the MCP task utility or task-lifecycle methods; ordinary coding tasks are not MCP Tasks."
   - id: 76
@@ -44,6 +46,22 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 explicitly leaves the MCP tasks client capability commented out in the released client options."
 issues: []
 resources:
+  - id: review-task-2027-01
+    title: "Model Context Protocol — Tasks extension"
+    href: "https://modelcontextprotocol.io/extensions/tasks/overview"
+    kind: docs
+    publisher: "Model Context Protocol"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Task creation, status and polling"
+  - id: review-clv-2027-01
+    title: "Anthropic — Claude Code MCP runtime and tasks"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "MCP 2026-07-28, compatibility mode, dynamic updates and task result handling"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -160,6 +178,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "CLIENT_OPTIONS capabilities; commented tasks entry"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Claude Code MCP runtime and tasks"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Requires the v2 runtime, a compatible server and a tool call that advertises the tasks extension. Compatibility mode disables task conversion."
+        evidence:
+          - resourceId: review-clv-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-task-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -295,7 +333,7 @@ support:
             observedAt: 2026-08-29
   - harness: vscode-copilot
     versions:
-      - track: current
+      - track: vscode-2026
         status: partial
         stage: experimental
         noteIds: [1]
@@ -315,6 +353,14 @@ support:
             observedAt: 2026-08-28
 ---
 
-Create, inspect, and manage long-running MCP tasks.
+### Does the tool return a task ID?
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+Imagine asking for a large report. The tool can finish immediately, or a compatible server can return a task ID while it prepares the report. The client checks that ID with `tasks/get` and receives the final result there. The server can also ask for input partway through.
+
+### If the conversation still waits
+
+1. Check the [protocol version](/features/mcp-revision). The [July 2026 Tasks extension](https://modelcontextprotocol.io/extensions/tasks/overview) uses a different flow from the earlier experimental design.
+2. Check the client runtime. [Claude Code](https://code.claude.com/docs/en/mcp) supports this flow on its v2 runtime outside compatibility mode, subject to the tool call and connection.
+3. Check the response type. Progress updates during an ordinary tool call do not give the client an ID it can return to later.
+
+Keep the task ID for follow-up. [Listing all tasks](/features/mcp-task-listing) is a separate capability.

@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: "Subscribe to resource changes and receive update notifications."
@@ -252,7 +252,7 @@ support:
             observedAt: 2026-08-29
   - harness: vscode-copilot
     versions:
-      - track: current
+      - track: vscode-2026
         status: yes
         noteIds: [1]
         target:

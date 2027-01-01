@@ -29,6 +29,8 @@ parent: mcp
 related: [mcp-tools, mcp-resources]
 highlight: false
 notes:
+  - id: 85
+    text: "VS Code Copilot · Reviewed 2027-01-01. The editor’s slash completion for MCP prompts is absent in current Copilot sessions. Older Local workflows remain documented separately."
   - id: 84
     text: "Grok Build desktop · Reviewed 2027-01-01. Desktop users can access prompt templates and workflows supplied by a connected server."
   - id: 83
@@ -57,6 +59,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 pages through prompt templates from connected MCP servers and retrieves a selected prompt with optional arguments."
 issues: []
 resources:
+  - id: review-vs-2027-01
+    title: "Microsoft — Copilot MCP capability table"
+    href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Native configuration and supported protocol capabilities"
   - id: grok-build-d-mcp
     title: "Grok Build — Desktop MCP"
     href: https://docs.grok.com/build/agents-window/mcp
@@ -331,6 +341,21 @@ support:
   - harness: vscode-copilot
     versions:
       - track: current
+        status: no
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Copilot MCP capability table"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A prompt listed by a server does not imply that Copilot exposes it through the editor’s command menu."
+        evidence:
+          - resourceId: review-vs-2027-01
+            type: documented
+            observedAt: 2027-01-01
+      - track: vscode-2026
         status: yes
         noteIds: [2]
         target:

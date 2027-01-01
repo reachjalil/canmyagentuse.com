@@ -28,6 +28,10 @@ parent: agent-skills
 related: [custom-instructions, plugins]
 highlight: true
 notes:
+  - id: 91
+    text: "Codex CLI · Reviewed 2027-01-01. Codex reads the skill’s name and description and loads its SKILL.md when selected."
+  - id: 90
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code discovers reusable workflows from SKILL.md files. The skill description guides automatic selection."
   - id: 89
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal reads skill folders with SKILL.md metadata and instructions."
   - id: 88
@@ -56,12 +60,8 @@ notes:
     text: "Evidence checked 2026-08-28: ChatGPT supports OpenAI Skills following the Agent Skills open standard, but personal skill availability and administration vary by plan, workspace, and surface."
   - id: 2
     text: "Evidence checked 2026-08-28: Claude can dynamically load Agent Skills across plans when code execution is enabled; organization controls and feature prerequisites still apply."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Claude Code supports Agent Skills in beta, so the CLI cell is conditional rather than unqualified support."
   - id: 4
     text: "Evidence checked 2026-08-28: Cursor documents automatic discovery, manual invocation, progressive loading, and project or user skill directories."
-  - id: 5
-    text: "Evidence checked 2026-08-28: OpenAI documents skills as reusable capabilities for Codex across its local agent surfaces, including CLI workflows."
   - id: 6
     text: "Evidence checked 2026-08-28: Gemini CLI documents skill discovery tiers, installation, activation, and the Agent Skills directory structure."
   - id: 7
@@ -84,6 +84,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-opk-2027-01
+    title: "OpenAI — Build skills"
+    href: "https://learn.chatgpt.com/docs/build-skills"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Progressive disclosure, skill directory, repository and user locations"
+  - id: review-clk-2027-01
+    title: "Anthropic — Extend Claude Code with skills"
+    href: "https://code.claude.com/docs/en/skills"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, invocation, supporting files and scope"
   - id: grok-build-t-skill
     title: "Grok Build — Terminal skills and plugins"
     href: https://docs.grok.com/build/features/skills-plugins-marketplaces
@@ -191,13 +207,6 @@ resources:
     href: https://prod.cursor.com/docs/skills
     kind: docs
     publisher: Cursor
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: openai-codex-skills
-    title: OpenAI — Introducing the Codex app
-    href: https://openai.com/index/introducing-the-codex-app/
-    kind: note
-    publisher: OpenAI
     evidenceType: documented
     reviewedAt: 2026-08-28
   - id: gemini-skills
@@ -341,6 +350,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Overview; What you need; Create a skill; Upload a file; Use skills for a task"
 support:
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Build skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Use a directory with SKILL.md and the required metadata fields."
+        evidence:
+          - resourceId: review-opk-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Extend Claude Code with skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Skill discovery depends on project, personal, managed or plugin scope."
+        evidence:
+          - resourceId: review-clk-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-build-tui
     versions:
       - track: current
@@ -694,23 +737,6 @@ support:
           - resourceId: anthropic-skills
             type: documented
             observedAt: 2026-08-28
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: partial
-        noteIds: [3]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code documentation
-          observedAt: 2026-08-28
-        environmentProfile: preview-enabled
-        qualifiers:
-          - type: preview
-            value: Claude Code support is beta
-        evidence:
-          - resourceId: anthropic-use-skills
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -739,21 +765,6 @@ support:
         qualifiers: []
         evidence:
           - resourceId: cursor-skills
-            type: documented
-            observedAt: 2026-08-28
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [5]
-        target:
-          kind: dated-documentation
-          revision: current Codex documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers: []
-        evidence:
-          - resourceId: openai-codex-skills
             type: documented
             observedAt: 2026-08-28
   - harness: gemini-cli

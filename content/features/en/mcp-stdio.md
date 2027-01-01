@@ -1,12 +1,12 @@
 ---
 title: MCP stdio transport
-description: "Connect to a local MCP server over standard input and output. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Choose a client that can launch a local command. Check the executable, working directory and host when a stdio server runs in one app but fails in another."
 slug: mcp-stdio
 locale: en
-seoTitle: "MCP stdio transport compatibility — Can My Agent Use"
+seoTitle: "How to run a local MCP server in Codex, Claude Code or VS Code"
 socialTitle: MCP stdio transport
-socialDescription: "Connect to a local MCP server over standard input and output. Unreviewed product cells remain unknown."
-llmSummary: "MCP stdio transport is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Choose a client that can launch a local command. Check the executable, working directory and host when a stdio server runs in one app but fails in another."
+llmSummary: "Codex CLI, Claude Code and VS Code can start a local MCP server over stdio. The executable and its dependencies must be available to the process that launches it."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [interfaces, mcp]
 updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Connect to a local MCP server over standard input and output."
+summary: "Codex CLI, Claude Code and VS Code can start a local MCP server over stdio. The executable and its dependencies must be available to the process that launches it."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,12 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 94
+    text: "Claude Code · Reviewed 2027-01-01. Claude Code can launch a local command as an MCP server. The child process receives the project directory in its environment."
+  - id: 93
+    text: "Codex CLI · Reviewed 2027-01-01. Codex can launch a command-based MCP server and communicate with it over standard input and output."
+  - id: 92
+    text: "VS Code Copilot · Reviewed 2027-01-01. Choose a command-based server in VS Code to launch a local process over stdio."
   - id: 91
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The grok mcp add command can launch a local server over standard input and output."
   - id: 90
@@ -36,8 +42,6 @@ notes:
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI supports local stdio MCP servers via the --transport stdio option or configuration in ~/.copilot/mcp-config.json."
   - id: 81
     text: "Evidence checked 2026-09-02: OpenWork Desktop supports local command-line MCP servers over the standard stdio transport using its embedded OpenCode engine."
-  - id: 60
-    text: "Evidence checked 2026-09-02: OpenAI Codex CLI supports local stdio MCP servers configured via command and environment settings."
   - id: 86
     text: "Evidence checked 2026-09-02: Devin Desktop Cascade supports stdio transport for local MCP servers configured with command, args, and env in ~/.codeium/windsurf/mcp_config.json or installed through the marketplace."
   - id: 84
@@ -48,8 +52,6 @@ notes:
     text: "Evidence checked 2026-08-29: Amp CLI configures local MCP servers with command, args, and env and documents launching a server through amp mcp add."
   - id: 1
     text: "Evidence checked 2026-08-28: the Agent Plugins compatible-client registry explicitly lists MCP stdio for Grok Bot. This is registry evidence, not an independent transport test."
-  - id: 2
-    text: "Evidence checked 2026-08-28: Anthropic documents adding local Claude Code MCP servers with the stdio transport and a command plus arguments."
   - id: 3
     text: "Evidence checked 2026-08-28: Gemini CLI documents spawning local MCP subprocesses and communicating over stdin/stdout."
   - id: 4
@@ -70,6 +72,38 @@ notes:
     text: "Evidence checked 2026-08-29: Warp launches local command-based MCP servers over stdio, including documented npx and Docker configurations."
 issues: []
 resources:
+  - id: review-clc-2027-01
+    title: "Anthropic — MCP in Claude Code"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Adding MCP servers, OAuth and running Claude Code as a server"
+  - id: review-opc-2027-01
+    title: "OpenAI — MCP connections in Codex CLI"
+    href: "https://learn.chatgpt.com/docs/extend/mcp?surface=cli"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Supported transports, authentication and CLI configuration"
+  - id: review-vsuser-2027-01
+    title: "Microsoft — Add and use MCP servers in VS Code"
+    href: "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Set up a server and select its host"
+  - id: review-vsconf-2027-01
+    title: "Microsoft — Native MCP configuration reference"
+    href: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Destination, transport, authentication and configuration fields"
   - id: grok-build-t-mcp
     title: "Grok Build — Terminal UI MCP servers"
     href: https://docs.grok.com/build/features/mcp-servers
@@ -102,14 +136,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "OpenCode engine stdio MCP configuration"
-  - id: openai-codex-mcp
-    title: "OpenAI — Introducing upgrades to Codex"
-    href: https://openai.com/index/introducing-upgrades-to-codex/
-    kind: note
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Model Context Protocol support in Codex"
   - id: cognition-devin-desktop-mcp
     title: "Cognition — Model Context Protocol (MCP)"
     href: https://docs.devin.ai/desktop/cascade/mcp
@@ -177,14 +203,6 @@ resources:
     evidenceType: listed
     reviewedAt: 2026-08-28
     locator: Grok Bot
-  - id: anthropic-claude-code-mcp
-    title: Anthropic — Connect Claude Code to tools via MCP
-    href: https://code.claude.com/docs/en/mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Add a local stdio server
   - id: google-gemini-cli-mcp-docs
     title: Google — MCP servers with Gemini CLI
     href: https://geminicli.com/docs/tools/mcp-server/
@@ -274,6 +292,60 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; command-based examples selecting stdio"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "MCP in Claude Code"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Install dependencies on the machine where Claude Code runs."
+        evidence:
+          - resourceId: review-clc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "MCP connections in Codex CLI"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "The command, dependencies and necessary environment variables must be available where the process starts."
+        evidence:
+          - resourceId: review-opc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: vscode-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Native MCP configuration reference"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: transport
+            value: "Install the executable on the host running Copilot, including in remote or container sessions."
+        evidence:
+          - resourceId: review-vsconf-2027-01
+            type: documented
+            observedAt: 2027-01-01
+          - resourceId: review-vsuser-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-build-tui
     versions:
       - track: current
@@ -435,23 +507,6 @@ support:
           - resourceId: goose-v1-48-using-extensions
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [2]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: transport
-            value: server command, arguments, environment, and configuration scope are supplied by the operator or administrator
-        evidence:
-          - resourceId: anthropic-claude-code-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -626,25 +681,16 @@ support:
           - resourceId: openwork-v01839-stdio
             type: documented
             observedAt: 2026-09-02
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [60]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI documentation
-          observedAt: 2026-09-02
-        environmentProfile: local-default
-        qualifiers:
-          - type: transport
-            value: "local stdio transport executing configured command and arguments"
-        evidence:
-          - resourceId: openai-codex-mcp
-            type: documented
-            observedAt: 2026-09-02
 ---
 
-Connect to a local MCP server over standard input and output.
+### Where should the server be installed?
 
-The Grok Bot cell is registry-listed. Server lifecycle, installation location, authorization, and security policy remain deployment-specific.
+For a command-based connection, the agent launches a process and exchanges messages through its standard input and output. “Local” refers to the environment running the command. A [VS Code remote session](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) may run on a different machine from your laptop.
+
+### It works in my terminal. Why does the agent fail?
+
+1. Check the configured command and its arguments against the provider’s instructions.
+2. Confirm the runtime is installed on the same host. A command available through a shell alias may be unavailable to a desktop client.
+3. Check the working directory and any environment settings the provider requires. Use the connection details in [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) or the [Claude Code MCP menu](https://code.claude.com/docs/en/mcp) to confirm the tools appear.
+
+If the provider gave you a hosted URL, check [remote MCP over HTTP](/features/mcp-streamable-http) instead.

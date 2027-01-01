@@ -1,20 +1,20 @@
 ---
 title: MCP task listing
-description: "List and page through tasks exposed by the task utility. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "The July 2026 MCP Tasks extension removed tasks/list. Check which clients used the earlier design and how Claude Code retrieves a known task."
 slug: mcp-task-listing
 locale: en
-seoTitle: "MCP task listing compatibility — Can My Agent Use"
+seoTitle: "Does MCP still support tasks/list?"
 socialTitle: MCP task listing
-socialDescription: "List and page through tasks exposed by the task utility. Unreviewed product cells remain unknown."
-llmSummary: "MCP task listing is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "The July 2026 MCP Tasks extension removed tasks/list. Check which clients used the earlier design and how Claude Code retrieves a known task."
+llmSummary: "MCP 2026-07-28 removed tasks/list. Claude Code uses tasks/get with a known ID. An earlier client may still implement the experimental listing method."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "List and page through tasks exposed by the task utility."
+summary: "MCP 2026-07-28 removed tasks/list. Claude Code uses tasks/get with a known ID. An earlier client may still implement the experimental listing method."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 84
+    text: "Claude Code · Reviewed 2027-01-01. Anthropic explicitly lists tasks/list among the methods Claude Code does not use. The terminal follows individual tasks by ID."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement MCP tasks/list, cursor pagination, or task retrieval."
   - id: 76
@@ -44,6 +46,14 @@ notes:
     text: "Evidence checked 2026-08-29: Because OpenCode v1.18.25 explicitly disables the complete MCP tasks client capability, the released client has no tasks/list utility."
 issues: []
 resources:
+  - id: review-clv-2027-01
+    title: "Anthropic — Claude Code MCP runtime and tasks"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "MCP 2026-07-28, compatibility mode, dynamic updates and task result handling"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -160,6 +170,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "CLIENT_OPTIONS capabilities; commented tasks entry"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: no
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Claude Code MCP runtime and tasks"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "This applies to server-side MCP task listing. The client’s own background task display is a different feature."
+        evidence:
+          - resourceId: review-clv-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -295,7 +322,7 @@ support:
             observedAt: 2026-08-29
   - harness: vscode-copilot
     versions:
-      - track: current
+      - track: vscode-2026
         status: yes
         stage: experimental
         noteIds: [1]
@@ -313,6 +340,12 @@ support:
             observedAt: 2026-08-28
 ---
 
-List and page through tasks exposed by the task utility.
+### Why can I see a task but not list every task?
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+The [MCP revision history](https://modelcontextprotocol.io/specification/2026-07-28/changelog) explains why examples disagree. Earlier implementations could request a page of tasks. The redesigned extension works with a handle for the particular operation the server started.
+
+In [Claude Code](https://code.claude.com/docs/en/mcp), the terminal can follow a job without ever asking the server for a list. A terminal’s background task display should not be used as evidence of `tasks/list` support.
+
+### If your workflow needs a queue
+
+Keep the IDs returned when work starts. Use [task status polling](/features/mcp-tasks) to revisit a known operation. To show every report available to a team, look for a tool in the application itself that lists the reports the signed-in person can access. Check the date on historical results before using them to design a new client.

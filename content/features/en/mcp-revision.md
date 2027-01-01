@@ -1,20 +1,20 @@
 ---
 title: MCP revision compatibility
-description: "Implement or negotiate the exact dated MCP revision. Compatibility evidence is tracked independently from other MCP capabilities."
+description: "Check which MCP version your client uses. See how Claude Code selects a revision, what changed in July 2026 and when an older server can still work."
 slug: mcp-revision
 locale: en
-seoTitle: "MCP revision compatibility compatibility — Can My Agent Use"
+seoTitle: "Which clients support MCP 2026-07-28?"
 socialTitle: MCP revision compatibility
-socialDescription: "Implement or negotiate the exact dated MCP revision. Unreviewed product cells remain unknown."
-llmSummary: "MCP revision compatibility is an atomic MCP capability. Support for another MCP primitive does not imply this capability."
+socialDescription: "Check which MCP version your client uses. See how Claude Code selects a revision, what changed in July 2026 and when an older server can still work."
+llmSummary: "Claude Code v2.1.323 and later can use MCP 2026-07-28 with a compatible server. A successful connection alone doesn't tell you which revision was used."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
-summary: "Implement or negotiate the exact dated MCP revision."
+summary: "Claude Code v2.1.323 and later can use MCP 2026-07-28 with a compatible server. A successful connection alone doesn't tell you which revision was used."
 specLabel: MCP 2026-07-28
 specification:
   id: mcp
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 84
+    text: "Claude Code · Reviewed 2027-01-01. From v2.1.323, the v2 runtime can use MCP 2026-07-28 with compatible HTTP, stdio and claude.ai connector servers."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 sends, accepts, and negotiates no MCP protocolVersion because it implements no MCP initialize flow."
   - id: 76
@@ -44,6 +46,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 pins MCP TypeScript SDK 1.29.0, whose latest supported revision is 2025-11-25 rather than the catalog row's 2026-07-28 revision."
 issues: []
 resources:
+  - id: review-clv-2027-01
+    title: "Anthropic — Claude Code MCP runtime and tasks"
+    href: "https://code.claude.com/docs/en/mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "MCP 2026-07-28, compatibility mode, dynamic updates and task result handling"
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -176,6 +186,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "LATEST_PROTOCOL_VERSION; SUPPORTED_PROTOCOL_VERSIONS"
 support:
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Claude Code MCP runtime and tasks"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: protocol-revision
+            value: "Earlier servers can use an older handshake. Compatibility mode and server-specific settings can change negotiation."
+        evidence:
+          - resourceId: review-clv-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: aider
     versions:
       - track: current
@@ -315,7 +342,7 @@ support:
             observedAt: 2026-08-29
   - harness: vscode-copilot
     versions:
-      - track: current
+      - track: vscode-2026
         status: partial
         noteIds: [1]
         target:
@@ -335,6 +362,12 @@ support:
             observedAt: 2026-08-28
 ---
 
-Implement or negotiate the exact dated MCP revision.
+### What changed on July 28?
 
-This row remains unknown for a product until exact, dated evidence covers this capability rather than MCP generally.
+Earlier clients opened a session with an `initialize` exchange. Under [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog), each request tells the server which version and client capabilities apply. A trace from the newer protocol can therefore start with a tool request.
+
+### Check the client and the server
+
+[Claude Code](https://code.claude.com/docs/en/mcp) checks for support on HTTP, stdio and claude.ai connector connections. Its v2 runtime can fall back to the earlier handshake. Check the installed version, the server’s supported revisions and whether compatibility mode is enabled before investigating a missing feature.
+
+A match on the date still leaves a separate question. Does the client implement the extension your tool needs? For a slow report, check [MCP tasks](/features/mcp-tasks). For a dashboard, check [MCP Apps](/features/mcp-apps).

@@ -1,12 +1,12 @@
 ---
 title: User-scoped Agent Skills
-description: "Discover personal or global skills outside the current project. This is tracked as an independent compatibility claim."
+description: "Find user-level SKILL.md paths for Codex, Claude Code, Gemini CLI, Copilot CLI and Grok Build. See which folders carry across projects and machines."
 slug: skill-user-scope
 locale: en
-seoTitle: "User-scoped Agent Skills compatibility — Can My Agent Use"
+seoTitle: "Where to install personal skills for Codex and Claude Code"
 socialTitle: User-scoped Agent Skills
-socialDescription: "Discover personal or global skills outside the current project. Unreviewed product cells remain unknown."
-llmSummary: "User-scoped Agent Skills is atomic and does not follow automatically from broader agent-skills support."
+socialDescription: "Find user-level SKILL.md paths for Codex, Claude Code, Gemini CLI, Copilot CLI and Grok Build. See which folders carry across projects and machines."
+llmSummary: "Codex reads personal skills from ~/.agents/skills/. Claude Code uses ~/.claude/skills/. Each skill goes in its own folder with a SKILL.md file."
 audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [runtime, agent-skills]
 updated: 2027-01-01
 published: 2026-08-28
 category: runtime
-summary: "Discover personal or global skills outside the current project."
+summary: "Codex reads personal skills from ~/.agents/skills/. Claude Code uses ~/.claude/skills/. Each skill goes in its own folder with a SKILL.md file."
 specLabel: Agent Skills specification
 specification:
   id: agent-skills
@@ -28,6 +28,14 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 93
+    text: "GitHub Copilot CLI · Reviewed 2027-01-01. GitHub Copilot CLI can read skills installed in a user’s home directory across projects."
+  - id: 92
+    text: "Gemini CLI · Reviewed 2027-01-01. Gemini CLI discovers personal skills in its user directory and the shared Agent Skills location."
+  - id: 91
+    text: "Codex CLI · Reviewed 2027-01-01. Install a personal skill under the home directory to make it available across repositories."
+  - id: 90
+    text: "Claude Code · Reviewed 2027-01-01. Put SKILL.md inside a personal skill folder to make it available across projects on this machine."
   - id: 89
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal loads personal skills from the user's Grok home directory."
   - id: 88
@@ -44,12 +52,8 @@ notes:
     text: "Evidence checked 2026-08-29: Replit's Workspace Skill library makes reusable Skills available outside one project and permits a new Skill to remain private to its creator and Workspace administrators, but the page does not establish one personal library spanning all Workspaces."
   - id: 70
     text: "Evidence checked 2026-08-29: Perplexity Computer stores user-created or uploaded skills under My Skills and makes those custom skills available for automatic activation in future conversations."
-  - id: 1
-    text: "Evidence checked 2026-08-28: Claude Code discovers personal skills from `~/.claude/skills/` and makes them available across projects."
   - id: 2
     text: "Evidence checked 2026-08-28: Cursor discovers user-level skills from `~/.agents/skills/`, `~/.cursor/skills/`, and compatible Claude or Codex directories on the machine where the agent runs."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Gemini CLI discovers user skills from `~/.gemini/skills/` and `~/.agents/skills/`, available across projects."
   - id: 4
     text: "Evidence checked 2026-08-28: VS Code discovers personal skills from `~/.copilot/skills/`, `~/.claude/skills/`, and `~/.agents/skills/`."
   - id: 5
@@ -58,20 +62,48 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode CLI discovers global skills from user-level OpenCode, Claude-compatible, and portable directories."
   - id: 7
     text: "Evidence checked 2026-08-29: Goose CLI discovers global skills under `~/.agents/skills/` and documented compatibility paths."
-  - id: 8
-    text: "Evidence checked 2026-08-29: Copilot CLI discovers personal skills under `~/.copilot/skills` and `~/.agents/skills`, shared across projects."
   - id: 9
     text: "Evidence checked 2026-08-29: Claude.ai supports personal uploaded skills and Team or Enterprise organization-wide provisioning, subject to code-execution and policy controls."
   - id: 10
     text: "Evidence checked 2026-08-29: ChatGPT desktop exposes Personal and System skills in its Skills sidebar beyond a single project."
-  - id: 11
-    text: "Evidence checked 2026-08-29: Codex CLI discovers user, administrator, and bundled system skills outside the current repository."
   - id: 50
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 discovers reusable skills from IDE-level, global, and configured local directories for its supported integrated agents."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gc-2027-01
+    title: "GitHub — Personal and project skills for GitHub Copilot CLI"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Personal skills and repository-level skills"
+  - id: review-gk-2027-01
+    title: "Google — Agent Skills in Gemini CLI"
+    href: "https://geminicli.com/docs/cli/skills/"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Discovery tiers and path aliases"
+  - id: review-opk-2027-01
+    title: "OpenAI — Build skills"
+    href: "https://learn.chatgpt.com/docs/build-skills"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Progressive disclosure, skill directory, repository and user locations"
+  - id: review-clk-2027-01
+    title: "Anthropic — Extend Claude Code with skills"
+    href: "https://code.claude.com/docs/en/skills"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-01
+    locator: "Skill discovery, invocation, supporting files and scope"
   - id: grok-build-t-skill
     title: "Grok Build — Terminal skills and plugins"
     href: https://docs.grok.com/build/features/skills-plugins-marketplaces
@@ -131,14 +163,6 @@ resources:
   - title: User-scoped Agent Skills reference
     href: https://agentskills.io/specification
     kind: spec
-  - id: anthropic-claude-code-skills
-    title: Anthropic — Extend Claude with skills
-    href: https://code.claude.com/docs/en/slash-commands
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Where skills live
   - id: cursor-agent-skills
     title: Cursor — Agent Skills
     href: https://prod.cursor.com/docs/skills
@@ -147,14 +171,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Skill directories
-  - id: gemini-agent-skills
-    title: Gemini CLI — Managing Agent Skills
-    href: https://geminicli.com/docs/cli/using-agent-skills/
-    kind: docs
-    publisher: Google
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Discovery tiers
   - id: vscode-agent-skills
     title: Visual Studio Code — Use Agent Skills
     href: https://code.visualstudio.com/docs/agent-customization/agent-skills
@@ -187,14 +203,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: Skill Locations
-  - id: github-copilot-cli-agent-skills
-    title: GitHub — Adding agent skills for Copilot CLI
-    href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Creating and adding a skill; Skills commands in the CLI"
   - id: anthropic-use-skills-current
     title: Anthropic — Use skills in Claude
     href: https://support.claude.com/en/articles/12512180-use-skills-in-claude
@@ -260,6 +268,74 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Overview; Create a skill; Use skills for a task; Manage your skills"
 support:
+  - harness: copilot-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Personal and project skills for GitHub Copilot CLI"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use ~/.copilot/skills/ or ~/.agents/skills/."
+        evidence:
+          - resourceId: review-gc-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: gemini-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Agent Skills in Gemini CLI"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use ~/.gemini/skills/ or the ~/.agents/skills/ alias."
+        evidence:
+          - resourceId: review-gk-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: codex-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Build skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use ~/.agents/skills/<name>/SKILL.md. Skills with identical names can appear separately."
+        evidence:
+          - resourceId: review-opk-2027-01
+            type: documented
+            observedAt: 2027-01-01
+  - harness: claude-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Extend Claude Code with skills"
+          observedAt: 2027-01-01
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use ~/.claude/skills/<name>/SKILL.md. Local files do not automatically appear in Cowork or cloud sessions."
+        evidence:
+          - resourceId: review-clk-2027-01
+            type: documented
+            observedAt: 2027-01-01
   - harness: grok-build-tui
     versions:
       - track: current
@@ -382,23 +458,6 @@ support:
           - resourceId: jetbrains-ai-agent-skills
             type: documented
             observedAt: 2026-08-29
-  - harness: claude-cli
-    versions:
-      - track: current
-        status: partial
-        noteIds: [1]
-        target:
-          kind: dated-documentation
-          revision: current Claude Code skills documentation
-          observedAt: 2026-08-28
-        environmentProfile: preview-enabled
-        qualifiers:
-          - type: preview
-            value: the catalog's Claude Code Agent Skills core row remains qualified as beta
-        evidence:
-          - resourceId: anthropic-claude-code-skills
-            type: documented
-            observedAt: 2026-08-28
   - harness: cursor
     versions:
       - track: current
@@ -429,21 +488,6 @@ support:
             value: local user-scope folders are read from the machine where Cursor Agent runs and are not copied to Cloud Agents, remote SSH sessions, or managed workers
         evidence:
           - resourceId: cursor-agent-skills
-            type: documented
-            observedAt: 2026-08-28
-  - harness: gemini-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [3]
-        target:
-          kind: dated-documentation
-          revision: current Gemini CLI Agent Skills documentation
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers: []
-        evidence:
-          - resourceId: gemini-agent-skills
             type: documented
             observedAt: 2026-08-28
   - harness: vscode-copilot
@@ -511,23 +555,6 @@ support:
           - resourceId: goose-agent-skills
             type: documented
             observedAt: 2026-08-29
-  - harness: copilot-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [8]
-        target:
-          kind: dated-documentation
-          revision: current GitHub Copilot CLI Agent Skills documentation observed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: "additional user locations can be registered with the CLI skills command"
-        evidence:
-          - resourceId: github-copilot-cli-agent-skills
-            type: documented
-            observedAt: 2026-08-29
   - harness: claude-web
     versions:
       - track: current
@@ -558,23 +585,6 @@ support:
           observedAt: 2026-08-29
         environmentProfile: local-default
         qualifiers: []
-        evidence:
-          - resourceId: openai-build-skills
-            type: documented
-            observedAt: 2026-08-29
-  - harness: codex-cli
-    versions:
-      - track: current
-        status: yes
-        noteIds: [11]
-        target:
-          kind: dated-documentation
-          revision: current Codex CLI Skills documentation observed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: policy
-            value: "administrator skills can be provisioned separately from user and bundled system scopes"
         evidence:
           - resourceId: openai-build-skills
             type: documented
@@ -643,6 +653,18 @@ support:
             observedAt: 2026-09-02
 ---
 
-Discover personal or global skills outside the current project.
+### Where should a personal skill go?
 
-Support is recorded only when exact, dated evidence covers this behavior.
+For a skill called `review-notes`, put its instructions in a folder named `review-notes` under one of these user directories. The tilde means the home directory of the user running the client.
+
+- **Codex CLI** reads `~/.agents/skills/review-notes/SKILL.md`. Check for another skill with the same name before assuming one copy overrides the other. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills)
+- **Claude Code** reads `~/.claude/skills/review-notes/SKILL.md` across projects on that machine. Cowork and cloud sessions can have different files. [Claude Code skill locations](https://code.claude.com/docs/en/skills)
+- **Gemini CLI** accepts `~/.gemini/skills/` and the `~/.agents/skills/` alias. [Gemini discovery order](https://geminicli.com/docs/cli/skills/)
+- **GitHub Copilot CLI** reads `~/.copilot/skills/` and `~/.agents/skills/`. [Copilot CLI setup](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+- **Grok Build** shares `~/.agents/skills/` across the Agents Window and Terminal UI. For one interface only, use `~/.cursor/skills/` in the editor or `~/.grok/skills/` in the terminal. [Grok Build search paths](https://docs.grok.com/build/agents-window/skills)
+
+### Why does it appear in only one project?
+
+A relative path such as `.agents/skills/` can belong to a repository. The leading home directory in `~/.agents/skills/` changes its scope. Open the client in a different repository on the same machine and look for the skill in its picker. If it disappears, check the directory, the name in the file and any organization restrictions.
+
+For instructions the whole team should share, compare [project skill folders](/features/skill-project-scope). Then check [manual invocation](/features/skill-manual-invocation) if the skill appears but the client does not select it automatically.
