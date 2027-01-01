@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { currentSupportSnippet } from "./support.ts";
+import {
+  currentSupportSnippet,
+  matchesClient,
+  clientTerms,
+  evidenceText,
+} from "./support.ts";
 
 describe("currentSupportSnippet", () => {
   it("gives a direct answer when current evidence exists", () => {
@@ -27,6 +32,48 @@ describe("currentSupportSnippet", () => {
       })
     ).toBe(
       "Browser automation: no current status assessments across 12 cataloged products yet; 0 have direct reviewed evidence."
+    );
+  });
+});
+
+describe("finding a client on a capability page", () => {
+  const title = clientTerms({
+    title: "Grok Build (formerly Cursor)",
+    slug: "cursor",
+    vendor: "SpaceXSI",
+    surface: "desktop",
+    family: "Grok Build",
+    tags: ["agents-window"],
+  });
+  it("accepts former names, vendor names and any word order", () => {
+    expect(matchesClient(title, "  cursor DESKTOP ")).toBe(true);
+    expect(matchesClient(title, "Build   Grok")).toBe(true);
+    expect(matchesClient(title, "SpaceXSI agents window")).toBe(true);
+    expect(matchesClient(title, "grok cli")).toBe(false);
+    expect(matchesClient(title, "")).toBe(true);
+  });
+  it("matches the everyday and catalog names for terminal clients", () => {
+    const cli = clientTerms({
+      title: "Claude Code",
+      slug: "claude-cli",
+      family: "Claude",
+      vendor: "Anthropic",
+      surface: "cli",
+      tags: [],
+    });
+    expect(matchesClient(cli, "Claude CLI")).toBe(true);
+    expect(matchesClient(cli, "claude code terminal")).toBe(true);
+    expect(matchesClient(cli, "claude desktop")).toBe(false);
+  });
+  it("removes repeated review boilerplate without changing the claim", () => {
+    expect(
+      evidenceText("Evidence checked 2026-08-29: Requires an Enterprise plan.")
+    ).toBe("Requires an Enterprise plan.");
+    expect(
+      evidenceText("Grok Build desktop · Reviewed 2027-01-01. Local only.")
+    ).toBe("Local only.");
+    expect(evidenceText("Client notes from 2026-08-01: changed in beta.")).toBe(
+      "Client notes from 2026-08-01: changed in beta."
     );
   });
 });

@@ -308,7 +308,7 @@ function humanize(value: string): string {
                         {row.qualifiers.length ? (
                           <ul>{row.qualifiers.map((qualifier) => <li><b>{humanize(qualifier.type)}</b>: {qualifier.value}</li>)}</ul>
                         ) : <span>No additional condition recorded.</span>}
-                        <a href={`/features/${row.feature.slug}#assertion-ledger-title`}>Evidence and notes →</a>
+                        <a href={`/features/${row.feature.slug}#cell-${harness.data.slug}-current`}>Evidence and notes →</a>
                         <a href={`/report#targetType=cell&feature=${row.feature.slug}&harness=${harness.data.slug}&track=current&status=${row.current?.status ?? "unknown"}&permalink=${encodeURIComponent(`https://canmyagentuse.com/harnesses/${harness.data.slug}#capability-support`)}`}>Suggest a correction →</a>
                       </>
                     ) : (
