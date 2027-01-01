@@ -16,10 +16,13 @@ export function startComparison(main: HTMLElement) {
   ) as AppComparisonColumn[];
   const fallback = required(main.dataset.default).split(",");
   const available = new Map(columns.map((c) => [c.slug, c]));
-  const inputs = [...main.querySelectorAll<HTMLSelectElement>("[data-app]")];
+  const selects = [...main.querySelectorAll("select")];
+  const inputs = selects.filter((select) => select.hasAttribute("data-app"));
   const remove = [...main.querySelectorAll<HTMLButtonElement>("[data-remove]")];
   const guides = [...main.querySelectorAll<HTMLAnchorElement>("[data-guide]")];
-  const add = required(main.querySelector<HTMLSelectElement>("[data-add]"));
+  const add = required(
+    selects.find((select) => select.hasAttribute("data-add"))
+  );
   const difference = required(
     main.querySelector<HTMLInputElement>("[data-differences]")
   );
@@ -82,14 +85,19 @@ export function startComparison(main: HTMLElement) {
     }
     notice.textContent = `Comparing ${data.map((c) => c.title).join(", ")}. Showing ${visible} rows.`;
   }
+  function selectionHash() {
+    return comparisonHash(selected) + (difference.checked ? "&diff=1" : "");
+  }
   function update(next: string[]) {
     const hash = comparisonHash(next);
     selected = comparisonChoice(hash, columns, fallback);
-    if (location.hash !== hash)
-      history.pushState(null, "", comparisonHash(selected));
+    if (location.hash !== selectionHash())
+      history.pushState(null, "", selectionHash());
     redraw();
   }
   function restore() {
+    difference.checked =
+      new URLSearchParams(location.hash.slice(1)).get("diff") === "1";
     selected = comparisonChoice(location.hash, columns, fallback);
     redraw();
   }
@@ -110,10 +118,13 @@ export function startComparison(main: HTMLElement) {
     if (scroll.scrollWidth > scroll.clientWidth)
       scroll.scrollLeft = scroll.scrollWidth;
   });
-  difference.addEventListener("change", redraw);
+  difference.addEventListener("change", () => {
+    history.replaceState(null, "", selectionHash());
+    redraw();
+  });
   share.addEventListener("click", async () => {
     const href = new URL(location.pathname, location.origin);
-    href.hash = comparisonHash(selected);
+    href.hash = selectionHash();
     try {
       await navigator.clipboard.writeText(href.href);
       notice.textContent = "Comparison link copied.";
@@ -134,5 +145,5 @@ export function startComparison(main: HTMLElement) {
   });
   window.addEventListener("hashchange", restore);
   window.addEventListener("pageshow", restore);
-  redraw();
+  restore();
 }

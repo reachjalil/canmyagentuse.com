@@ -22,6 +22,7 @@ const slugs=page.data.compareApps!;
 const selected=comparisonProducts(slugs,products);
 const columns=selected.map(comparisonColumn);
 const path=`/${page.data.slug}`;
+const guides=(await publishedCollection("pages")).filter(p=>p.data.compareApps&&p.data.slug!=="compare-apps");
 const custom=path==="/compare-apps";
 const all=custom ? products.toSorted((a,b)=>a.title.localeCompare(b.title)).map(comparisonColumn):[];
 const metadata=resolveMetadata(page.data);
@@ -40,7 +41,13 @@ const slots=custom?[0,1,2,3]:columns.map((_,i)=>i);
  <SiteChrome showSearch={false}>
   <main id="main" class="shell ac" data-app-comparison={custom?JSON.stringify(all):undefined} data-default={slugs.join(",")}>
    <header class="ac-top">
-    <a href={custom?"/products":"/compare-apps"}>← {custom?"All apps":"Compare apps"}</a>
+    <nav aria-label="Related comparisons">
+     <a href={custom?"/products":"/compare-apps"}>← {custom?"All apps":"Compare apps"}</a>
+     <details class="ac-guides">
+      <summary>Comparison guides <span aria-hidden="true">⌄</span></summary>
+      <div>{guides.map(g=><a href={g.data.canonicalPath} aria-current={g.data.slug===page.data.slug?"page":undefined}>{g.data.title}</a>)}</div>
+     </details>
+    </nav>
     <h1>{custom?<>Compare apps <em>for your agent</em></>:page.data.title}</h1>
     <p>{page.data.summary}</p>
    </header>

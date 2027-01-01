@@ -29,3 +29,19 @@ const active = (href: string) => path === href || path.startsWith(`${href}/`);
     <a class="catalog-nav__submit" href="/submit-app">Submit your app <span aria-hidden="true">＋</span></a>
   </div>
 </header>
+<script>
+ const menus=document.querySelectorAll<HTMLDetailsElement>(".catalog-nav__research,.ac-guides");
+ for (const menu of menus) {
+   function dismiss(event: Event){
+     if(menu.open && !event.composedPath().includes(menu)) menu.open=false;
+   }
+   document.addEventListener("click", dismiss);
+   document.addEventListener("focusin", dismiss);
+   menu.addEventListener("keydown", event=>{
+     if(event.key==="Escape" && menu.open) {
+       menu.open=false;
+       menu.querySelector("summary")?.focus();
+     }
+   });
+ }
+</script>

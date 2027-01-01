@@ -4,14 +4,14 @@
 .ac [hidden] {
   display: none;
 }
-.ac-top > a,
+.ac-top :where(nav) > a,
 .ac-after > a,
 .ac-all {
   color: var(--color-copper-deep);
   font-weight: 500;
   font-size: 0.94rem;
 }
-.ac a:hover {
+.ac a:where(:hover) {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
@@ -187,18 +187,18 @@
   color: var(--color-copper-deep);
   margin-top: 0.5rem;
 }
-.ac-table td a {
+.ac-table :where(td) a {
   display: block;
   padding: 1rem var(--pad);
   font-size: 0.94rem;
   line-height: 1.48;
   overflow-wrap: anywhere;
 }
-.ac-table td a:hover {
+.ac-table :where(td) a:hover {
   background: #fcf6e9;
   text-decoration: none;
 }
-.ac-table td a:hover strong {
+.ac-table td :where(a:hover) strong {
   text-decoration: underline;
   text-underline-offset: 0.18rem;
 }
@@ -369,5 +369,71 @@
   }
   .ac-share {
     margin-left: 0;
+  }
+}
+
+.ac-top nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.ac-guides {
+  position: relative;
+  z-index: 2;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.ac-guides summary {
+  cursor: pointer;
+  list-style: none;
+  padding-block: 0.42rem;
+}
+.ac-guides summary::-webkit-details-marker {
+  display: none;
+}
+.ac-guides summary:hover,
+.ac-guides[open] summary {
+  color: var(--color-copper-deep);
+}
+.ac-guides div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 7px;
+  box-shadow: 0 0.6rem 2rem #30200612;
+  padding: 0.44rem;
+  width: max-content;
+}
+.ac-guides a {
+  display: block;
+  padding: 0.75rem 0.82rem;
+}
+.ac-guides a:hover,
+.ac-guides a[aria-current] {
+  background: #f5ecdc;
+  color: var(--color-copper-deep);
+}
+@media (max-width: 1020px) {
+  .ac-scroll:is([data-columns="3"], [data-columns="4"]) {
+    container-type: inline-size;
+    overscroll-behavior-inline: contain;
+  }
+  .ac-table tbody th:first-child {
+    position: sticky;
+    left: 0;
+    background: #f8f4eb;
+  }
+}
+@media (max-width: 720px) {
+  .ac-scroll:is([data-columns="3"], [data-columns="4"])
+    .ac-table
+    tbody
+    th:first-child {
+    width: calc(100cqw - 2px);
+    justify-self: start;
   }
 }
