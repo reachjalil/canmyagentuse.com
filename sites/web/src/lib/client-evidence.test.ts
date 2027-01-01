@@ -65,10 +65,12 @@ describe("Grok Build and historical Cursor support", () => {
     };
     expect(cells("mcp-tools").map((c) => c?.status)).toEqual(["yes", "yes"]);
     const project = cells("skill-project-scope");
-    expect(project[0]?.qualifiers[0]?.value).toContain(".cursor/skills/");
-    expect(project[1]?.qualifiers[0]?.value).toContain(".grok/skills/");
-    expect(project[0]?.evidence[0]?.resourceId).not.toBe(
-      project[1]?.evidence[0]?.resourceId
+    expect(project[0]?.qualifiers?.[0]?.value).toContain(".cursor/skills/");
+    expect(project[1]?.qualifiers?.[0]?.value).toContain(".grok/skills/");
+    expect(project[0]?.evidence?.[0]?.resourceId).toBeTruthy();
+    expect(project[1]?.evidence?.[0]?.resourceId).toBeTruthy();
+    expect(project[0]?.evidence?.[0]?.resourceId).not.toBe(
+      project[1]?.evidence?.[0]?.resourceId
     );
     expect(cells("mcp-apps")[0]?.status).toBe("yes");
   });
