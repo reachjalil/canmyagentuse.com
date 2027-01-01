@@ -53,16 +53,19 @@ export function updateUrl(path: string) {
     history.replaceState(history.state, "", next.href);
   }
 }
-export function readMore(root: HTMLElement, render: () => void) {
+export function readMore(
+  root: HTMLElement,
+  render: () => void | Promise<void>
+) {
   const size = Number(root.dataset.pageSize) || 12;
   const actions = required(root, "[data-more-controls]");
   const more = required<HTMLButtonElement>(actions, "[data-more]");
   const all = required<HTMLButtonElement>(actions, "[data-all]");
   let shown = size;
-  function reveal(next: number) {
+  async function reveal(next: number) {
     const old = shown;
     shown = next;
-    render();
+    await render();
     const first = root.querySelectorAll<HTMLElement>(
       "[data-result]:not([hidden])"
     )[old];
