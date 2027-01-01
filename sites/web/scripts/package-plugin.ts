@@ -16,6 +16,25 @@ const legacy = json(".codex-plugin/plugin.json");
 const settings = plugin.extensions["com.openai"];
 const ui = settings.interface;
 const cases = settings.review.test_cases;
+const recording = new URL(settings.review.demo_recording_url);
+assert.equal(recording.origin, "https://canmyagentuse.com");
+assert.match(recording.pathname, /^\/research\/[a-z0-9-]+\.mp4$/);
+const file = readFileSync(
+  new URL("../public" + recording.pathname, import.meta.url)
+);
+assert.equal(
+  file.toString("ascii", 4, 8),
+  "ftyp",
+  "The review URL needs an MP4 asset"
+);
+assert.ok(
+  file.includes("moov") && file.includes("mdat"),
+  "Missing video metadata or payload"
+);
+assert.ok(
+  file.indexOf("moov") < file.indexOf("mdat"),
+  "Put video metadata before media for fast start"
+);
 assert.equal(plugin.name, "can-my-agent-use");
 assert.equal(plugin.version, legacy.version);
 assert.equal(plugin.version, PLUGIN_VERSION);

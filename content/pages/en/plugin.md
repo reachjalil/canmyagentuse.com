@@ -27,6 +27,8 @@ The Can My Agent Use plugin returns dated sources, permissions and examples from
 
 Version 1.2.0 uses the portable Agent Plugins format. The ZIP is intended for import where supported and for directory review. For older clients, use the [Codex compatibility ZIP](/plugins/can-my-agent-use-codex.zip). For other agents with remote MCP support, add **https://canmyagentuse.com/mcp** as a Streamable HTTP server. No account or API key is required. A downloadable release does not imply a listing in an agent provider's curated directory.
 
+[Watch the silent walkthrough](/research/can-my-agent-use-1-2-demo.mp4) of the live MCP server, permission checks and comparison view. The recording shows the public demo. Your client may present results differently.
+
 ## Use it in ChatGPT
 
 If your workspace allows custom MCP connections, add the HTTPS endpoint above with no authentication. Confirm that the five tools listed below appear, then ask “Compare connecting Notion and GitHub to an agent.” If custom connections are disabled, workspace policy or plan access may apply. See [OpenAI’s testing guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
