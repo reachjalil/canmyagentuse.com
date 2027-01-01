@@ -62,7 +62,18 @@ async function rpc(method: string, params = {}, id: number | undefined = 1) {
       (await response.json()) as {
         result: {
           serverInfo: { name: string };
-          tools: { name: string; annotations: Record<string, boolean> }[];
+          tools: {
+            name: string;
+            annotations: Record<string, boolean>;
+            _meta?: { ui?: { resourceUri?: string } };
+          }[];
+          resources: { uri: string; mimeType: string }[];
+          contents: {
+            uri: string;
+            mimeType: string;
+            text: string;
+            _meta?: Record<string, unknown>;
+          }[];
           isError?: boolean;
           structuredContent: {
             results: { slug: string }[];
@@ -99,6 +110,41 @@ describe("public catalog MCP", () => {
         readOnlyHint: true,
         destructiveHint: false,
       });
+  });
+  it("only renders the final comparison in a self-contained MCP App", async () => {
+    const {
+      result: { tools },
+    } = await (await rpc("tools/list")).json();
+    const linked = tools.filter((t) => t._meta?.ui?.resourceUri);
+    expect(linked.map((t) => t.name)).toEqual(["compare_products"]);
+    const uri = linked[0]?._meta?.ui?.resourceUri;
+    expect(uri).toMatch(/^ui:\/\/can-my-agent-use\/comparison-v[0-9]+\.html$/);
+    const {
+      result: { resources },
+    } = await (await rpc("resources/list")).json();
+    expect(resources).toContainEqual(
+      expect.objectContaining({ uri, mimeType: "text/html;profile=mcp-app" })
+    );
+    const {
+      result: { contents },
+    } = await (await rpc("resources/read", { uri })).json();
+    expect(contents).toHaveLength(1);
+    const widget = contents[0];
+    assert.ok(widget);
+    expect(widget.uri).toBe(uri);
+    expect(widget.mimeType).toBe("text/html;profile=mcp-app");
+    expect(widget._meta).toMatchObject({
+      ui: {
+        domain: "https://canmyagentuse.com",
+        csp: { connectDomains: [], resourceDomains: [] },
+      },
+    });
+    expect(widget.text).toContain("ui/initialize");
+    expect(widget.text).toContain("ui/notifications/tool-result");
+    expect(widget.text).not.toMatch(
+      /<(script|link|iframe)\b[^>]+(?:src|href)\s*=/i
+    );
+    expect(widget.text).toContain("<title>Compare app access</title>");
   });
   it("keeps unreviewed registry listings separate from assessed products", async () => {
     const response = await (

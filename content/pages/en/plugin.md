@@ -23,7 +23,7 @@ Ask your agent which services it can use, what a particular agent supports, and 
 
 [Download the Can My Agent Use plugin](/plugins/can-my-agent-use.zip)
 
-Version 1.1.0 uses the portable Agent Plugins format. The ZIP is intended for import where supported and for directory review. For older clients, use the [Codex compatibility ZIP](/plugins/can-my-agent-use-codex.zip). For other agents with remote MCP support, add **https://canmyagentuse.com/mcp** as a Streamable HTTP server. No account or API key is required. A downloadable release does not imply a listing in an agent provider's curated directory.
+Version 1.2.0 uses the portable Agent Plugins format. The ZIP is intended for import where supported and for directory review. For older clients, use the [Codex compatibility ZIP](/plugins/can-my-agent-use-codex.zip). For other agents with remote MCP support, add **https://canmyagentuse.com/mcp** as a Streamable HTTP server. No account or API key is required. A downloadable release does not imply a listing in an agent provider's curated directory.
 
 ## Use it in ChatGPT
 
