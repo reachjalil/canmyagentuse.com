@@ -169,8 +169,7 @@ const interfaceDescriptions = {
 </div>
 
 <script>
-  import { filterProducts,PRODUCT_CLIENTS,PRODUCT_CLIENT_LABELS } from "@canmyagentuse/catalog";
-  import type { ProductFilterRecord } from "@canmyagentuse/catalog";
+  import { filterProducts,PRODUCT_CLIENTS,PRODUCT_CLIENT_LABELS, type ProductFilterRecord } from "@canmyagentuse/catalog/product-filters";
 
   const finder = document.querySelector("[data-product-finder]");
   const form = finder?.querySelector<HTMLFormElement>("[data-product-filters]");

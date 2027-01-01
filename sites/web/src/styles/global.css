@@ -163,6 +163,7 @@
 }
 
 .prose-page a {
+  text-decoration-line: underline;
   color: var(--color-copper-deep);
   text-decoration-color: color-mix(
     in srgb,

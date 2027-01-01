@@ -561,18 +561,11 @@
   border-radius: 6px;
 }
 .pf-options {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.3rem 0.8rem;
-  align-items: start;
+  position: relative;
   margin-top: 0.8rem;
 }
-.pf-more {
-  display: contents;
-}
 .pf-more summary {
-  grid-column: 1;
-  grid-row: 1;
+  max-width: calc(100% - 7rem);
   cursor: pointer;
   font-size: 0.87rem;
   align-self: center;
@@ -582,16 +575,15 @@
   font-weight: 500;
 }
 .pf-options .pf-reset {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
+  position: absolute;
+  top: 0;
+  right: 0;
   padding-block: 0.35rem;
   font-size: 0.83rem;
 }
 .pf-more .pf-requirements,
 .pf-more .pf-help {
-  grid-column: 1 / -1;
-  margin-top: 0.45rem;
+  margin-top: 0.65rem;
 }
 .pf-help {
   margin-bottom: 0.5rem;
@@ -648,9 +640,6 @@
 }
 .pf-comparison__body {
   padding-top: 1.25rem;
-}
-.pf-more::details-content {
-  display: contents;
 }
 @media (max-width: 760px) {
   .pf-fields {
