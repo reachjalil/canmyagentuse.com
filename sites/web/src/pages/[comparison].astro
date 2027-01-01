@@ -1,0 +1,117 @@
+---
+import {
+ absoluteUrl, breadcrumbJsonLd, comparisonColumn, comparisonRows, comparisonHash, resolveMetadata,
+} from "@canmyagentuse/catalog";
+import { type CollectionEntry, render } from "astro:content";
+import SiteChrome from "../components/SiteChrome.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { publishedCollection } from "../lib/collections";
+import { comparisonProducts } from "../lib/page-guides";
+import "../styles/app-comparison.css";
+
+export async function getStaticPaths(){
+ return (await publishedCollection("pages")).filter(p=>p.data.compareApps).map(page=>({
+   params:{comparison:page.data.slug},props:{page}
+ }));
+}
+interface Props { page:CollectionEntry<"pages"> }
+const {page}=Astro.props;
+const { Content }=await render(page);
+const products=(await publishedCollection("products")).map(p=>p.data);
+const slugs=page.data.compareApps!;
+const selected=comparisonProducts(slugs,products);
+const columns=selected.map(comparisonColumn);
+const path=`/${page.data.slug}`;
+const guides=(await publishedCollection("pages")).filter(p=>p.data.compareApps&&p.data.slug!=="compare-apps");
+const custom=path==="/compare-apps";
+const all=custom ? products.toSorted((a,b)=>a.title.localeCompare(b.title)).map(comparisonColumn):[];
+const metadata=resolveMetadata(page.data);
+const updated=new Date(Math.max(page.data.updated.getTime(),...(custom?products:selected).map(p=>p.updated.getTime())));
+const crumbs=[{name:"Home",path:"/"},{name:"Apps",path:"/products"}];
+if(!custom) crumbs.push({name:"Compare apps",path:"/compare-apps"});
+crumbs.push({name:page.data.title,path});
+const slots=custom?[0,1,2,3]:columns.map((_,i)=>i);
+---
+<BaseLayout title={metadata.seoTitle} description={metadata.description} canonicalPath={path}
+ socialTitle={metadata.socialTitle} socialDescription={metadata.socialDescription} socialImageAlt={metadata.previewImageAlt}
+ modifiedTime={updated} tags={page.data.tags} jsonLd={[
+ {"@context":"https://schema.org","@type":custom?"CollectionPage":"WebPage",name:page.data.title,url:absoluteUrl(path),dateModified:updated.toISOString(),description:page.data.description,
+ mainEntity:{"@type":"ItemList",numberOfItems:columns.length,itemListElement:columns.map((col,i)=>({"@type":"ListItem",position:i+1,name:col.title,url:absoluteUrl(`/products/${col.slug}`)}))}},
+ breadcrumbJsonLd(crumbs)]}>
+ <SiteChrome showSearch={false}>
+  <main id="main" class="shell ac" data-app-comparison={custom?JSON.stringify(all):undefined} data-default={slugs.join(",")}>
+   <header class="ac-top">
+    <nav aria-label="Related comparisons">
+     <a href={custom?"/products":"/compare-apps"}>← {custom?"All apps":"Compare apps"}</a>
+     <details class="ac-guides">
+      <summary>Comparison guides <span aria-hidden="true">⌄</span></summary>
+      <div>{guides.map(g=><a href={g.data.canonicalPath} aria-current={g.data.slug===page.data.slug?"page":undefined}>{g.data.title}</a>)}</div>
+     </details>
+    </nav>
+    <h1>{custom?<>Compare apps <em>for your agent</em></>:page.data.title}</h1>
+    <p>{page.data.summary}</p>
+   </header>
+   <div class="ac-actions">
+    {custom ? <>
+      <label class="ac-add" data-enhance hidden>
+        <span aria-hidden="true">＋ Add app</span>
+        <select aria-label="Add app" data-add><option value="">Add an app</option>
+          {all.map(c=><option value={c.slug}>{c.title}</option>)}
+        </select>
+      </label>
+      <label class="ac-filter" data-enhance hidden><input type="checkbox" data-differences /> Differences only</label>
+      <button type="button" class="ac-share" data-enhance hidden>Copy link <span aria-hidden="true">↗</span></button>
+      <span role="status" class="sr-only" data-notice></span>
+      <input hidden type="text" aria-label="Comparison link" readonly data-link />
+      <noscript>Enable JavaScript to change apps. <a href="#compare-by-task">Browse comparisons ↓</a></noscript>
+    </>:<>
+      <a href={`/compare-apps${comparisonHash(slugs)}`} class="ac-edit">Edit comparison <span aria-hidden="true">↗</span></a>
+      <a href="#how-to-choose">How to choose ↓</a>
+    </>}
+   </div>
+   <div class="ac-scroll" data-columns={columns.length}>
+    <table class="ac-table" aria-label="App access comparison">
+     <thead>
+      <tr>
+       <th scope="col">Agent access</th>
+       {slots.map(i=>{
+        const col=columns[i];
+        return <th scope="col" hidden={!col}>
+          <div class="ac-name">
+           {custom && <select data-app={i} aria-label={`App ${i+1}`} hidden>{all.map(c=><option value={c.slug} selected={col?.slug===c.slug}>{c.title}</option>)}</select>}
+           {custom && <button type="button" class="ac-remove" hidden data-remove={i} aria-label={`Remove app ${i+1}`}>×</button>}
+          </div>
+          <a href={col?`/products/${col.slug}`:undefined} data-guide>{col?.title} <span aria-hidden="true">↗</span></a>
+         </th>
+       })}
+      </tr>
+     </thead>
+     <tbody>
+      {comparisonRows.map(({key,label})=><tr data-row={key}>
+        <th scope="row">{label}</th>
+        {slots.map(i=>{
+          const cell=columns[i]?.cells[key];
+          return <td hidden={!cell}><a href={cell?.href} data-tone={cell?.tone}>
+             <strong>{cell?.label}</strong><span hidden={!cell?.detail}>{cell?.detail}</span>
+          </a></td>
+        })}
+      </tr>)}
+     </tbody>
+    </table>
+   </div>
+   <div class="ac-after">
+    <p>Choose any result for setup and evidence. “Not verified” means we need more information.</p>
+    <a href={`${path}.md`}>{custom?"Default comparison":"Read as Markdown"} ↗</a>
+   </div>
+   <section id="how-to-choose" class="ac-body prose-page">
+     <Content/>
+   </section>
+   {!custom && <a class="ac-all" href="/compare-apps">Compare other apps →</a>}
+  </main>
+ </SiteChrome>
+</BaseLayout>
+<script>
+ import {startComparison} from "../lib/comparison-ui";
+ const main=document.querySelector<HTMLElement>("[data-app-comparison]");
+ if(main) startComparison(main);
+</script>

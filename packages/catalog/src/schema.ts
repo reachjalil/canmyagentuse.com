@@ -433,6 +433,15 @@ export const categorySchema = seoSchema("category").extend({
 });
 
 export const pageSchema = seoSchema("page").extend({
+  compareApps: z
+    .array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/))
+    .min(2)
+    .max(4)
+    .refine(
+      (slugs) => new Set(slugs).size === slugs.length,
+      "Choose distinct apps."
+    )
+    .optional(),
   summary: z.string().min(1),
 });
 

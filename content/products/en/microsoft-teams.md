@@ -15,7 +15,7 @@
     "Microsoft Graph Teams"
   ],
   "summary": "Read work or school Teams chats through Microsoft Graph after a person consents to Chat.Read. Personal Microsoft accounts are not supported for these chat APIs.",
-  "scope": "Existing Microsoft 365 work or school tenants, Microsoft Graph chat and channel APIs, the preview Teams MCP server documented for Copilot Studio / Agent 365, and the official Microsoft 365 Agents Toolkit CLI. Personal Microsoft account chat APIs are out of scope because Graph marks them unsupported. Building your own Teams bot that exposes /mcp is a developer pattern, not a first-party hosted Teams data server. This is a documentation review, not a live chat or tenant test.",
+  "scope": "Teams chats for existing Microsoft 365 work or school users, Microsoft Graph, Work IQ in Copilot Studio and the older Teams-specific MCP preview. Reviewed from documentation without a live tenant or chat test.",
   "bestFor": "Listing the signed-in user’s chats, then reading a small page of messages from one chat id, after delegated Graph consent on a work or school account.",
   "unauthenticated": {
     "usefulWithoutAccount": false,
@@ -47,12 +47,13 @@
     {
       "id": "connect-account",
       "status": "human-step",
-      "summary": "A person must register an Entra app and consent to Graph chat permissions.",
-      "detail": "Call Microsoft Graph with a Bearer token from the Microsoft identity platform. For a first read, use delegated Chat.ReadBasic or Chat.Read on behalf of the signed-in user. Admin consent can still be required. The preview Teams MCP server is documented for Copilot Studio / Agent 365 with scope McpServers.Teams.All, not as a paste-in remote MCP URL for arbitrary hosts.",
+      "summary": "For Graph, authorize an Entra app with delegated chat permissions.",
+      "detail": "Use Chat.ReadBasic to list chats. Message bodies need a permission such as Chat.Read. Tenant policy can require admin consent. In Copilot Studio, configure the Teams workload in Work IQ for an agent using the Microsoft Copilot harness.",
       "sourceIds": [
         "auth",
         "list-chats",
-        "mcp-teams"
+        "list-messages",
+        "work-iq"
       ]
     },
     {
@@ -69,11 +70,10 @@
       "id": "use-product",
       "status": "agent-ready",
       "summary": "List chats and read a small page of messages when the token allows it; treat sends and deletes as a later human-approved step.",
-      "detail": "Graph documents GET /me/chats and GET /chats/{chat-id}/messages. List messages supports $top up to 50. Compliance can hide content. Personal Microsoft accounts are not supported. The Copilot Studio Teams MCP preview lists matching tools such as mcp_graph_chat_listChats and mcp_graph_chat_listChatMessages. This is documented capability, not a completed live agent run.",
+      "detail": "Use GET /me/chats to identify the right conversation and GET /chats/{chat-id}/messages to read it. The message page size can be up to 50. Compliance settings may hide content. These endpoints exclude personal Microsoft accounts.",
       "sourceIds": [
         "list-chats",
-        "list-messages",
-        "mcp-teams"
+        "list-messages"
       ]
     }
   ],
@@ -89,12 +89,12 @@
       ]
     },
     {
-      "name": "Teams MCP server in Copilot Studio (preview)",
-      "description": "Microsoft documents mcp_TeamsServer at https://agent365.svc.cloud.microsoft/agents/tenants/{tenantId}/servers/mcp_TeamsServer for Copilot Studio / Agent 365 agents. The page is preview: not for production, and tool names may change. This is not established as a general remote MCP endpoint for Cursor or Claude.",
+      "name": "Work IQ in Copilot Studio",
+      "description": "For a new agent using the Microsoft Copilot harness, select the Teams workload in Work IQ. The older Teams-specific MCP preview is retained for compatibility and testing.",
       "feature": "mcp-tools",
       "sourceIds": [
-        "mcp-teams",
-        "mcp-add"
+        "work-iq",
+        "mcp-teams"
       ]
     },
     {
@@ -130,7 +130,7 @@
     {
       "title": "Review any send, edit, or delete",
       "actor": "You + agent",
-      "detail": "Posting a chat message needs write permission and is not idempotent. Soft-delete and member-add tools exist on the preview MCP server and matching Graph APIs. Obtain an explicit human decision before the host executes a write."
+      "detail": "Check the destination, draft and write permission before posting. Ask the user to confirm a send or membership change to avoid unwanted or duplicate posts."
     },
     {
       "title": "Revoke unused apps and MCP connections",
@@ -184,9 +184,9 @@
     {
       "id": "mcp-teams",
       "title": "Teams MCP reference (preview)",
-      "href": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-teams-tools",
+      "href": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-teams-work-iq",
       "publisher": "Microsoft Learn",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "mcp-add",
@@ -222,6 +222,13 @@
       "href": "https://claude.com/marketplace/plugins/microsoft-365",
       "publisher": "Anthropic",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "work-iq",
+      "title": "Work IQ in Microsoft Copilot Studio",
+      "href": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq",
+      "publisher": "Microsoft Learn",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -229,7 +236,7 @@
   "socialTitle": "Can my agent use Microsoft Teams?",
   "socialDescription": "Read work or school Teams chats through Microsoft Graph after Chat.Read consent. Personal Microsoft accounts are not supported.",
   "description": "Read work or school Teams chats through Microsoft Graph after a person consents to Chat.Read. Personal Microsoft accounts are not supported for these chat APIs.",
-  "llmSummary": "Microsoft Graph documents GET /me/chats and GET /chats/{chat-id}/messages for work or school accounts with delegated Chat.Read or Chat.ReadBasic. Personal Microsoft accounts are not supported. The official Teams MCP server mcp_TeamsServer is a Copilot Studio / Agent 365 preview at agent365.svc.cloud.microsoft, not a general Cursor or Claude remote MCP. Microsoft 365 Agents Toolkit CLI (atk) scaffolds Teams apps; it is not a chat CLI. A work or school tenant is required. This is a documentation review, not a live test. See the sourced ChatGPT and Claude examples for setup and limits.",
+  "llmSummary": "Use Microsoft Graph for Teams work or school chat access. Chat.ReadBasic lists chats and Chat.Read can read bodies. Microsoft directs new Copilot Studio agents using the Microsoft Copilot harness to Work IQ. The Teams-specific MCP preview remains for compatibility. ChatGPT and Claude have separate setup examples.",
   "audience": "People and agents evaluating Microsoft Teams chat access, Graph authorization, and MCP host limits.",
   "contentKind": "product",
   "status": "published",
@@ -249,16 +256,15 @@
   "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/microsoft-teams",
-  "previewImageAlt": "Can My Agent Use product guide for Microsoft Teams: Graph chat read and MCP preview.",
+  "previewImageAlt": "How an agent can read Microsoft Teams via Graph or Work IQ.",
   "integrations": [
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Microsoft documents a preview Teams MCP server, mcp_TeamsServer, for Copilot Studio / Agent 365 agents at a tenant URL under agent365.svc.cloud.microsoft. Scope McpServers.Teams.All. Preview: not for production, and tool names may change. Adding it uses Copilot Studio’s MCP connector list. This is not established as a general remote MCP URL for Cursor, Claude, or similar hosts. A separate Teams SDK guide shows how to mount /mcp on your own bot.",
+      "detail": "Microsoft directs new Copilot Studio agents using the Microsoft Copilot harness to Work IQ with the Teams workload. The separate mcp_TeamsServer is a legacy preview retained for testing and compatibility. These sources do not establish a general remote Teams URL for any MCP client.",
       "sourceIds": [
-        "mcp-teams",
-        "mcp-add",
-        "teams-mcp-pattern"
+        "work-iq",
+        "mcp-teams"
       ]
     },
     {
@@ -331,11 +337,11 @@ Call `GET https://graph.microsoft.com/v1.0/me/chats` or `GET /chats` with a Bear
 
 Application permissions such as `Chat.Read.All` exist. They are broader than a first user-delegated read and still require admin consent. Do not start there.
 
-## The official Teams MCP server is preview and Microsoft-hosted
+## Which Teams connection should I use in Copilot Studio?
 
-Microsoft documents `mcp_TeamsServer` for Copilot Studio agents powered by the standard harness. The tenant URL is `https://agent365.svc.cloud.microsoft/agents/tenants/{tenantId}/servers/mcp_TeamsServer`. Scope: `McpServers.Teams.All`. The page is preview: restricted functionality, not meant for production, and tool names may change. Named read tools include `mcp_graph_chat_listChats` and `mcp_graph_chat_listChatMessages`, mapped to the same Graph endpoints. Write tools include posting messages, creating chats, and soft-deletes. Adding the server is done from Copilot Studio’s MCP connector list and is subject to Power Platform data policies. [Teams MCP reference](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-teams-tools), [Add MCP tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-components-to-agent).
+For new agents using the Microsoft Copilot harness, look for [Work IQ](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq) and select the Teams workload you need. Check which account will run the request and whether it can see the chat. Copilot Studio uses Copilot Credits for this route.
 
-That is not evidence that Cursor, Claude, or another arbitrary MCP host can paste the Agent 365 URL and complete OAuth.
+If the tool catalog also lists a Teams-specific tool, Microsoft keeps that [earlier Teams MCP preview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-teams-work-iq) for testing and backward compatibility. An existing `mcp_TeamsServer` configuration gives no assurance that an external host can connect to the same URL.
 
 A separate Teams SDK guide shows how to mount an MCP server at `/mcp` on **your** Teams bot so outside agents can find users and send messages. That is an app you build, not a first-party hosted Teams data MCP. [Exposing Teams to AI agents](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk/in-depth-guides/ai-integrations/mcp-server).
 
@@ -347,4 +353,4 @@ The reviewed sources do not establish MCP Apps for arbitrary hosts.
 
 ## Sources
 
-Every source in the structured record was opened or read on 2026-09-06 except the Teams MCP reference, which was re-opened on **2026-09-09** and remains a Copilot Studio / Agent 365 preview. The dates below are editorial review dates; they are not claims that every page was published on that date. No Microsoft 365 tenant was created and no Graph, Teams, MCP, or billing operation was performed.
+The Copilot Studio guidance was checked on January 1, 2027. Each source carries its own review date. No tenant was created and no live chat, billing or permission changes were made.

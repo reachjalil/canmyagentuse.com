@@ -21,10 +21,27 @@ const active = (href: string) => path === href || path.startsWith(`${href}/`);
   <div class="shell catalog-nav">
     <a class="brand-lockup" href="/"><img src={SITE.markPath} alt="" width="34" height="34" /><span><strong>Can My Agent Use</strong><small>Apps for your agent</small></span></a>
     <nav aria-label="Primary"><ul class="catalog-nav__links">
-      <li><a href="/products" aria-current={active('/products') ? 'page' : undefined}>Explore apps</a></li>
+      <li><a href="/products" aria-current={active('/products') ? 'page' : undefined}>Apps</a></li>
+      <li><a href="/compare-apps" aria-current={active('/compare-apps') ? 'page' : undefined}>Compare</a></li>
       <li><a href="/plugin" aria-current={active('/plugin') ? 'page' : undefined}>Plugin</a></li>
       <li><details class="catalog-nav__research"><summary>Research <span aria-hidden="true">⌄</span></summary><div>{researchLinks.map((link) => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}</a>)}<a href="/methodology">Our methodology</a></div></details></li>
     </ul></nav>
     <a class="catalog-nav__submit" href="/submit-app">Submit your app <span aria-hidden="true">＋</span></a>
   </div>
 </header>
+<script>
+ const menus=document.querySelectorAll<HTMLDetailsElement>(".catalog-nav__research,.ac-guides");
+ for (const menu of menus) {
+   function dismiss(event: Event){
+     if(menu.open && !event.composedPath().includes(menu)) menu.open=false;
+   }
+   document.addEventListener("click", dismiss);
+   document.addEventListener("focusin", dismiss);
+   menu.addEventListener("keydown", event=>{
+     if(event.key==="Escape" && menu.open) {
+       menu.open=false;
+       menu.querySelector("summary")?.focus();
+     }
+   });
+ }
+</script>

@@ -33,6 +33,7 @@ interface Props {
 }
 const { entry } = Astro.props;
 const product = entry.data;
+const comparisons=(await publishedCollection("pages")).filter(p=>p.data.slug!=="compare-apps" && p.data.compareApps?.includes(product.slug));
 const { Content } = await render(entry);
 const sourceFor = (id: string) => product.sources.find((source) => source.id === id);
 const sourceDates = product.sources.map(source => source.reviewedAt).sort();
@@ -119,12 +120,13 @@ const contents = [
             <span class="pd-review-meta__type">Documentation reviewed</span>
             <span><time datetime={sourceDates[0]}>{sourceDates[0]}</time>{sourceDates[0] !== sourceDates.at(-1) && <> to <time datetime={sourceDates.at(-1)}>{sourceDates.at(-1)}</time></>}</span>
             <a href="#sources">{product.sources.length} sources</a>
+            {comparisons.map(({data})=><a href={data.canonicalPath}>{data.title} →</a>)}
           </div>
           {product.clientTasks && <nav aria-label="Examples by agent" class="ct-paths">
            <span>Try with</span>
            {product.clientTasks.map(t=><a href={`#${t.client}`}>{PRODUCT_CLIENT_LABELS[t.client]} ↓</a>)}
           </nav>}
-          {read && <section class="pd-observation" aria-label="Observed public read">
+          {read && <section id="public-read" class="pd-observation" aria-label="Observed public read">
             <p class="eyebrow">Public GET · HTTP {read.status} · <time datetime={read.checkedAt}>{read.checkedAt.slice(0,10)}</time></p>
             <h2><a href={read.url}>{read.task} ↗</a></h2>
             <p>{read.result}</p><small>One request without credentials. Account access, writes and agent clients were outside this check.</small>

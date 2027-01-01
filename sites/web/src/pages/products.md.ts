@@ -21,6 +21,7 @@ export const GET: APIRoute = async () => {
       body: [
         PRODUCT_REVIEW_NOTE,
         "",
+        "- [Compare app access](/compare-apps.md)",
         ...PRODUCT_CLIENTS.map(
           (c) =>
             `- [${PRODUCT_CLIENT_LABELS[c]} examples](/${c}-integrations.md)`

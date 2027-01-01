@@ -8,6 +8,7 @@
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",
+    "./app-comparison": "./src/app-comparison.ts",
     "./product-filters": "./src/product-filters.ts"
   },
   "scripts": {
