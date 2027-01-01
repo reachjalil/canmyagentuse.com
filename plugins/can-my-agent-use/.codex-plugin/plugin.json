@@ -1,6 +1,6 @@
 {
   "name": "can-my-agent-use",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Compare what AI agents can do across services and agent clients, with dated evidence and setup requirements.",
   "author": {
     "name": "Can My Agent Use",

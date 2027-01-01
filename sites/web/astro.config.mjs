@@ -1,3 +1,4 @@
+import { comparisonPlugin } from "./scripts/comparison-plugin.mjs";
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
@@ -23,7 +24,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     cacheDir: "../../node_modules/.vite/canmyagentuse-web",
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), comparisonPlugin()],
     optimizeDeps: {
       exclude: ["cloudflare:workers"],
     },

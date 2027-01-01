@@ -19,11 +19,13 @@ published: 2026-09-05
 summary: Evidence-backed compatibility lookup inside your agent.
 ---
 
-Ask your agent which services it can use, what a particular agent supports, and what setup or limitations apply. The Can My Agent Use plugin reads the same published catalog as this website and returns source links, evidence dates, and qualifications.
+## Get the plugin
+
+The Can My Agent Use plugin returns dated sources, permissions and examples from the public catalog. [Try a live example](/plugin#try) before installing.
 
 [Download the Can My Agent Use plugin](/plugins/can-my-agent-use.zip)
 
-Version 1.1.0 uses the portable Agent Plugins format. The ZIP is intended for import where supported and for directory review. For older clients, use the [Codex compatibility ZIP](/plugins/can-my-agent-use-codex.zip). For other agents with remote MCP support, add **https://canmyagentuse.com/mcp** as a Streamable HTTP server. No account or API key is required. A downloadable release does not imply a listing in an agent provider's curated directory.
+Version 1.2.0 uses the portable Agent Plugins format. The ZIP is intended for import where supported and for directory review. For older clients, use the [Codex compatibility ZIP](/plugins/can-my-agent-use-codex.zip). For other agents with remote MCP support, add **https://canmyagentuse.com/mcp** as a Streamable HTTP server. No account or API key is required. A downloadable release does not imply a listing in an agent provider's curated directory.
 
 ## Use it in ChatGPT
 
@@ -55,9 +57,9 @@ Client configuration formats vary. Select Streamable HTTP when your client asks 
 
 ## What the tools return
 
-**Search catalog** finds services, features, exact web/desktop/CLI harnesses, and specifications. Results include canonical record links and support pagination. Use a few descriptive terms rather than an entire conversation.
+**Search catalog** finds services, features, exact web/desktop/CLI harnesses, and specifications. Results include canonical record links and support pagination. Filter by ChatGPT, Claude, Codex or Claude Code to find a documented example for a specific client. Keep searches short and omit private details.
 
-**Compare products** checks one action or interface for two to four products. It returns each result with its own dated sources. Try comparing the official API, MCP tools or the need for human authorization.
+**Compare products** shows two to four apps for a single action or connection type. In a compatible MCP Apps client, expand the dated sources and switch between connection methods. Text clients receive the same findings. You can also [compare apps on the website](/compare-apps).
 
 **Get record** reads the full record, including source links, narrative guidance, requirements, and dates. Product records separate signup, connection, purchase, and useful work.
 

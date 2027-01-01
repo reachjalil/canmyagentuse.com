@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { z } from "zod";
+import { COMPARISON_URI, COMPARISON_MIME } from "../src/plugin/metadata.ts";
 
 const url = new URL(process.argv[2] ?? "https://canmyagentuse.com/mcp");
 const manifest = JSON.parse(
@@ -102,6 +103,45 @@ try {
     assert.equal(tool.annotations?.readOnlyHint, true);
     assert.equal(tool.annotations?.destructiveHint, false);
   }
+  assert.equal(client.getServerVersion()?.version, manifest.version);
+  const linked = tools.filter((t) => t._meta?.ui);
+  assert.deepEqual(
+    linked.map((t) => t.name),
+    ["compare_products"]
+  );
+  assert.deepEqual(linked[0]?._meta?.ui, { resourceUri: COMPARISON_URI });
+  const { resources } = await client.listResources();
+  assert.ok(
+    resources.some(
+      (r) => r.uri === COMPARISON_URI && r.mimeType === COMPARISON_MIME
+    )
+  );
+  const { contents } = await client.readResource({ uri: COMPARISON_URI });
+  const widget = contents[0];
+  assert.ok(widget && "text" in widget && typeof widget.text === "string");
+  assert.equal(widget.mimeType, COMPARISON_MIME);
+  assert.ok(
+    widget.text.includes("ui/initialize") &&
+      widget.text.includes("ui/notifications/tool-result")
+  );
+  const meta = z
+    .object({
+      ui: z.object({
+        domain: z.literal("https://canmyagentuse.com"),
+        csp: z.object({
+          connectDomains: z.array(z.string()).length(0),
+          resourceDomains: z.array(z.string()).length(0),
+        }),
+      }),
+    })
+    .parse(widget._meta);
+  console.log(
+    "PASS comparison component",
+    COMPARISON_URI,
+    widget.text.length,
+    "characters",
+    meta.ui.domain
+  );
   const official = await search({
     query: "",
     kind: "product",

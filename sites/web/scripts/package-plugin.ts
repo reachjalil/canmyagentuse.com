@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { unzipSync, zipSync } from "fflate";
 import sharp from "sharp";
+import { PLUGIN_VERSION } from "../src/plugin/metadata.ts";
 
 const root = new URL("../../../plugins/can-my-agent-use/", import.meta.url);
 const output = new URL("../public/plugins/", import.meta.url);
@@ -17,6 +18,7 @@ const ui = settings.interface;
 const cases = settings.review.test_cases;
 assert.equal(plugin.name, "can-my-agent-use");
 assert.equal(plugin.version, legacy.version);
+assert.equal(plugin.version, PLUGIN_VERSION);
 assert.deepEqual(ui, legacy.interface);
 assert.equal(cases.positive.length, 5);
 assert.equal(cases.negative.length, 3);

@@ -16,6 +16,12 @@ import {
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
+import comparisonHTML from "virtual:comparison-app";
+import {
+  PLUGIN_VERSION,
+  COMPARISON_URI,
+  COMPARISON_MIME,
+} from "../plugin/metadata";
 
 export interface McpCatalogSource {
   catalog: McpCatalog;
@@ -57,8 +63,36 @@ function result(data: Record<string, unknown>) {
 
 export function createCatalogMcpServer(source: McpCatalogSource) {
   const server = new McpServer(
-    { name: "can-my-agent-use", version: "1.1.0" },
+    { name: "can-my-agent-use", version: PLUGIN_VERSION },
     { instructions: CATALOG_EVIDENCE_POLICY }
+  );
+  server.registerResource(
+    "App comparison",
+    COMPARISON_URI,
+    {
+      title: "Compare app access",
+      description:
+        "Compare account requirements or connection methods with dates and source links.",
+      mimeType: COMPARISON_MIME,
+    },
+    async () => ({
+      contents: [
+        {
+          uri: COMPARISON_URI,
+          mimeType: COMPARISON_MIME,
+          text: comparisonHTML,
+          _meta: {
+            ui: {
+              domain: "https://canmyagentuse.com",
+              prefersBorder: true,
+              csp: { connectDomains: [], resourceDomains: [] },
+            },
+            "openai/widgetDescription":
+              "Side-by-side app access with expandable conditions and dated sources.",
+          },
+        },
+      ],
+    })
   );
   server.registerTool(
     "search_catalog",
@@ -203,6 +237,11 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
         focus: z.enum([...PRODUCT_ACTIONS, ...PRODUCT_INTERFACES]),
       },
       annotations,
+      _meta: {
+        ui: { resourceUri: COMPARISON_URI },
+        "openai/toolInvocation/invoking": "Comparing access",
+        "openai/toolInvocation/invoked": "Compared access",
+      },
     },
     async ({ products, focus }) => {
       try {
