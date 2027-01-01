@@ -3,44 +3,30 @@ import { seoSchema } from "./schema.ts";
 import { productPath, productMarkdownPath, productJsonPath } from "./paths.ts";
 import { toEntryMarkdown } from "./llms.ts";
 
-export const PRODUCT_ACTIONS = [
-  "sign-up",
-  "connect-account",
-  "buy-subscribe",
-  "use-product",
-] as const;
-export const PRODUCT_ACTION_LABELS = {
-  "sign-up": "Sign up / create an account",
-  "connect-account": "Connect an existing account",
-  "buy-subscribe": "Buy / enable paid services",
-  "use-product": "Get work done",
-} as const;
-export const PRODUCT_STATUS_LABELS = {
-  "agent-ready": "Agent can do it",
-  "human-step": "Human step",
-  conditional: "With conditions",
-  unknown: "Not verified",
-} as const;
-export const PRODUCT_INTERFACES = [
-  "mcp",
-  "mcp-apps",
-  "api",
-  "cli",
-  "local-files",
-] as const;
-export const PRODUCT_INTERFACE_LABELS = {
-  mcp: "MCP tools",
-  "mcp-apps": "MCP Apps",
-  api: "API",
-  cli: "CLI",
-  "local-files": "Local files",
-} as const;
-export const PRODUCT_INTEGRATION_LABELS = {
-  official: "Official",
-  community: "Community",
-  unknown: "Not verified",
-  unsupported: "Explicit no",
-} as const;
+import {
+  PRODUCT_CLIENTS,
+  PRODUCT_CLIENT_LABELS,
+  PRODUCT_ACTIONS,
+  PRODUCT_ACTION_LABELS,
+  PRODUCT_STATUS_LABELS,
+  PRODUCT_INTERFACES,
+  PRODUCT_INTERFACE_LABELS,
+  PRODUCT_INTEGRATION_LABELS,
+  UNAUTHENTICATED_ACTION_KIND_LABELS,
+  UNAUTHENTICATED_ACCESS_METHOD_LABELS,
+} from "./product-filters.ts";
+export * from "./product-filters.ts";
+
+const clientTaskSchema = z.object({
+  client: z.enum(PRODUCT_CLIENTS),
+  question: z.string().trim().min(1),
+  answer: z.string().trim().min(1),
+  setup: z.string().trim().min(1),
+  limit: z.string().trim().min(1),
+  prompt: z.string().trim().min(1),
+  sourceIds: z.array(z.string().min(1)).min(1),
+});
+export type ClientTask = z.infer<typeof clientTaskSchema>;
 export const PRODUCT_REVIEW_NOTE =
   "Ratings come from documentation. Any observed public reads are labeled separately. A human step means the documented route needs user or admin setup. Not verified means there is insufficient evidence of autonomous completion.";
 
@@ -52,14 +38,6 @@ export const UNAUTHENTICATED_ACCESS_METHODS = [
   "local-tools",
 ] as const;
 
-export const UNAUTHENTICATED_ACCESS_METHOD_LABELS = {
-  "public-api": "Public API",
-  "public-mcp": "Public MCP",
-  "public-web": "Public web page",
-  "browser-automation": "Browser automation",
-  "local-tools": "Local tools",
-} as const;
-
 export const UNAUTHENTICATED_ACTION_KINDS = [
   "search",
   "browse",
@@ -70,17 +48,6 @@ export const UNAUTHENTICATED_ACTION_KINDS = [
   "prepare-purchase",
   "local-dev",
 ] as const;
-
-export const UNAUTHENTICATED_ACTION_KIND_LABELS = {
-  search: "Search",
-  browse: "Browse",
-  "check-availability": "Check availability",
-  "compare-options": "Compare options",
-  "get-quote": "Get quote",
-  "preview-result": "Preview result",
-  "prepare-purchase": "Prepare purchase",
-  "local-dev": "Local operation",
-} as const;
 
 export const unauthenticatedActionSchema = z.object({
   name: z.string().min(1),
@@ -185,6 +152,13 @@ export const productSchema = seoSchema("product")
       )
       .min(1),
     unauthenticated: unauthenticatedSchema,
+    clientTasks: z
+      .array(clientTaskSchema)
+      .min(1)
+      .optional()
+      .describe(
+        "Documented tasks in specific agent clients, with prerequisites, limits and primary sources. No task means unreviewed."
+      ),
     publicRead: z
       .object({
         task: z.string().min(1),
@@ -255,8 +229,23 @@ export const productSchema = seoSchema("product")
           message: "An integration claim needs a dated source.",
         });
     }
-    for (const collection of ["actions", "routes", "integrations"] as const) {
-      for (const [index, item] of product[collection].entries()) {
+    if (
+      product.clientTasks &&
+      new Set(product.clientTasks.map((t) => t.client)).size !==
+        product.clientTasks.length
+    )
+      context.addIssue({
+        code: "custom",
+        path: ["clientTasks"],
+        message: "One reviewed task per client.",
+      });
+    for (const collection of [
+      "actions",
+      "routes",
+      "integrations",
+      "clientTasks",
+    ] as const) {
+      for (const [index, item] of (product[collection] ?? []).entries()) {
         for (const id of item.sourceIds)
           if (!ids.has(id))
             context.addIssue({
@@ -375,6 +364,20 @@ export function productMarkdown(product: ProductData, body = ""): string {
       "",
       PRODUCT_REVIEW_NOTE,
       "",
+      ...(product.clientTasks ?? []).flatMap((task) => [
+        `## ${task.question}`,
+        "",
+        task.answer,
+        "",
+        `**Setup** — ${task.setup}`,
+        "",
+        `**Limit** — ${task.limit}`,
+        "",
+        `**Try in ${PRODUCT_CLIENT_LABELS[task.client]}** — ${task.prompt}`,
+        "",
+        `Sources: ${sourcesFor(task.sourceIds)}`,
+        "",
+      ]),
       ...(product.publicRead
         ? [
             "## Observed public read",
@@ -457,85 +460,6 @@ export function productMarkdown(product: ProductData, body = ""): string {
           `- [${source.title}](${source.href}) — ${source.publisher}; reviewed ${source.reviewedAt}.`
       ),
     ].join("\n"),
-  });
-}
-
-export function productFilterRecord(product: ProductData) {
-  return {
-    slug: product.slug,
-    categorySlug: product.categorySlug,
-    publicApiWithoutCredentials:
-      product.unauthenticated.publicApiWithoutCredentials,
-    usefulWithoutAccount: product.unauthenticated.usefulWithoutAccount,
-    observedRead: Boolean(product.publicRead),
-    official: product.integrations
-      .filter((i) => i.status === "official")
-      .map((i) => i.kind),
-    community: product.integrations
-      .filter((i) => i.status === "community")
-      .map((i) => i.kind),
-    searchText: [
-      product.title,
-      product.slug,
-      product.vendor,
-      product.category,
-      product.summary,
-      product.bestFor,
-      ...product.integrations
-        .filter((i) => i.status === "official" || i.status === "community")
-        .map((i) => PRODUCT_INTERFACE_LABELS[i.kind]),
-      ...product.aliases,
-      product.unauthenticated.summary,
-      product.unauthenticated.authBoundary.firstAction,
-      product.unauthenticated.authBoundary.detail,
-      ...product.unauthenticated.actions.flatMap((action) => [
-        action.name,
-        action.summary,
-        action.inputs,
-        action.outputs,
-        action.requirements ?? "",
-        UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind],
-        UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod],
-      ]),
-    ]
-      .join(" ")
-      .toLocaleLowerCase("en"),
-  };
-}
-export type ProductFilterRecord = ReturnType<typeof productFilterRecord>;
-
-export function filterProducts<T extends ProductData | ProductFilterRecord>(
-  products: readonly T[],
-  filters: {
-    category?: string;
-    interfaces?: readonly string[];
-    officialOnly?: boolean;
-    query?: string;
-    observedRead?: boolean;
-    usefulWithoutAccount?: boolean;
-    publicApiWithoutCredentials?: boolean;
-  }
-) {
-  const query = filters.query?.trim().toLocaleLowerCase("en");
-  return products.filter((input: ProductData | ProductFilterRecord) => {
-    const p = "searchText" in input ? input : productFilterRecord(input);
-    return (
-      (!filters.category || p.categorySlug === filters.category) &&
-      (filters.usefulWithoutAccount === undefined ||
-        p.usefulWithoutAccount === filters.usefulWithoutAccount) &&
-      (filters.publicApiWithoutCredentials === undefined ||
-        p.publicApiWithoutCredentials ===
-          filters.publicApiWithoutCredentials) &&
-      (filters.observedRead === undefined ||
-        p.observedRead === filters.observedRead) &&
-      (!query || p.searchText.includes(query)) &&
-      (!filters.officialOnly || p.official.length > 0) &&
-      (filters.interfaces ?? []).every(
-        (kind) =>
-          p.official.some((k) => k === kind) ||
-          (!filters.officialOnly && p.community.some((k) => k === kind))
-      )
-    );
   });
 }
 

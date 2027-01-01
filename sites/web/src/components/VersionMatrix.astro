@@ -458,7 +458,7 @@ function correctionHref(harness: HarnessData, version: VersionCell) {
   .support-record[data-status="partial"] { --status-bg: #8c5f19; --status-ink: #fff8eb; }
   .support-record[data-status="no"] { --status-bg: #8f3a2a; --status-ink: #fff4ef; }
   .support-record[data-status="unknown"] { --status-bg: #d2c6b0; --status-ink: #3a342c; }
-  .support-record[data-status="na"] { --status-bg: #ebe3d3; --status-ink: #6e675d; }
+  .support-record[data-status="na"] { --status-bg: #ebe3d3; --status-ink: #5a5146; }
 
   .support-record__status {
     display: flex;
@@ -466,6 +466,7 @@ function correctionHref(harness: HarnessData, version: VersionCell) {
     gap: 0.35rem;
   }
 
+  .support-record__status > :global(span) { color: var(--status-ink); }
   .support-record__status strong { font-size: 0.78rem; }
 
   .support-record summary > span,
@@ -479,12 +480,11 @@ function correctionHref(harness: HarnessData, version: VersionCell) {
 
   .support-record summary > small {
     margin-top: 0.22rem;
-    opacity: 0.76;
   }
 
   .support-record__details {
     border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-    background: color-mix(in srgb, var(--status-bg) 86%, #fff);
+    background: var(--status-bg);
     padding: 0.55rem;
     font-size: 0.76rem;
     line-height: 1.45;

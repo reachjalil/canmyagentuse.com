@@ -302,6 +302,13 @@
       "href": "https://docs.sentry.io/api/projects/update-a-project/",
       "publisher": "Sentry",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Sentry for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/sentry",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -309,7 +316,7 @@
   "socialTitle": "Can my agent use Sentry?",
   "socialDescription": "Read and triage application errors through official MCP, API or CLI access.",
   "description": "Read and triage application errors through official MCP, API or CLI access.",
-  "llmSummary": "Sentry has official MCP, API and CLI access for authorized issue workflows. Signup and purchases are unverified; OAuth, scopes, project access, plans and Seer billing matter.",
+  "llmSummary": "Sentry has official MCP, API and CLI access for authorized issue workflows. Signup and purchases are unverified; OAuth, scopes, project access, plans and Seer billing matter. See the sourced Claude Code example for setup and limits.",
   "audience": "People choosing SaaS tools with documented agent access.",
   "contentKind": "product",
   "status": "published",
@@ -321,12 +328,26 @@
     "api",
     "cli",
     "oauth",
-    "permissions"
+    "permissions",
+    "claude-code"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/sentry",
-  "previewImageAlt": "Can My Agent Use product guide for Sentry"
+  "previewImageAlt": "Can My Agent Use product guide for Sentry",
+  "clientTasks": [
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code use a Sentry issue to debug an error?",
+      "answer": "Yes. The Sentry plugin provides an MCP connection and debugging guidance.",
+      "setup": "Install the Sentry plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "Use a specific issue in the right project. The stack trace alone may not establish the root cause.",
+      "prompt": "Review [Sentry issue link]. Match the top application frame to this checkout and suggest a reproduction using sample data. Do not resolve the issue.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
+    }
+  ]
 }
 ---
 

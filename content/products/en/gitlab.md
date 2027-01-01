@@ -170,6 +170,13 @@
       "href": "https://docs.gitlab.com/user/model_context_protocol/mcp_server/",
       "publisher": "GitLab",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "GitLab in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/gitlab",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -177,7 +184,7 @@
   "description": "Read a private GitLab issue by project and issue number and return its state, labels and source URL.",
   "socialTitle": "Can my agent use GitLab?",
   "socialDescription": "Read a private GitLab issue by project and issue number and return its state, labels and source URL.",
-  "llmSummary": "Read a private GitLab issue by project and issue number and return its state, labels and source URL. Private issues require project access. On GitLab.com the top-level group controls MCP access. Self-managed and Dedicated instances have an instance-level setting. Use the project path and project-local issue number together. Compare the returned web URL with the requested host and namespace before summarizing the issue.",
+  "llmSummary": "Read a private GitLab issue by project and issue number and return its state, labels and source URL. Private issues require project access. On GitLab.com the top-level group controls MCP access. Self-managed and Dedicated instances have an instance-level setting. Use the project path and project-local issue number together. Compare the returned web URL with the requested host and namespace before summarizing the issue. See the sourced ChatGPT example for setup and limits.",
   "audience": "People connecting AI assistants to GitLab and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
@@ -186,12 +193,26 @@
     "developer-tools",
     "api",
     "mcp",
-    "cli"
+    "cli",
+    "chatgpt"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/gitlab",
-  "previewImageAlt": "Can My Agent Use guide to GitLab access and setup."
+  "previewImageAlt": "Can My Agent Use guide to GitLab access and setup.",
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT investigate a failed GitLab pipeline?",
+      "answer": "Yes. The GitLab beta plugin can review a merge request and help investigate failed CI checks.",
+      "setup": "Open the GitLab plugin in ChatGPT and connect the account you want to use.",
+      "limit": "The plugin also supports code changes and draft merge requests. Specify a read-only review if that is all you want.",
+      "prompt": "For [GitLab merge request], identify the first failing job, cite the relevant log lines and suggest a fix in chat. Do not rerun or edit anything.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -206,4 +227,3 @@ The scope here is private issues. Public projects have different visibility rule
 ## Related guides
 
 Compare [GitHub](/products/github) for public issue access and [Jira](/products/jira) for work tracked outside a repository.
-

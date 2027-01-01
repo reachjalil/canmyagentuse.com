@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import {
   SITE,
+  PRODUCT_CLIENTS,
+  PRODUCT_CLIENT_LABELS,
   productMarkdownPath,
   PRODUCT_REVIEW_NOTE,
   toEntryMarkdown,
@@ -18,6 +20,11 @@ export const GET: APIRoute = async () => {
       llmSummary: SITE.description,
       body: [
         PRODUCT_REVIEW_NOTE,
+        "",
+        ...PRODUCT_CLIENTS.map(
+          (c) =>
+            `- [${PRODUCT_CLIENT_LABELS[c]} examples](/${c}-integrations.md)`
+        ),
         "",
         ...products.map(
           ({ data }) =>

@@ -12,10 +12,11 @@
     "spreadsheets",
     "Google spreadsheet",
     "Google Sheets MCP",
-    "spreadsheets.values.get"
+    "spreadsheets.values.get",
+    "gwscli sheets"
   ],
-  "summary": "Read and update authorized Google Sheets through the Sheets API or Google’s first-party remote Sheets MCP server in Developer Preview.",
-  "scope": "Existing Google accounts with Sheets enabled, the Google Sheets API, and Google’s remote Sheets MCP server. Finding files in Drive and Docs or Slides MCP are separate products. Sheets API scopes apply to a whole spreadsheet file, not a single tab. OAuth consent, Drive file-sharing roles, protected ranges, Workspace administrator policy, and the selected MCP host govern access. Documentation reviewed on 2026-09-09; no account, OAuth, MCP, or spreadsheet operation was live-tested.",
+  "summary": "Read one Google Sheets range with an agent, then review a proposed update. Google offers an MCP server and CLI for cells, formulas and rows.",
+  "scope": "Google Sheets access through Google’s generally available MCP server, the official gwscli and the REST API. Individual app connections can expose a smaller set of actions.",
   "bestFor": "Reading a named range from one authorized spreadsheet after a person grants scoped access.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
@@ -61,73 +62,89 @@
     {
       "id": "connect-account",
       "status": "human-step",
-      "summary": "A person must select the account and approve OAuth access.",
-      "detail": "The API route needs a Cloud project, enabled Sheets API, OAuth client, consent configuration, and user authorization. The remote MCP route also needs the Sheets MCP API enabled and an OAuth-capable MCP host. Google announced Sheets MCP as Developer Preview on July 13, 2026 and still lists it on the Developer Preview Program page. Workspace administrators can restrict third-party OAuth clients. Domain-wide delegation is a Workspace administrator grant for service accounts; it does not apply to consumer Google Accounts. Claude custom connectors require an Enterprise, Pro, Max, or Team plan.",
+      "summary": "Choose the Google account and approve access.",
+      "detail": "Authorize the connection to the account holding the data. Managed accounts can require an administrator to allow the app and its scopes. For your own MCP connection, enable the Sheets API and its MCP service, configure OAuth and check support for Google’s approval prompts. For terminal use, Google provides gwscli.",
       "sourceIds": [
         "quickstart",
         "oauth",
         "admin-controls",
         "service-account",
         "mcp",
-        "preview",
-        "audience"
+        "audience",
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     },
     {
       "id": "buy-subscribe",
       "status": "unknown",
-      "summary": "Agent checkout for Google Workspace is not verified.",
-      "detail": "Standard Sheets API use is documented as available at no additional cost today, with overage billing planned later in 2026. Google Workspace pricing exists, but no reviewed page establishes that an external agent can complete billing or add users. Treat subscription decisions as human-owned.",
+      "summary": "Automated purchase of a Workspace plan is unverified.",
+      "detail": "Have the billing owner review subscription access and Cloud usage separately. The CLI uses project quotas. Check the current limits and billing tier before running repeated requests.",
       "sourceIds": [
         "pricing",
-        "quota"
+        "quota",
+        "workspace-tiers",
+        "workspace-cli"
       ]
     },
     {
       "id": "use-product",
       "status": "agent-ready",
-      "summary": "Read an authorized range when the token and sharing role allow it; treat value writes and structural changes as a later human-approved step.",
-      "detail": "The Sheets API documents spreadsheets.values.get, spreadsheets.get, spreadsheets.create, and value or batch updates. The first-party Sheets MCP preview lists get_values, get_spreadsheet, update_spreadsheet, update_values, update_formulas, and insert_dimension. Write tools require spreadsheets, drive, or drive.file; they do not list spreadsheets.readonly. Drive MCP does not establish Sheets MCP. This is documented capability, not a completed live agent run.",
+      "summary": "Read cell values and sheet details.",
+      "detail": "Read cell values and sheet details. Write tools can append or clear cells, change formulas, insert rows and apply several updates at once. Ask for the proposed cell addresses, old values and replacements. A range in a prompt does not restrict an OAuth grant to those cells.",
       "sourceIds": [
         "values-get",
         "spreadsheets-create",
         "concepts",
         "mcp",
         "mcp-get-values",
-        "mcp-update-values"
+        "mcp-update-values",
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     }
   ],
   "routes": [
     {
       "name": "Google Sheets API with user OAuth",
-      "description": "Build a Google Cloud project and OAuth client, request the smallest Sheets scope, and call REST. A read-only first task can GET /v4/spreadsheets/{spreadsheetId}/values/{range} with spreadsheets.readonly before any write scope is requested.",
+      "description": "Build a Google Cloud project and OAuth client, request the smallest Sheets scope, and call REST. A read-only first task can GET /v4/spreadsheets/{spreadsheetId}/values/{range} with spreadsheets.readonly before any write scope is requested. Check Google’s February 2027 access rules for external agents before choosing a direct REST integration.",
       "feature": "connectors",
       "sourceIds": [
         "quickstart",
         "scopes",
-        "values-get"
+        "values-get",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
-      "name": "Google remote Sheets MCP — Developer Preview",
-      "description": "Enable both Google Sheets API and Sheets MCP API in a Cloud project, configure the documented starter scopes, then connect an OAuth-capable MCP host to https://sheetsmcp.googleapis.com/mcp/v1 over HTTP. Google announced this server as Developer Preview on July 13, 2026 and still lists it on the Developer Preview Program page.",
+      "name": "Google Sheets MCP",
+      "description": "Connect an OAuth-capable MCP client to https://sheetsmcp.googleapis.com/mcp/v1. Use a client that handles form elicitation for approval prompts. The limited /mcp/v1self fallback can still require approval.",
       "feature": "mcp-tools",
       "sourceIds": [
         "mcp",
-        "mcp-get-values",
-        "mcp-update-values",
-        "release-notes",
-        "preview"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
-      "name": "Google Workspace CLI (gws)",
-      "description": "The community-maintained gws repository dynamically exposes Google Discovery APIs, including Sheets. It requires a local install and Google OAuth setup; its own README says it is not an officially supported Google product.",
+      "name": "Official Google Workspace CLI",
+      "description": "Use gwscli from a configured terminal for cell ranges, formulas and sheet structure. Enable the required project services, authorize the intended account and inspect what is available before allowing changes.",
       "feature": "terminal",
       "sourceIds": [
-        "gws-cli",
-        "gws-context"
+        "workspace-cli",
+        "workspace-approvals"
+      ]
+    },
+    {
+      "name": "Community CLI (gws)",
+      "description": "The older gws tool is a separate community project. Its commands and configuration differ from Google’s supported gwscli.",
+      "feature": "terminal",
+      "sourceIds": [
+        "workspace-cli",
+        "gws-cli"
       ]
     }
   ],
@@ -138,14 +155,14 @@
       "detail": "Name the intended Google account, spreadsheet ID from its URL (docs.google.com/spreadsheets/d/SPREADSHEET_ID), and a bounded A1 range such as Sheet1!A1:D20. For the first task, ask the agent to return that range and report spreadsheet ID, range, and row count. Do not include value writes, formula updates, or inserted rows or columns yet. Finding the file in Drive is a separate Drive task."
     },
     {
-      "title": "Prepare the selected route",
+      "title": "Choose one connection",
       "actor": "You + agent",
-      "detail": "For the API, create or select a Cloud project, enable Google Sheets API, configure the OAuth consent screen, and create a client of the right application type. For Google’s MCP preview, also enable Sheets MCP API, add the documented starter scopes (drive.readonly, drive.file, spreadsheets.readonly, and spreadsheets), and use a host that supports remote HTTP MCP and OAuth. Claude custom connectors require an Enterprise, Pro, Max, or Team plan. Antigravity is a separately documented host."
+      "detail": "In a connected app, start with its own setup flow. For direct MCP or CLI access, configure a Cloud project, enable the listed Sheets services and set up OAuth."
     },
     {
-      "title": "Treat Sheets MCP as Pre-GA",
+      "title": "Check how approvals work",
       "actor": "You",
-      "detail": "The current Sheets MCP setup page documents a Cloud project, APIs, OAuth, and a compatible host. It does not list a separate preview-application form. Google’s Developer Preview Program page still lists the Sheets MCP server among Pre-GA features, and Pre-GA terms can restrict sharing an integration outside your domain or company. Do not treat this route as generally available."
+      "detail": "Use an MCP client that can display Google’s approval forms or the interactive gwscli. A saved approval or workspace rule can affect whether you get a prompt."
     },
     {
       "title": "Check organization policy, file role, and protected ranges",
@@ -155,17 +172,17 @@
     {
       "title": "Review and grant the OAuth scopes",
       "actor": "You",
-      "detail": "Select the intended account and inspect the consent screen. For a read-only first API task, the Python quickstart uses spreadsheets.readonly. drive.file is a non-sensitive per-file create and modify scope, not a Sheets-wide grant, and it is still write-capable. spreadsheets is a sensitive Sheets-wide write scope. Request write scopes only for an approved mutation, and check the host’s effective grant."
+      "detail": "Sign in with the intended account. Review the access requested for this task. A narrow example in chat does not narrow a broad permission grant."
     },
     {
-      "title": "Read one named range",
+      "title": "Check one result",
       "actor": "Agent",
-      "detail": "Call spreadsheets.values.get or get_values with the selected spreadsheet ID and A1 range. Report the spreadsheet ID, the returned range, and how many rows came back. Empty trailing rows and columns are omitted. Stop before update_values, update_formulas, insert_dimension, or spreadsheet create. This is the proposed first task, not a live test."
+      "detail": "Give the spreadsheet link, tab and range, for example Budget!B2:B8. Ask for the values and their total without writing. Check how blank cells and currencies were handled."
     },
     {
-      "title": "Review any create or write",
+      "title": "Review changes",
       "actor": "You + agent",
-      "detail": "Before creating a spreadsheet or writing cells, show the exact spreadsheet ID, range, and proposed values or formulas. Sheets batch requests apply atomically. Google recommends a 2 MB maximum payload and notes a 180-second processing timeout. Obtain an explicit human decision before the host executes the change, then read the same range back to verify."
+      "detail": "Ask for the proposed cell addresses, old values and replacements. A range in a prompt does not restrict an OAuth grant to those cells."
     },
     {
       "title": "Revoke unused access",
@@ -210,13 +227,6 @@
       "reviewedAt": "2026-09-09"
     },
     {
-      "id": "preview",
-      "title": "Google Workspace Developer Preview Program",
-      "href": "https://developers.google.com/workspace/preview",
-      "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
-    },
-    {
       "id": "audience",
       "title": "Manage App Audience",
       "href": "https://support.google.com/cloud/answer/15549945?hl=en",
@@ -249,14 +259,14 @@
       "title": "Configure the Sheets MCP server",
       "href": "https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "workspace-mcp",
       "title": "Configure the Google Workspace MCP servers",
       "href": "https://developers.google.com/workspace/guides/configure-mcp-servers",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "mcp-get-values",
@@ -334,14 +344,56 @@
       "href": "https://github.com/googleworkspace/cli/blob/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd/CONTEXT.md",
       "publisher": "googleworkspace/cli maintainers",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "workspace-cli",
+      "title": "Google Workspace CLI (gwscli)",
+      "href": "https://developers.google.com/workspace/guides/workspace-cli",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-approvals",
+      "title": "How Google handles tool approvals",
+      "href": "https://developers.google.com/workspace/guides/mcp-elicitation",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-tiers",
+      "title": "Workspace API and MCP usage tiers and rollout dates",
+      "href": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-addendum",
+      "title": "Workspace AI Tools Addendum",
+      "href": "https://workspace.google.com/terms/ai-tools/",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Google Drive, Docs, Sheets and Slides in ChatGPT",
+      "href": "https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Google Workspace connectors in Claude",
+      "href": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Google Sheets? MCP, OAuth and ranges",
-  "socialTitle": "Can my agent use Google Sheets?",
-  "socialDescription": "Read authorized Google Sheets ranges through the API or MCP preview after account authorization. Drive search is a separate product.",
-  "description": "Read authorized Google Sheets ranges through the Sheets API or first-party MCP preview, with human approval for value writes and structural changes.",
-  "llmSummary": "Google Sheets has a documented REST API and a first-party remote Sheets MCP server announced as Developer Preview on July 13, 2026. A user must authorize OAuth access. Workspace administrators, file-sharing roles, and protected ranges can restrict it. Domain-wide delegation is a Workspace admin grant for service accounts, not a consumer-account route. Sheets API scopes apply to a whole spreadsheet, not one tab. The API supports values.get, create, and updates. Sheets MCP tools are get_values, get_spreadsheet, update_spreadsheet, update_values, update_formulas, and insert_dimension. Drive MCP does not establish Sheets MCP. Google Workspace CLI (gws) is a community implementation. MCP Apps remain unverified. Reviewed 2026-09-09 from documentation; no live test.",
+  "seoTitle": "Google Sheets MCP and CLI · Read cells and update formulas",
+  "socialTitle": "Google Sheets MCP and CLI · Read cells and update formulas",
+  "socialDescription": "Read one Google Sheets range with an agent, then review a proposed update. Google offers an MCP server and CLI for cells, formulas and rows.",
+  "description": "Read one Google Sheets range with an agent, then review a proposed update. Google offers an MCP server and CLI for cells, formulas and rows.",
+  "llmSummary": "Read one Google Sheets range with an agent, then review a proposed update. Google offers an MCP server and CLI for cells, formulas and rows. Read cell values and sheet details. Write tools can append or clear cells, change formulas, insert rows and apply several updates at once. Ask for the proposed cell addresses, old values and replacements. A range in a prompt does not restrict an OAuth grant to those cells. The Google Workspace CLI (gwscli) is official. The older gws is community maintained. Check the Workspace AI Tools Addendum for external agent access from February 1, 2027. Documentation review only. See the sourced ChatGPT, Claude and Codex examples for setup and limits.",
   "audience": "People and agents evaluating Sheets setup, authorization, range reads, and cell updates.",
   "contentKind": "product",
   "status": "published",
@@ -352,22 +404,25 @@
     "account-setup",
     "agent-access",
     "oauth",
-    "mcp"
+    "mcp",
+    "gwscli",
+    "chatgpt",
+    "claude",
+    "codex"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-09",
   "canonicalPath": "/products/google-sheets",
-  "previewImageAlt": "Can My Agent Use guide to Google Sheets MCP, OAuth, and range reads.",
+  "previewImageAlt": "Google Sheets agent access guide covering cell ranges, formulas and sheet structure.",
   "integrations": [
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Google documents a remote Sheets MCP server at sheetsmcp.googleapis.com/mcp/v1. Release notes dated July 13, 2026 call it Developer Preview, and the Developer Preview Program page still lists it. Tools are get_values, get_spreadsheet, update_spreadsheet, update_values, update_formulas, and insert_dimension. The host, OAuth client, Pre-GA terms, and Workspace policy still matter. Claude custom connectors require Enterprise, Pro, Max, or Team. Sheets MCP does not establish Drive, Docs, or Slides MCP.",
+      "detail": "Google lists its Sheets MCP server as generally available at https://sheetsmcp.googleapis.com/mcp/v1. Read cell values and sheet details. Write tools can append or clear cells, change formulas, insert rows and apply several updates at once.",
       "sourceIds": [
         "mcp",
-        "release-notes",
-        "preview",
-        "workspace-mcp"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
@@ -379,21 +434,23 @@
     {
       "kind": "api",
       "status": "official",
-      "detail": "Google’s Sheets API v4 provides documented REST methods for reading and writing values, creating spreadsheets, and batch structural updates at sheets.googleapis.com. OAuth scopes apply to the whole spreadsheet file. Protected ranges and the authenticated user’s file role still bound writes.",
+      "detail": "Google’s Sheets API v4 provides documented REST methods for reading and writing values, creating spreadsheets, and batch structural updates at sheets.googleapis.com. OAuth scopes apply to the whole spreadsheet file. Protected ranges and the authenticated user’s file role still bound writes. Check the February 2027 requirements for external AI tools.",
       "sourceIds": [
         "scopes",
         "values-get",
         "spreadsheets-create",
-        "concepts"
+        "concepts",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
       "kind": "cli",
-      "status": "community",
-      "detail": "The googleworkspace/cli repository documents a dynamically generated gws CLI for Google Workspace APIs, including Sheets. Its README explicitly says it is not an officially supported Google product; its OAuth credentials and local execution remain the operator’s responsibility.",
+      "status": "official",
+      "detail": "Google’s official gwscli supports cell ranges, formulas and sheet structure. The similarly named gws is maintained separately by the community.",
       "sourceIds": [
-        "gws-cli",
-        "gws-context"
+        "workspace-cli",
+        "gws-cli"
       ]
     },
     {
@@ -402,25 +459,66 @@
       "detail": "Exporting a Sheet through Drive files.export, or opening a synced Drive for desktop folder, is not established here as an agent local-file workspace for Google Sheets. CSV download by a person is not evidence that an agent can operate arbitrary Sheets offline.",
       "sourceIds": []
     }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT read a Google Sheet?",
+      "answer": "Yes. Sheets actions run through the Google Drive app. Use a spreadsheet link and the exact tab and range.",
+      "setup": "Connect Google Drive in ChatGPT using the Google account that can open the file.",
+      "limit": "A request for one range does not reduce the permissions granted to the app. Updates can require extra permissions.",
+      "prompt": "Open [spreadsheet link]. Total Budget!D2:D12 and tell me which cells are blank. Leave the spreadsheet unchanged.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude work directly in Google Sheets?",
+      "answer": "Yes. The Sheets connector supports a live spreadsheet beside the chat on the web and Claude Desktop.",
+      "setup": "Connect Google Sheets in Claude and sign in with the right account. An organization owner may need to enable the connector.",
+      "limit": "Connect Sheets separately from Drive. Check the tab and range before allowing an edit to a shared spreadsheet.",
+      "prompt": "Review [sheet link] on the Sales tab. Identify rows with missing totals and propose formulas here without changing the sheet.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex use Google Sheets from the terminal?",
+      "answer": "Yes. Google’s official Workspace CLI supports Codex and includes commands for cell ranges, formulas and sheet structure.",
+      "setup": "Set up gwscli, authorize the intended Google account and install its agent skills where Codex runs.",
+      "limit": "The terminal needs access to the configured CLI. Confirm the active account and allow for interactive prompts before any write.",
+      "prompt": "Use gwscli to read [spreadsheet] range Summary!A2:C10. Flag missing entries in column B without updating the sheet.",
+      "sourceIds": [
+        "workspace-cli"
+      ]
+    }
   ]
 }
 ---
 
+## A first check in Google Sheets
+
+Give the spreadsheet link, tab and range, for example Budget!B2:B8. Ask for the values and their total without writing. Check how blank cells and currencies were handled.
+
+Ask for the proposed cell addresses, old values and replacements. A range in a prompt does not restrict an OAuth grant to those cells.
+
+## Which connection should I choose?
+
+For a chat, use the client instructions above. For an agent you configure yourself, Google’s [Sheets MCP server](https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server) is generally available. Read cell values and sheet details. Write tools can append or clear cells, change formulas, insert rows and apply several updates at once.
+
+For a terminal, start with [Google’s official gwscli](https://developers.google.com/workspace/guides/workspace-cli). If a setup guide says `gws`, it refers to a different CLI. Check the account and enabled commands before relying on an unattended run.
+
+### When will Google ask for approval?
+
+With a personal Google account, authorized reads can run without another confirmation. Some private changes can also run immediately. Shared changes and sends can trigger prompts, and managed accounts follow organization policy. See [Google’s approval rules](https://developers.google.com/workspace/guides/mcp-elicitation).
+
+### What changes on February 1, 2027?
+
+Google’s [published timeline](https://developers.google.com/workspace/guides/quota-usage-tiers) calls for external AI tools accessing Workspace data to use Google’s MCP servers or its official CLI from that date. The [addendum](https://workspace.google.com/terms/ai-tools/) describes an exception for qualifying internal tools certified by a Workspace administrator. Review which route applies before building on REST.
+
 Google Sheets is a good fit for a bounded range read after a person has connected an existing account. The useful first handoff is simple: give the agent one spreadsheet ID and an A1 range such as `Sheet1!A1:D20`, and ask it to report the ID, range, and row count. Stop before writing cells, formulas, or inserting rows. Finding the file in Drive is a [Google Drive](/products/google-drive) task; reading grid values is this product. Related guides: [Google Docs](/products/google-docs), [Google Slides](/products/google-slides), [Gmail](/products/gmail), and [Google Calendar](/products/google-calendar). This guide records documented routes, not a live test.
-
-## Choose the route for the task
-
-| Your task | Documented route | Setup or limit |
-| --- | --- | --- |
-| Open a file the owner published without sign-in | Public or anyone-with-the-link URL | Organization policy can block it; not API or MCP access |
-| Find a Sheet by name | [Google Drive](/products/google-drive) API or Drive MCP | Drive search does not establish Sheets MCP |
-| Read a named range | Sheets API `spreadsheets.values.get` or Sheets MCP `get_values` | OAuth; scopes apply to the whole spreadsheet, not one tab |
-| Inspect spreadsheet structure | Sheets API `spreadsheets.get` or Sheets MCP `get_spreadsheet` | Separate from cell values |
-| Create a spreadsheet | Sheets API `spreadsheets.create` | Write scopes |
-| Write cells or formulas | `values.update` / MCP `update_values` or `update_formulas` | Human approval first; protected ranges still apply |
-| Insert rows or columns | MCP `insert_dimension` or Sheets batchUpdate | Structural write; not a values read |
-
-These routes are documented in Google’s [Sheets MCP setup](https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server) and [Sheets API overview](https://developers.google.com/workspace/sheets/api/guides/concepts). They do not establish that every agent client can complete every task.
 
 ## Account to first useful task
 
@@ -442,16 +540,6 @@ Asking an agent to “look at one tab” does not turn a spreadsheet-wide grant 
 
 Consumer Google Accounts use user OAuth. A Workspace super administrator can grant a service account [domain-wide authority](https://developers.google.com/identity/protocols/oauth2/service-account) to impersonate users in that domain. That is an administrator grant, not a consumer-account shortcut.
 
-An owner can share a file as Public or Anyone with the link so people can open it without signing in. That is a public web path for a specific URL, not API or MCP access to the rest of the account. [Share files from Google Drive](https://support.google.com/drive/answer/2494822?hl=en).
-
-## Google’s first-party Sheets MCP preview
-
-Google documents a remote Sheets MCP server at `https://sheetsmcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Sheets API, Sheets MCP API, and an MCP host. Its documented starter scopes are `drive.readonly`, `drive.file`, `spreadsheets.readonly`, and `spreadsheets`. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan. Google also documents Antigravity as a host. [Configure the Sheets MCP server](https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
-
-Google announced the Sheets MCP server as Developer Preview on **July 13, 2026**. The Developer Preview Program page still lists it. Treat the route as Pre-GA. [Google Sheets API release notes](https://developers.google.com/workspace/sheets/release-notes); [Developer Preview Program](https://developers.google.com/workspace/preview).
-
-The documented tool list is `get_values`, `get_spreadsheet`, `update_spreadsheet`, `update_values`, `update_formulas`, and `insert_dimension`. `get_values` takes a `spreadsheetId` and A1 or R1C1 `range` and corresponds to `spreadsheets.values.get`. `update_values` requires `spreadsheets`, `drive`, or `drive.file`. Google’s example write prompt inserts a column with `insert_dimension`. Tool existence does not grant write authority. Sheets MCP does not establish Drive, Docs, or Slides MCP. The reviewed sources establish MCP tools, not an interactive MCP Apps surface. [get_values](https://developers.google.com/workspace/sheets/api/reference/mcp/tools_list/get_values); [update_values](https://developers.google.com/workspace/sheets/api/reference/mcp/tools_list/update_values).
-
 Spreadsheet data can contain indirect prompt injection. Start with a bounded range read. A write-capable tool should show the exact proposed mutation and wait for a human decision.
 
 ## API actions and human handoffs
@@ -470,18 +558,10 @@ File-sharing roles and protected ranges add boundaries after OAuth. A token with
 
 An OAuth app in Testing is limited to up to 100 listed test users. Sensitive Sheets scopes face additional verification; restricted Drive scopes can require a security assessment if restricted-scope data is stored on servers. [Manage App Audience](https://support.google.com/cloud/answer/15549945?hl=en); [Control which apps access Google Workspace data](https://support.google.com/a/answer/7281227?hl=en).
 
-As of the current Sheets quota documentation, reads and writes are each **300 requests per minute per project** and **60 per user per project**. HTTP 429 should use truncated exponential backoff. There is no separate daily request cap if those per-minute limits are respected. Standard Sheets API use is currently available at no additional cost; overage billing is planned later in 2026. Sheets MCP counts each listed tool as one read or one write request against those ceilings. Service-account calls count as a single user. [Usage limits](https://developers.google.com/workspace/sheets/api/limits).
-
 A person can review or remove a linked app from Google Account settings. [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en).
-
-## CLI and local-file boundaries
-
-The `gws` repository at reviewed commit `a3768d0e82ad83cca2da97724e46bea4ff0e6dbd` documents a dynamic Google Workspace CLI. Its own README says it is not an officially supported Google product. Attribute this route to the `googleworkspace/cli` maintainers, not to Google Sheets as an official CLI. [Google Workspace CLI](https://github.com/googleworkspace/cli/tree/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd).
 
 CSV export or Drive for desktop sync is not established here as an agent local-file workspace. Keep local-files unverified.
 
-Google Workspace pricing shows paid plans. Those pages do not document an external agent completing checkout. [Compare Flexible Pricing Plan Options](https://workspace.google.com/pricing?hl=en).
+## Related Google Workspace guides
 
-## Review boundary
-
-All sources in this record were reviewed on **2026-09-09**. These are documentation-review dates, not feature release dates. The Sheets MCP announcement date in Google’s release notes is July 13, 2026. No Google account was created, no OAuth session was authorized, and no MCP, spreadsheet read, or billing operation was executed for this review. The proposed workflows have not been live-tested.
+[Gmail](/products/gmail) · [Google Calendar](/products/google-calendar) · [Google Docs](/products/google-docs) · [Google Drive](/products/google-drive) · [Google Slides](/products/google-slides)

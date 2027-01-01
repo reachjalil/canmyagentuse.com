@@ -365,6 +365,13 @@
       "href": "https://docs.stripe.com/agents/how-it-works",
       "publisher": "Stripe Docs",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Stripe for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/stripe",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -372,7 +379,7 @@
   "socialTitle": "Can my agent use Stripe?",
   "socialDescription": "Stripe agent access reviewed: MCP, plugins, skills, sandbox setup, reporting previews, and Projects provisioning with account and payment handoffs.",
   "description": "Use Stripe’s official MCP server, CLI, API, plugins, and skills to build integrations, operate authorized accounts, and provision services through Stripe Projects.",
-  "llmSummary": "Stripe documents official MCP, API, CLI, agent plugins and skills. Anonymous CLI sandboxes expire after seven days unless claimed. Account access requires OAuth or credentials. Projects enables third-party provisioning and conditional paid upgrades after setup, with official local project files. Reporting has workflow-specific preview limits. MCP Apps remain unverified. Directory discovers providers; machine payments use MPP or x402, separately from merchant MCP access. Reviewed 2026-09-09 from documentation; no live test.",
+  "llmSummary": "Stripe documents official MCP, API, CLI, agent plugins and skills. Anonymous CLI sandboxes expire after seven days unless claimed. Account access requires OAuth or credentials. Projects enables third-party provisioning and conditional paid upgrades after setup, with official local project files. Reporting has workflow-specific preview limits. MCP Apps remain unverified. Directory discovers providers; machine payments use MPP or x402, separately from merchant MCP access. Reviewed 2026-09-09 from documentation; no live test. See the sourced Claude Code example for setup and limits.",
   "audience": "People and agents evaluating Stripe integration development, account operations, reporting, and third-party provisioning.",
   "contentKind": "product",
   "status": "published",
@@ -387,9 +394,10 @@
     "cli",
     "agent-skills",
     "provisioning",
-    "reporting"
+    "reporting",
+    "claude-code"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/stripe",
   "previewImageAlt": "Can My Agent Use guide to Stripe MCP, plugins, CLI, and Projects.",
@@ -441,6 +449,19 @@
       "detail": "Stripe Projects maintains local .projects state and credential files. This finding covers its development workspace; it does not establish a local-file interface to all Stripe payment objects.",
       "sourceIds": [
         "projects"
+      ]
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code help implement Stripe payments?",
+      "answer": "Yes. The Stripe plugin can use documentation to help build and debug an integration.",
+      "setup": "Install the Stripe plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "Keep test and live modes separate. Documentation lookup needs no live customer transaction.",
+      "prompt": "Using Stripe documentation, outline how this application could test a checkout in a sandbox. Link the relevant references and do not create a payment.",
+      "sourceIds": [
+        "claude-code-task"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 import { expandFeatureSupport } from "./matrix.ts";
 import { absoluteUrl } from "./paths.ts";
-import type { ProductData } from "./product.ts";
+import type { ProductData, ProductClient } from "./product.ts";
 import type { FeatureData, HarnessData, SpecificationData } from "./schema.ts";
 import { type SearchKind, searchCatalog } from "./search.ts";
 
@@ -21,6 +21,7 @@ export function searchMcpCatalog(
   limit = 10,
   offset = 0,
   filters?: {
+    client?: ProductClient;
     usefulWithoutAccount?: boolean;
     publicApiWithoutCredentials?: boolean;
     integration?: ProductData["integrations"][number]["kind"];
@@ -28,6 +29,7 @@ export function searchMcpCatalog(
   }
 ) {
   const productsOnly =
+    filters?.client !== undefined ||
     filters?.usefulWithoutAccount !== undefined ||
     filters?.publicApiWithoutCredentials !== undefined ||
     filters?.integration !== undefined ||

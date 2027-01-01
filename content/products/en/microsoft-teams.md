@@ -208,6 +208,20 @@
       "href": "https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk/in-depth-guides/ai-integrations/mcp-server",
       "publisher": "Microsoft Learn",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Microsoft Teams access in ChatGPT",
+      "href": "https://help.openai.com/en/articles/12552368-microsoft-teams-app-and-setup-in-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Microsoft 365 in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/microsoft-365",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -215,7 +229,7 @@
   "socialTitle": "Can my agent use Microsoft Teams?",
   "socialDescription": "Read work or school Teams chats through Microsoft Graph after Chat.Read consent. Personal Microsoft accounts are not supported.",
   "description": "Read work or school Teams chats through Microsoft Graph after a person consents to Chat.Read. Personal Microsoft accounts are not supported for these chat APIs.",
-  "llmSummary": "Microsoft Graph documents GET /me/chats and GET /chats/{chat-id}/messages for work or school accounts with delegated Chat.Read or Chat.ReadBasic. Personal Microsoft accounts are not supported. The official Teams MCP server mcp_TeamsServer is a Copilot Studio / Agent 365 preview at agent365.svc.cloud.microsoft, not a general Cursor or Claude remote MCP. Microsoft 365 Agents Toolkit CLI (atk) scaffolds Teams apps; it is not a chat CLI. A work or school tenant is required. This is a documentation review, not a live test.",
+  "llmSummary": "Microsoft Graph documents GET /me/chats and GET /chats/{chat-id}/messages for work or school accounts with delegated Chat.Read or Chat.ReadBasic. Personal Microsoft accounts are not supported. The official Teams MCP server mcp_TeamsServer is a Copilot Studio / Agent 365 preview at agent365.svc.cloud.microsoft, not a general Cursor or Claude remote MCP. Microsoft 365 Agents Toolkit CLI (atk) scaffolds Teams apps; it is not a chat CLI. A work or school tenant is required. This is a documentation review, not a live test. See the sourced ChatGPT and Claude examples for setup and limits.",
   "audience": "People and agents evaluating Microsoft Teams chat access, Graph authorization, and MCP host limits.",
   "contentKind": "product",
   "status": "published",
@@ -228,9 +242,11 @@
     "agent-access",
     "oauth",
     "mcp",
-    "graph"
+    "graph",
+    "chatgpt",
+    "claude"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/microsoft-teams",
   "previewImageAlt": "Can My Agent Use product guide for Microsoft Teams: Graph chat read and MCP preview.",
@@ -274,6 +290,30 @@
       "status": "unknown",
       "detail": "Agents Toolkit stores app project files locally. That is not evidence of an agent local-file workspace for Teams chats.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT find decisions in Teams messages?",
+      "answer": "Yes. It can search available Teams conversations from a connected Microsoft work or school account.",
+      "setup": "Connect Microsoft Teams in ChatGPT with the account for the right organization. Request admin consent if prompted.",
+      "limit": "The live app’s available actions depend on Microsoft permissions and ChatGPT workspace settings. A search result alone does not establish posting access.",
+      "prompt": "Search Teams for [project] in the last seven days. List the decisions and link the messages that confirm them.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude find a Teams discussion?",
+      "answer": "Yes. The Microsoft 365 connector can use Teams conversations available to the connected account.",
+      "setup": "Add Microsoft 365 in Claude and authorize the account for the work you want to review.",
+      "limit": "The same connector also covers other Microsoft 365 content. Specify Teams when you want evidence from chat alone.",
+      "prompt": "Find the latest Teams discussion of [project] and link the messages that confirm the deadline. Leave out Outlook results.",
+      "sourceIds": [
+        "claude-task"
+      ]
     }
   ]
 }

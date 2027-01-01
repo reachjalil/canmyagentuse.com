@@ -1,4 +1,8 @@
-import { productMarkdownPath } from "@canmyagentuse/catalog";
+import {
+  PRODUCT_CLIENTS,
+  PRODUCT_CLIENT_LABELS,
+  productMarkdownPath,
+} from "@canmyagentuse/catalog";
 import type { APIRoute } from "astro";
 import { SITE, toEntryMarkdown } from "@canmyagentuse/catalog";
 import { publishedCollection } from "../lib/collections";
@@ -28,6 +32,10 @@ export const GET: APIRoute = async () => {
         "",
         "Find apps your agent can actually use. Know what works, see what needs you, and pick your next app.",
         "",
+        ...PRODUCT_CLIENTS.map(
+          (c) =>
+            `- [${PRODUCT_CLIENT_LABELS[c]} integrations and prompts](/${c}-integrations.md)`
+        ),
         "- [MCP server directory](/mcp-registry.md) — search unreviewed registry names",
         "- [ChatGPT and Codex plugin](/plugin.md) — check compatibility and compare services from an agent",
         "- [Submit your app](/submit-app.md) — free submission for independent editorial review",

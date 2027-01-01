@@ -149,6 +149,20 @@
       "href": "https://developers.cloudflare.com/fundamentals/api/reference/limits/",
       "publisher": "Cloudflare",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Cloudflare in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/cloudflare",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Cloudflare for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/cloudflare",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -156,7 +170,7 @@
   "socialTitle": "Can my agent use Cloudflare?",
   "socialDescription": "An agent can start with a temporary Worker preview, then use your claimed account through CLI or MCP access.",
   "description": "An agent can start with a temporary Worker preview, then use your claimed account through CLI or MCP access.",
-  "llmSummary": "An agent can start with a temporary Worker preview, then use your claimed account through CLI or MCP access.",
+  "llmSummary": "An agent can start with a temporary Worker preview, then use your claimed account through CLI or MCP access. See the sourced ChatGPT and Claude Code examples for setup and limits.",
   "audience": "People and agents evaluating product setup and account access.",
   "contentKind": "product",
   "status": "published",
@@ -164,9 +178,11 @@
     "cloudflare",
     "products",
     "account-setup",
-    "agent-access"
+    "agent-access",
+    "chatgpt",
+    "claude-code"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/cloudflare",
   "previewImageAlt": "Can My Agent Use product guide for Cloudflare: accounts, setup and actions.",
@@ -238,6 +254,30 @@
       "status": "unknown",
       "detail": "No reviewed evidence establishes this interface for this product.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT help me find a Cloudflare API operation?",
+      "answer": "Yes. The Cloudflare plugin can search documentation and discover API endpoints. It also supports operations on authorized resources.",
+      "setup": "Open the Cloudflare plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Looking up an endpoint does not establish permission to run it. Ask separately before changing any resource.",
+      "prompt": "Use Cloudflare documentation to find the read operation for listing Worker deployments. Link the reference and give the required permission. Do not access an account.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code help prepare a Worker deployment?",
+      "answer": "Yes. The Cloudflare plugin combines platform guidance and an MCP connection for building and deploying apps.",
+      "setup": "Install the Cloudflare plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "A local configuration review needs no production deployment. Confirm the target environment before publishing.",
+      "prompt": "Review this Worker project’s configuration against Cloudflare guidance. List the environment names and missing setup steps. Do not deploy.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
     }
   ]
 }

@@ -161,6 +161,20 @@
       "href": "https://developers.miro.com/docs/mcp-server-vs-rest-api",
       "publisher": "Miro",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Miro in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/miro",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Miro for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/miro",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -168,7 +182,7 @@
   "description": "Summarize sticky notes in one Miro frame and link back to the board before creating any new items.",
   "socialTitle": "Can my agent use Miro?",
   "socialDescription": "Summarize sticky notes in one Miro frame and link back to the board before creating any new items.",
-  "llmSummary": "Summarize sticky notes in one Miro frame and link back to the board before creating any new items. Miro checks the user’s board permissions and the team chosen at authorization. Switching the active team can leave a previously accessible board outside the connection. Return the board URL, frame name and the items used. If some content was inaccessible, identify the gap before grouping feedback.",
+  "llmSummary": "Summarize sticky notes in one Miro frame and link back to the board before creating any new items. Miro checks the user’s board permissions and the team chosen at authorization. Switching the active team can leave a previously accessible board outside the connection. Return the board URL, frame name and the items used. If some content was inaccessible, identify the gap before grouping feedback. See the sourced ChatGPT and Claude Code examples for setup and limits.",
   "audience": "People connecting AI assistants to Miro and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
@@ -176,12 +190,38 @@
     "miro",
     "design-prototyping",
     "mcp",
-    "api"
+    "api",
+    "chatgpt",
+    "claude-code"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/miro",
-  "previewImageAlt": "Can My Agent Use guide to Miro access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Miro access and setup.",
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT summarize a Miro board?",
+      "answer": "Yes. It can use a board’s existing content to explain a discussion, or help build a new board.",
+      "setup": "Open the Miro plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Use the intended board link and confirm the connected account can open it. Updating a shared board affects other collaborators.",
+      "prompt": "Read [Miro board link]. Group the notes by theme and list questions with no recorded answer. Keep the board unchanged.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code turn a Miro board into a plan?",
+      "answer": "Yes. The Miro plugin can read a board’s structure and summarize the content for implementation work.",
+      "setup": "Install the Miro plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "A board can contain alternatives and old ideas. Ask which items are approved before changing code.",
+      "prompt": "Use [Miro board URL] to list approved implementation steps. Separate unresolved ideas from decisions and leave the board and code unchanged.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -196,4 +236,3 @@ Use raw items when an exact count matters. A semantic summary can group near-dup
 ## Related guides
 
 Compare [Figma](/products/figma) for design context and [Canva](/products/canva) for an export workflow.
-

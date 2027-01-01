@@ -223,6 +223,13 @@
       "href": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-pkg-enable-devhub.html",
       "publisher": "Salesforce",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Salesforce in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/salesforce",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -230,7 +237,7 @@
   "socialTitle": "Can my agent use Salesforce?",
   "socialDescription": "An agent can work with CRM records after an administrator enables the integration and the right user permissions are in place.",
   "description": "An agent can work with CRM records after an administrator enables the integration and the right user permissions are in place.",
-  "llmSummary": "An agent can work with CRM records after an administrator enables the integration and the right user permissions are in place.",
+  "llmSummary": "An agent can work with CRM records after an administrator enables the integration and the right user permissions are in place. See the sourced ChatGPT example for setup and limits.",
   "audience": "People and agents evaluating product setup and account access.",
   "contentKind": "product",
   "status": "published",
@@ -238,9 +245,10 @@
     "salesforce",
     "products",
     "account-setup",
-    "agent-access"
+    "agent-access",
+    "chatgpt"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/salesforce",
   "previewImageAlt": "Can My Agent Use product guide for Salesforce: accounts, setup and actions.",
@@ -300,6 +308,19 @@
       "status": "unknown",
       "detail": "No reviewed evidence establishes this interface for this product.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT review Salesforce records?",
+      "answer": "Yes. The Salesforce beta plugin can answer questions about connected data and supports actions such as record updates.",
+      "setup": "Open the Salesforce plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Check access to the relevant Salesforce organization and records. Review any proposed update before applying it.",
+      "prompt": "Summarize [opportunity] from Salesforce. Cite the records behind the stage and close date and list any missing next step. Leave all records unchanged.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
     }
   ]
 }

@@ -174,6 +174,13 @@
       "href": "https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/",
       "publisher": "Atlassian",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Atlassian MCP in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/atlassian",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -181,7 +188,7 @@
   "description": "Read a Confluence page, extract its decisions and cite the page version before proposing an update.",
   "socialTitle": "Can my agent use Confluence Cloud?",
   "socialDescription": "Read a Confluence page, extract its decisions and cite the page version before proposing an update.",
-  "llmSummary": "Read a Confluence page, extract its decisions and cite the page version before proposing an update. Grant the client access to the site where the page lives. Space and page permissions still apply. Return the exact title, ID, version and source URL. Before writing, fetch the version again and stop if an editor changed it.",
+  "llmSummary": "Read a Confluence page, extract its decisions and cite the page version before proposing an update. Grant the client access to the site where the page lives. Space and page permissions still apply. Return the exact title, ID, version and source URL. Before writing, fetch the version again and stop if an editor changed it. See the sourced Claude example for setup and limits.",
   "audience": "People connecting AI assistants to Confluence Cloud and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
@@ -189,12 +196,26 @@
     "confluence",
     "note-taking",
     "mcp",
-    "api"
+    "api",
+    "claude"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/confluence",
-  "previewImageAlt": "Can My Agent Use guide to Confluence Cloud access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Confluence Cloud access and setup.",
+  "clientTasks": [
+    {
+      "client": "claude",
+      "question": "Can Claude summarize a Confluence space?",
+      "answer": "Yes. The Atlassian integration can search and summarize accessible Confluence pages.",
+      "setup": "Add Atlassian MCP in Claude and authorize the account for the work you want to review.",
+      "limit": "Name the space and limit the question to pages the connected account can read. Check for conflicting versions.",
+      "prompt": "Find the rollout plan in Confluence space [key]. Cite its date and link the pages that mention unresolved launch risks.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -209,4 +230,3 @@ For an approved edit, the [page API](https://developer.atlassian.com/cloud/confl
 ## Related guides
 
 Use [Jira](/products/jira) to track the resulting work, or compare [Notion](/products/notion) for a different workspace model.
-

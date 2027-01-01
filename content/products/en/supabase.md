@@ -219,6 +219,20 @@
       "href": "https://supabase.com/docs/guides/platform/sso/enterprise-mcp-authentication",
       "publisher": "Supabase",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "codex-task",
+      "title": "Supabase for Codex",
+      "href": "https://chatgpt.com/plugins/supabase",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Supabase for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/supabase",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "actions": [
@@ -268,7 +282,7 @@
   "socialTitle": "Can my agent use Supabase?",
   "socialDescription": "A Postgres backend with official MCP, API and CLI access after account authorization.",
   "description": "A Postgres backend with official MCP, API and CLI access after account authorization.",
-  "llmSummary": "Supabase offers official MCP, API, CLI and migration-file workflows for authorized projects. Developer account signup, subscription checkout and MCP Apps are unverified.",
+  "llmSummary": "Supabase offers official MCP, API, CLI and migration-file workflows for authorized projects. Developer account signup, subscription checkout and MCP Apps are unverified. See the sourced Codex and Claude Code examples for setup and limits.",
   "audience": "People and agents choosing a database and backend platform.",
   "contentKind": "product",
   "status": "published",
@@ -279,12 +293,38 @@
     "products",
     "mcp",
     "api",
-    "permissions"
+    "permissions",
+    "codex",
+    "claude-code"
   ],
-  "updated": "2026-09-06",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/supabase",
-  "previewImageAlt": "Can My Agent Use guide to Supabase account setup and agent access."
+  "previewImageAlt": "Can My Agent Use guide to Supabase account setup and agent access.",
+  "clientTasks": [
+    {
+      "client": "codex",
+      "question": "Can Codex help review a Supabase project?",
+      "answer": "Yes. The official Supabase plugin bundles development guidance with a project MCP connection.",
+      "setup": "Install the Supabase plugin in Codex and connect the intended project.",
+      "limit": "Check the project reference and available permissions. Review a proposed migration before applying it.",
+      "prompt": "In [development project], explain the schema changes needed for [feature]. Propose a migration in chat only. Do not apply it.",
+      "sourceIds": [
+        "codex-task"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code help with a Supabase schema?",
+      "answer": "Yes. The Supabase plugin provides project and database tools alongside Postgres guidance.",
+      "setup": "Install the Supabase plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "Confirm the target project. Inspecting a schema is different from applying a migration.",
+      "prompt": "Inspect the schema of [development project]. Explain the relationships between [table A] and [table B]. Do not query row data or apply changes.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
+    }
+  ]
 }
 ---
 

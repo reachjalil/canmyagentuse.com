@@ -193,6 +193,11 @@ export type {
   SpecificationData,
   SupportRowInput,
 } from "./schema.ts";
+export {
+  agentGuideEntries,
+  agentGuideClient,
+  agentGuideMarkdown,
+} from "./agent-guides.ts";
 export { featureIndex, featureLetter, searchCatalog } from "./search.ts";
 export type {
   CatalogSearchFilters,
@@ -202,6 +207,10 @@ export type {
 export { LOCALES, SITE } from "./site.ts";
 export { productPath, productMarkdownPath, productJsonPath } from "./paths.ts";
 export {
+  PRODUCT_CLIENTS,
+  PRODUCT_CLIENT_LABELS,
+  type ProductClient,
+  type ClientTask,
   productSchema,
   productRecord,
   productMarkdown,

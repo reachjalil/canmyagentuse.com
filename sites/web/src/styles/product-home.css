@@ -10,7 +10,7 @@
   font: 0.62rem var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8b7661;
+  color: #695945;
 }
 .discovery-hero > .discovery-eyebrow {
   display: inline-flex;
@@ -35,7 +35,7 @@
   font-style: normal;
 }
 .discovery-hero__lede {
-  color: #796c5b;
+  color: #5d5245;
   font-size: 1rem;
   margin: 0 auto 1.3rem;
 }
@@ -93,7 +93,7 @@
   padding: 0.7rem 0.9rem;
 }
 .search-belt--hero input[type="search"]::placeholder {
-  color: #9b8c79;
+  color: #695945;
 }
 .search-belt--hero input[type="search"]:focus {
   outline: 2px solid #a85a2c;
@@ -155,7 +155,7 @@
   border-top: 1px solid #dfd6c7;
   border-bottom: 1px solid #dfd6c7;
   font-size: 0.72rem;
-  color: #8a7a66;
+  color: #695945;
 }
 .discovery-sponsor > a:not(.discovery-sponsor__disclosure) {
   color: #383029;
@@ -168,7 +168,7 @@
   border-left: 1px solid #d4c7b3;
 }
 .discovery-sponsor__disclosure {
-  font: 0.52rem var(--font-mono);
+  font: 0.65rem var(--font-mono);
   text-decoration: underline;
   text-underline-offset: 3px;
   margin-left: 0.5rem;
@@ -196,11 +196,11 @@
   padding: 0.2rem 0.5rem;
   border: 1px solid #d5c9b7;
   border-radius: 20px;
-  color: #887a68;
+  color: #695945;
   font: 0.62rem var(--font-mono);
 }
 .discovery-section-head p {
-  color: #897a66;
+  color: #695945;
   font-size: 0.81rem;
   margin-top: 0.25rem;
 }
@@ -216,7 +216,7 @@
   align-items: center;
   gap: 0.75rem 1.3rem;
   margin: 1.2rem 0 2rem;
-  color: #8d7e6b;
+  color: #695945;
   font-size: 0.65rem;
 }
 .discovery-legend > span {
@@ -317,7 +317,7 @@
   margin-block: 0.7rem 0.6rem;
 }
 .discovery-submit > p:not(.discovery-eyebrow) {
-  color: #86745d;
+  color: #695945;
   font-size: 0.88rem;
   max-width: 20rem;
   line-height: 1.6;
@@ -358,7 +358,7 @@
   display: block;
   margin-top: 0.3rem;
   font-size: 0.7rem;
-  color: #938470;
+  color: #695945;
 }
 .discovery-research summary > span:last-child {
   color: #ab8d6d;
@@ -369,8 +369,8 @@
 }
 @media (max-width: 760px) {
   .discovery-hero {
-    padding-top: 2.5rem;
-    padding-bottom: 2rem;
+    padding-top: 1.4rem;
+    padding-bottom: 1.35rem;
   }
   .discovery-hero__lede {
     font-size: 0.88rem;
@@ -408,14 +408,14 @@
     padding: 1.6rem;
   }
   .discovery-sponsor {
-    gap: 0.5rem;
-    font-size: 0.65rem;
+    gap: 0.35rem 0.55rem;
+    font-size: 0.74rem;
+    padding-block: 0.72rem;
   }
   .discovery-sponsor__label {
-    font-size: 0.58rem;
+    display: none;
   }
   .discovery-sponsor__disclosure {
-    flex-basis: 100%;
     text-align: center;
     margin: 0;
   }
@@ -456,4 +456,43 @@
 }
 .discovery-apps .all-guides:hover {
   background: var(--color-copper-deep);
+}
+.discovery-categories {
+  align-items: center;
+}
+.discovery-categories > span {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  margin-right: 0.28rem;
+}
+.discovery-categories a {
+  font-weight: 500;
+  font-size: 0.83rem;
+  color: #534333;
+  background: #fffcf5;
+  padding: 0.62rem 0.8rem;
+  gap: 0.62rem;
+}
+.discovery-categories a > span {
+  color: var(--color-copper-deep);
+  font: 0.7rem var(--font-mono);
+}
+@media (max-width: 560px) {
+  .discovery-categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 21rem;
+  }
+  .discovery-categories > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .discovery-categories a {
+    justify-content: space-between;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.85rem;
+  }
 }

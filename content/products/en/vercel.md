@@ -227,6 +227,20 @@
       "href": "https://vercel.com/docs/functions/configuring-functions/region",
       "publisher": "Vercel",
       "reviewedAt": "2026-09-04"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Vercel in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/vercel",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Vercel for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/vercel",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -234,7 +248,7 @@
   "socialTitle": "Can my agent use Vercel?",
   "socialDescription": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions.",
   "description": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions.",
-  "llmSummary": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions.",
+  "llmSummary": "Deploy previews through official MCP, CLI or API access. Claimable previews and approved purchases have separate conditions. See the sourced ChatGPT and Claude Code examples for setup and limits.",
   "audience": "People and agents evaluating product setup and account access.",
   "contentKind": "product",
   "status": "published",
@@ -243,9 +257,11 @@
     "products",
     "account-setup",
     "agent-access",
-    "deployment"
+    "deployment",
+    "chatgpt",
+    "claude-code"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/vercel",
   "previewImageAlt": "Can My Agent Use product guide for Vercel: accounts, setup and actions.",
@@ -286,6 +302,30 @@
       "status": "unknown",
       "detail": "Local source and configuration files are deployment inputs; a standalone file interface for managing the hosted account is not verified.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT inspect a Vercel project?",
+      "answer": "Yes. The plugin includes a Vercel MCP connection for inspecting and managing projects as well as deployment guidance.",
+      "setup": "Open the Vercel plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Confirm which team and project are selected. Read-only diagnosis can be done without requesting a deployment.",
+      "prompt": "Review [Vercel project]. Summarize the latest preview deployment and link any reported build failure. Do not deploy.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code review a Vercel app’s performance?",
+      "answer": "Yes. The Vercel plugin includes guidance on loading, rendering, caching and frontend performance.",
+      "setup": "Install the Vercel plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "A code review can identify possible improvements. Verify the impact with measurements before changing production.",
+      "prompt": "Review this app for avoidable client JavaScript on the landing page. Cite files and suggest one measurement. Make no edits or deployments.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
     }
   ]
 }

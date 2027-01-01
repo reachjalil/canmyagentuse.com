@@ -174,6 +174,13 @@
       "href": "https://developers.intercom.com/docs/references/rest-api/api.intercom.io/conversations/retrieveconversation",
       "publisher": "Intercom",
       "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Intercom for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/intercom",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
@@ -181,7 +188,7 @@
   "description": "Read one Intercom conversation and prepare an internal summary, with separate checks for region and history length.",
   "socialTitle": "Can my agent use Intercom?",
   "socialDescription": "Read one Intercom conversation and prepare an internal summary, with separate checks for region and history length.",
-  "llmSummary": "Read one Intercom conversation and prepare an internal summary, with separate checks for region and history length. Check the workspace’s hosting region and your teammate permissions. Intercom’s developer guide lists US only, while its Help Center also describes EU access. Verify the EU connection before relying on it. Return the conversation ID, the latest question and the time span covered. The REST response defaults to the 500 most recent parts without pagination. A long case may need another page.",
+  "llmSummary": "Read one Intercom conversation and prepare an internal summary, with separate checks for region and history length. Check the workspace’s hosting region and your teammate permissions. Intercom’s developer guide lists US only, while its Help Center also describes EU access. Verify the EU connection before relying on it. Return the conversation ID, the latest question and the time span covered. The REST response defaults to the 500 most recent parts without pagination. A long case may need another page. See the sourced Claude Code example for setup and limits.",
   "audience": "People connecting AI assistants to Intercom and developers checking access requirements.",
   "contentKind": "product",
   "status": "published",
@@ -189,12 +196,26 @@
     "intercom",
     "customer-support",
     "mcp",
-    "api"
+    "api",
+    "claude-code"
   ],
   "updated": "2027-01-01",
   "published": "2027-01-01",
   "canonicalPath": "/products/intercom",
-  "previewImageAlt": "Can My Agent Use guide to Intercom access and setup."
+  "previewImageAlt": "Can My Agent Use guide to Intercom access and setup.",
+  "clientTasks": [
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code summarize Intercom conversations?",
+      "answer": "Yes. The Intercom plugin supports searching conversations and identifying recurring support patterns.",
+      "setup": "Install the Intercom plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "The connected workspace determines which conversations are available. Request an aggregate when individual customer details are unnecessary.",
+      "prompt": "Summarize the three most frequent questions about [feature] in the last week. Use counts and paraphrases, omit personal information and send no messages.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
+    }
+  ]
 }
 ---
 
@@ -209,4 +230,3 @@ An internal note still changes the case. Get approval before saving it. Sending 
 ## Related guides
 
 Compare [Zendesk](/products/zendesk) for tickets and [Slack](/products/slack) for a team discussion.
-

@@ -137,6 +137,34 @@ describe("public catalog MCP", () => {
     expect(first.results[0]?.slug).not.toBe(second.results[0]?.slug);
     expect(first.results.every((hit) => hit.kind === "harness")).toBe(true);
   });
+  it("restricts agent examples to the selected client", async () => {
+    const result = await (
+      await rpc("tools/call", {
+        name: "search_catalog",
+        arguments: { query: "", client: "claude-code" },
+      })
+    ).json();
+    expect(
+      result.result.structuredContent.results.map(
+        (item: { slug: string }) => item.slug
+      )
+    ).toEqual(["github"]);
+    const both = await (
+      await rpc("tools/call", {
+        name: "search_catalog",
+        arguments: {
+          query: "",
+          client: "chatgpt",
+          publicApiWithoutCredentials: false,
+        },
+      })
+    ).json();
+    expect(
+      both.result.structuredContent.results.map(
+        (item: { slug: string }) => item.slug
+      )
+    ).toEqual(["notion"]);
+  });
   it("filters search results by unauthenticated capabilities", async () => {
     const withPublicApi = await (
       await rpc("tools/call", {

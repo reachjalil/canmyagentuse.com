@@ -8,6 +8,7 @@ import {
   type RegistryPartition,
   PRODUCT_ACTIONS,
   PRODUCT_INTERFACES,
+  PRODUCT_CLIENTS,
   type McpCatalog,
   type SearchKind,
   searchMcpCatalog,
@@ -68,6 +69,12 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
       inputSchema: {
         query: z.string().trim().max(200),
         kind: kinds.optional(),
+        client: z
+          .enum(PRODUCT_CLIENTS)
+          .optional()
+          .describe(
+            "Products with a sourced example for this client. Missing examples are unreviewed. Use get_record for setup, limits, prompt and sources."
+          ),
         integration: z
           .enum(PRODUCT_INTERFACES)
           .optional()
@@ -100,6 +107,7 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     async ({
       query,
       kind,
+      client,
       integration,
       provenance,
       usefulWithoutAccount,
@@ -109,6 +117,7 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
     }) =>
       result(
         searchMcpCatalog(source.catalog, query, kind, limit, offset, {
+          client,
           integration,
           provenance,
           usefulWithoutAccount,

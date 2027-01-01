@@ -274,14 +274,28 @@
       "href": "https://github.com/dropbox/dbxcli/blob/v3.3.1/README.md",
       "publisher": "dropbox/dbxcli maintainers",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Dropbox in the ChatGPT plugin directory",
+      "href": "https://chatgpt.com/plugins/dropbox",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "Dropbox for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/dropbox",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Dropbox? MCP, API, scopes and files",
-  "socialTitle": "Can my agent use Dropbox?",
-  "socialDescription": "Browse and manage authorized Dropbox files through the official API or remote MCP beta, after account authorization.",
-  "description": "Browse, search, and manage authorized Dropbox files through the Dropbox API or official remote MCP beta, with human approval for writes.",
-  "llmSummary": "Dropbox documents HTTP API v2 and an official remote MCP server at mcp.dropbox.com/mcp in open beta. A user must authorize OAuth. MCP Dynamic Client Registration is documented for Cursor, Claude Code, Claude Web, ChatGPT Web and ChatGPT Codex; other clients need a Dropbox app. Official MCP tools include list, search, metadata, text extraction, create, copy, move, delete, shared links and restore. API list_folder needs files.metadata.read. dbxcli is an unofficial CLI in the Dropbox GitHub organization. Dash MCP and DocSend MCP are separate. MCP Apps are not established.",
+  "seoTitle": "Dropbox with ChatGPT and Claude Code · Files and sharing",
+  "socialTitle": "Dropbox with ChatGPT and Claude Code · Files and sharing",
+  "socialDescription": "Find a Dropbox file from chat or a coding session, check who can open it and distinguish existing access from a new sharing link.",
+  "description": "Find a Dropbox file from chat or a coding session, check who can open it and distinguish existing access from a new sharing link.",
+  "llmSummary": "Dropbox documents HTTP API v2 and an official remote MCP server at mcp.dropbox.com/mcp in open beta. A user must authorize OAuth. MCP Dynamic Client Registration is documented for Cursor, Claude Code, Claude Web, ChatGPT Web and ChatGPT Codex; other clients need a Dropbox app. Official MCP tools include list, search, metadata, text extraction, create, copy, move, delete, shared links and restore. API list_folder needs files.metadata.read. dbxcli is an unofficial CLI in the Dropbox GitHub organization. Dash MCP and DocSend MCP are separate. MCP Apps are not established. See the sourced ChatGPT and Claude Code examples for setup and limits.",
   "audience": "People and agents evaluating Dropbox setup, authorization, file search, and file changes.",
   "contentKind": "product",
   "status": "published",
@@ -293,9 +307,11 @@
     "account-setup",
     "agent-access",
     "oauth",
-    "mcp"
+    "mcp",
+    "chatgpt",
+    "claude-code"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-06",
   "canonicalPath": "/products/dropbox",
   "previewImageAlt": "Can My Agent Use product guide for Dropbox: OAuth, MCP beta and file actions.",
@@ -340,6 +356,30 @@
       "status": "unknown",
       "detail": "The Dropbox desktop app can sync a local folder, but no reviewed first-party source establishes that sync folder as an agent local-file workspace. A CLI credential file is not evidence of offline Dropbox file operations.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT find a file in Dropbox?",
+      "answer": "Yes. The Dropbox plugin can locate files, work with their contents and save new material to Dropbox.",
+      "setup": "Open the Dropbox plugin in ChatGPT and connect the account you want to use.",
+      "limit": "Dropbox permissions still apply. Creating a shared link is a separate action with its own audience.",
+      "prompt": "Find [filename] in Dropbox and list its main sections with a link to the original. Do not create a public sharing link.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code find a document in Dropbox?",
+      "answer": "Yes. The Dropbox plugin supports searching files and organizing content with the connected user’s permissions.",
+      "setup": "Install the Dropbox plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "Creating a sharing link or saving generated files changes Dropbox. Specify whether you want an existing link or a new share.",
+      "prompt": "Find [filename] in [Dropbox folder]. Tell me which existing file is newest. Do not create or share any links.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
     }
   ]
 }

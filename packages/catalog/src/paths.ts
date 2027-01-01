@@ -99,6 +99,10 @@ export function pageMarkdownPath(slug: string): string {
 }
 
 const STATIC_MARKDOWN_PATHS = new Map<string, string>([
+  ["/chatgpt-integrations", "/chatgpt-integrations.md"],
+  ["/claude-integrations", "/claude-integrations.md"],
+  ["/codex-integrations", "/codex-integrations.md"],
+  ["/claude-code-integrations", "/claude-code-integrations.md"],
   ["/mcp-registry", "/mcp-registry.md"],
   ["/products", "/products.md"],
   ["/", "/index.md"],

@@ -26,6 +26,7 @@ export const GET: APIRoute = async () => {
           product.summary,
           product.category,
           product.vendor,
+          ...(product.clientTasks ?? []).map((t) => t.question),
           ...product.integrations
             .filter((i) => i.status === "official" || i.status === "community")
             .map((i) => `${i.status} ${PRODUCT_INTERFACE_LABELS[i.kind]}`),

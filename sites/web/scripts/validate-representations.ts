@@ -317,6 +317,16 @@ for (const entry of products) {
     requireText(document, source.href, "source URL", entry.file);
     requireText(document, source.reviewedAt, "source date", entry.file);
   }
+  for (const task of entry.data.clientTasks ?? []) {
+    for (const field of [
+      "question",
+      "answer",
+      "setup",
+      "limit",
+      "prompt",
+    ] as const)
+      requireText(document, task[field], `client ${field}`, entry.file);
+  }
   for (const route of entry.data.routes) {
     if (!featureData.some((feature) => feature.slug === route.feature))
       throw new Error(`${entry.file}: Unknown capability ${route.feature}`);

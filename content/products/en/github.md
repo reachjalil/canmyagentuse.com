@@ -243,14 +243,42 @@
       "href": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
       "publisher": "GitHub Docs",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Connecting GitHub to ChatGPT",
+      "href": "https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Claude’s GitHub integration",
+      "href": "https://support.claude.com/en/articles/10167454-use-the-github-integration",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "codex-task",
+      "title": "Review GitHub pull requests with Codex",
+      "href": "https://learn.chatgpt.com/docs/third-party/github",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-code-task",
+      "title": "GitHub for Claude Code",
+      "href": "https://claude.com/marketplace/plugins/github",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use GitHub? MCP, CLI, API and setup",
-  "socialTitle": "Can my agent use GitHub?",
-  "socialDescription": "Public REST reads need no account. Private work uses official MCP, gh, or the REST API after OAuth or a token. Copilot chat is a separate product.",
-  "description": "Read public GitHub data without an account, then operate authorized issues and repositories through official MCP, the gh CLI, or the REST API.",
-  "llmSummary": "GitHub documents official remote MCP at api.githubcopilot.com/mcp and a local MCP server, plus gh CLI and REST. Unauthenticated public REST is 60 requests/hour/IP. Signup is a browser flow with email verification. Connection uses OAuth, PAT, or gh auth login. MCP is available regardless of plan; some tools inherit paid GitHub or Copilot feature licenses. Copilot IDE MCP policy can apply in Copilot Business/Enterprise orgs. GitHub Enterprise Server does not host remote MCP. Default MCP toolsets: context, repos, issues, pull_requests, users. Read-only mode is documented. MCP Apps remain unverified. Copilot chat is out of scope. Documentation reviewed 2026-09-09. A separate public issue read returned HTTP 200 on 2027-01-01.",
+  "seoTitle": "GitHub with ChatGPT, Claude and Codex · Access and reviews",
+  "socialTitle": "GitHub with ChatGPT, Claude and Codex · Access and reviews",
+  "socialDescription": "Read a private repository in ChatGPT, sync selected files in Claude or request a Codex review. See the permissions for each and try a public issue without a key.",
+  "description": "Read a private repository in ChatGPT, sync selected files in Claude or request a Codex review. See the permissions for each and try a public issue without a key.",
+  "llmSummary": "GitHub documents official remote MCP at api.githubcopilot.com/mcp and a local MCP server, plus gh CLI and REST. Unauthenticated public REST is 60 requests/hour/IP. Signup is a browser flow with email verification. Connection uses OAuth, PAT, or gh auth login. MCP is available regardless of plan; some tools inherit paid GitHub or Copilot feature licenses. Copilot IDE MCP policy can apply in Copilot Business/Enterprise orgs. GitHub Enterprise Server does not host remote MCP. Default MCP toolsets: context, repos, issues, pull_requests, users. Read-only mode is documented. MCP Apps remain unverified. Copilot chat is out of scope. Documentation reviewed 2026-09-09. A separate public issue read returned HTTP 200 on 2027-01-01. See the sourced ChatGPT, Claude, Codex and Claude Code examples for setup and limits.",
   "audience": "People and agents evaluating GitHub repository access, issues, pull requests, and MCP or CLI setup.",
   "contentKind": "product",
   "status": "published",
@@ -261,7 +289,11 @@
     "mcp",
     "cli",
     "oauth",
-    "account-setup"
+    "account-setup",
+    "chatgpt",
+    "claude",
+    "codex",
+    "claude-code"
   ],
   "updated": "2027-01-01",
   "published": "2026-09-04",
@@ -318,7 +350,53 @@
     "checkedAt": "2027-01-01T19:47:38.812Z",
     "result": "Issue #7, title field present, HTML link matches the requested issue.",
     "status": 200
-  }
+  },
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT read a private GitHub repository?",
+      "answer": "Yes, if the connected GitHub app has access to that repository. ChatGPT can search code and explain how it works.",
+      "setup": "Connect GitHub, select the repository and request organization approval if required.",
+      "limit": "This app is read-only. Pushing code and opening pull requests require a different route such as Codex. Availability can differ between chat and deep research.",
+      "prompt": "In [owner/repo], find where the app reads its configuration. Cite the files and explain which values have defaults.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude explain code in a GitHub repository?",
+      "answer": "Yes. Add the relevant files or folders to a chat or project using Claude’s GitHub integration.",
+      "setup": "Authenticate with GitHub and select the repository and files. Private repositories may need an administrator’s approval.",
+      "limit": "For project knowledge, use Sync to pick up changes. This route supplies code as context and does not establish permission to push.",
+      "prompt": "Use the GitHub files in this project to explain how a request reaches the database. Cite file names and say which parts are missing.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex review a GitHub pull request?",
+      "answer": "Yes. Codex can review a pull request diff and publish review findings on GitHub.",
+      "setup": "Connect the repository to Codex and enable code review for it. Mention @codex review in a pull request comment to request a review.",
+      "limit": "The review is visible on GitHub. A connected ChatGPT GitHub app alone does not set up Codex review.",
+      "prompt": "@codex review for regressions in the changed behavior and missing tests",
+      "sourceIds": [
+        "codex-task"
+      ]
+    },
+    {
+      "client": "claude-code",
+      "question": "Can Claude Code review a GitHub pull request?",
+      "answer": "Yes. The GitHub plugin adds the official GitHub MCP server for code review, issues and pull requests.",
+      "setup": "Install the GitHub plugin in Claude Code and complete its connection steps for the intended project.",
+      "limit": "Reviewing a diff and posting a review require different actions. Verify repository access before asking for a published review.",
+      "prompt": "Read pull request [URL] and compare the behavior before and after. Flag untested cases here without commenting on GitHub.",
+      "sourceIds": [
+        "claude-code-task"
+      ]
+    }
+  ]
 }
 ---
 

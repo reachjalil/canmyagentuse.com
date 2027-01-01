@@ -210,14 +210,28 @@
       "href": "https://docs.slack.dev/reference/methods/auth.revoke",
       "publisher": "Slack",
       "reviewedAt": "2026-09-09"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Using Slack in ChatGPT",
+      "href": "https://help.openai.com/en/articles/12525822-using-slack-in-chatgpt",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Slack in Claude Marketplace",
+      "href": "https://claude.com/marketplace/plugins/slack-connector",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Slack? MCP, Web API, CLI and setup",
-  "socialTitle": "Can my agent use Slack?",
-  "socialDescription": "Official Slack MCP and the Web API need an eligible app and OAuth. Partner clients are listed; they do not cover every host. Slackbot as an MCP client is a different question.",
-  "description": "Read authorized Slack channels through official MCP or the Web API after a person installs an eligible app and consents to history scopes.",
-  "llmSummary": "Slack hosts official remote MCP at https://mcp.slack.com/mcp over Streamable HTTP. No SSE or DCR. Apps must be Marketplace-published or internal. User OAuth: oauth/v2_user/authorize and oauth.v2.user.access. Partner clients: Claude.ai, Claude Code, Perplexity, Cursor. Workspace admin approval applies. Web API uses bearer tokens. conversations.history is a first read; Free plans can limit history to 90 days. Slack CLI is an app toolchain that can also call API methods. MCP Apps unverified. Slackbot consuming other MCP servers is out of scope. Signup is a browser workspace-create flow. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test.",
+  "seoTitle": "Slack with ChatGPT and Claude · Search, threads and actions",
+  "socialTitle": "Slack with ChatGPT and Claude · Search, threads and actions",
+  "socialDescription": "Find a Slack thread from ChatGPT or Claude. See which channels your agent can read, when an admin needs to approve actions and how to cite decisions.",
+  "description": "Find a Slack thread from ChatGPT or Claude. See which channels your agent can read, when an admin needs to approve actions and how to cite decisions.",
+  "llmSummary": "Slack hosts official remote MCP at https://mcp.slack.com/mcp over Streamable HTTP. No SSE or DCR. Apps must be Marketplace-published or internal. User OAuth: oauth/v2_user/authorize and oauth.v2.user.access. Partner clients: Claude.ai, Claude Code, Perplexity, Cursor. Workspace admin approval applies. Web API uses bearer tokens. conversations.history is a first read; Free plans can limit history to 90 days. Slack CLI is an app toolchain that can also call API methods. MCP Apps unverified. Slackbot consuming other MCP servers is out of scope. Signup is a browser workspace-create flow. Billing checkout unverified. Reviewed 2026-09-09 from documentation; no live test. See the sourced ChatGPT and Claude examples for setup and limits.",
   "audience": "People and agents evaluating Slack channel, thread, and search access through MCP or the Web API.",
   "contentKind": "product",
   "status": "published",
@@ -227,9 +241,11 @@
     "saas",
     "mcp",
     "oauth",
-    "account-setup"
+    "account-setup",
+    "chatgpt",
+    "claude"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/slack",
   "previewImageAlt": "Can My Agent Use guide to Slack MCP, Web API, CLI, and account setup.",
@@ -272,6 +288,30 @@
       "status": "unknown",
       "detail": "No reviewed Slack source establishes a first-party local-file sync route that an agent can use instead of MCP or the Web API. Compliance exports and workspace exports are administrator products, not assessed here as an agent file workflow.",
       "sourceIds": []
+    }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT catch me up on a Slack thread?",
+      "answer": "Yes. It can find messages in channels and conversations the connected Slack account can read.",
+      "setup": "Connect the right Slack workspace in ChatGPT. Give it a channel, a link or a date range.",
+      "limit": "Actions such as uploading files may need extra app permissions or admin approval. Adding ChatGPT inside Slack is a separate setup.",
+      "prompt": "Read [Slack thread link]. Which decisions were made and which questions still need an answer? Link each item to its message.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude summarize a Slack channel?",
+      "answer": "Yes. The Slack connector can retrieve messages and threads, and also supports posting messages.",
+      "setup": "Add Slack in Claude and authorize the account for the work you want to review.",
+      "limit": "A channel summary can be incomplete if the account cannot see every thread. Check the audience before sharing a summary.",
+      "prompt": "Find discussions about [topic] in [channel] from this week. List decisions and open questions with message links, without posting.",
+      "sourceIds": [
+        "claude-task"
+      ]
     }
   ]
 }

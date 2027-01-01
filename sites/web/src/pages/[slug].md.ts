@@ -1,3 +1,4 @@
+import { agentGuideClient, agentGuideMarkdown } from "@canmyagentuse/catalog";
 import type { APIRoute } from "astro";
 import { entryBySlug, publishedCollection } from "../lib/collections";
 import { pageEntryMarkdown } from "../lib/markdown";
@@ -14,7 +15,17 @@ export const GET: APIRoute = async ({ params }) => {
   const pages = await publishedCollection("pages");
   const page = entryBySlug(pages, params.slug ?? "");
   if (!page) return new Response("Unknown page", { status: 404 });
-  return markdownResponse(
-    pageEntryMarkdown({ page: page.data, body: page.body ?? "" })
-  );
+  const client = agentGuideClient(page.data.slug);
+  const body = [
+    page.body,
+    client
+      ? agentGuideMarkdown(
+          client,
+          (await publishedCollection("products")).map((e) => e.data)
+        )
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  return markdownResponse(pageEntryMarkdown({ page: page.data, body }));
 };

@@ -12,10 +12,11 @@
     "Google Workspace Calendar",
     "scheduling",
     "meetings",
-    "events"
+    "events",
+    "gwscli calendar"
   ],
-  "summary": "Read and manage an authorized calendar through Google’s Calendar API or its first-party remote MCP server in Developer Preview.",
-  "scope": "Existing Google accounts with Calendar enabled, the Google Calendar API, and Google’s remote Calendar MCP server. Google still lists Calendar MCP among Developer Preview Program features. OAuth consent, calendar sharing roles, Workspace administrator policy, and the selected MCP host govern access. Domain-wide delegation is a Workspace administrator grant for service accounts, not a consumer-account route. Gmail, Drive, Docs, Sheets, and Slides MCP are separate products. Documentation reviewed on 2026-09-09 for cross-product MCP host and account-type updates; Calendar API and MCP tool pages retain their prior review dates. This is a documentation review, not a live account or event test.",
+  "summary": "Check free time in Google Calendar before creating an event. Google’s MCP server and CLI support both, with calendar access and approvals.",
+  "scope": "Google Calendar access through Google’s generally available MCP server, the official gwscli and the REST API. Individual app connections can expose a smaller set of actions.",
   "bestFor": "Checking availability and managing authorized calendar events.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
@@ -60,33 +61,37 @@
     {
       "id": "connect-account",
       "status": "human-step",
-      "summary": "A person must select the account and approve OAuth access.",
-      "detail": "The API route needs a Cloud project, enabled Calendar API, OAuth client, consent configuration, and user authorization. The remote MCP route also needs the Calendar MCP API enabled and an OAuth-capable MCP host. Google still lists Calendar MCP among Developer Preview Program features. A Workspace administrator can restrict or trust third-party OAuth clients, and calendar ACL roles can still limit what the authorized user can read or edit. Claude custom connectors require an Enterprise, Pro, Max, or Team plan.",
+      "summary": "Choose the Google account and approve access.",
+      "detail": "Authorize the connection to the account holding the data. Managed accounts can require an administrator to allow the app and its scopes. For your own MCP connection, enable the Calendar API and its MCP service, configure OAuth and check support for Google’s approval prompts. For terminal use, Google provides gwscli.",
       "sourceIds": [
         "quickstart",
         "oauth",
         "admin-controls",
         "sharing",
         "mcp",
-        "preview"
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     },
     {
       "id": "buy-subscribe",
       "status": "unknown",
-      "summary": "Agent checkout for Google Workspace or premium Calendar features is not verified.",
-      "detail": "Basic Calendar API use is documented as available at no additional cost today. Google’s pricing page documents paid Workspace plans and trials priced per user/month, while Calendar Help identifies some appointment-schedule features as requiring an eligible Workspace or Google One subscription. No reviewed page establishes that an external agent can complete billing, add users, or upgrade a plan; treat subscription decisions as human-owned.",
+      "summary": "Automated purchase of a Workspace plan is unverified.",
+      "detail": "Have the billing owner review subscription access and Cloud usage separately. The CLI uses project quotas. Check the current limits and billing tier before running repeated requests.",
       "sourceIds": [
         "pricing",
         "appointment-schedule",
-        "quota"
+        "quota",
+        "workspace-tiers",
+        "workspace-cli"
       ]
     },
     {
       "id": "use-product",
       "status": "agent-ready",
-      "summary": "Read availability or manage events when the token and calendar role allow it.",
-      "detail": "The Calendar API documents event listing, retrieval, creation, full replacement updates, and deletion. The first-party Calendar MCP preview lists read, availability, create, update, delete, RSVP, and time-suggestion tools. Its create and update references require either https://www.googleapis.com/auth/calendar or https://www.googleapis.com/auth/calendar.events; tool existence does not grant write authority. This is documented capability, not a completed live agent run.",
+      "summary": "Read calendars, find gaps and review event details.",
+      "detail": "Read calendars, find gaps and review event details. The server also supports creating, changing and deleting events. Preview the start, end, time zone, calendar, guests and any repeat rule together. Editing one occurrence and changing the whole series have different consequences.",
       "sourceIds": [
         "events-list",
         "events-get",
@@ -97,43 +102,53 @@
         "mcp",
         "mcp-tools",
         "mcp-update",
-        "mcp-delete"
+        "mcp-delete",
+        "workspace-mcp",
+        "workspace-approvals",
+        "workspace-cli"
       ]
     }
   ],
   "routes": [
     {
       "name": "Google Calendar API with user OAuth",
-      "description": "Build a Google Cloud project and OAuth client, request the smallest Calendar scope, and call the REST API for the selected calendar. A read-only first task can list events or query free/busy before any write scope is requested.",
+      "description": "Build a Google Cloud project and OAuth client, request the smallest Calendar scope, and call the REST API for the selected calendar. A read-only first task can list events or query free/busy before any write scope is requested. Check Google’s February 2027 access rules for external agents before choosing a direct REST integration.",
       "feature": "connectors",
       "sourceIds": [
         "quickstart",
         "scopes",
         "events-list",
-        "freebusy"
+        "freebusy",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
-      "name": "Google remote Calendar MCP — Developer Preview",
-      "description": "Enable both Google Calendar API and Calendar MCP API in a Cloud project, configure the documented read-only starter scopes, then connect an OAuth-capable MCP host to https://calendarmcp.googleapis.com/mcp/v1 over HTTP. Google still lists this server on the Developer Preview Program page. Claude custom connectors require Enterprise, Pro, Max, or Team.",
+      "name": "Google Calendar MCP",
+      "description": "Connect an OAuth-capable MCP client to https://calendarmcp.googleapis.com/mcp/v1. Use a client that handles form elicitation for approval prompts. The limited /mcp/v1self fallback can still require approval.",
       "feature": "mcp-tools",
       "sourceIds": [
         "mcp",
-        "mcp-tools",
-        "mcp-update",
-        "mcp-delete",
-        "release-notes",
-        "preview"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
-      "name": "Google Workspace CLI (gws)",
-      "description": "The community-maintained gws repository dynamically exposes Google Discovery APIs and documents Calendar helpers such as +agenda and +insert. It requires a local install and Google OAuth setup; its own README says it is not an officially supported Google product.",
+      "name": "Official Google Workspace CLI",
+      "description": "Use gwscli from a configured terminal for calendar availability and events. Enable the required project services, authorize the intended account and inspect what is available before allowing changes.",
       "feature": "terminal",
       "sourceIds": [
-        "gws-cli",
-        "gws-context",
-        "gws-calendar-recipe"
+        "workspace-cli",
+        "workspace-approvals"
+      ]
+    },
+    {
+      "name": "Community CLI (gws)",
+      "description": "The older gws tool is a separate community project. Its commands and configuration differ from Google’s supported gwscli.",
+      "feature": "terminal",
+      "sourceIds": [
+        "workspace-cli",
+        "gws-cli"
       ]
     }
   ],
@@ -144,14 +159,14 @@
       "detail": "Name the intended Google account, calendar ID (usually primary), time zone, and read-only goal. For the first task, ask for the next three events or a bounded free/busy window. Do not include attendees or a write request yet."
     },
     {
-      "title": "Prepare the selected route",
+      "title": "Choose one connection",
       "actor": "You + agent",
-      "detail": "For the API, create or select a Cloud project, enable Google Calendar API, configure the OAuth consent screen, and create a client of the right application type. For Google’s MCP preview, also enable Calendar MCP API, add the documented starter scopes (calendar.calendarlist.readonly, calendar.events.freebusy, calendar.events.readonly), and use a host that supports remote HTTP MCP and OAuth. Claude custom connectors require an Enterprise, Pro, Max, or Team plan."
+      "detail": "In a connected app, start with its own setup flow. For direct MCP or CLI access, configure a Cloud project, enable the listed Calendar services and set up OAuth."
     },
     {
-      "title": "Treat Calendar MCP as Pre-GA",
+      "title": "Check how approvals work",
       "actor": "You",
-      "detail": "The current Calendar MCP setup page documents a Cloud project, APIs, OAuth, and a compatible host. It does not list a separate preview-application form. Google’s Developer Preview Program page still lists the Calendar MCP server among Pre-GA features, and Pre-GA terms can restrict sharing an integration outside your domain or company. Claude custom connectors require an Enterprise, Pro, Max, or Team plan. Do not treat this route as generally available."
+      "detail": "Use an MCP client that can display Google’s approval forms or the interactive gwscli. A saved approval or workspace rule can affect whether you get a prompt."
     },
     {
       "title": "Check organization policy and calendar role",
@@ -161,17 +176,17 @@
     {
       "title": "Review and grant the OAuth scopes",
       "actor": "You",
-      "detail": "Select the intended account and inspect the consent screen. For a read-only owned-calendar API task, consider calendar.events.owned.readonly; use calendar.freebusy for availability-only queries. Google’s MCP setup lists calendar.calendarlist.readonly, calendar.events.freebusy, and calendar.events.readonly as starter scopes. The MCP create_event and update_event references require either https://www.googleapis.com/auth/calendar or https://www.googleapis.com/auth/calendar.events; request those only for an approved write and check the host’s effective grant."
+      "detail": "Sign in with the intended account. Review the access requested for this task. A narrow example in chat does not narrow a broad permission grant."
     },
     {
-      "title": "Read one useful agenda",
+      "title": "Check one result",
       "actor": "Agent",
-      "detail": "List a small, time-bounded set of events on primary, or query free/busy for a named interval. Respect pagination and the calendar’s time zone, report the source calendar and event IDs, and stop before create, update, delete, RSVP, or attendee operations. This is the proposed first task, not a live test."
+      "detail": "Request two 30-minute gaps tomorrow in a named time zone on one calendar. Check the hours against the calendar before proceeding. A free slot says nothing about another attendee’s availability unless their calendars were included."
     },
     {
-      "title": "Review any write or invitation",
+      "title": "Review changes",
       "actor": "You + agent",
-      "detail": "Before creating, updating, deleting, or responding to an event, show the exact calendar, event ID, times, time zone, changed fields, and notification setting. Creating an event with attendees can send invitations; update and delete can also notify guests. Obtain an explicit human decision before the host executes the change, then fetch the event again to verify the result."
+      "detail": "Preview the start, end, time zone, calendar, guests and any repeat rule together. Editing one occurrence and changing the whole series have different consequences."
     },
     {
       "title": "Revoke unused access",
@@ -223,18 +238,11 @@
       "reviewedAt": "2026-09-05"
     },
     {
-      "id": "preview",
-      "title": "Google Workspace Developer Preview Program",
-      "href": "https://developers.google.com/workspace/preview",
-      "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
-    },
-    {
       "id": "workspace-mcp",
       "title": "Configure the Google Workspace MCP servers",
       "href": "https://developers.google.com/workspace/guides/configure-mcp-servers",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-09"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "service-account",
@@ -269,7 +277,7 @@
       "title": "Configure the Calendar MCP server",
       "href": "https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server",
       "publisher": "Google for Developers",
-      "reviewedAt": "2026-09-06"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "mcp-tools",
@@ -403,14 +411,56 @@
       "href": "https://support.google.com/calendar/answer/37083?hl=en",
       "publisher": "Google",
       "reviewedAt": "2026-09-06"
+    },
+    {
+      "id": "workspace-cli",
+      "title": "Google Workspace CLI (gwscli)",
+      "href": "https://developers.google.com/workspace/guides/workspace-cli",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-approvals",
+      "title": "How Google handles tool approvals",
+      "href": "https://developers.google.com/workspace/guides/mcp-elicitation",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-tiers",
+      "title": "Workspace API and MCP usage tiers and rollout dates",
+      "href": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "workspace-addendum",
+      "title": "Workspace AI Tools Addendum",
+      "href": "https://workspace.google.com/terms/ai-tools/",
+      "publisher": "Google",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "chatgpt-task",
+      "title": "Google Calendar plugin for ChatGPT",
+      "href": "https://chatgpt.com/plugins/google-calendar",
+      "publisher": "OpenAI",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "claude-task",
+      "title": "Google Workspace connectors in Claude",
+      "href": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "publisher": "Anthropic",
+      "reviewedAt": "2027-01-01"
     }
   ],
   "locale": "en",
-  "seoTitle": "Can my agent use Google Calendar? Setup, OAuth and events",
-  "socialTitle": "Can my agent use Google Calendar?",
-  "socialDescription": "Check availability and manage calendar events through Google’s API or MCP preview, after account authorization.",
-  "description": "Read availability and manage authorized calendar events through Google’s API or first-party MCP preview, with human approval for writes and invitations.",
-  "llmSummary": "Google Calendar has a documented REST API and a first-party remote Calendar MCP server. Google still lists that server as Developer Preview. A user must authorize OAuth access, and Workspace administrators and calendar ACLs can restrict it. Domain-wide delegation is a Workspace admin grant for service accounts, not a consumer-account route. Claude custom connectors require Enterprise, Pro, Max or Team; Antigravity is a separately documented host. The API supports list, get, create, update and delete; the MCP preview additionally lists availability, RSVP and time-suggestion tools. Google Workspace CLI (gws) is a separate community implementation and explicitly not an officially supported Google product. MCP Apps and local-file workflows are not established. Calendar MCP does not establish Gmail or Drive MCP. Updated 2026-09-09 from documentation for host and account-type distinctions; no live test.",
+  "seoTitle": "Google Calendar MCP and CLI · Find free time and book events",
+  "socialTitle": "Google Calendar MCP and CLI · Find free time and book events",
+  "socialDescription": "Check free time in Google Calendar before creating an event. Google’s MCP server and CLI support both, with calendar access and approvals.",
+  "description": "Check free time in Google Calendar before creating an event. Google’s MCP server and CLI support both, with calendar access and approvals.",
+  "llmSummary": "Check free time in Google Calendar before creating an event. Google’s MCP server and CLI support both, with calendar access and approvals. Read calendars, find gaps and review event details. The server also supports creating, changing and deleting events. Preview the start, end, time zone, calendar, guests and any repeat rule together. Editing one occurrence and changing the whole series have different consequences. The Google Workspace CLI (gwscli) is official. The older gws is community maintained. Check the Workspace AI Tools Addendum for external agent access from February 1, 2027. Documentation review only. See the sourced ChatGPT, Claude and Codex examples for setup and limits.",
   "audience": "People and agents evaluating calendar setup, authorization, scheduling, and event changes.",
   "contentKind": "product",
   "status": "published",
@@ -421,21 +471,26 @@
     "products",
     "account-setup",
     "agent-access",
-    "oauth"
+    "oauth",
+    "gwscli",
+    "mcp",
+    "chatgpt",
+    "claude",
+    "codex"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-05",
   "canonicalPath": "/products/google-calendar",
-  "previewImageAlt": "Can My Agent Use product guide for Google Calendar: OAuth, availability and event actions.",
+  "previewImageAlt": "Google Calendar agent access guide covering calendar availability and events.",
   "integrations": [
     {
       "kind": "mcp",
       "status": "official",
-      "detail": "Google documents a remote Calendar MCP server at calendarmcp.googleapis.com/mcp/v1. Release notes dated April 22, 2026 call it Developer Preview, and the Developer Preview Program page still lists it. The host, OAuth client, Pre-GA terms, and Workspace policy still matter. Claude custom connectors require Enterprise, Pro, Max, or Team.",
+      "detail": "Google lists its Calendar MCP server as generally available at https://calendarmcp.googleapis.com/mcp/v1. Read calendars, find gaps and review event details. The server also supports creating, changing and deleting events.",
       "sourceIds": [
         "mcp",
-        "release-notes",
-        "preview"
+        "workspace-mcp",
+        "workspace-approvals"
       ]
     },
     {
@@ -447,7 +502,7 @@
     {
       "kind": "api",
       "status": "official",
-      "detail": "Google’s Calendar API v3 provides documented REST methods for listing and retrieving events, querying free/busy, and creating, updating, or deleting events. OAuth scopes and the authenticated user’s calendar role determine the effective boundary.",
+      "detail": "Google’s Calendar API v3 provides documented REST methods for listing and retrieving events, querying free/busy, and creating, updating, or deleting events. OAuth scopes and the authenticated user’s calendar role determine the effective boundary. Check the February 2027 requirements for external AI tools.",
       "sourceIds": [
         "scopes",
         "events-list",
@@ -456,17 +511,18 @@
         "events-update",
         "events-delete",
         "freebusy",
-        "sharing"
+        "sharing",
+        "workspace-tiers",
+        "workspace-addendum"
       ]
     },
     {
       "kind": "cli",
-      "status": "community",
-      "detail": "The googleworkspace/cli repository documents a dynamically generated gws CLI for Google Workspace APIs, including Calendar helpers and agent skills. Its README explicitly says it is not an officially supported Google product; its OAuth credentials and local execution remain the operator’s responsibility.",
+      "status": "official",
+      "detail": "Google’s official gwscli supports calendar availability and events. The similarly named gws is maintained separately by the community.",
       "sourceIds": [
-        "gws-cli",
-        "gws-context",
-        "gws-calendar-recipe"
+        "workspace-cli",
+        "gws-cli"
       ]
     },
     {
@@ -475,11 +531,64 @@
       "detail": "No reviewed first-party Google source establishes a local-file workspace for operating Calendar data. A CLI’s local credential file or local installation is not evidence that an agent can use arbitrary calendar files offline.",
       "sourceIds": []
     }
+  ],
+  "clientTasks": [
+    {
+      "client": "chatgpt",
+      "question": "Can ChatGPT find a free meeting slot?",
+      "answer": "Yes. The Google Calendar plugin can check availability and manage events.",
+      "setup": "Connect Calendar and specify the calendar, working hours, date and time zone.",
+      "limit": "Checking your calendar alone cannot establish another person’s availability. Confirm guests and time zone before sending an invite.",
+      "prompt": "Find three 30-minute gaps on my work calendar next Thursday between 10 am and 4 pm in [time zone]. Do not create events.",
+      "sourceIds": [
+        "chatgpt-task"
+      ]
+    },
+    {
+      "client": "claude",
+      "question": "Can Claude check my Google Calendar?",
+      "answer": "Yes. It can read available calendars and events and help manage invitations.",
+      "setup": "Connect Google Calendar in Claude and sign in with the right account. An organization owner may need to enable the connector.",
+      "limit": "Connected calendars can include shared events. Name the calendars you want checked and confirm time zones before any changes.",
+      "prompt": "List the gaps of at least 45 minutes on [calendar] tomorrow in [time zone]. Keep my events unchanged.",
+      "sourceIds": [
+        "claude-task"
+      ]
+    },
+    {
+      "client": "codex",
+      "question": "Can Codex use Google Calendar from the terminal?",
+      "answer": "Yes. Google’s official Workspace CLI supports Codex and includes commands for calendar availability and events.",
+      "setup": "Set up gwscli, authorize the intended Google account and install its agent skills where Codex runs.",
+      "limit": "The terminal needs access to the configured CLI. Confirm the active account and allow for interactive prompts before any write.",
+      "prompt": "Use gwscli to check [calendar] for open times next Monday morning in [time zone]. Leave events unchanged.",
+      "sourceIds": [
+        "workspace-cli"
+      ]
+    }
   ]
 }
 ---
 
-Google Calendar is a good fit for a bounded scheduling task after a person has connected an existing account. The useful first handoff is simple: ask for the next three events on `primary`, or ask whether a named interval is free. The agent can report event IDs, start and end times, and the calendar time zone without creating an invitation or changing data. This guide records documented routes, not a live test. Related Google Workspace guides: [Gmail](/products/gmail), [Google Drive](/products/google-drive), [Google Docs](/products/google-docs), [Google Sheets](/products/google-sheets), and [Google Slides](/products/google-slides). Calendar MCP does not establish Gmail or Drive MCP.
+## A first check in Google Calendar
+
+Request two 30-minute gaps tomorrow in a named time zone on one calendar. Check the hours against the calendar before proceeding. A free slot says nothing about another attendee’s availability unless their calendars were included.
+
+Preview the start, end, time zone, calendar, guests and any repeat rule together. Editing one occurrence and changing the whole series have different consequences.
+
+## Which connection should I choose?
+
+For a chat, use the client instructions above. For an agent you configure yourself, Google’s [Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server) is generally available. Read calendars, find gaps and review event details. The server also supports creating, changing and deleting events.
+
+For a terminal, start with [Google’s official gwscli](https://developers.google.com/workspace/guides/workspace-cli). If a setup guide says `gws`, it refers to a different CLI. Check the account and enabled commands before relying on an unattended run.
+
+### When will Google ask for approval?
+
+With a personal Google account, authorized reads can run without another confirmation. Some private changes can also run immediately. Shared changes and sends can trigger prompts, and managed accounts follow organization policy. See [Google’s approval rules](https://developers.google.com/workspace/guides/mcp-elicitation).
+
+### What changes on February 1, 2027?
+
+Google’s [published timeline](https://developers.google.com/workspace/guides/quota-usage-tiers) calls for external AI tools accessing Workspace data to use Google’s MCP servers or its official CLI from that date. The [addendum](https://workspace.google.com/terms/ai-tools/) describes an exception for qualifying internal tools certified by a Workspace administrator. Review which route applies before building on REST.
 
 ## Account to first useful task
 
@@ -489,23 +598,11 @@ For an API integration, enable the Calendar API in a Cloud project, configure th
 
 The scope is the real data boundary. For a read-only task on calendars the user owns, `https://www.googleapis.com/auth/calendar.events.owned.readonly` is narrower than the broad Calendar scope. `https://www.googleapis.com/auth/calendar.freebusy` is suitable for availability-only queries. `calendar.events.readonly` reads events across accessible calendars, while `calendar.events.owned` permits creating, changing, and deleting events on calendars the user owns. The broad `calendar` scope includes sharing and permanent deletion across accessible calendars. [Choose Google Calendar API scopes](https://developers.google.com/workspace/calendar/api/auth).
 
-Consumer Google Accounts use user OAuth. A Workspace super administrator can grant a service account [domain-wide authority](https://developers.google.com/identity/protocols/oauth2/service-account) to impersonate users in that domain. That is an administrator grant, not a consumer-account shortcut, and it does not establish that Calendar MCP uses service-account OAuth.
-
 The prompt supplies another boundary, but it is an application rule. Asking an agent to “look at one meeting” does not turn a mailbox-wide or calendar-wide OAuth grant into a one-event token. A host should enforce the smaller task in its tool arguments and display the actual granted scopes. A person can review or remove a linked app from Google Account settings; removal stops future access, while data already copied by the app may require a separate deletion request. [Manage links between your Google Account & apps from other developers](https://support.google.com/accounts/answer/13533235?hl=en); [How user authorization works](https://developers.google.com/identity/oauth2/web/guides/how-user-authz-works).
-
-## Google’s first-party Calendar MCP preview
-
-Google documents a remote Calendar MCP server at `https://calendarmcp.googleapis.com/mcp/v1`, using HTTP and OAuth 2.0. The setup requires a Cloud project, Google Calendar API, Calendar MCP API, and an MCP host. Its documented starter scopes are `calendar.calendarlist.readonly`, `calendar.events.freebusy`, and `calendar.events.readonly`; those are read-only scopes. For Claude.ai or Claude Desktop, Google’s setup page requires an Enterprise, Pro, Max, or Team plan to add a custom connector. Google also documents Antigravity as a host, with a separate OAuth redirect. The current Calendar MCP setup page does not list a separate Developer Preview application form. Google still lists the Calendar MCP server on the Developer Preview Program page, so treat the route as Pre-GA. Program terms can restrict sharing a Pre-GA integration outside the domain or company. [Configure the Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server); [Developer Preview Program](https://developers.google.com/workspace/preview); [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
-
-The documented tool list is unusually concrete: `list_calendars`, `list_events`, `get_event`, `suggest_time`, `create_event`, `update_event`, `delete_event`, and `respond_to_event`. The create and update references require either `https://www.googleapis.com/auth/calendar` or `https://www.googleapis.com/auth/calendar.events`; the delete reference documents the same two scopes. The setup scopes do not by themselves establish write authority. The release notes date the MCP preview announcement to April 22, 2026. The reviewed sources establish MCP tools, not an interactive MCP Apps surface. [create_event](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/create_event); [update_event](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/update_event); [delete_event](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/delete_event); [Google Calendar API release notes](https://developers.google.com/workspace/calendar/release-notes).
-
-Google warns that event data can contain indirect prompt injection. The setup guidance recommends trusted tools, caution with untrusted event content, screening prompts and responses, and reviewing every action. For this reason, the first task should read a bounded agenda or free/busy window. A write-capable tool should show the exact proposed mutation and wait for a human decision. [Configure the Calendar MCP server](https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server).
 
 ## API actions and human handoffs
 
 The REST API’s `events.list` returns events for a specified calendar, supports time bounds, free-text search, pagination, and the calendar’s time zone. `events.get` retrieves one event by Calendar event ID. For a first task, use `calendarId=primary`, a short `timeMin`/`timeMax` window, `singleEvents=true` when recurring instances need expansion, and a small `maxResults`; treat a non-empty `nextPageToken` as evidence that the page is incomplete. [Events: list](https://developers.google.com/workspace/calendar/api/v3/reference/events/list); [Events: get](https://developers.google.com/workspace/calendar/api/v3/reference/events/get).
-
-`freebusy.query` returns busy ranges for requested calendars and groups. It is useful when the person asks “when are we both free?” without exposing event details, but it still requires the relevant availability authorization and can fail when a calendar is missing or a group exceeds the documented expansion limits. The pinned community `gws` recipe follows this pattern, querying free/busy before proposing a slot. [Freebusy: query](https://developers.google.com/workspace/calendar/api/v3/reference/freebusy/query); [Find Free Time Across Calendars](https://github.com/googleworkspace/cli/blob/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd/skills/recipe-find-free-time/SKILL.md).
 
 Creating an event uses `events.insert` on a calendar where the authenticated user has write access. Start and end are required. Adding attendee email addresses makes the event appear on attendees’ primary calendars according to their invitation settings, and `sendUpdates=all` or `externalOnly` can send notifications. This is why the first task avoids external invitations. [Create events](https://developers.google.com/workspace/calendar/api/guides/create-events); [Invite users to an event](https://developers.google.com/workspace/calendar/api/concepts/inviting-attendees-to-events).
 
@@ -519,16 +616,6 @@ An OAuth app in Testing is limited to up to 100 listed test users. Test-user aut
 
 Workspace administrators can inspect an app’s client ID, requested scopes, ownership, and verification status, then set access to Trusted, Limited, Specific Google data, or Blocked. Restricting a service can stop untrusted apps and revoke existing tokens. The admin action requires the relevant security privilege, so an agent cannot infer approval from a user’s successful OAuth screen. [Control which apps access Google Workspace data](https://support.google.com/a/answer/7281227?hl=en).
 
-As of the current Calendar quota documentation, new projects created on or after May 1, 2026 are subject to the updated API model, while projects that used the API between November 2025 and April 2026 retain their previous quotas. The API page lists 10,000 requests per minute per project and 600 requests per minute per user per project, plus a one-million-request daily billing threshold. Standard Calendar API use is currently available at no additional cost; overage billing is planned later in 2026 with at least 90 days’ notice. The MCP service uses a separate query-cost metric: `delete_event` costs 10 units and the other listed Calendar MCP tools cost 1 each, so raw API request counts should not be applied unchanged to MCP calls. Shared-service and burst write limits still apply, and Google recommends truncated exponential backoff. [Usage limits](https://developers.google.com/workspace/calendar/api/guides/quota).
+## Related Google Workspace guides
 
-## CLI and local-file boundaries
-
-The `gws` repository at reviewed commit `a3768d0e82ad83cca2da97724e46bea4ff0e6dbd` documents a dynamic Google Workspace CLI that reads Google Discovery documents at runtime, returns structured JSON, and includes Calendar helpers such as `+agenda` and `+insert`. Its own README also says, “This is not an officially supported Google product.” Attribute this route to the `googleworkspace/cli` maintainers, not to Google Calendar as an official CLI. The repository’s agent guidance recommends schema discovery, field masks, and dry-run validation for mutations. [Google Workspace CLI](https://github.com/googleworkspace/cli/tree/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd); [Google Workspace CLI Context](https://github.com/googleworkspace/cli/blob/a3768d0e82ad83cca2da97724e46bea4ff0e6dbd/CONTEXT.md).
-
-The CLI can be a useful terminal route for an operator who installs it, configures a Cloud project, and completes OAuth. That local installation and its credential file do not make Calendar a local-file product: no reviewed Google source describes reading or editing an offline calendar file as an agent workflow. Keep the CLI row separate from MCP and keep local-files unverified.
-
-Google Workspace pricing and Calendar’s appointment-schedule documentation show that paid plans and premium features exist, including trial or subscription paths. They do not document an external agent completing checkout, adding Workspace users, or changing billing. Record “not verified” for subscribe/billing until a source establishes that exact route and a separate authorized test covers it. [Compare Flexible Pricing Plan Options](https://workspace.google.com/pricing?hl=en); [Create an appointment schedule](https://support.google.com/calendar/answer/10729749?hl=en).
-
-## Sources
-
-Every source in the structured record was opened or read on the `reviewedAt` date shown for that source. Editorial updates on **2026-09-09** add related Docs, Sheets, and Slides guides, Antigravity as a documented host, and the consumer versus domain-wide-delegation distinction. These dates are editorial review dates; they are not claims that every page was published on that date. No Calendar account, OAuth session, MCP call, or event operation was executed for this review.
+[Gmail](/products/gmail) · [Google Docs](/products/google-docs) · [Google Drive](/products/google-drive) · [Google Sheets](/products/google-sheets) · [Google Slides](/products/google-slides)
