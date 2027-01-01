@@ -82,8 +82,7 @@ const familyProgress = feature.data.capabilityKind === "family"
           {feature.data.capabilityKind === "atomic" && <a href="#feature-resources">Sources ({feature.data.resources.length})</a>}
           {feature.data.issues.length > 0 && <a href="#known-issues">Known issues ({feature.data.issues.length})</a>}
           {graph?.siblings.length ? <a href="#more-capabilities">Related checks</a> : null}
-          <a href={featureMarkdownPath(feature.data.slug)}>Markdown</a>
-          <a href={`/api/v1/features/${feature.data.slug}.json`}>JSON</a>
+          <a href="#capability-data">Data</a>
         </nav>
       </header>
       {(feature.data.capabilityKind === "atomic" || feature.data.support.length > 0) ? <VersionMatrix feature={feature.data} harnesses={harnessData} /> : null}
@@ -115,6 +114,11 @@ const familyProgress = feature.data.capabilityKind === "family"
           <Content />
         </div>
       </section>
+      <nav class="cp-jumps" id="capability-data" aria-label="Data and corrections">
+        <a href={featureMarkdownPath(feature.data.slug)}>Markdown</a>
+        <a href={`/api/v1/features/${feature.data.slug}.json`}>JSON</a>
+        <a href={`/report#targetType=feature&feature=${feature.data.slug}`}>Suggest a correction</a>
+      </nav>
       {feature.data.specification && <p class="cp-spec"><a href={feature.data.specification.canonicalUrl}>Read the specification for {feature.data.specLabel} ↗</a></p>}
       {graph?.siblings.length ? (
         <nav class="cp-related" aria-labelledby="more-capabilities">

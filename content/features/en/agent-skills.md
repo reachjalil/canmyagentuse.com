@@ -32,8 +32,6 @@ notes:
     text: "Broad practical assessment checked 2026-08-29: aider supports reusable skills through persistent convention files plus reusable in-chat commands. This broad family assessment covers practical reusable capabilities and does not imply support for every exact Agent Skills child behavior."
   - id: 102
     text: "Broad practical assessment checked 2026-08-29: amp-cli supports reusable skills through native reusable Skills and persistent AGENTS.md guidance. This broad family assessment covers practical reusable capabilities and does not imply support for every exact Agent Skills child behavior."
-  - id: 103
-    text: "Broad practical assessment checked 2026-08-29: chatgpt-cli remains unknown because the review found no exact current documentation tying reusable Skills to the cataloged ChatGPT CLI surface. The provider documents Skills for ChatGPT, but the exact CLI boundary remains unresolved; human verification is desired."
   - id: 104
     text: "Broad practical assessment checked 2026-08-29: chatgpt-desktop supports reusable skills through native reusable Skills in the ChatGPT desktop product. This broad family assessment covers practical reusable capabilities and does not imply support for every exact Agent Skills child behavior."
   - id: 105
@@ -114,14 +112,6 @@ resources:
     kind: docs
     publisher: "Sourcegraph"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
-  - id: practical-skills-chatgpt-cli
-    title: "OpenAI Skills documentation"
-    href: "https://help.openai.com/en/articles/20001066"
-    kind: docs
-    publisher: "OpenAI"
-    evidenceType: inferred
     reviewedAt: 2026-08-29
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-chatgpt-desktop

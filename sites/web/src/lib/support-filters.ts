@@ -3,7 +3,7 @@ import { matchesClient } from "./support";
 export function enableSupportFilters(matrix: HTMLElement) {
   const controls = matrix.querySelector<HTMLElement>("[data-client-controls]");
   const query = matrix.querySelector<HTMLInputElement>("[data-client-search]");
-  const surface = matrix.querySelector<HTMLSelectElement>("[data-surface]");
+  const surface = matrix.querySelector("select");
   const tracks = matrix.querySelector<HTMLInputElement>("[data-tracks]");
   const choices = matrix.querySelectorAll<HTMLButtonElement>("[data-choice]");
   const rows = matrix.querySelectorAll<HTMLDetailsElement>("[data-client-row]");
