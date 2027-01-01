@@ -1,202 +1,81 @@
 ---
-import {
-  SITE,
-  SUPPORT_STATUS_LABELS,
-  SUPPORT_STATUS_MARK,
-  currentStatus,
-  expandFeatureSupport,
-  websiteJsonLd,
-} from "@canmyagentuse/catalog";
-import ProviderMark from "../components/ProviderMark.astro";
+import {SITE,HARNESS_SURFACES,HARNESS_SURFACE_LABELS,SUPPORT_STATUSES,websiteJsonLd,breadcrumbJsonLd} from "@canmyagentuse/catalog";
 import SiteChrome from "../components/SiteChrome.astro";
-import StatusMark from "../components/StatusMark.astro";
+import ExploreTabs from "../components/ExploreTabs.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { publishedCollection } from "../lib/collections";
+import {publishedCollection} from "../lib/collections";
+import {buildGrid} from "../lib/build-grid";
+import {comparisonCellUrl,statusLabels,symbols} from "../lib/comparison";
+import {selectedSupport} from "../lib/directory";
+import {coverageOptions} from "../lib/grid";
+import "../styles/feature-grid.css";
 
-const [features, harnesses] = await Promise.all([
-  publishedCollection("features"),
-  publishedCollection("harnesses"),
-]);
-const orderedHarnesses = harnesses.toSorted(
-  (left, right) =>
-    left.data.order - right.data.order ||
-    left.data.title.localeCompare(right.data.title)
-);
-const harnessData = orderedHarnesses.map((entry) => entry.data);
-const rows = features
-  .map((entry) => {
-    const cells = expandFeatureSupport(entry.data, harnessData).map((column) => ({
-      harness: column.harness.slug,
-      status: currentStatus(column.versions),
-    }));
-    return {
-      feature: entry.data,
-      cells,
-      sourced: cells.filter((cell) => cell.status !== "unknown").length,
-      supported: cells.filter((cell) => cell.status === "yes").length,
-    };
-  })
-  .toSorted(
-    (left, right) =>
-      right.sourced - left.sourced ||
-      right.supported - left.supported ||
-      Number(right.feature.highlight) - Number(left.feature.highlight) ||
-      left.feature.title.localeCompare(right.feature.title)
-  );
-const legend = [
-  { status: "yes", description: "Confirmed for the current track" },
-  { status: "partial", description: "Works with documented limits" },
-  { status: "no", description: "Evidence says it is unsupported" },
-  { status: "unknown", description: "Not enough reviewed evidence" },
-  { status: "na", description: "Does not apply to this product" },
-] as const;
+const [features,harnesses]=await Promise.all([publishedCollection("features"),publishedCollection("harnesses")]);
+const {agents,rows}=buildGrid(features.map(f=>f.data),harnesses.map(h=>h.data));
+const title="AI agent compatibility matrix for MCP, skills and tools";
+const description="Check which AI agents support each feature across web, desktop and CLI. Compare support, partial support and missing evidence with a source for each review.";
 ---
-
-<BaseLayout
-  title={`Compatibility matrix | ${SITE.name}`}
-  description="Current capability status by exact web, desktop, and CLI product column. Unknown cells remain visible."
-  canonicalPath="/matrix"
-  jsonLd={[websiteJsonLd()]}
->
-  <SiteChrome>
-    <main id="main" class="shell py-8">
-      <p class="eyebrow">All product columns</p>
-      <h1 class="text-4xl font-semibold tracking-tight">Compatibility matrix</h1>
-      <p class="mt-3 max-w-3xl text-lg text-[color:var(--color-muted)]">
-        Each column names one exact web, desktop, or CLI product. Filter rows
-        here, then open a capability to see its target, conditions, sources, and
-        change history. The grid does not calculate a product score.
-      </p>
-      <form class="filter-toolbar mt-6" data-matrix-controls>
-        <label>Filter capabilities<input type="search" name="q" placeholder="MCP, skills, terminal" /></label>
-        <label>Surface<select name="surface"><option value="all">All surfaces</option><option value="web">Web</option><option value="desktop">Desktop</option><option value="cli">CLI</option></select></label>
-        <label>Evidence scope<select name="coverage"><option value="all">All capabilities</option><option value="sourced">Sourced in view</option><option value="unknown">All unknown in view</option></select></label>
-        <label>Order<select name="sort"><option value="popular">Popularity and evidence</option><option value="alphabetical">Alphabetical A–Z</option></select></label>
-        <output class="filter-count" data-matrix-count aria-live="polite">{rows.length} capabilities</output>
-      </form>
-      <aside class="matrix-legend" aria-labelledby="matrix-legend-title">
-        <div class="matrix-legend__intro">
-          <strong id="matrix-legend-title">How to read the cells</strong>
-          <span>Current track · open a capability for sources and conditions</span>
-        </div>
-        <ul>
-          {legend.map((item) => (
-            <li data-status={item.status}>
-              <b aria-hidden="true">{SUPPORT_STATUS_MARK[item.status]}</b>
-              <span><strong>{SUPPORT_STATUS_LABELS[item.status]}</strong><small>{item.description}</small></span>
-            </li>
-          ))}
-        </ul>
-      </aside>
-      <div class="table-scroll matrix-scroll">
-        <table class="power-matrix" data-power-matrix>
-          <thead><tr><th>Capability</th>{orderedHarnesses.map((entry, index) => <th data-matrix-column data-surface={entry.data.surface} data-sort-popularity={index} data-sort-alpha={entry.data.title.toLocaleLowerCase()}><a href={`/harnesses/${entry.data.slug}`}><ProviderMark provider={entry.data.vendor} productSlug={entry.data.slug} variant="inline" /><span class="matrix-product-name">{entry.data.title}</span><small>{entry.data.surface}</small></a></th>)}</tr></thead>
-          <tbody>
-            {rows.map((row, index) => (
-              <tr data-matrix-row data-title={`${row.feature.title} ${row.feature.aliases.join(" ")}`.toLowerCase()} data-sort-popularity={index} data-sort-alpha={row.feature.title.toLocaleLowerCase()}>
-                <th scope="row"><a href={`/features/${row.feature.slug}`}>{row.feature.title}</a></th>
-                {orderedHarnesses.map((entry, columnIndex) => {
-                  const status = row.cells.find((cell) => cell.harness === entry.data.slug)?.status ?? "unknown";
-                  return <td data-matrix-column data-surface={entry.data.surface} data-status={status} data-sort-popularity={columnIndex} data-sort-alpha={entry.data.title.toLocaleLowerCase()}><StatusMark status={status} /></td>;
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </main>
-  </SiteChrome>
+<BaseLayout title={`${title} | ${SITE.name}`} description={description} canonicalPath="/matrix"
+ jsonLd={[websiteJsonLd(),breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Compatibility matrix",path:"/matrix"}])]}>
+ <SiteChrome showSearch={false}>
+  <main class="shell ex-page grid-page" id="main" data-grid>
+   <ExploreTabs/>
+   <header class="ex-head">
+    <div><h1>Compatibility matrix</h1><p>Move an agent to the front or scroll across. Open a cell for conditions and sources.</p></div>
+    <a class="ex-link" data-grid-compare href="/compare">Compare two agents →</a>
+   </header>
+   <form method="get" action="/matrix.md" class="ex-tools" data-matrix-controls role="search">
+    <label class="ex-query"><span class="sr-only">Find a feature</span><input type="search" placeholder="Search features" name="q" maxlength="128" autocomplete="off"/></label>
+    <label><span class="sr-only">Surface</span><select name="surface"><option value="all">All surfaces</option>{HARNESS_SURFACES.map(s=><option value={s}>{HARNESS_SURFACE_LABELS[s]}</option>)}</select></label>
+    <label><span class="sr-only">Move an agent to the first column</span><select name="pin"><option value="">Put first…</option>{agents.toSorted((a,b)=>a.title.localeCompare(b.title,"en")).map(a=><option value={a.slug}>{a.title}</option>)}</select></label>
+    <label><span class="sr-only">Support on the selected surface</span><select name="coverage">{Object.entries(coverageOptions).map(([value,label])=><option value={value}>{label}</option>)}</select></label>
+    <label><span class="sr-only">Sort order</span><select name="sort"><option value="popular">Featured first</option><option value="alphabetical">A–Z</option></select></label>
+    <noscript><button class="ex-button ex-primary" type="submit">View filtered Markdown</button></noscript>
+   </form>
+   <div class="ex-meta">
+    <output aria-live="polite" data-matrix-count>{rows.length} features × {agents.length} agents</output>
+    <nav aria-label="Matrix actions">
+     <button type="button" data-clear hidden>Clear filters</button>
+     <a href="/matrix.md" data-md>Markdown</a>
+     <button data-copy-link type="button" hidden>Copy link</button>
+    </nav>
+   </div>
+   <p role="status" data-feedback hidden></p>
+   <div class="grid-key" aria-label="Support key">{SUPPORT_STATUSES.map(status=><span class="ex-state" data-support={status}><b aria-hidden="true">{symbols[status]}</b>{statusLabels[status]}</span>)}</div>
+   <div class="grid-frame" role="region" aria-label="Scrollable compatibility table" tabindex="0">
+    <table data-power-matrix>
+     <caption class="sr-only">Current support. Use arrow keys to move between status links. Unknown means more evidence is needed.</caption>
+     <thead><tr>
+      <th scope="col">Feature</th>
+      {agents.map(a=><th scope="col" data-agent={a.slug} data-surface={a.surface}>
+       <a href={`/harnesses/${a.slug}`}>{a.title}</a>
+      </th>)}
+     </tr></thead>
+     <tbody>
+      {rows.map(row=>
+       <tr data-matrix-row={row.slug} data-terms={row.terms} data-values={row.packed}>
+        <th scope="row"><a href={`/features/${row.slug}`}>{row.title}</a></th>
+        {agents.map((agent,i)=>{
+         const value=selectedSupport(row.packed,i);
+         return <td data-support={value}><a aria-label={statusLabels[value]} href={comparisonCellUrl(row.slug,agent.slug)}>{symbols[value]}</a></td>;
+        })}
+       </tr>)}
+     </tbody>
+    </table>
+   </div>
+   <div class="ex-empty ex-panel" data-empty hidden>
+    <strong>No matching features</strong>
+    <p>Try another search or change the support filter.</p>
+    <button type="button" class="ex-reset" data-clear>Clear filters</button>
+   </div>
+   <div class="ex-info">
+    <p>Partial means conditions apply. Unknown means more evidence is needed. N/A means the feature doesn’t apply to that agent.</p>
+    <p>These checks cover the current version of each client. Open a feature for historical or preview records. <a href="/methodology">How we review sources</a> · <a href="/api/v1/matrix.json">Full JSON</a></p>
+   </div>
+  </main>
+ </SiteChrome>
 </BaseLayout>
-
 <script>
-  const controls = document.querySelector("[data-matrix-controls]");
-  const rows = [...document.querySelectorAll("[data-power-matrix] tbody tr")];
-  const columns = [...document.querySelectorAll("[data-matrix-column]")];
-  const count = document.querySelector("[data-matrix-count]");
-
-  function paintMatrix() {
-    if (!(controls instanceof HTMLFormElement)) return;
-    const values = new FormData(controls);
-    const query = String(values.get("q") ?? "").trim().toLowerCase();
-    const surface = String(values.get("surface") ?? "all");
-    const coverage = String(values.get("coverage") ?? "all");
-    const sort = String(values.get("sort") ?? "popular");
-
-    const compareElements = (left: Element, right: Element) => {
-      if (sort === "alphabetical") {
-        return (left.getAttribute("data-sort-alpha") ?? "").localeCompare(
-          right.getAttribute("data-sort-alpha") ?? ""
-        );
-      }
-      return Number(left.getAttribute("data-sort-popularity")) - Number(right.getAttribute("data-sort-popularity"));
-    };
-    const matrix = document.querySelector("[data-power-matrix]");
-    const headRow = matrix?.querySelector("thead tr");
-    const body = matrix?.querySelector("tbody");
-    if (headRow && body) {
-      for (const heading of [...headRow.querySelectorAll(":scope > [data-matrix-column]")].sort(compareElements)) {
-        headRow.appendChild(heading);
-      }
-      for (const row of rows) {
-        for (const cell of [...row.querySelectorAll(":scope > [data-matrix-column]")].sort(compareElements)) {
-          row.appendChild(cell);
-        }
-      }
-      for (const row of [...rows].sort(compareElements)) body.appendChild(row);
-    }
-
-    for (const column of columns) {
-      column.toggleAttribute(
-        "hidden",
-        surface !== "all" && column.getAttribute("data-surface") !== surface
-      );
-    }
-
-    let visible = 0;
-    for (const row of rows) {
-      const titleMatches =
-        !query || (row.getAttribute("data-title") ?? "").includes(query);
-      const statuses = [...row.querySelectorAll("[data-matrix-column]")]
-        .filter(
-          (cell) =>
-            surface === "all" || cell.getAttribute("data-surface") === surface
-        )
-        .map((cell) => cell.getAttribute("data-status"));
-      const hasSourced = statuses.some((status) => status !== "unknown");
-      const coverageMatches =
-        coverage === "all" ||
-        (coverage === "sourced" && hasSourced) ||
-        (coverage === "unknown" && !hasSourced);
-      const matches = titleMatches && coverageMatches;
-      row.toggleAttribute("hidden", !matches);
-      if (matches) visible += 1;
-    }
-    if (count) count.textContent = `${visible} ${visible === 1 ? "capability" : "capabilities"}`;
-
-    const url = new URL(window.location.href);
-    for (const [name, value] of [
-      ["q", query],
-      ["surface", surface === "all" ? "" : surface],
-      ["coverage", coverage === "all" ? "" : coverage],
-      ["sort", sort === "popular" ? "" : sort],
-    ]) {
-      if (value) url.searchParams.set(name, value);
-      else url.searchParams.delete(name);
-    }
-    history.replaceState({}, "", url);
-  }
-
-  if (controls instanceof HTMLFormElement) {
-    const params = new URLSearchParams(window.location.search);
-    for (const name of ["q", "surface", "coverage", "sort"]) {
-      const field = controls.elements.namedItem(name);
-      const value = params.get(name);
-      if (value && (field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) {
-        field.value = value;
-      }
-    }
-    controls.addEventListener("input", paintMatrix);
-    controls.addEventListener("change", paintMatrix);
-    paintMatrix();
-  }
+ import {startGrid} from "../lib/grid-browser";
+ startGrid();
 </script>

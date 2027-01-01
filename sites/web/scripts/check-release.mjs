@@ -93,6 +93,16 @@ const checks = [
     [`/${client}-integrations`, "text/html"],
     [`/${client}-integrations`, "text/markdown"],
   ]),
+  ...["harnesses", "features", "evidence"].flatMap((page) => [
+    [`/${page}`, "text/html"],
+    [`/${page}.md`, "text/markdown"],
+  ]),
+  ["/api/v1/evidence.json", "application/json"],
+  ["/matrix", "text/html"],
+  [
+    "/matrix.md?q=server+role&pin=codex-cli&surface=cli&coverage=sourced&sort=alphabetical",
+    "text/markdown",
+  ],
   ["/compare", "text/html"],
   [
     "/compare.md?a=codex-cli&b=claude-cli&view=status&q=server+role",
@@ -196,6 +206,25 @@ for (const [path, type] of checks) {
       assert.ok(
         rows.every((row) => row.includes(`#cell-${params.get(key)}-current`))
       );
+  } else if (type === "text/markdown" && path.startsWith("/matrix.md?")) {
+    const params = new URL(path, site).searchParams;
+    const href = text.match(/\[View this matrix\]\(([^)]+)\)/)?.[1];
+    assert.ok(href && new URL(href).pathname === "/matrix");
+    for (const [k, v] of params)
+      assert.equal(new URL(href).searchParams.get(k), v);
+    const clients = JSON.parse(
+      local("/api/v1/harnesses.json").toString()
+    ).items.filter((c) => c.surface === "cli");
+    assert.ok(
+      text.includes(`## Matrix (1 feature × ${clients.length} agents)`)
+    );
+    assert.ok(text.includes("| Feature | [Codex CLI]("));
+    assert.ok(
+      clients.every((c) =>
+        text.includes(`/features/mcp-server-role#cell-${c.slug}-current`)
+      )
+    );
+    assert.ok(!text.includes("#cell-chatgpt-web-current"));
   } else if (type === "text/markdown")
     assert.ok(
       raw.equals(local(path.endsWith(".md") ? path : `${path}.md`)),
@@ -249,6 +278,37 @@ for (const [path, type] of checks) {
           `${path} missing ${task.question}`
         );
       }
+  }
+  if (path === "/harnesses" || path === "/features") {
+    const entries = JSON.parse(local(`/api/v1${path}.json`).toString()).items;
+    assert.ok(
+      text.includes("data-dir-form") && text.includes("data-copy-link")
+    );
+    assert.equal(text.match(/data-dir-row="/g)?.length, entries.length);
+    assert.ok(entries.every((e) => text.includes(`href="${path}/${e.slug}"`)));
+  }
+  if (path === "/matrix") {
+    const cells = JSON.parse(local("/api/v1/matrix.json").toString()).cells;
+    assert.equal(
+      text.match(/#cell-[a-z0-9-]+-current"/g)?.length,
+      cells.length
+    );
+    assert.equal(
+      text.match(/data-matrix-row="/g)?.length,
+      new Set(cells.map((c) => c.feature)).size
+    );
+    assert.ok(
+      text.includes("ChatGPT web") &&
+        text.includes("ChatGPT desktop") &&
+        text.includes('name="pin"')
+    );
+  }
+  if (path === "/evidence") {
+    const rows = JSON.parse(local("/api/v1/evidence.json").toString()).items;
+    const total = new Set(rows.map((row) => row.href)).size;
+    assert.ok(text.includes(`data-total="${total}"`));
+    assert.equal(text.match(/data-ref-link/g)?.length, Math.min(12, total));
+    assert.ok(text.includes('href="/evidence.md"') && text.includes("#cell-"));
   }
   if (path === "/compare") {
     const features = JSON.parse(
@@ -316,6 +376,7 @@ for (const [path, type] of checks) {
     assert.ok(text.includes("/api/v1/mcp-registry.json"));
   if (
     path === "/api/v1/products.json" ||
+    path === "/api/v1/evidence.json" ||
     type === "application/zip" ||
     path === "/sitemap.xml" ||
     path === "/search-index.json"
