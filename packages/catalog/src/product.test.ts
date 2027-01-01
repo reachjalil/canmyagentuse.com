@@ -261,3 +261,36 @@ describe("product discovery", () => {
     expect(result.hits[0]?.path).toBe("/products/test-notes");
   });
 });
+
+it("distinguishes a dated public GET from a documentation review", () => {
+  const publicRead = {
+    url: "https://example.com/id",
+    status: 200,
+    task: "Check a record",
+    checkedAt: "2027-01-01T10:01:04Z",
+    result: "Found one matching item.",
+  };
+  const data = fixture();
+  expect(productSchema.safeParse({ ...data, publicRead }).success).toBe(false);
+  const logged = {
+    ...data,
+    unauthenticated: {
+      ...data.unauthenticated,
+      publicApiWithoutCredentials: true,
+      actions: [
+        { ...first(data.unauthenticated.actions), accessMethod: "public-api" },
+      ],
+    },
+    publicRead,
+  };
+  const product = productSchema.parse(logged);
+  expect(productRecord(product).publicRead).toEqual(publicRead);
+  expect(productMarkdown(product)).toContain(publicRead.url);
+  expect(productMarkdown(product)).toContain(publicRead.result);
+  expect(
+    productSchema.safeParse({
+      ...logged,
+      publicRead: { ...publicRead, status: 404 },
+    }).success
+  ).toBe(false);
+});

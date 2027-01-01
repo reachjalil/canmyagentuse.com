@@ -17,7 +17,7 @@
     "GitHub Copilot MCP"
   ],
   "summary": "Read public repositories without an account, then operate authorized issues, pull requests, and repositories through official remote or local MCP, the gh CLI, or the REST API.",
-  "scope": "GitHub.com repository and collaboration operations through the REST API, gh CLI, and GitHub’s official MCP server (remote at api.githubcopilot.com/mcp and a local Docker or binary). GitHub Copilot chat surfaces are a separate product; Copilot licenses and org MCP policies can still gate some MCP tools and some IDE setups. GitHub Enterprise Server does not host the remote MCP server. Documentation reviewed on 2026-09-09; no account, OAuth, MCP, clone, or issue operation was live-tested.",
+  "scope": "GitHub.com repository and collaboration operations through the REST API, gh CLI, and GitHub’s official MCP server (remote at api.githubcopilot.com/mcp and a local Docker or binary). GitHub Copilot chat surfaces are a separate product; Copilot licenses and org MCP policies can still gate some MCP tools and some IDE setups. GitHub Enterprise Server does not host the remote MCP server. Documentation reviewed on 2026-09-09; the separate public GET check did not test OAuth, MCP, cloning or any write.",
   "bestFor": "Summarizing one public or authorized issue, then considering later writes after a person approves the change.",
   "unauthenticated": {
     "usefulWithoutAccount": true,
@@ -153,7 +153,7 @@
     {
       "title": "Read one issue",
       "actor": "Agent",
-      "detail": "Retrieve the named issue and report number, title, state, and URL. Expected output is those fields, not a created pull request. This is the proposed first task, not a live test."
+      "detail": "Retrieve the named issue and report number, title, state, and URL. Expected output is those fields, not a created pull request. The public GET check below covers issue identity and the title field."
     },
     {
       "title": "Review any write",
@@ -250,7 +250,7 @@
   "socialTitle": "Can my agent use GitHub?",
   "socialDescription": "Public REST reads need no account. Private work uses official MCP, gh, or the REST API after OAuth or a token. Copilot chat is a separate product.",
   "description": "Read public GitHub data without an account, then operate authorized issues and repositories through official MCP, the gh CLI, or the REST API.",
-  "llmSummary": "GitHub documents official remote MCP at api.githubcopilot.com/mcp and a local MCP server, plus gh CLI and REST. Unauthenticated public REST is 60 requests/hour/IP. Signup is a browser flow with email verification. Connection uses OAuth, PAT, or gh auth login. MCP is available regardless of plan; some tools inherit paid GitHub or Copilot feature licenses. Copilot IDE MCP policy can apply in Copilot Business/Enterprise orgs. GitHub Enterprise Server does not host remote MCP. Default MCP toolsets: context, repos, issues, pull_requests, users. Read-only mode is documented. MCP Apps remain unverified. Copilot chat is out of scope. Reviewed 2026-09-09 from documentation; no live test.",
+  "llmSummary": "GitHub documents official remote MCP at api.githubcopilot.com/mcp and a local MCP server, plus gh CLI and REST. Unauthenticated public REST is 60 requests/hour/IP. Signup is a browser flow with email verification. Connection uses OAuth, PAT, or gh auth login. MCP is available regardless of plan; some tools inherit paid GitHub or Copilot feature licenses. Copilot IDE MCP policy can apply in Copilot Business/Enterprise orgs. GitHub Enterprise Server does not host remote MCP. Default MCP toolsets: context, repos, issues, pull_requests, users. Read-only mode is documented. MCP Apps remain unverified. Copilot chat is out of scope. Documentation reviewed 2026-09-09. A separate public issue read returned HTTP 200 on 2027-01-01.",
   "audience": "People and agents evaluating GitHub repository access, issues, pull requests, and MCP or CLI setup.",
   "contentKind": "product",
   "status": "published",
@@ -263,7 +263,7 @@
     "oauth",
     "account-setup"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-04",
   "canonicalPath": "/products/github",
   "previewImageAlt": "Can My Agent Use guide to GitHub MCP, CLI, REST API, and account setup.",
@@ -311,11 +311,18 @@
         "cli"
       ]
     }
-  ]
+  ],
+  "publicRead": {
+    "url": "https://api.github.com/repos/octocat/Hello-World/issues/7",
+    "task": "Read a public issue",
+    "checkedAt": "2027-01-01T19:47:38.812Z",
+    "result": "Issue #7, title field present, HTML link matches the requested issue.",
+    "status": 200
+  }
 }
 ---
 
-GitHub is a good fit for a bounded issue or file read. For a **public** repository, an agent can call the REST API without an account, within the unauthenticated rate limit. For a **private** repository, a person must authorize OAuth, a token, or `gh` login first. The useful first handoff is: name `owner/repo` and one issue number, and ask for number, title, state, and URL. Stop before comments that change state, pull-request creation, or merges. This guide is GitHub the service, not GitHub Copilot chat. Documentation review only; no live test.
+GitHub is a good fit for a bounded issue or file read. For a **public** repository, an agent can call the REST API without an account, within the unauthenticated rate limit. For a **private** repository, a person must authorize OAuth, a token, or `gh` login first. The useful first handoff is: name `owner/repo` and one issue number, and ask for number, title, state, and URL. Stop before comments that change state, pull-request creation, or merges. This guide is GitHub the service, not GitHub Copilot chat. We checked one public issue read separately. No agent client or account was tested.
 
 ## Choose the route for the task
 

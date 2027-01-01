@@ -54,11 +54,7 @@
         "status": "conditional",
         "summary": "Register programmatically; verify email for full sending.",
         "detail": "Agent signup accepts a human email and returns an API key and inbox. A six-digit OTP goes to the supplied email and can be submitted with agent.verify(). Before verification, sending is limited to the signup address. Access to that existing email remains a prerequisite; the documentation does not require manual OTP entry in every setup. Creating additional inboxes is a separate authenticated operation.",
-        "sourceIds": [
-          "agent-onboarding",
-          "quickstart",
-          "api-key"
-        ]
+        "sourceIds": ["agent-onboarding", "quickstart", "api-key"]
       },
       "useProduct": {
         "id": "use-product",
@@ -115,21 +111,14 @@
         "status": "human-step",
         "summary": "Create an Airtable account in the browser.",
         "detail": "Airtable documents creating an account with email, SSO, Google credentials, or Apple ID, then Continue and on-screen instructions. Autonomous signup is not verified. Paid workspaces are billed separately; Owners manage plan changes.",
-        "sourceIds": [
-          "signup"
-        ]
+        "sourceIds": ["signup"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read, analyze and make approved record changes through documented routes.",
         "detail": "After connection, an agent can list or inspect records, analyze them, create records and update existing records when the user has the needed Airtable role and scopes. Commenter and Read-only users can read through MCP but cannot create or update records. Base field and table restrictions also apply to API and MCP writes. This is a documentation review, not a live agent test.",
-        "sourceIds": [
-          "mcp",
-          "mcp-dev",
-          "api",
-          "base-permissions"
-        ]
+        "sourceIds": ["mcp", "mcp-dev", "api", "base-permissions"]
       },
       "signupSources": [
         {
@@ -159,9 +148,7 @@
         "status": "conditional",
         "summary": "Research and cart actions are documented.",
         "detail": "Alexa for Shopping supports product comparison and shopping assistance in Amazon’s experience. Do not generalize this to every third-party agent.",
-        "sourceIds": [
-          "assistant"
-        ]
+        "sourceIds": ["assistant"]
       },
       "signupSources": [],
       "sourceSha256": "5a912ac29c040646cfe9c73d15d32bdeb06dc522ee5cd8609d33b4057a8834dd"
@@ -183,9 +170,7 @@
         "status": "conditional",
         "summary": "Catalog discovery is a separate capability.",
         "detail": "The general-admission guide covers showing lookup and order creation. Its sample dates and prices are examples, not current availability.",
-        "sourceIds": [
-          "ordering"
-        ]
+        "sourceIds": ["ordering"]
       },
       "signupSources": [],
       "sourceSha256": "02714fa6e03f0975020dfa773ab339d9c265bc86fb1c8dc76dfb13e49eb820c3"
@@ -200,20 +185,14 @@
         "status": "human-step",
         "summary": "Create a free Asana account or request a developer sandbox in the browser.",
         "detail": "Asana’s developer overview tells people to choose a test workspace: use an existing workspace, create a free account, or request a developer sandbox for premium features not on free. Autonomous signup, email verification, and organization setup are not verified.",
-        "sourceIds": [
-          "overview"
-        ]
+        "sourceIds": ["overview"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read, create and update permitted tasks and projects.",
         "detail": "Use get_tasks to read incomplete work in one named project and inspect its due dates. The advanced search_tasks tool requires Premium; get_tasks is the documented alternative for non-Premium workspaces. This read plan does not make MCP authorization read-only. Approve any later task change separately and fetch the task again to verify the result.",
-        "sourceIds": [
-          "mcp-tools",
-          "create-task",
-          "oauth-scopes"
-        ]
+        "sourceIds": ["mcp-tools", "create-task", "oauth-scopes"]
       },
       "signupSources": [
         {
@@ -243,9 +222,7 @@
         "status": "conditional",
         "summary": "Find a showing and prepare a checkout.",
         "detail": "Atom offers discovery with a checkout URL and an API ordering route. Availability must be resolved for the actual venue and showing.",
-        "sourceIds": [
-          "agents"
-        ]
+        "sourceIds": ["agents"]
       },
       "signupSources": [],
       "sourceSha256": "b5b246eb4acd9a02d68057aa6315a556672e2685f21f8ee900aa8b222182c4ae"
@@ -267,9 +244,7 @@
         "status": "agent-ready",
         "summary": "Research products and store availability.",
         "detail": "The Products and Stores APIs expose catalog and store information. That is a discovery capability, not an order confirmation.",
-        "sourceIds": [
-          "apis"
-        ]
+        "sourceIds": ["apis"]
       },
       "signupSources": [],
       "sourceSha256": "6672bb4bf81d196c70b17a7a15c73303adb834d8146314ff02ff17edfc3564d4"
@@ -284,9 +259,7 @@
         "status": "human-step",
         "summary": "Create the Box account in a browser first.",
         "detail": "Box’s free developer plan page describes an interactive signup: visit the developer signup page, enter name, email, and password, accept terms, and confirm the email. A free developer account includes Developer Console access, 10 GB storage, a 250 MB upload limit, and 1,000 AI units per month. Autonomous signup is not verified here.",
-        "sourceIds": [
-          "developer-plan"
-        ]
+        "sourceIds": ["developer-plan"]
       },
       "useProduct": {
         "id": "use-product",
@@ -322,19 +295,14 @@
         "status": "conditional",
         "summary": "Start a preview before signing in.",
         "detail": "Wrangler 4.102.0+ can provision a temporary preview after the required policy acceptance. The owner must complete the claim within 60 minutes; permanent signup and ongoing authorization remain separate.",
-        "sourceIds": [
-          "preview"
-        ]
+        "sourceIds": ["preview"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Deploy Workers and use authorized tools.",
         "detail": "Wrangler provides the deployment route; Cloudflare MCP exposes account operations within the granted permissions. Preview credentials have limited capabilities.",
-        "sourceIds": [
-          "preview",
-          "mcp"
-        ]
+        "sourceIds": ["preview", "mcp"]
       },
       "signupSources": [
         {
@@ -357,9 +325,7 @@
         "status": "human-step",
         "summary": "Create the Dropbox account in a browser or app first.",
         "detail": "Dropbox documents an interactive sign-up on dropbox.com or in the desktop or mobile app, including email and password or Continue with Google or Apple, plus agreement to Dropbox terms. The flow can continue with 2 GB Dropbox Basic or a paid plan. Autonomous signup is not verified here.",
-        "sourceIds": [
-          "create-account"
-        ]
+        "sourceIds": ["create-account"]
       },
       "useProduct": {
         "id": "use-product",
@@ -395,21 +361,14 @@
         "status": "unknown",
         "summary": "Autonomous account signup is not verified.",
         "detail": "MCP starts with an existing Evernote sign-in. The legacy developer FAQ says account creation is not exposed through its public API; this does not establish whether an agent can complete web signup.",
-        "sourceIds": [
-          "mcp-auth",
-          "legacy-faq"
-        ]
+        "sourceIds": ["mcp-auth", "legacy-faq"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "conditional",
         "summary": "Read notes and make approved changes.",
         "detail": "Eligible beta accounts have official tools for note retrieval, editing, organization and tasks. Check the live client tool list and account permissions; an export also supports analysis of the supplied copy.",
-        "sourceIds": [
-          "mcp",
-          "mcp-tools",
-          "export"
-        ]
+        "sourceIds": ["mcp", "mcp-tools", "export"]
       },
       "signupSources": [
         {
@@ -439,21 +398,14 @@
         "status": "conditional",
         "summary": "Try hosted search before creating an account.",
         "detail": "Limited hosted MCP search can start without your own key. Account-backed use starts in Exa’s dashboard; the reviewed billing page documents free account credits but does not establish autonomous account creation.",
-        "sourceIds": [
-          "mcp",
-          "billing"
-        ]
+        "sourceIds": ["mcp", "billing"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Search, read chosen URLs, and return a cited result.",
         "detail": "Use Search for discovery and Contents for known URLs. Exa Agent can run longer research and return structured output with grounding citations. Keep a returned run ID and inspect completion before treating a running job as a finished answer.",
-        "sourceIds": [
-          "search",
-          "agent",
-          "mcp"
-        ]
+        "sourceIds": ["search", "agent", "mcp"]
       },
       "signupSources": [
         {
@@ -483,21 +435,14 @@
         "status": "human-step",
         "summary": "Create the Figma account in a browser first.",
         "detail": "Figma’s help describes an interactive signup at figma.com: email and password, or Continue with Google, then email verification. Anyone can create a free account. Starter teams are documented as 3 collaborative files with 3 pages each. Autonomous signup is not verified here.",
-        "sourceIds": [
-          "signup"
-        ]
+        "sourceIds": ["signup"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read design context for one linked frame when the seat and client allow it; treat canvas writes as a later Full-seat step.",
         "detail": "The REST API documents GET /v1/files/:key with file_content:read. The remote MCP server documents get_design_context, get_metadata, get_screenshot, and whoami. Remote MCP is link-based. Write tool use_figma is remote-only, requires a Full seat and edit permission, and is documented as beta quality. View and Collab seats have very small monthly MCP read limits. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "files",
-          "mcp-tools",
-          "rate-limits",
-          "write-canvas"
-        ]
+        "sourceIds": ["files", "mcp-tools", "rate-limits", "write-canvas"]
       },
       "signupSources": [
         {
@@ -520,20 +465,14 @@
         "status": "conditional",
         "summary": "Start with limited keyless work; create an account for broader access.",
         "detail": "The keyless MCP route needs no account or API key. Firecrawl advertises a free API-key account with 1,000 credits and higher allowances. This guide does not establish autonomous durable-account creation.",
-        "sourceIds": [
-          "keyless",
-          "limits"
-        ]
+        "sourceIds": ["keyless", "limits"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Extract one public page and verify the page outcome.",
         "detail": "Scrape can produce Markdown or structured JSON. Confirm both the Firecrawl request result and data.metadata.statusCode: a successful API call can contain a target-page error. Larger crawls, research jobs and browser sessions need their own status and completion checks.",
-        "sourceIds": [
-          "scrape",
-          "tools"
-        ]
+        "sourceIds": ["scrape", "tools"]
       },
       "signupSources": [
         {
@@ -563,20 +502,14 @@
         "status": "human-step",
         "summary": "Create a personal GitHub account in a browser and verify email.",
         "detail": "GitHub documents signup at github.com/signup, including Continue with Google. Email verification is required for basic tasks such as creating a repository. Enterprise Managed Users and GitHub Enterprise Server accounts are created by the organization, not this flow. Autonomous account creation is not verified here.",
-        "sourceIds": [
-          "signup"
-        ]
+        "sourceIds": ["signup"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read issues, files, and repositories when the token allows it; treat writes as a later human-approved step.",
         "detail": "Official MCP default toolsets include context, repos, issues, pull_requests, and users. Read-only mode restricts tools to reads. The REST API and gh issue view can retrieve one issue. This is documented capability, not a completed live agent run. GitHub Copilot chat is a separate product from this GitHub service guide.",
-        "sourceIds": [
-          "mcp",
-          "cli-issue",
-          "api"
-        ]
+        "sourceIds": ["mcp", "cli-issue", "api"]
       },
       "signupSources": [
         {
@@ -599,20 +532,14 @@
         "status": "human-step",
         "summary": "Create the Google account first.",
         "detail": "Google documents an interactive account-creation flow. The Gmail API quickstart assumes you already have an account with Gmail enabled. Autonomous signup is not verified here.",
-        "sourceIds": [
-          "account",
-          "quickstart"
-        ]
+        "sourceIds": ["account", "quickstart"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read first; add write access deliberately.",
         "detail": "The API supports mailbox operations under OAuth scopes. gmail.readonly excludes writes; gmail.compose can draft AND send. Google’s current Gmail MCP tool list is create_draft, get_thread, label_message, label_thread, list_drafts, list_labels, search_threads, unlabel_message, and unlabel_thread. No send tool is listed.",
-        "sourceIds": [
-          "scopes",
-          "mcp"
-        ]
+        "sourceIds": ["scopes", "mcp"]
       },
       "signupSources": [
         {
@@ -642,11 +569,7 @@
         "status": "human-step",
         "summary": "Create or select the Google account first.",
         "detail": "Google’s account and Calendar help pages document an interactive browser sign-up and sign-in flow. The Calendar API quickstart assumes a Google account with Calendar enabled, so autonomous account creation is not verified here.",
-        "sourceIds": [
-          "account",
-          "calendar-start",
-          "quickstart"
-        ]
+        "sourceIds": ["account", "calendar-start", "quickstart"]
       },
       "useProduct": {
         "id": "use-product",
@@ -701,11 +624,7 @@
         "status": "human-step",
         "summary": "Create or select the Google account first.",
         "detail": "Google’s account help and Docs getting-started page describe an interactive browser sign-in at docs.google.com. The Docs API Python quickstart assumes a Google Cloud project and a Google Account, so autonomous account creation is not verified here.",
-        "sourceIds": [
-          "account",
-          "docs-start",
-          "quickstart"
-        ]
+        "sourceIds": ["account", "docs-start", "quickstart"]
       },
       "useProduct": {
         "id": "use-product",
@@ -756,11 +675,7 @@
         "status": "human-step",
         "summary": "Create or select the Google account first.",
         "detail": "Google’s account help and Drive getting-started page describe an interactive browser sign-in. The Drive API Python quickstart assumes a Google Cloud project and a Google account with Drive enabled, so autonomous account creation is not verified here.",
-        "sourceIds": [
-          "account",
-          "drive-start",
-          "quickstart"
-        ]
+        "sourceIds": ["account", "drive-start", "quickstart"]
       },
       "useProduct": {
         "id": "use-product",
@@ -814,10 +729,7 @@
         "status": "human-step",
         "summary": "Create or select the Google account first.",
         "detail": "Google’s account help describes an interactive browser sign-in. The Sheets API Python quickstart assumes a Google Cloud project and a Google Account, so autonomous account creation is not verified here.",
-        "sourceIds": [
-          "account",
-          "quickstart"
-        ]
+        "sourceIds": ["account", "quickstart"]
       },
       "useProduct": {
         "id": "use-product",
@@ -861,10 +773,7 @@
         "status": "human-step",
         "summary": "Create or select the Google account first.",
         "detail": "Google’s account help describes an interactive browser sign-in. The Slides API Python quickstart assumes a Google Cloud project and a Google Account, so autonomous account creation is not verified here.",
-        "sourceIds": [
-          "account",
-          "quickstart"
-        ]
+        "sourceIds": ["account", "quickstart"]
       },
       "useProduct": {
         "id": "use-product",
@@ -907,22 +816,14 @@
         "status": "human-step",
         "summary": "Create the first HubSpot account in a browser.",
         "detail": "HubSpot’s help describes interactive signup with name and email, Google login, or Apple ID. Standard accounts can be free or paid. After a standard account exists, the official CLI can create a developer test account with hs test-account create. That provisions an isolated test portal; it is not autonomous new-customer signup and is not a production CRM.",
-        "sourceIds": [
-          "setup-account",
-          "account-types",
-          "test-accounts"
-        ]
+        "sourceIds": ["setup-account", "account-types", "test-accounts"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Search permitted CRM records after authorization; treat creates and updates as a later human-approved step.",
         "detail": "The CRM Search API documents POST /crm/objects/2026-03/{object}/search with a Bearer token. The remote MCP server, generally available as of April 13, 2026, can read CRM records, activities, marketing content, and conversations, and can write selected CRM records, activities, landing pages, blog posts, campaigns, and marketing email drafts. All MCP actions follow the authenticated user’s HubSpot permissions. If Sensitive Data is on, activity objects and conversation data are blocked on MCP only. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "search",
-          "mcp",
-          "mcp-ga"
-        ]
+        "sourceIds": ["search", "mcp", "mcp-ga"]
       },
       "signupSources": [
         {
@@ -959,23 +860,14 @@
         "status": "conditional",
         "summary": "Start locally; choose Cloud separately.",
         "detail": "Local desktop and terminal workflows start from the app and its profile, without requiring Joplin Cloud. Cloud has a separate account and subscription; autonomous Cloud signup is not verified.",
-        "sourceIds": [
-          "overview",
-          "terminal",
-          "cloud-login",
-          "plans"
-        ]
+        "sourceIds": ["overview", "terminal", "cloud-login", "plans"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read notes and make approved changes.",
         "detail": "Use enabled MCP tools, authenticated Data API requests or terminal commands. Read and write capabilities depend on the route; the shared local token has no permission scopes.",
-        "sourceIds": [
-          "mcp-spec",
-          "data-api",
-          "terminal"
-        ]
+        "sourceIds": ["mcp-spec", "data-api", "terminal"]
       },
       "signupSources": [
         {
@@ -1019,18 +911,14 @@
         "status": "human-step",
         "summary": "Sign up with a work email and create a workspace in the browser.",
         "detail": "Linear’s start guide tells new users to sign up with a work email and create a workspace for the organization. Creating a workspace also creates a default team with the same name. The documented demo workspace is local to the browser and is not this signup. Autonomous account creation is not verified.",
-        "sourceIds": [
-          "start-guide"
-        ]
+        "sourceIds": ["start-guide"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read issues and make permitted updates.",
         "detail": "Documented GraphQL queries and mutations support issue workflows. Confirm the target team and approved change; inspect both returned data and GraphQL errors before reporting success.",
-        "sourceIds": [
-          "graphql"
-        ]
+        "sourceIds": ["graphql"]
       },
       "signupSources": [
         {
@@ -1053,22 +941,14 @@
         "status": "human-step",
         "summary": "Create or join a Microsoft 365 work or school tenant in a browser.",
         "detail": "Graph chat APIs and Teams app development require a work or school Microsoft 365 account. A personal Microsoft account can sign up for the Microsoft 365 Developer Program, but it cannot be used directly to build Teams apps or call these chat APIs. Qualifying developers can request an E5 instant sandbox after joining the program. Autonomous tenant creation is not verified here.",
-        "sourceIds": [
-          "prereqs",
-          "dev-program",
-          "sandbox"
-        ]
+        "sourceIds": ["prereqs", "dev-program", "sandbox"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "List chats and read a small page of messages when the token allows it; treat sends and deletes as a later human-approved step.",
         "detail": "Graph documents GET /me/chats and GET /chats/{chat-id}/messages. List messages supports $top up to 50. Compliance can hide content. Personal Microsoft accounts are not supported. The Copilot Studio Teams MCP preview lists matching tools such as mcp_graph_chat_listChats and mcp_graph_chat_listChatMessages. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "list-chats",
-          "list-messages",
-          "mcp-teams"
-        ]
+        "sourceIds": ["list-chats", "list-messages", "mcp-teams"]
       },
       "signupSources": [
         {
@@ -1105,22 +985,14 @@
         "status": "conditional",
         "summary": "Provision a 72-hour claimable project without an account, or create a Neon account in the Console.",
         "detail": "Claimable Neon documents POST https://claimable.neon.tech/v1/agent/identity and neon claim create for agents when no human is present. No account or payment details are required. A human later claims the project into an organization. Unclaimed projects expire in 72 hours. A durable Neon account is a separate browser flow at console.neon.tech. Claimable Neon is not autonomous new-customer signup for a paid organization.",
-        "sourceIds": [
-          "claimable",
-          "claimable-page",
-          "quickstart"
-        ]
+        "sourceIds": ["claimable", "claimable-page", "quickstart"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "List the project and inspect schema or run inspect_database; treat SQL writes, branch deletes, and project deletes as a later human-approved step.",
         "detail": "After claimable credentials or an API key exist, GET https://console.neon.tech/api/v2/projects lists authorized projects. The CLI first reads are neon projects list and neon branches list. Hosted MCP can list and describe projects, inspect schema, and run SQL. Neon recommends MCP for development and testing, not production. Schema writes should go through a temporary-branch workflow. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "mcp",
-          "api-keys",
-          "cli-quickstart"
-        ]
+        "sourceIds": ["mcp", "api-keys", "cli-quickstart"]
       },
       "signupSources": [
         {
@@ -1157,23 +1029,14 @@
         "status": "conditional",
         "summary": "Deploy an anonymous preview first, or create a Netlify account in the browser.",
         "detail": "The CLI documents netlify deploy --allow-anonymous for agents that need a temporary project without credentials. You have one hour to claim it by logging in or creating an account. Netlify Drop also lets you deploy first and claim later; unsigned drops get a temporary password and are published as-is (Netlify only runs a build when you are signed in). Ordinary signup is at app.netlify.com/signup. Autonomous account creation is not verified here.",
-        "sourceIds": [
-          "cli",
-          "drop",
-          "import-repo"
-        ]
+        "sourceIds": ["cli", "drop", "import-repo"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "List authorized sites, then publish a draft deploy; treat production deploys and env-var writes as a later human-approved step.",
         "detail": "The REST API documents GET https://api.netlify.com/api/v1/sites with a Bearer token. The CLI default for netlify deploy is a unique draft URL; --prod publishes production. Production deploys consume 15 credits on credit-based plans; deploy previews and failed deploys are not metered that way. The remote MCP server equips an agent with Netlify CLI and platform context. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "api",
-          "cli",
-          "mcp",
-          "plans"
-        ]
+        "sourceIds": ["api", "cli", "mcp", "plans"]
       },
       "signupSources": [
         {
@@ -1210,10 +1073,7 @@
         "status": "human-step",
         "summary": "Create a Notion account in the browser, then create or join a workspace.",
         "detail": "Notion documents login with email verification code or password, Google, Apple, Microsoft, passkeys, or SAML SSO on Business or Enterprise. Hide My Email with Apple creates a new Notion-only address. Workspaces are created from the workspace switcher via Join or create workspace, then Create workspace. Joining someone else’s workspace needs an admin invite unless allowed email domains are enabled. Autonomous signup is not verified.",
-        "sourceIds": [
-          "login",
-          "workspaces"
-        ]
+        "sourceIds": ["login", "workspaces"]
       },
       "useProduct": {
         "id": "use-product",
@@ -1255,20 +1115,14 @@
         "status": "conditional",
         "summary": "The local file route starts with a vault.",
         "detail": "Obsidian stores notes in a local folder. Working with those files does not establish an account signup flow; Sync has separate account and subscription requirements.",
-        "sourceIds": [
-          "files",
-          "sync"
-        ]
+        "sourceIds": ["files", "sync"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read and update notes in your vault.",
         "detail": "Use file access or the official CLI. The CLI controls the desktop application and requires it to run; it is not a generic headless server.",
-        "sourceIds": [
-          "files",
-          "cli"
-        ]
+        "sourceIds": ["files", "cli"]
       },
       "signupSources": [
         {
@@ -1298,20 +1152,14 @@
         "status": "human-step",
         "summary": "Create a Microsoft account in a browser, or use an existing work or school account.",
         "detail": "Microsoft Support documents creating a Microsoft account for consumer services. Child accounts need a parent or guardian to finish setup. Work or school OneNote lives in a Microsoft 365 tenant and is provisioned by an administrator, not this consumer signup. Autonomous account creation is not verified.",
-        "sourceIds": [
-          "signup"
-        ]
+        "sourceIds": ["signup"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "List notebooks and read one page after delegated consent; treat creates and HTML updates as later human-approved steps.",
         "detail": "GET https://graph.microsoft.com/v1.0/me/onenote/notebooks lists notebooks the signed-in user can access. GET pages/{id}/content returns page HTML. GET pages requests return the top 20 entries by default and include @odata.nextLink. Backup and restore of sections or notebooks is called out as an API limitation. Graph returns 429 with Retry-After when throttled. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "notebooks",
-          "content",
-          "throttling"
-        ]
+        "sourceIds": ["notebooks", "content", "throttling"]
       },
       "signupSources": [
         {
@@ -1334,10 +1182,7 @@
         "status": "human-step",
         "summary": "Create and confirm the Postmark account yourself.",
         "detail": "Postmark's getting-started flow assumes a free account and a confirmed email. An Account Owner must submit the account for manual approval before sending to recipients outside domains you own; the reviewed docs do not establish autonomous signup or approval.",
-        "sourceIds": [
-          "get-started",
-          "approval"
-        ]
+        "sourceIds": ["get-started", "approval"]
       },
       "useProduct": {
         "id": "use-product",
@@ -1380,23 +1225,14 @@
         "status": "human-step",
         "summary": "A person creates the Resend account and accepts its terms.",
         "detail": "Resend's signup page supports email and password, Google, or GitHub. The page asks the person to accept Resend's Terms, Acceptable Use, and Privacy Policy. Resend says every account, including Free, has immediate production access with no sandbox or approval wait; DNS verification is still required before sending from a custom domain. This review found no evidence that an agent can independently complete signup, identity checks, or domain ownership.",
-        "sourceIds": [
-          "signup",
-          "production-approval"
-        ]
+        "sourceIds": ["signup", "production-approval"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "conditional",
         "summary": "An authorized agent can prepare, send, inspect, and track email when the sender and credential permit it.",
         "detail": "The MCP server and REST API cover sending, retrieval, domains, contacts, templates, broadcasts, logs, webhooks, and more; the official CLI exposes the API surface as structured terminal commands. A send call returns an email ID and means Resend accepted the request. It does not prove that the recipient's mail server accepted the message: `email.sent` means Resend will attempt delivery, while `email.delivered` means delivery to the recipient's mail server. Use a webhook or retrieve the email record to read the resulting `last_event`.",
-        "sourceIds": [
-          "remote-mcp",
-          "api-send",
-          "api-get",
-          "events",
-          "webhooks"
-        ]
+        "sourceIds": ["remote-mcp", "api-send", "api-get", "events", "webhooks"]
       },
       "signupSources": [
         {
@@ -1439,11 +1275,7 @@
         "status": "agent-ready",
         "summary": "Query and update permitted CRM records.",
         "detail": "Hosted SObject tools query and change CRM records under the authenticated user’s object, field, and sharing permissions. Start with SObject Reads; creation, updates, and deletion require a server that exposes those operations.",
-        "sourceIds": [
-          "sobject",
-          "reads",
-          "servers"
-        ]
+        "sourceIds": ["sobject", "reads", "servers"]
       },
       "signupSources": [
         {
@@ -1494,21 +1326,14 @@
         "status": "unknown",
         "summary": "Autonomous account creation is not verified.",
         "detail": "Sentry documents web signup and organization setup. Creating a project inside an authorized organization is a separate API capability and does not prove an agent can create a new user or organization.",
-        "sourceIds": [
-          "getting-started",
-          "data-region",
-          "project-create"
-        ]
+        "sourceIds": ["getting-started", "data-region", "project-create"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read issues and perform approved triage.",
         "detail": "Official MCP and CLI routes support inspection and permitted issue updates. Confirm the organization, project and exact issue before changing status; a resolved issue is not evidence of a deployed code fix.",
-        "sourceIds": [
-          "mcp-permissions",
-          "cli-issues"
-        ]
+        "sourceIds": ["mcp-permissions", "cli-issues"]
       },
       "signupSources": [
         {
@@ -1545,20 +1370,14 @@
         "status": "human-step",
         "summary": "Create a workspace in a browser and confirm the email code.",
         "detail": "Slack’s help sends people to slack.com/get-started#/createnew, then an email confirmation code, then Create a Workspace. The creator becomes Workspace Primary Owner. Continue with Apple or Google is documented. Autonomous workspace creation is not verified. Salesforce-linked workspace creation is a separate Salesforce-owned flow.",
-        "sourceIds": [
-          "signup"
-        ]
+        "sourceIds": ["signup"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read a named channel or thread when history scopes are granted; treat sends, channel creation, and file uploads as later human-approved steps.",
         "detail": "Official MCP documents search, channel and thread reads, send and draft, reactions, canvases, lists, user lookup, and a two-step file upload. Each tool lists required user scopes; search:read.public does not grant chat:write. Web API conversations.history is a bounded first read: channel ID, optional limit, cursor pagination. Marketplace and internal apps have Tier 3 limits on that method (50+ per minute); commercially distributed non-Marketplace apps created after 29 May 2025 are limited to 1 request per minute with a default and maximum limit of 15. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "mcp",
-          "history",
-          "api"
-        ]
+        "sourceIds": ["mcp", "history", "api"]
       },
       "signupSources": [
         {
@@ -1581,23 +1400,14 @@
         "status": "conditional",
         "summary": "Provision an expiring test sandbox from the CLI without a prior account, or create a live Stripe account in the Dashboard.",
         "detail": "Stripe tells coding agents to install @stripe/cli and run stripe sandbox create --help. If the CLI is not logged in, sandbox create provisions a sandbox with working test keys, no account registration required. Pass --email or --from-git. Use --non-interactive for agents. The sandbox expires after seven days unless claimed with stripe sandbox claim. A live account is a separate human flow: create the account, complete the checklist, and verify the business. After live services are activated, the business origin country cannot be changed.",
-        "sourceIds": [
-          "sandboxes",
-          "cli-sandbox",
-          "account-setup"
-        ]
+        "sourceIds": ["sandboxes", "cli-sandbox", "account-setup"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Build an integration, read or update permitted Stripe resources, run eligible reports, or provision supported Projects services.",
         "detail": "MCP provides API discovery, parameter lookup, reads, writes, account identification, documentation search, and implementation planning. Start with an account check and a small sandbox customer list. Reporting availability varies by workflow: consult the preview breakdown below. Projects adds a separate CLI provisioning route. Live billing changes and paid upgrades need authorization for the specific action. These are documented capabilities, not completed agent runs.",
-        "sourceIds": [
-          "mcp",
-          "analytics",
-          "projects",
-          "sandboxes"
-        ]
+        "sourceIds": ["mcp", "analytics", "projects", "sandboxes"]
       },
       "signupSources": [
         {
@@ -1634,20 +1444,14 @@
         "status": "unknown",
         "summary": "Account signup is not verified.",
         "detail": "The documented provisioning workflow starts with an existing Supabase account and organization. Creating a database project does not establish autonomous signup of that developer account.",
-        "sourceIds": [
-          "oauth-integration"
-        ]
+        "sourceIds": ["oauth-integration"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Inspect a schema and apply approved changes.",
         "detail": "Official management operations and migration workflows support database development. Permission and environment selection determine which reads and writes the agent can perform.",
-        "sourceIds": [
-          "management-api",
-          "migrations",
-          "personal-tokens"
-        ]
+        "sourceIds": ["management-api", "migrations", "personal-tokens"]
       },
       "signupSources": [
         {
@@ -1670,20 +1474,14 @@
         "status": "human-step",
         "summary": "Create the first Trello account in a browser.",
         "detail": "Trello’s help sends new invitees to https://trello.com/signup and requires email verification before an invited person can join a board. Autonomous signup is not verified here.",
-        "sourceIds": [
-          "add-person"
-        ]
+        "sourceIds": ["add-person"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Read the authorized member and a small board or card set; treat writes, archives, and Planner changes as a later human-approved step.",
         "detail": "The REST API documents GET /1/members/me and GET /1/members/me/boards after a key and token are present. Trello MCP can view the member profile and workspace, view and create boards, view and move lists, and view, create, update, move, archive, or mark cards done. It can attach or detach labels, manage checklists, search cards and boards, and work with Inbox cards. Comments, attachments, custom fields, copy-card, member management, board edit or archive, and activity history are documented as coming soon. MCP cannot permanently delete boards, lists, cards, labels, comments, or attachments. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "api-intro",
-          "mcp-help",
-          "mcp-product"
-        ]
+        "sourceIds": ["api-intro", "mcp-help", "mcp-product"]
       },
       "signupSources": [
         {
@@ -1706,22 +1504,14 @@
         "status": "human-step",
         "summary": "Verify an account and claim the preview.",
         "detail": "Vercel Labs documents sandbox-specific no-auth deployment fallbacks that return preview and claim links. Normal signup uses email verification or a Git provider; the owner completes the account and ownership handoff.",
-        "sourceIds": [
-          "accounts",
-          "claim-skill",
-          "claim-ownership"
-        ]
+        "sourceIds": ["accounts", "claim-skill", "claim-ownership"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Inspect projects and deploy approved changes.",
         "detail": "Use the CLI or REST API for deployment workflows, or the available MCP tools. Choose the intended project, team and deployment target before uploading code.",
-        "sourceIds": [
-          "cli-deploy",
-          "api",
-          "mcp"
-        ]
+        "sourceIds": ["cli-deploy", "api", "mcp"]
       },
       "signupSources": [
         {
@@ -1758,20 +1548,14 @@
         "status": "human-step",
         "summary": "Create the Zendesk trial in a browser first.",
         "detail": "Zendesk’s help describes an interactive Support trial: work email and password, company name and size, name and work phone, then agreement to the Main Services Agreement and Privacy Notice. Use a personal work email, not the customer support address. All Support trials start on the Professional plan. Autonomous signup is not verified here.",
-        "sourceIds": [
-          "trial"
-        ]
+        "sourceIds": ["trial"]
       },
       "useProduct": {
         "id": "use-product",
         "status": "agent-ready",
         "summary": "Search or list permitted tickets after OAuth; treat creates and updates as a later human-approved step.",
         "detail": "The Search API documents GET /api/v2/search.json with query type:ticket status:open and a Bearer token. List Tickets is GET /api/v2/tickets, allowed for agents, 100 records per page, and has its own per-minute limit. Restricted agents only see tickets they can access. This is documented capability, not a completed live agent run.",
-        "sourceIds": [
-          "search",
-          "tickets",
-          "auth"
-        ]
+        "sourceIds": ["search", "tickets", "auth"]
       },
       "signupSources": [
         {

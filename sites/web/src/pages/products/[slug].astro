@@ -12,6 +12,7 @@ import {
   productJsonPath,
   productMarkdownPath,
   absoluteUrl,
+  breadcrumbJsonLd,
 } from "@canmyagentuse/catalog";
 import ProviderMark from "../../components/ProviderMark.astro";
 import SiteChrome from "../../components/SiteChrome.astro";
@@ -32,7 +33,8 @@ const { entry } = Astro.props;
 const product = entry.data;
 const { Content } = await render(entry);
 const sourceFor = (id: string) => product.sources.find((source) => source.id === id);
-const reviewDate = product.updated.toISOString().slice(0, 10);
+const sourceDates = product.sources.map(source => source.reviewedAt).sort();
+const read = product.publicRead;
 const shortActionLabels = {
   "sign-up": "Sign up",
   "connect-account": "Connect",
@@ -70,8 +72,11 @@ const contents = [
     datePublished: product.published?.toISOString(),
     mainEntityOfPage: absoluteUrl(`/products/${product.slug}`),
     image: absoluteUrl(`/social/products--${product.slug}.png`),
-    author: { "@type": "Organization", name: SITE.name },
-  }]}
+    author: { "@type": "Organization", name: SITE.name, url: absoluteUrl("/about") },
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    about: { "@type": "Thing", name: product.title, url: product.homepage },
+    citation: product.sources.map(source => source.href),
+  }, breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Products",path:"/products"},{name:product.title,path:`/products/${product.slug}`}])]}
 >
   <SiteChrome>
     <main id="main" class="shell product-detail-page">
@@ -110,10 +115,14 @@ const contents = [
           </div>
           <div class="pd-review-meta">
             <span class="pd-review-meta__type">Documentation reviewed</span>
-            <span>No live test</span>
-            <time datetime={reviewDate}>{reviewDate}</time>
+            <span><time datetime={sourceDates[0]}>{sourceDates[0]}</time>{sourceDates[0] !== sourceDates.at(-1) && <> to <time datetime={sourceDates.at(-1)}>{sourceDates.at(-1)}</time></>}</span>
             <a href="#sources">{product.sources.length} sources</a>
           </div>
+          {read && <section class="pd-observation" aria-label="Observed public read">
+            <p class="eyebrow">Public GET · HTTP {read.status} · <time datetime={read.checkedAt}>{read.checkedAt.slice(0,10)}</time></p>
+            <h2><a href={read.url}>{read.task} ↗</a></h2>
+            <p>{read.result}</p><small>One request without credentials. Account access, writes and agent clients were outside this check.</small>
+          </section>}
         </div>
         <aside class="pd-snapshot" aria-labelledby="snapshot-heading">
           <div class="pd-snapshot__heading">

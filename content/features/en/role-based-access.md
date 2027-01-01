@@ -11,7 +11,7 @@ audience: Teams requiring least-privilege collaboration.
 contentKind: feature
 status: published
 tags: [collaboration, permissions, RBAC, teams]
-updated: 2026-09-02
+updated: 2027-01-01
 published: 2026-08-28
 category: collaboration
 summary: Assign and enforce permissions through documented roles.
@@ -207,13 +207,13 @@ resources:
     reviewedAt: 2026-09-01
     locator: "Understanding Organizations; Map groups to roles; Configure roles with teams, permissions, and licenses; Managing roles after activation"
   - id: microsoft-copilot-m365-roles
-    title: "Microsoft Learn — Microsoft 365 Copilot admin roles"
-    href: "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-roles"
+    title: "Microsoft Learn — Configure Copilot settings in the admin center"
+    href: "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"
     kind: docs
     publisher: Microsoft
     evidenceType: documented
     reviewedAt: 2026-09-02
-    locator: "Microsoft 365 admin roles for Copilot"
+    locator: "Check permissions for the task"
 support:
   - harness: copilot-web
     versions:
@@ -224,7 +224,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 Microsoft 365 Copilot admin roles documentation observation"
           observedAt: 2026-09-02
-          url: "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-roles"
+          url: "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"
         environmentProfile: hosted-default
         qualifiers:
           - type: auth

@@ -155,8 +155,10 @@ describe("public catalog MCP", () => {
     };
     expect(answer.items.map((p) => p.slug)).toEqual(["github", "notion"]);
     for (const item of answer.items) {
-      const data = source.catalog.products.find((p) => p.slug === item.slug)!;
-      const action = data.actions.find((a) => a.id === "connect-account")!;
+      const data = source.catalog.products.find((p) => p.slug === item.slug);
+      assert.ok(data);
+      const action = data.actions.find((a) => a.id === "connect-account");
+      assert.ok(action);
       expect(item.status).toBe(action.status);
       expect(item.sources).toEqual(
         data.sources.filter((s) => action.sourceIds.includes(s.id))

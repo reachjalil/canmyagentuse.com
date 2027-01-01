@@ -4,7 +4,8 @@ Public, read-only compatibility lookup from the same published collections as [C
 
 ## Tools
 
-- `search_catalog`: ranked search of products, features, exact harness surfaces, and specifications; supports kind, limit (1–25), and offset.
+- `search_catalog`: ranked search of products, features, exact harness surfaces, and specifications; filter by interface, official or community provenance, and before-account access. Page with limit (1–25) and offset.
+- `compare_products` compares one action or interface across two to four services with claim-specific evidence.
 - `get_record`: full metadata, narrative, source links, dates, and requirements by kind and slug.
 - `check_compatibility`: an atomic feature × exact harness × track assessment, including unknowns, qualifications, sources, and dates.
 
@@ -12,7 +13,7 @@ Example: search `Codex` with kind `harness`, search `MCP Apps` with kind `featur
 
 ## Connect
 
-Install the ZIP through a host's plugin import workflow where supported. It contains `.codex-plugin/plugin.json`, `.mcp.json`, and a skill. Hosts without this plugin format can connect to the MCP URL directly:
+Install the ZIP through a host's plugin import workflow where supported. The portable ZIP contains `plugin.json`, `mcp.json`, and a skill. The separate compatibility ZIP uses `.codex-plugin/plugin.json` and `.mcp.json`. Hosts without this plugin format can connect to the MCP URL directly:
 
 ```json
 {

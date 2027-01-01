@@ -9,7 +9,7 @@
   "homepage": "https://www.canva.com/",
   "aliases": ["Canva MCP", "Canva AI Connector", "Canva for AI assistants"],
   "summary": "Create a design candidate in an existing Canva account, turn the chosen candidate into an editable design, and export a file whose download link you use immediately.",
-  "scope": "Canva’s remote MCP server for design generation, editing transactions, and export. Brand-template and autofill tools are noted only where plan gates change the first task. Documentation reviewed on September 21, 2026; no design was generated, edited, exported, or purchased.",
+  "scope": "Canva also documents OAuth REST design creation and export, reviewed January 1, 2027. Canva’s remote MCP server for design generation, editing transactions, and export. Brand-template and autofill tools are noted only where plan gates change the first task. Original documentation reviewed on September 21, 2026; no design was generated, edited, exported, or purchased.",
   "bestFor": "Turning a short visual brief into a chosen Canva design and one downloadable export a person can inspect.",
   "unauthenticated": {
     "usefulWithoutAccount": false,
@@ -31,7 +31,7 @@
   "integrations": [
     {"kind": "mcp", "status": "official", "detail": "Canva documents a remote MCP server for generation, editing, search, comments, folders, and export. Discover the connected server’s current tool schemas. Rate limits are per tool, from 20 requests per minute for generate-design and export-design up to 100 for several read tools.", "sourceIds": ["about", "tools"]},
     {"kind": "mcp-apps", "status": "unknown", "detail": "The reviewed MCP pages describe tools and OAuth. They do not establish an interactive MCP App for choosing a candidate or approving an export.", "sourceIds": ["about"]},
-    {"kind": "api", "status": "unknown", "detail": "This review covered the MCP surface for create, edit, and export. It does not establish a separate REST workflow for that same task.", "sourceIds": []},
+    {"kind": "api", "status": "official", "detail": "With OAuth, POST /rest/v1/designs creates a design for a user. The design:content:write scope is required. POST /rest/v1/exports starts a separate export job. Download URLs from this REST operation expire after 24 hours.", "sourceIds": ["rest-create", "rest-export"]},
     {"kind": "cli", "status": "unknown", "detail": "The reviewed Canva MCP documentation does not establish a design CLI.", "sourceIds": ["about"]},
     {"kind": "local-files", "status": "unknown", "detail": "export-design returns expiring download URLs. That is not a documented local-file import or export workflow.", "sourceIds": ["export"]}
   ],
@@ -48,6 +48,8 @@
     {"title": "Download, then disconnect if unused", "actor": "You", "detail": "Download from the signed URL immediately. Removing the assistant connection is not evidence that a Canva subscription was cancelled."}
   ],
   "sources": [
+    {"id": "rest-create", "title": "REST API – Create design", "href": "https://www.canva.dev/docs/apps/rest-apis/reference/designs/create-design/", "publisher": "Canva", "reviewedAt": "2027-01-01"},
+    {"id": "rest-export", "title": "REST API – Create design export job", "href": "https://www.canva.dev/docs/apps/rest-apis/reference/exports/create-design-export-job/", "publisher": "Canva", "reviewedAt": "2027-01-01"},
     {"id": "about", "title": "About Canva MCP", "href": "https://www.canva.dev/docs/mcp/", "publisher": "Canva", "reviewedAt": "2026-09-21"},
     {"id": "access", "title": "Access and permissions", "href": "https://www.canva.dev/docs/apps/mcp/access/", "publisher": "Canva", "reviewedAt": "2026-09-21"},
     {"id": "tools", "title": "MCP tools and rate limits", "href": "https://www.canva.dev/docs/mcp/tools/", "publisher": "Canva", "reviewedAt": "2026-09-21"},
@@ -62,12 +64,12 @@
   "socialTitle": "Can your agent finish a Canva design, or only draft candidates?",
   "socialDescription": "Candidates, editing transactions, expiring export links, and which tools stay on every plan.",
   "description": "Review Canva MCP generation, the required candidate choice, editing transactions, export jobs, and plan limits before connecting an agent.",
-  "llmSummary": "Canva’s remote MCP requires per-user OAuth and a Canva account. generate-design returns candidates and documents that they should be presented for a person to choose; create-design-from-candidate needs the candidate id and the generation job id. Edits stay in a transaction until commit and are discarded otherwise. A concurrent edit makes that snapshot stale. export-design returns a job with expiring URLs and can fail with license_required when a design contains premium elements. Resize is Pro and above. autofill-design is Enterprise only. The tools table lists brand-template search and creation as Pro and above, while the access summary groups brand kits and brand templates with Enterprise. No CLI, MCP App, or agent billing flow was established. Documentation reviewed September 21, 2026; no live design test.",
+  "llmSummary": "Canva also documents OAuth REST design creation and export, reviewed January 1, 2027. Canva’s remote MCP requires per-user OAuth and a Canva account. generate-design returns candidates and documents that they should be presented for a person to choose; create-design-from-candidate needs the candidate id and the generation job id. Edits stay in a transaction until commit and are discarded otherwise. A concurrent edit makes that snapshot stale. export-design returns a job with expiring URLs and can fail with license_required when a design contains premium elements. Resize is Pro and above. autofill-design is Enterprise only. The tools table lists brand-template search and creation as Pro and above, while the access summary groups brand kits and brand templates with Enterprise. No CLI, MCP App, or agent billing flow was established. Documentation reviewed September 21, 2026; no live design test.",
   "audience": "People asking an agent to create or revise a visual, and developers connecting Canva to an assistant.",
   "contentKind": "product",
   "status": "published",
   "tags": ["canva", "products", "design", "mcp", "export", "agent-access"],
-  "updated": "2026-09-21",
+  "updated": "2027-01-01",
   "published": "2026-09-21",
   "canonicalPath": "/products/canva",
   "previewImageAlt": "Can My Agent Use guide to Canva design generation, editing, and export."
@@ -101,3 +103,10 @@ Export is listed for every plan, with a quality split: Free gets standard qualit
 The access page groups capabilities this way: generation, editing, search, exports, comments, and asset uploads on all plans; resizing on Pro and above; autofill, brand kits, and brand templates on Enterprise. The tools table is finer. `resize-design` is Pro and above at 20 requests per minute. `autofill-design` and `get-brand-template-dataset` are Enterprise only. `search-brand-templates`, `list-brand-kits`, and `create-design-from-brand-template` are listed as Pro and above. Treat the tools table as the specific gate, and re-check the account before a workflow depends on brand kits, because the access summary describes that area more coarsely. [Access and permissions](https://www.canva.dev/docs/apps/mcp/access/), [MCP tools and rate limits](https://www.canva.dev/docs/mcp/tools/).
 
 Compare [Figma](/products/figma) when the job is to read an existing design file and implement a selected frame. Canva’s reviewed path is generation and export inside Canva. These guides do not rank design quality.
+
+
+## When to use the REST API
+
+If you already have a design ID, an authorized integration can [start an export](https://www.canva.dev/docs/apps/rest-apis/reference/exports/create-design-export-job/) directly. Keep the job ID, wait for completion and fetch the file while the 24-hour link still works. A job ID alone does not show the file was downloaded.
+
+[Creating a blank design](https://www.canva.dev/docs/apps/rest-apis/reference/designs/create-design/) uses a user grant. Edit it within seven days if you intend to keep it. Canva can permanently remove untouched blank designs. This workflow is separate from choosing an AI-generated candidate.

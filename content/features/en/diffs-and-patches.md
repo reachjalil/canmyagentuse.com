@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: tools
 summary: Propose or apply file changes as diffs or patches.
@@ -181,13 +181,13 @@ resources:
     reviewedAt: 2026-08-28
     locator: Example transcript showing generated diff and applied edit
   - id: jetbrains-ai-refactor-diff
-    title: JetBrains — Refactor Code with AI Assistant
-    href: https://www.jetbrains.com/guide/ai/tips/refactor-code/
+    title: JetBrains — Refactoring with AI
+    href: https://www.jetbrains.com/help/ai-assistant/refactoring-with-ai.html
     kind: docs
     publisher: JetBrains
     evidenceType: documented
     reviewedAt: 2026-08-29
-    locator: "See Diff and Apply"
+    locator: "Suggest refactoring"
   - id: jetbrains-ai-chat-change-review
     title: JetBrains — Chat with AI
     href: https://www.jetbrains.com/help/ai-assistant/chat-mode.html

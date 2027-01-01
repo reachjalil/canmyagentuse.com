@@ -46,6 +46,7 @@ Astro.response.headers.set("cache-control", "private, no-store");
 ---
 
 <BaseLayout
+  noindex
   title={`${correction ? `${isAppSubmission ? "App submission" : "Correction"} ${receiptId}` : "Correction not found"} | ${SITE.name}`}
   description="Public editorial receipt and review history for a submitted catalog correction."
   canonicalPath={`/corrections/${receiptId}`}

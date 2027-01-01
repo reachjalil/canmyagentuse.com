@@ -2,7 +2,14 @@
   "mcpServers": {
     "can-my-agent-use": {
       "type": "http",
-      "url": "https://canmyagentuse.com/mcp"
+      "url": "https://canmyagentuse.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }

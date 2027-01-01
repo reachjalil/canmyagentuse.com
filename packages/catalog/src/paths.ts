@@ -109,6 +109,8 @@ const STATIC_MARKDOWN_PATHS = new Map<string, string>([
   ["/about", "/about.md"],
   ["/sponsors", "/sponsors.md"],
   ["/methodology", "/methodology.md"],
+  ["/terms", "/terms.md"],
+  ["/agent-signup", "/agent-signup.md"],
   ["/privacy", "/privacy.md"],
   ["/plugin", "/plugin.md"],
   ["/harness-guide", "/harness-guide.md"],

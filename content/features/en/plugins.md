@@ -11,7 +11,7 @@ audience: Engineers comparing agent extension and distribution systems.
 contentKind: feature
 status: published
 tags: [interfaces, plugins, packaging, distribution]
-updated: 2026-08-28
+updated: 2027-01-01
 published: 2026-08-28
 category: interfaces
 summary: Track portable and product-native extension capabilities independently.
@@ -24,7 +24,7 @@ notes: []
 issues: []
 resources:
   - title: Agent Plugins specification
-    href: https://agent-plugins.org/specification/1.0
+    href: https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md
     kind: spec
 support: []
 ---

@@ -8,8 +8,8 @@ import TaskGlyph from "../components/TaskGlyph.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { publishedCollection } from "../lib/collections";
 import "../styles/product-home.css";
-const [products, features, harnesses, specifications] = await Promise.all([
-  publishedCollection("products"), publishedCollection("features"), publishedCollection("harnesses"), publishedCollection("specifications"),
+const [products, features, harnesses] = await Promise.all([
+  publishedCollection("products"), publishedCollection("features"), publishedCollection("harnesses"),
 ]);
 const categories = [
   { label: "Notes", slug: "note-taking", icon: "notes" },
@@ -24,10 +24,10 @@ const categories = [
   <SiteChrome showSearch={false} showSponsor={false}>
     <main id="main" class="discovery-home">
       <section class="discovery-hero shell" aria-labelledby="home-heading">
-        <p class="discovery-eyebrow"><span aria-hidden="true" /> The app directory for the agent era</p>
+        <p class="discovery-eyebrow"><span aria-hidden="true" /> Independent AI agent compatibility guide</p>
         <h1 id="home-heading">Find apps your agent<br />can <em>actually use.</em></h1>
-        <p class="discovery-hero__lede">Know what works. See what needs you. Pick your next app.</p>
-        <div class="discovery-search"><SearchBelt variant="hero" scope="product" products={products.map((p) => p.data)} features={features.map((p) => p.data)} harnesses={harnesses.map((p) => p.data)} specifications={specifications.map((p) => p.data)} /></div>
+        <p class="discovery-hero__lede">Compare {products.length} apps by MCP, API and CLI access. See what needs your approval.</p>
+        <div class="discovery-search"><SearchBelt variant="hero" scope="product" /></div>
         <nav class="discovery-categories" aria-label="Browse apps by category">{categories.map((category) => <a href={`/products?category=${category.slug}`}><TaskGlyph kind={category.icon} />{category.label}</a>)}</nav>
       </section>
       <div class="discovery-sponsor shell"><span>Supported by</span><a href="https://openworklabs.com/" rel="sponsored noopener">OpenWork <span aria-hidden="true">↗</span></a><span class="discovery-sponsor__label">Founding sponsor</span><a class="discovery-sponsor__disclosure" href="/sponsors">Sponsored · Our policy</a></div>

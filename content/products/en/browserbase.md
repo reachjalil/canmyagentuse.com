@@ -9,7 +9,7 @@
   "homepage": "https://www.browserbase.com/",
   "aliases": ["Browserbase Search", "Browserbase Fetch", "Stagehand", "Browserbase MCP"],
   "summary": "Find public pages, fetch the ones that do not need a browser, and open a Browserbase session only when the page must render or be clicked.",
-  "scope": "Browserbase Search, Fetch, session lifecycle, plan allocations, and the Stagehand MCP server. Hosted agents, proxies, and Verified identity are noted only where they change cost or eligibility. Documentation reviewed on September 21, 2026; no search, fetch, session, or payment was run.",
+  "scope": "Browserbase documents the browse CLI, reviewed January 1, 2027. Browserbase Search, Fetch, session lifecycle, plan allocations, and the Stagehand MCP server. Hosted agents, proxies, and Verified identity are noted only where they change cost or eligibility. Original documentation reviewed on September 21, 2026; no search, fetch, session, or payment was run.",
   "bestFor": "Reading one public page that a plain fetch cannot render, after a cheap search has already named the URL.",
   "unauthenticated": {
     "usefulWithoutAccount": false,
@@ -32,7 +32,7 @@
     {"kind": "mcp", "status": "official", "detail": "Hosted Streamable HTTP is https://mcp.browserbase.com/mcp. Local STDIO uses npx @browserbasehq/mcp. The documented tools operate on a browser session. Search and Fetch remain separate HTTP APIs.", "sourceIds": ["mcp-setup"]},
     {"kind": "mcp-apps", "status": "unknown", "detail": "The reviewed MCP setup describes browser tools and dashboard inspection. It does not establish an interactive MCP App.", "sourceIds": ["mcp-setup"]},
     {"kind": "api", "status": "official", "detail": "POST https://api.browserbase.com/v1/search and POST https://api.browserbase.com/v1/fetch. Sessions are a further API used when Fetch cannot render the page. Search and Fetch do not create a browser session.", "sourceIds": ["search", "fetch", "deepagents"]},
-    {"kind": "cli", "status": "unknown", "detail": "The reviewed pages document HTTP APIs, SDKs, and an MCP server. They do not establish a Browserbase search or fetch CLI.", "sourceIds": ["search", "mcp-setup"]},
+    {"kind": "cli", "status": "official", "detail": "Browserbase documents the browse CLI for local Chromium, a CDP connection or a cloud browser. Its Managed Agents guide includes Search and Fetch. A working local command does not prove hosted access.", "sourceIds": ["browse"]},
     {"kind": "local-files", "status": "unknown", "detail": "The MCP setup says to watch the browser in the dashboard. This review does not establish a provider workflow that writes the page or a recording to a local path.", "sourceIds": ["mcp-setup"]}
   ],
   "routes": [
@@ -48,6 +48,7 @@
     {"title": "Close the session and check the plan meters", "actor": "You", "detail": "End the browser session. Browser hours, Fetch calls, and agent calls are separate allocations. Removing a local MCP config does not close a remote session or cancel a plan."}
   ],
   "sources": [
+    {"id": "browse", "title": "Browserbase browse CLI in Managed Agents", "href": "https://docs.browserbase.com/integrations/anthropic/managed-agents/quickstart", "publisher": "Browserbase", "reviewedAt": "2027-01-01"},
     {"id": "search", "title": "Search", "href": "https://docs.browserbase.com/platform/search/overview", "publisher": "Browserbase", "reviewedAt": "2026-09-21"},
     {"id": "fetch", "title": "Fetch", "href": "https://docs.browserbase.com/platform/fetch/overview", "publisher": "Browserbase", "reviewedAt": "2026-09-21"},
     {"id": "plans", "title": "Plans", "href": "https://docs.browserbase.com/account/billing/plans", "publisher": "Browserbase", "reviewedAt": "2026-09-21"},
@@ -59,12 +60,12 @@
   "socialTitle": "Can your agent browse, or should it fetch the page first?",
   "socialDescription": "Search, Fetch, and a real browser are different Browserbase tools with different prices and failure codes.",
   "description": "Review Browserbase Search, Fetch, browser sessions, MCP tools, and free-plan limits before an agent opens a page.",
-  "llmSummary": "Browserbase Search is POST /v1/search and Fetch is POST /v1/fetch. Neither creates a browser session. Fetch does not run JavaScript, defaults to not following redirects, limits the body to 5 MB, and times out at 60 seconds. A completed Fetch envelope includes the target statusCode; 502 and 504 are Browserbase errors for size and timeout. Markdown and JSON formats are Fetch Extract and are priced apart from raw Fetch. Proxy Fetch is listed at $4 per 1,000 calls. The hosted MCP at https://mcp.browserbase.com/mcp exposes start, navigate, act, observe, extract, and end, not Search or Fetch. Free plan tables list 1 browser hour, 15-minute sessions, 3 concurrent browsers, 1,000 Search calls, 1,000 Fetch calls, and 3 agent calls, with those overage cells marked N/A. Documentation reviewed September 21, 2026; no live call.",
+  "llmSummary": "Browserbase documents the browse CLI, reviewed January 1, 2027. Browserbase Search is POST /v1/search and Fetch is POST /v1/fetch. Neither creates a browser session. Fetch does not run JavaScript, defaults to not following redirects, limits the body to 5 MB, and times out at 60 seconds. A completed Fetch envelope includes the target statusCode; 502 and 504 are Browserbase errors for size and timeout. Markdown and JSON formats are Fetch Extract and are priced apart from raw Fetch. Proxy Fetch is listed at $4 per 1,000 calls. The hosted MCP at https://mcp.browserbase.com/mcp exposes start, navigate, act, observe, extract, and end, not Search or Fetch. Free plan tables list 1 browser hour, 15-minute sessions, 3 concurrent browsers, 1,000 Search calls, 1,000 Fetch calls, and 3 agent calls, with those overage cells marked N/A. Documentation reviewed September 21, 2026; no live call.",
   "audience": "People deciding when an agent needs a real browser, and developers wiring Browserbase into a host.",
   "contentKind": "product",
   "status": "published",
   "tags": ["browserbase", "products", "browser", "search", "fetch", "mcp", "agent-access"],
-  "updated": "2026-09-21",
+  "updated": "2027-01-01",
   "published": "2026-09-21",
   "canonicalPath": "/products/browserbase",
   "previewImageAlt": "Can My Agent Use guide to Browserbase search, fetch, and browser sessions."
@@ -98,3 +99,8 @@ The free column lists **1 browser hour**, **15-minute** session duration, **3** 
 Browserbase’s own integration guide says to front-load Search and Fetch, then use a rendered extract or an interactive task. Put a person on the interactive step: the arguments include the URL and the action that will click, type, or submit. [Deep Agents](https://docs.browserbase.com/integrations/langchain/deepagents).
 
 Compare [Firecrawl](/products/firecrawl) when the job is to extract a known page and check its status, and [Exa](/products/exa) or [Parallel](/products/parallel) when the job is still discovery. Open a Browserbase session when those tools cannot see the page.
+
+
+## Which browser ran the command?
+
+The [browse CLI guide](https://docs.browserbase.com/integrations/anthropic/managed-agents/quickstart) documents local Chromium as well as remote sessions. Ask for the selected backend first. If your proof needs a cloud session, keep the Browserbase session ID and the final address with the snapshot. A local screenshot by itself cannot tell you whether Browserbase hosted the browser.

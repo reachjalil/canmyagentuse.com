@@ -11,7 +11,7 @@ audience: Engineers comparing portable skill-package behavior.
 contentKind: feature
 status: published
 tags: [runtime, skills, instructions, packaging]
-updated: 2026-08-29
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Track every important Agent Skills behavior independently.
@@ -77,7 +77,7 @@ notes:
   - id: 124
     text: "Broad practical assessment checked 2026-08-29: opencode supports reusable skills through standard Agent Skills in project and user scopes. This broad family assessment covers practical reusable capabilities and does not imply support for every exact Agent Skills child behavior."
   - id: 125
-    text: "Broad practical assessment checked 2026-08-29: openwork-desktop supports reusable skills through creation, import, sharing, and workspace loading of reusable Skills. This broad family assessment covers practical reusable capabilities and does not imply support for every exact Agent Skills child behavior."
+    text: "OpenWork Desktop supports reusable skills in a local workspace or, with sign-in, in the cloud Library. This broad family assessment covers practical reusable capabilities and does not imply support for every exact Agent Skills child behavior."
   - id: 126
     text: "Broad practical assessment checked 2026-08-29: perplexity-web supports reusable skills through built-in, imported, and user-created Computer Skills. This broad family assessment covers practical reusable capabilities and does not imply support for every exact Agent Skills child behavior."
   - id: 127
@@ -141,8 +141,8 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-chrome-webmcp-preview
-    title: "WebMCP explainer"
-    href: "https://github.com/webmachinelearning/webmcp/blob/main/explainer.md"
+    title: "WebMCP project overview"
+    href: "https://github.com/webmachinelearning/webmcp/blob/main/README.md"
     kind: docs
     publisher: "Web Machine Learning Community Group"
     evidenceType: inferred
@@ -293,12 +293,12 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-openwork-desktop
-    title: "OpenWork — Import a skill"
-    href: "https://openworklabs.com/docs/start-here/do-work-with-it/import-a-skill"
+    title: "OpenWork — Create a skill from chat"
+    href: "https://github.com/different-ai/openwork/blob/1a9a6f5fcbde57d4bcef41184dcd87db28dda8fa/packages/docs/start-here/do-work-with-it/create-a-skill-from-chat.mdx"
     kind: docs
     publisher: "OpenWork Labs"
     evidenceType: documented
-    reviewedAt: 2026-08-29
+    reviewedAt: 2027-01-01
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-perplexity-web
     title: "Perplexity — Computer Skills"
@@ -310,7 +310,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-replit-agent
     title: "Replit Agent Skills"
-    href: "https://docs.replit.com/replitai/agent/skills"
+    href: "https://docs.replit.com/features/agent/skills"
     kind: docs
     publisher: "Replit"
     evidenceType: documented

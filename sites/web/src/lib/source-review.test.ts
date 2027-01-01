@@ -57,3 +57,26 @@ it("imports registry metadata as leads only, without credentials, inactive recor
   item._meta["io.modelcontextprotocol.registry/official"].status = "deleted";
   expect(registryLead(item)).toBeNull();
 });
+
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { featureSchema } from "@canmyagentuse/catalog";
+
+it.each(["agent-plugin-core", "agent-plugin-skills", "agent-plugin-mcp"])(
+  "%s never translates absence from a client list into non-support",
+  (slug) => {
+    const raw = readFileSync(
+      new URL(`../../../../content/features/en/${slug}.md`, import.meta.url),
+      "utf8"
+    );
+    const feature = featureSchema.parse(parse(raw.split("---")[1] ?? ""));
+    for (const row of feature.support)
+      for (const cell of row.versions ?? []) {
+        if (cell.status === "no")
+          expect(
+            cell.evidence.some((ref) => ref.type !== "listed"),
+            row.harness
+          ).toBe(true);
+      }
+  }
+);

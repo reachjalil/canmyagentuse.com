@@ -11,7 +11,7 @@ audience: Teams preserving, auditing, migrating, or analyzing agent work.
 contentKind: feature
 status: published
 tags: [collaboration, portability, export, provenance]
-updated: 2026-08-31
+updated: 2027-01-01
 published: 2026-08-28
 category: collaboration
 summary: Export conversation history in a documented format.
@@ -226,7 +226,7 @@ resources:
     locator: "Data subject rights; download data through Grok.com Settings and Data Controls"
   - id: vscode-chat-export
     title: "Visual Studio Code — Copilot Chat"
-    href: "https://code.visualstudio.com/docs/copilot/chat"
+    href: "https://code.visualstudio.com/docs/agents/run/sessions/session-history"
     kind: docs
     publisher: Microsoft
     evidenceType: documented
@@ -276,7 +276,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 VS Code Chat export documentation observation"
           observedAt: 2026-09-02
-          url: "https://code.visualstudio.com/docs/copilot/chat"
+          url: "https://code.visualstudio.com/docs/agents/run/sessions/session-history"
         environmentProfile: local-default
         qualifiers:
           - type: format

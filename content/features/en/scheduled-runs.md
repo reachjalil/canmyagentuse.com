@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2026-09-01
+updated: 2027-01-01
 published: 2026-08-28
 category: runtime
 summary: Start a task on a schedule without a new human prompt.
@@ -80,13 +80,13 @@ resources:
     reviewedAt: 2026-09-01
     locator: "Public Preview; Creating a scheduled task; Scheduling options; Tools, Connectors, and approvals; Managing your schedules; Limits"
   - id: cognition-devin-mcp-schedules
-    title: "Cognition — Devin MCP"
-    href: https://docs.devin.ai/desktop/devin-mcp
+    title: "Cognition — Advanced capabilities"
+    href: https://docs.devin.ai/work-with-devin/advanced-capabilities
     kind: docs
     publisher: Cognition
     evidenceType: documented
     reviewedAt: 2026-08-31
-    locator: "Schedule management; Windsurf setup"
+    locator: "Schedule management"
   - id: openwork-v01839-desktop-automations
     title: "OpenWork v0.18.39 — Desktop runner for Den-scheduled Automations"
     href: "https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/docs/features/automations-desktop-runner/README.md#L1-L32"

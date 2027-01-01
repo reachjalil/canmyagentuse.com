@@ -208,10 +208,10 @@
     },
     {
       "id": "pricing-purchases",
-      "title": "Pricing and purchases",
-      "href": "https://help.asana.com/s/article/pricing-and-purchases?language=en_US",
+      "title": "Upgrade or change your Asana plan",
+      "href": "https://help.asana.com/s/article/upgrading-or-changing-your-asana-plan",
       "publisher": "Asana",
-      "reviewedAt": "2026-09-05"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "community-cli",
@@ -223,9 +223,9 @@
     {
       "id": "quick-start",
       "title": "Quick start guide",
-      "href": "https://developers.asana.com/jd/docs/quick-start",
+      "href": "https://developers.asana.com/docs/quick-start",
       "publisher": "Asana",
-      "reviewedAt": "2026-09-05"
+      "reviewedAt": "2027-01-01"
     },
     {
       "id": "manage-app",
@@ -268,7 +268,7 @@
       "id": "buy-subscribe",
       "status": "unknown",
       "summary": "Subscription checkout by an agent is not verified.",
-      "detail": "Asana’s purchase guidance describes a person creating an account and a billing owner upgrading an organization, team or workspace. Paid subscriptions start at two seats, and the reviewed API and MCP documentation does not establish an automated billing or checkout route.",
+      "detail": "Asana’s purchase guidance describes a person creating an account and a billing owner upgrading an organization, team or workspace. Confirm the seat count and billing owner in the upgrade flow. The reviewed API and MCP documentation does not establish automated checkout.",
       "sourceIds": [
         "pricing",
         "pricing-purchases"
@@ -291,7 +291,7 @@
   "socialTitle": "Can my agent use Asana?",
   "socialDescription": "Project and task management with official MCP and REST API access after account authorization.",
   "description": "Project and task management with official MCP and REST API access after account authorization.",
-  "llmSummary": "Asana offers official V2 MCP at mcp.asana.com/v2/mcp and REST API access for an authorized user. Signup is a browser free account or developer sandbox request. V1 SSE shuts down 5 Aug 2026. MCP tokens are MCP-only; DCR is unsupported. Interactive preview tools are documented for Claude and ChatGPT, not every client. Community CLI exists. Billing checkout unverified. MCP and overview reviewed 2026-09-09; other sources retain earlier dates. Documentation only; no live test.",
+  "llmSummary": "Asana offers official V2 MCP at mcp.asana.com/v2/mcp and REST API access for an authorized user. Signup is a browser free account or developer sandbox request. V1 SSE shuts down 5 Aug 2026. MCP tokens are MCP-only; DCR is unsupported. Interactive preview tools are documented for Claude and ChatGPT, not every client. Community CLI exists. Billing checkout unverified. MCP and overview reviewed 2026-09-09; upgrade and quick-start sources reviewed 2027-01-01. Documentation only; no live test.",
   "audience": "People choosing project-management tools with documented agent access.",
   "contentKind": "product",
   "status": "published",
@@ -306,7 +306,7 @@
     "permissions",
     "cli"
   ],
-  "updated": "2026-09-09",
+  "updated": "2027-01-01",
   "published": "2026-09-05",
   "canonicalPath": "/products/asana",
   "previewImageAlt": "Can My Agent Use guide to Asana account setup and agent access."
@@ -317,7 +317,7 @@
 
 Asana is a useful choice when the finish line is inside an existing workspace: find work, summarize a project, create a task or make a narrowly approved update. The V2 MCP tools reference lists read tools for users, projects and tasks, plus write tools and interactive previews. [MCP Tools Reference](https://developers.asana.com/docs/mcp-tools-reference). Compare with [Trello](/products/trello) when the work already lives on Trello boards.
 
-For a safe first request, name one workspace and one project, then ask for incomplete tasks due this week. Have the agent report the workspace and project it searched, the task GIDs and the fields it read. A REST client can first use `GET https://app.asana.com/api/1.0/users/me` to identify the authorized user, as shown in Asana’s [Quick start guide](https://developers.asana.com/jd/docs/quick-start), then read only the fields needed for the decision. This behavioral read plan does not turn the MCP grant into a read-only credential.
+For a safe first request, name one workspace and one project, then ask for incomplete tasks due this week. Have the agent report the workspace and project it searched, the task GIDs and the fields it read. A REST client can first use `GET https://app.asana.com/api/1.0/users/me` to identify the authorized user, as shown in Asana’s [Quick start guide](https://developers.asana.com/docs/quick-start), then read only the fields needed for the decision. This behavioral read plan does not turn the MCP grant into a read-only credential.
 
 ## Connect an existing account
 
@@ -341,7 +341,7 @@ Asana documents minute-based standard limits of 150 requests on free domains and
 
 The reviewed sources do not provide a complete free-versus-paid entitlement matrix for every MCP tool or API endpoint. One explicit exception is `search_tasks`, which Asana marks as Premium-only in the [MCP Tools Reference](https://developers.asana.com/docs/mcp-tools-reference); `get_tasks` is the fallback for non-Premium workspaces. Verify plan and workspace policy for any other advanced capability before promising it.
 
-Asana’s purchase guidance separates a free user account from an organization, team or workspace upgrade and says the smallest paid subscription is two seats. The reviewed product and integration sources describe web billing-owner actions, not an agent checkout API. Record a human billing handoff before enabling paid features or adding seats. [Pricing](https://asana.com/pricing) and [Pricing and purchases](https://help.asana.com/s/article/pricing-and-purchases?language=en_US).
+Asana’s purchase guidance separates a free user account from an organization, team or workspace upgrade and asks the person upgrading to select seats and a billing owner. The reviewed product and integration sources describe web billing-owner actions, not an agent checkout API. Record a human billing handoff before enabling paid features or adding seats. [Pricing](https://asana.com/pricing) and [Upgrade or change your Asana plan](https://help.asana.com/s/article/upgrading-or-changing-your-asana-plan).
 
 OAuth access tokens last one hour and can be refreshed while the user’s authorization remains active. To revoke an OAuth grant, Asana documents `POST https://app.asana.com/-/oauth_revoke` with the app’s client ID, client secret and refresh token; access tokens are rejected by that endpoint. PATs and developer apps can be edited or deleted from the developer console. Rotate or delete any credential that was exposed, and do not assume disconnecting an MCP client revoked the server-side grant. [OAuth](https://developers.asana.com/docs/oauth) and [Manage your app](https://developers.asana.com/docs/manage-and-share-your-app).
 
