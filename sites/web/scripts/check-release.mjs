@@ -93,6 +93,12 @@ const checks = [
     [`/${client}-integrations`, "text/html"],
     [`/${client}-integrations`, "text/markdown"],
   ]),
+  ["/compare", "text/html"],
+  [
+    "/compare.md?a=codex-cli&b=claude-cli&view=status&q=server+role",
+    "text/markdown",
+  ],
+  ["/compare.md?a=chatgpt-web&b=chatgpt-desktop&q=MCP", "text/markdown"],
   ["/products/notion", "text/html"],
   ["/products/google-drive", "text/html"],
   ["/api/v1/products/github.json", "application/json"],
@@ -174,7 +180,23 @@ for (const [path, type] of checks) {
       /<noscript>[\s\S]*?\.cp-row\[data-track\]\s*\{\s*display:\s*block/
     );
   }
-  if (type === "text/markdown")
+  if (type === "text/markdown" && path.startsWith("/compare.md?")) {
+    const params = new URL(path, site).searchParams;
+    const rows = text.split("\n").filter((line) => line.startsWith("| ["));
+    assert.ok(rows.length > 0 && text.includes(`## Results (${rows.length})`));
+    const href = text.match(/\[Open these results\]\(([^)]+)\)/)?.[1];
+    assert.ok(href && new URL(href).pathname === "/compare");
+    for (const [name, value] of params)
+      assert.equal(
+        new URL(href).searchParams.get(name),
+        value,
+        `${name} filter changed`
+      );
+    for (const key of ["a", "b"])
+      assert.ok(
+        rows.every((row) => row.includes(`#cell-${params.get(key)}-current`))
+      );
+  } else if (type === "text/markdown")
     assert.ok(
       raw.equals(local(path.endsWith(".md") ? path : `${path}.md`)),
       `${path} Markdown differs from build`
@@ -227,6 +249,36 @@ for (const [path, type] of checks) {
           `${path} missing ${task.question}`
         );
       }
+  }
+  if (path === "/compare") {
+    const features = JSON.parse(
+      local("/api/v1/features.json").toString()
+    ).items;
+    assert.equal(
+      (text.match(/data-comparison="/g) ?? []).length,
+      features.filter((f) => f.capabilityKind === "atomic").length
+    );
+    assert.ok(
+      text.includes("#cell-codex-cli-current") &&
+        text.includes("#cell-claude-cli-current") &&
+        text.includes("data-compare-form")
+    );
+  }
+  if (path.startsWith("/compare.md?a=codex-cli")) {
+    assert.ok(
+      text.includes("#cell-codex-cli-current") &&
+        text.includes("#cell-claude-cli-current") &&
+        text.includes("mcp-server-role") &&
+        text.includes("## Results (1)") &&
+        text.includes("view=status"),
+      "Comparison must preserve both cells and selected filters"
+    );
+  }
+  if (path.startsWith("/compare.md?a=chatgpt-web")) {
+    assert.ok(
+      text.includes("ChatGPT web") && text.includes("ChatGPT desktop"),
+      "Comparison must distinguish web and desktop"
+    );
   }
   if (path === "/products/google-drive")
     assert.ok(

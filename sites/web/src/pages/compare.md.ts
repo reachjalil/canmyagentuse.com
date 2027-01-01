@@ -1,144 +1,121 @@
 import type { APIRoute } from "astro";
 import {
+  SITE,
   SUPPORT_STATUS_LABELS,
-  currentStatus,
-  expandFeatureSupport,
   featureMarkdownPath,
   harnessMarkdownPath,
 } from "@canmyagentuse/catalog";
 import { publishedCollection } from "../lib/collections";
 import { generatedPageMarkdown, latestUpdatedAt } from "../lib/markdown";
 import { markdownResponse } from "../lib/security";
-
-const VIEWS = new Set(["all", "different", "supported", "evidence-gaps"]);
+import { compareRows } from "../lib/compare-data";
+import {
+  clientLabel,
+  comparisonCell,
+  comparisonCellUrl,
+  comparisonLink,
+  filterComparisonRows,
+  parseComparison,
+  views,
+  type ComparisonRow,
+} from "../lib/comparison";
 
 export const prerender = false;
 
+function cellText(value: string) {
+  return value
+    .replaceAll("|", "\\|")
+    .replace(/[\r\n]+/g, " ")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+function describe(row: ComparisonRow, slug: string) {
+  const cell = comparisonCell(row, slug);
+  const sources = cell.evidenceCount
+    ? `${cell.evidenceCount} source${cell.evidenceCount === 1 ? "" : "s"}`
+    : "No attached evidence";
+  const metadata = [
+    ...(cell.notes ?? []),
+    cell.target,
+    cell.environment,
+    ...cell.qualifiers,
+    sources,
+    cell.observedAt,
+  ]
+    .filter((s): s is string => Boolean(s))
+    .map(cellText);
+  const href = new URL(comparisonCellUrl(row.slug, slug), SITE.url).href;
+  return `[${SUPPORT_STATUS_LABELS[cell.status]}](${href})<br><small>${metadata.join(" · ")}</small>`;
+}
 export const GET: APIRoute = async ({ url }) => {
   const [features, harnesses] = await Promise.all([
     publishedCollection("features"),
     publishedCollection("harnesses"),
   ]);
-  const requestedLeft = url.searchParams.get("a");
-  const requestedRight = url.searchParams.get("b");
-  const left =
-    harnesses.find((entry) => entry.data.slug === requestedLeft) ??
-    harnesses.find((entry) => entry.data.slug === "cursor") ??
-    harnesses[0];
-  const right =
-    harnesses.find((entry) => entry.data.slug === requestedRight) ??
-    harnesses.find((entry) => entry.data.slug === "claude-cli") ??
-    harnesses[1] ??
-    harnesses[0];
-  if (!left || !right) {
+  const agents = harnesses.map((e) => e.data);
+  if (agents.length < 2)
     return markdownResponse("# Comparison unavailable\n", 503);
-  }
-  const requestedView = url.searchParams.get("view") ?? "all";
-  const view = VIEWS.has(requestedView) ? requestedView : "all";
-  const requestedCategory = url.searchParams.get("category") ?? "";
-  const categories = new Set(features.map((entry) => entry.data.category));
-  const category = categories.has(requestedCategory) ? requestedCategory : "";
-  const query = (url.searchParams.get("q") ?? "").trim().toLocaleLowerCase();
-  const warnings = [
-    requestedLeft && left.data.slug !== requestedLeft
-      ? `Unknown left harness \`${requestedLeft}\`; using \`${left.data.slug}\`.`
-      : undefined,
-    requestedRight && right.data.slug !== requestedRight
-      ? `Unknown right harness \`${requestedRight}\`; using \`${right.data.slug}\`.`
-      : undefined,
-    requestedView !== view
-      ? `Unknown view \`${requestedView}\`; using \`all\`.`
-      : undefined,
-    requestedCategory && !category
-      ? `Unknown category \`${requestedCategory}\`; using all groups.`
-      : undefined,
-  ].filter((warning): warning is string => Boolean(warning));
-  const harnessData = harnesses.map((entry) => entry.data);
-  const rows = features
-    .map((feature) => {
-      const columns = expandFeatureSupport(feature.data, harnessData);
-      const leftVersion = columns
-        .find((column) => column.harness.slug === left.data.slug)
-        ?.versions.find((version) => version.track === "current");
-      const rightVersion = columns
-        .find((column) => column.harness.slug === right.data.slug)
-        ?.versions.find((version) => version.track === "current");
-      return {
-        feature: feature.data,
-        left: currentStatus(
-          columns.find((column) => column.harness.slug === left.data.slug)
-            ?.versions ?? []
-        ),
-        right: currentStatus(
-          columns.find((column) => column.harness.slug === right.data.slug)
-            ?.versions ?? []
-        ),
-        leftVersion,
-        rightVersion,
-      };
-    })
-    .filter((row) => {
-      if (category && row.feature.category !== category) return false;
-      if (
-        query &&
-        !`${row.feature.title} ${row.feature.summary} ${row.feature.category}`
-          .toLocaleLowerCase()
-          .includes(query)
-      )
-        return false;
-      if (view === "different") return row.left !== row.right;
-      if (view === "supported")
-        return row.left === "yes" || row.right === "yes";
-      if (view === "evidence-gaps")
-        return row.left === "unknown" || row.right === "unknown";
-      return true;
-    });
-  const formatCell = (
-    status: (typeof rows)[number]["left"],
-    version: (typeof rows)[number]["leftVersion"]
-  ) => {
-    const details = [
-      version?.target
-        ? `${version.target.kind}: ${version.target.revision}`
-        : undefined,
-      version?.environmentProfile,
-      ...(version?.qualifiers ?? []).map(
-        (item) => `${item.type}: ${item.value}`
-      ),
-      version?.evidence?.length
-        ? `${version.evidence.length} source${version.evidence.length === 1 ? "" : "s"}`
-        : "no attached public evidence",
-    ].filter((item): item is string => Boolean(item));
-    return `${SUPPORT_STATUS_LABELS[status]}<br><small>${details.join(" · ")}</small>`;
-  };
+  const state = parseComparison(
+    url.searchParams,
+    agents.map((h) => h.slug),
+    features.map((f) => f.data.category)
+  );
+  const left = agents.find((h) => h.slug === state.leftSlug),
+    right = agents.find((h) => h.slug === state.rightSlug);
+  if (!left || !right)
+    return markdownResponse("# Comparison unavailable\n", 503);
+  const rows = filterComparisonRows(
+    compareRows(
+      features.map((f) => f.data),
+      agents
+    ),
+    state
+  );
+  const adjusted = (
+    [
+      ["a", state.leftSlug],
+      ["b", state.rightSlug],
+      ["view", state.lens],
+      ["category", state.category],
+    ] as const
+  )
+    .filter(
+      ([key, value]) =>
+        url.searchParams.get(key) && url.searchParams.get(key) !== value
+    )
+    .map(([key]) => key);
   const body = [
-    `Comparing [${left.data.title}](${harnessMarkdownPath(left.data.slug)}) with [${right.data.title}](${harnessMarkdownPath(right.data.slug)}). Current track only; view: \`${view}\`${category ? `; group: \`${category}\`` : ""}${query ? `; query: \`${query}\`` : ""}.`,
+    `Comparing [${clientLabel(left)}](${harnessMarkdownPath(left.slug)}) with [${clientLabel(right)}](${harnessMarkdownPath(right.slug)}) on the current track.`,
     "",
-    "Unknown means insufficient published evidence; it does not mean unsupported.",
-    ...(warnings.length ? ["", "## Request notes", "", ...warnings] : []),
+    `[Open these results](${new URL(comparisonLink(state), SITE.url).href}) · ${views[state.lens]}${state.category ? ` · ${state.category}` : ""}`,
+    ...(adjusted.length
+      ? [
+          "",
+          `The following settings were unavailable or duplicated and have been adjusted: ${adjusted.join(", ")}.`,
+        ]
+      : []),
+    "",
+    "Unknown means the catalog has insufficient evidence. Partial means the listed conditions affect support. Check the dates before relying on an entry.",
     "",
     `## Results (${rows.length})`,
     "",
-    `| Capability | ${left.data.title} | ${right.data.title} |`,
+    `| Capability | ${cellText(clientLabel(left))} | ${cellText(clientLabel(right))} |`,
     "| --- | --- | --- |",
     ...rows.map(
       (row) =>
-        `| [${row.feature.title}](${featureMarkdownPath(row.feature.slug)})<br><small>${row.feature.summary}</small> | ${formatCell(row.left, row.leftVersion)} | ${formatCell(row.right, row.rightVersion)} |`
+        `| [${cellText(row.title)}](${featureMarkdownPath(row.slug)})<br><small>${cellText(row.summary)}</small> | ${describe(row, left.slug)} | ${describe(row, right.slug)} |`
     ),
     "",
-    "Use the linked capability records for targets, constraints, dates, and evidence.",
+    "Each status links to its client, version and review sources.",
   ];
   return markdownResponse(
     generatedPageMarkdown({
-      title: "Compare harnesses",
+      title: `${clientLabel(left)} vs ${clientLabel(right)}`,
       path: "/compare",
       description:
-        "Compare two exact harness surfaces without generalizing across product families.",
+        "Compare current agent support for individual capabilities and check the conditions for each result.",
       body: body.join("\n"),
-      updatedAt: latestUpdatedAt([
-        ...features.map((entry) => entry.data),
-        ...harnesses.map((entry) => entry.data),
-      ]),
+      updatedAt: latestUpdatedAt([...features.map((e) => e.data), ...agents]),
     })
   );
 };

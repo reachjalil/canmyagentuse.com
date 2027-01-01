@@ -296,7 +296,12 @@
   }
   .cg-clients a {
     font-size: 0.76rem;
-    padding: 0.6rem 0.5rem;
+    padding: 0.63rem 0.4rem;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .cg-clients {
+    gap: 0.3rem;
   }
   .ct-example summary {
     padding: 1rem 0.88rem;
@@ -320,6 +325,19 @@
   }
   .ct-paths a {
     padding: 0.49rem 0.55rem;
+  }
+}
+@media (max-width: 382px) {
+  .cg-clients {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cg-clients a {
+    grid-column: span 2;
+    font-size: 0.85rem;
+  }
+  .cg-clients a:nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 @media (prefers-reduced-motion: reduce) {

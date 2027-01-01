@@ -45,7 +45,7 @@ const slots=custom?[0,1,2,3]:columns.map((_,i)=>i);
      <a href={custom?"/products":"/compare-apps"}>← {custom?"All apps":"Compare apps"}</a>
      <details class="ac-guides">
       <summary>Comparison guides <span aria-hidden="true">⌄</span></summary>
-      <div>{guides.map(g=><a href={g.data.canonicalPath} aria-current={g.data.slug===page.data.slug?"page":undefined}>{g.data.title}</a>)}</div>
+      <div><a href="/compare">Compare AI agents →</a>{guides.map(g=><a href={g.data.canonicalPath} aria-current={g.data.slug===page.data.slug?"page":undefined}>{g.data.title}</a>)}</div>
      </details>
     </nav>
     <h1>{custom?<>Compare apps <em>for your agent</em></>:page.data.title}</h1>

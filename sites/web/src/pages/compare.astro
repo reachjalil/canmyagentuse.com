@@ -1,320 +1,107 @@
 ---
-import {
-  HARNESS_SURFACE_LABELS,
-  SITE,
-  currentStatus,
-  expandFeatureSupport,
-  referenceIdentity,
-  websiteJsonLd,
-} from "@canmyagentuse/catalog";
-import ProviderMark from "../components/ProviderMark.astro";
+import { SITE,HARNESS_SURFACE_LABELS,breadcrumbJsonLd,websiteJsonLd } from "@canmyagentuse/catalog";
 import SiteChrome from "../components/SiteChrome.astro";
+import ExploreTabs from "../components/ExploreTabs.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import type { ComparisonCell, ComparisonRow } from "../lib/comparison";
 import { publishedCollection } from "../lib/collections";
-
-const [features, harnesses, categories] = await Promise.all([
-  publishedCollection("features"),
-  publishedCollection("harnesses"),
-  publishedCollection("categories"),
-]);
-const harnessData = harnesses.map((entry) => entry.data);
-const leftDefault = harnesses.find((entry) => entry.data.slug === "cursor") ?? harnesses[0];
-const rightDefault = harnesses.find((entry) => entry.data.slug === "claude-cli") ?? harnesses[1] ?? harnesses[0];
-if (!leftDefault || !rightDefault) throw new Error("Compare needs at least two harnesses.");
-
-const rows: ComparisonRow[] = features.map((entry) => {
-  const feature = entry.data;
-  const cells = Object.fromEntries(
-    expandFeatureSupport(feature, harnessData).map((column) => {
-      const version = column.versions.find((item) => item.track === "current") ?? column.versions[0];
-      const evidence = version?.evidence ?? [];
-      const cell: ComparisonCell = {
-        status: currentStatus(column.versions),
-        evidenceCount: evidence.length,
-        observedAt: evidence.map((item) => item.observedAt).toSorted().at(-1),
-        target: version?.target ? `${version.target.kind}: ${version.target.revision}` : undefined,
-        environment: version?.environmentProfile,
-        qualifiers: (version?.qualifiers ?? []).map((item) => `${item.type}: ${item.value}`),
-      };
-      return [column.harness.slug, cell];
-    })
-  );
-  return {
-    slug: feature.slug,
-    title: feature.title,
-    summary: feature.summary,
-    category: feature.category,
-    cells,
-  };
-});
-
-const compareData = {
-  harnesses: harnesses.map((entry) => {
-    const identity = referenceIdentity({
-      provider: entry.data.vendor,
-      product: entry.data.title,
-      productSlug: entry.data.slug,
-    });
-    return {
-      slug: entry.data.slug,
-      title: entry.data.title,
-      vendor: entry.data.vendor,
-      surfaceLabel: HARNESS_SURFACE_LABELS[entry.data.surface],
-      summary: entry.data.summary,
-      execution: entry.data.execution,
-      targetKind: entry.data.targetKind,
-      environment: entry.data.defaultEnvironmentProfile,
-      homepage: entry.data.homepage,
-      providerMonogram: identity.monogram,
-      providerTone: identity.tone,
-      providerMarkPath: identity.mark?.assetPath,
-    };
-  }),
-  categories: categories.map((entry) => ({ slug: entry.data.slug, title: entry.data.title })),
-  rows,
-};
+import { clientLabel,compactRows,compareClients,comparisonCell,comparisonCellUrl,statusLabels,symbols,views } from "../lib/comparison";
+import { compareRows } from "../lib/compare-data";
+import "../styles/agent-comparison.css";
+const [featureEntries,harnessEntries,categories]=await Promise.all([publishedCollection("features"),publishedCollection("harnesses"),publishedCollection("categories")]);
+const harnesses=harnessEntries.map(h=>h.data).toSorted((a,b)=>a.title.localeCompare(b.title,"en"));
+const features=featureEntries.map(f=>f.data);
+const rows=compactRows(compareRows(features,harnesses));
+const [left,right]=compareClients(harnesses.map(h=>h.slug));
+const selected=[left,right].map(id=>harnesses.find(h=>h.slug===id)!);
+const groups=categories.filter(c=>rows.some(r=>r.category===c.data.slug));
+const pageSize=12;
+const title="Compare AI agents by feature, permission and tool support";
+const desc="Compare Codex CLI, Claude Code, ChatGPT, Gemini and other agents side by side. Check MCP tools, skills and browser access with sources for each answer.";
 ---
-
-<BaseLayout
-  title={`Compare products | ${SITE.name}`}
-  description="Compare exact agent product surfaces by capability, constraints, environment, and dated evidence."
-  canonicalPath="/compare"
-  jsonLd={[websiteJsonLd()]}
->
-  <SiteChrome>
-    <main id="main" class="compare-page">
-      <section class="compare-hero shell">
-        <p class="compare-eyebrow">Current-track comparison</p>
-        <div class="compare-hero__copy">
-          <h1>Compare exact<br /><em>product surfaces.</em></h1>
-          <p>
-            Choose two exact product surfaces. Compare what they support, where the
-            constraints differ, and how much evidence sits behind every answer.
-          </p>
-        </div>
-        <aside class="compare-principle" aria-label="How to read this comparison">
-          <strong>No winner score.</strong>
-          <p>
-            A product is only "better" for a specific job. Unknown means we do not
-            have enough published evidence. It does not mean the product lacks the capability.
-          </p>
-          <a href="/methodology">Read the methodology →</a>
-        </aside>
-      </section>
-
-      <section class="shell compare-workbench" aria-labelledby="products-heading">
-        <div class="compare-section-heading">
-          <div>
-            <p>01 / Choose products</p>
-            <h2 id="products-heading">Two surfaces, compared exactly</h2>
-          </div>
-          <button class="compare-swap" type="button" data-compare-swap aria-label="Swap products">
-            <span aria-hidden="true">⇄</span> Swap sides
-          </button>
-        </div>
-
-        <div class="product-picker-grid">
-          {[
-            { side: "left", label: "Product A", selected: leftDefault.data },
-            { side: "right", label: "Product B", selected: rightDefault.data },
-          ].map(({ side, label, selected }) => (
-            <article class="product-picker" data-product-card={side}>
-              <label for={`compare-${side}`}>{label}</label>
-              <select id={`compare-${side}`} name={side === "left" ? "a" : "b"} data-compare-a={side === "left" ? true : undefined} data-compare-b={side === "right" ? true : undefined}>
-                {harnesses.map((entry) => (
-                  <option value={entry.data.slug} selected={entry.data.slug === selected.slug}>
-                    {entry.data.title} — {HARNESS_SURFACE_LABELS[entry.data.surface]}
-                  </option>
-                ))}
-              </select>
-              <div class="product-picker__identity">
-                <ProviderMark
-                  provider={selected.vendor}
-                  productSlug={selected.slug}
-                  variant="product"
-                  dataProductToken={side}
-                />
-                <div>
-                  <h3 data-product-title={side}>{selected.title}</h3>
-                  <p data-product-vendor={side}>{selected.vendor}</p>
-                </div>
-                <span class="surface-chip" data-product-surface={side}>{HARNESS_SURFACE_LABELS[selected.surface]}</span>
-              </div>
-              <p class="product-picker__summary" data-product-summary={side}>{selected.summary}</p>
-              <dl class="product-facts">
-                <div><dt>Execution</dt><dd data-product-execution={side}>{selected.execution}</dd></div>
-                <div><dt>Target</dt><dd data-product-target={side}>{selected.targetKind}</dd></div>
-                <div><dt>Environment</dt><dd data-product-environment={side}>{selected.defaultEnvironmentProfile}</dd></div>
-              </dl>
-              <div class="product-reference-actions">
-                <a class="product-profile-link" data-product-link={side} href={`/harnesses/${selected.slug}`}>Catalog evidence →</a>
-                <a
-                  class="product-official-link"
-                  data-product-official={side}
-                  href={selected.homepage ?? "#"}
-                  rel="noopener noreferrer"
-                  hidden={!selected.homepage}
-                >Product site ↗</a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="shell compare-results" aria-labelledby="results-heading">
-        <div class="compare-section-heading">
-          <div>
-            <p>02 / Find the differences</p>
-            <h2 id="results-heading">Capability evidence</h2>
-          </div>
-          <a class="compare-share" data-compare-share href="/compare.md">Markdown view ↗</a>
-        </div>
-
-        <div class="compare-totals" aria-label="Comparison summary">
-          <article><span>Meaningful differences</span><strong data-summary-different>0</strong><small>Status, target, environment, or constraint</small></article>
-          <article><span>Matching records</span><strong data-summary-matched>0</strong><small>The published records align</small></article>
-          <article><span>Evidence gaps</span><strong data-summary-gaps>0</strong><small>Unknown on at least one side</small></article>
-          <article><span>Explicit support</span><strong><b data-summary-left>0</b> <i>/</i> <b data-summary-right>0</b></strong><small><span data-short-left>Product A</span> / <span data-short-right>Product B</span></small></article>
-        </div>
-
-        <form class="compare-filters" data-compare-form>
-          <label class="compare-search"><span>Search capabilities</span><input type="search" name="q" placeholder="MCP, browser, files" data-compare-query /></label>
-          <label><span>Decision lens</span><select name="view" data-compare-view><option value="all">Everything</option><option value="different">Meaningful differences</option><option value="supported">Supported by either</option><option value="evidence-gaps">Evidence gaps</option></select></label>
-          <label><span>Capability group</span><select name="category" data-compare-category><option value="">All groups</option>{categories.map((entry) => <option value={entry.data.slug}>{entry.data.title}</option>)}</select></label>
-          <output data-compare-count aria-live="polite">{rows.length} capabilities</output>
-        </form>
-
-        <div class="comparison-board">
-          <div class="comparison-board__head" aria-hidden="true"><span>Capability</span><strong data-column-heading="left">{leftDefault.data.title}</strong><strong data-column-heading="right">{rightDefault.data.title}</strong></div>
-          <div data-comparison-rows></div>
-          <div class="comparison-empty" data-comparison-empty hidden><strong>No capabilities match these filters.</strong><p>Try a broader lens, another group, or clear the search.</p></div>
-        </div>
-        <p class="compare-disclaimer">Every result is scoped to the selected product surface and current evidence track. <a href="/methodology">Read the methodology.</a></p>
-      </section>
-
-      <script is:inline type="application/json" id="compare-data" set:html={JSON.stringify(compareData)} />
-    </main>
-  </SiteChrome>
+<BaseLayout title={`${title} | ${SITE.name}`} description={desc} canonicalPath="/compare"
+ jsonLd={[websiteJsonLd(),breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Compare agents",path:"/compare"}])]}>
+ <SiteChrome showSearch={false}>
+  <main class="shell ex-page pc-page" id="main" data-page-size={pageSize}>
+   <ExploreTabs />
+   <header class="ex-head">
+    <div><h1>Compare agents</h1><p>Pick two clients. Open a result to see the requirements and sources.</p></div>
+    <a class="ex-link pc-app-link" href="/compare-apps">Compare apps instead →</a>
+   </header>
+   <form data-compare-form action="/compare.md" method="get">
+    <div class="pc-pickers">
+     {selected.map((entry,i)=>
+      <>
+       {i===1&&<button type="button" class="ex-button pc-swap" data-compare-swap aria-label="Swap agents" title="Swap agents">⇄</button>}
+       <div class="pc-chooser">
+        <label><span class="sr-only">{i===0?"First agent":"Second agent"}</span>
+         <select name={i===0?"a":"b"} id={i===0?"compare-left":"compare-right"} data-compare-a={i===0?true:undefined} data-compare-b={i===1?true:undefined}>
+          {(["web","desktop","cli"] as const).map(surface=>
+           <optgroup label={HARNESS_SURFACE_LABELS[surface]}>
+            {harnesses.filter(h=>h.surface===surface).map(h=><option value={h.slug} selected={h.slug===entry.slug} data-title={clientLabel(h)} data-surface={HARNESS_SURFACE_LABELS[surface]}>{clientLabel(h)}</option>)}
+           </optgroup> )}
+         </select>
+        </label>
+        <a href={`/harnesses/${entry.slug}`} data-agent-profile>{HARNESS_SURFACE_LABELS[entry.surface]} profile ↗</a>
+       </div>
+      </>
+     )}
+    </div>
+    <div class="ex-tools pc-filters">
+     <label class="ex-query"><span class="sr-only">Search capabilities</span><input type="search" name="q" placeholder="Find a feature, e.g. MCP tools" autocomplete="off" /></label>
+     <label><span class="sr-only">Filter by topic</span><select name="category"><option value="">All topics</option>{groups.map(g=><option value={g.data.slug}>{g.data.title}</option>)}</select></label>
+     <label><span class="sr-only">Filter by support</span><select name="view">{Object.entries(views).map(([key,label])=><option value={key}>{label}</option>)}</select></label>
+     <noscript><button class="ex-button ex-primary" type="submit">View comparison in Markdown</button></noscript>
+    </div>
+   </form>
+   <div class="ex-meta">
+     <output aria-live="polite" data-compare-count>{rows.length} features</output>
+     <nav aria-label="Comparison actions">
+       <button type="button" data-clear hidden>Clear filters</button>
+       <a href="/compare.md" data-compare-share>Markdown</a>
+       <button type="button" data-copy-comparison hidden>Copy link</button>
+     </nav>
+   </div>
+   <p data-compare-notice role="status" hidden></p>
+   <div class="pc-table ex-panel">
+    <table>
+     <caption class="sr-only">Current support for each feature. Unknown means insufficient evidence.</caption>
+     <colgroup><col class="pc-wide"/><col/><col/></colgroup>
+     <thead><tr><th scope="col">Feature</th>{selected.map(h=><th scope="col" data-client-name>{clientLabel(h)}</th>)}</tr></thead>
+     <tbody data-compare-rows>
+      {rows.map((row,i)=>
+      <tr data-comparison={row.slug} data-later={i>=pageSize?true:undefined}>
+       <th scope="row">
+        <a class="pc-name" href={`/features/${row.slug}`}>{row.title}</a>
+        <button type="button" hidden aria-expanded="false" data-explain aria-controls={`more-${row.slug}`} aria-label={`Show details for ${row.title}`}>+</button>
+       </th>
+       {selected.map(h=>{
+        const cell=comparisonCell(row,h.slug);
+        return <td><a class="pc-answer" data-support={cell.status} href={comparisonCellUrl(row.slug,h.slug)}
+          aria-label={`${clientLabel(h)}, ${row.title}, ${statusLabels[cell.status]}. Open evidence`}>
+         <span class="ex-state"><b aria-hidden="true">{symbols[cell.status]}</b><span>{statusLabels[cell.status]}</span></span>
+        </a></td>;
+       })}
+      </tr>)}
+     </tbody>
+    </table>
+    <div class="ex-empty" hidden data-compare-empty><strong>No matching features</strong>Try a shorter name or clear the filters.</div>
+    <div class="ex-more" hidden data-compare-actions>
+     <button class="ex-button" type="button" data-more>Show more</button>
+     <button class="ex-button" type="button" data-show-all>Show all</button>
+    </div>
+   </div>
+   <section class="ex-info">
+    <h2>How to read the comparison</h2>
+    <p><strong>Partial</strong> means some setups work. <strong>Unknown</strong> means there isn’t enough evidence. <strong>No</strong> requires evidence that the feature is unavailable.</p>
+    <p>Choose <strong>Different support</strong> to compare known answers. <strong>All differences</strong> also includes gaps, different release targets and setup conditions. See <a href="/methodology">how we assess support</a>.</p>
+    <p>Comparing more than two? <a href="/matrix">Open the full matrix</a> or <a href="/features">choose one feature</a>.</p>
+   </section>
+   <noscript><style is:global>.pc-page tr[data-later] { display:table-row!important }.pc-page .pc-swap{visibility:hidden}</style></noscript>
+   <script type="application/json" id="pc-data" is:inline set:html={JSON.stringify(rows).replaceAll("<","\\u003c")} />
+  </main>
+ </SiteChrome>
 </BaseLayout>
-
 <script>
-  import { comparisonSummary, filterComparisonRows, type ComparisonLens, type ComparisonRow } from "../lib/comparison";
-
-  const statusLabels = { yes: "Supported", partial: "Partial", no: "Unsupported", unknown: "Unknown", na: "Not applicable" } as const;
-  const statusMarks = { yes: "Y", partial: "P", no: "N", unknown: "?", na: "–" } as const;
-  type Harness = { slug: string; title: string; vendor: string; surfaceLabel: string; summary: string; execution: string; targetKind: string; environment: string; homepage?: string; providerMonogram: string; providerTone: string; providerMarkPath?: string };
-  const raw = document.getElementById("compare-data")?.textContent ?? "{}";
-  const data = JSON.parse(raw) as { harnesses: Harness[]; categories: { slug: string; title: string }[]; rows: ComparisonRow[] };
-  const leftSelect = document.querySelector("[data-compare-a]");
-  const rightSelect = document.querySelector("[data-compare-b]");
-  const lensSelect = document.querySelector("[data-compare-view]");
-  const categorySelect = document.querySelector("[data-compare-category]");
-  const queryInput = document.querySelector("[data-compare-query]");
-  const rowsRoot = document.querySelector("[data-comparison-rows]");
-  const emptyState = document.querySelector("[data-comparison-empty]");
-
-  function harnessFor(slug: string) { return data.harnesses.find((item) => item.slug === slug) ?? data.harnesses[0]; }
-  function put(selector: string, value: string) { const element = document.querySelector(selector); if (element) element.textContent = value; }
-  function updateProduct(side: "left" | "right", harness: Harness) {
-    put(`[data-product-title="${side}"]`, harness.title);
-    put(`[data-product-vendor="${side}"]`, harness.vendor);
-    put(`[data-product-surface="${side}"]`, harness.surfaceLabel);
-    put(`[data-product-summary="${side}"]`, harness.summary);
-    put(`[data-product-execution="${side}"]`, harness.execution);
-    put(`[data-product-target="${side}"]`, harness.targetKind);
-    put(`[data-product-environment="${side}"]`, harness.environment);
-    put(`[data-column-heading="${side}"]`, harness.title);
-    const link = document.querySelector(`[data-product-link="${side}"]`);
-    if (link instanceof HTMLAnchorElement) link.href = `/harnesses/${encodeURIComponent(harness.slug)}`;
-    const token = document.querySelector(`[data-product-token="${side}"]`);
-    if (token instanceof HTMLElement) {
-      token.dataset.providerTone = harness.providerTone;
-      token.dataset.hasProviderMark = harness.providerMarkPath ? "true" : "false";
-      const image = token.querySelector(".provider-token__mark");
-      const fallback = token.querySelector(".provider-token__fallback");
-      if (image instanceof HTMLImageElement) {
-        image.hidden = !harness.providerMarkPath;
-        if (harness.providerMarkPath) image.src = harness.providerMarkPath;
-        else image.removeAttribute("src");
-      }
-      if (fallback instanceof HTMLElement) {
-        fallback.hidden = Boolean(harness.providerMarkPath);
-        fallback.textContent = harness.providerMonogram;
-      }
-    }
-    const official = document.querySelector(`[data-product-official="${side}"]`);
-    if (official instanceof HTMLAnchorElement) {
-      official.hidden = !harness.homepage;
-      if (harness.homepage) official.href = harness.homepage;
-    }
-  }
-  function makeStatus(cell: ComparisonRow["cells"][string]) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "comparison-cell";
-    wrapper.dataset.status = cell.status;
-    const headline = document.createElement("div");
-    headline.className = "comparison-cell__headline";
-    const mark = document.createElement("b");
-    mark.textContent = statusMarks[cell.status];
-    const label = document.createElement("strong");
-    label.textContent = statusLabels[cell.status];
-    headline.appendChild(mark);
-    headline.appendChild(label);
-    wrapper.appendChild(headline);
-    const facts = document.createElement("ul");
-    for (const value of [cell.target, cell.environment, ...cell.qualifiers].filter(Boolean) as string[]) {
-      const item = document.createElement("li"); item.textContent = value; facts.appendChild(item);
-    }
-    if (facts.childElementCount) wrapper.appendChild(facts);
-    const evidence = document.createElement("small");
-    evidence.textContent = cell.evidenceCount ? `${cell.evidenceCount} source${cell.evidenceCount === 1 ? "" : "s"}${cell.observedAt ? ` · ${cell.observedAt}` : ""}` : "No attached public evidence";
-    wrapper.appendChild(evidence);
-    return wrapper;
-  }
-  function makeRow(row: ComparisonRow, left: string, right: string) {
-    const article = document.createElement("article"); article.className = "comparison-row";
-    const capability = document.createElement("div"); capability.className = "comparison-capability";
-    const group = document.createElement("span"); group.textContent = data.categories.find((item) => item.slug === row.category)?.title ?? row.category;
-    const title = document.createElement("a"); title.href = `/features/${encodeURIComponent(row.slug)}`; title.textContent = row.title;
-    const summary = document.createElement("p"); summary.textContent = row.summary;
-    capability.appendChild(group);
-    capability.appendChild(title);
-    capability.appendChild(summary);
-    article.appendChild(capability);
-    article.appendChild(makeStatus(row.cells[left]));
-    article.appendChild(makeStatus(row.cells[right]));
-    return article;
-  }
-  function applyValidOption(select: HTMLSelectElement | null, value: string | null) {
-    if (select && value && [...select.options].some((option) => option.value === value)) select.value = value;
-  }
-  function paint() {
-    if (!(leftSelect instanceof HTMLSelectElement) || !(rightSelect instanceof HTMLSelectElement) || !(lensSelect instanceof HTMLSelectElement) || !(categorySelect instanceof HTMLSelectElement) || !(queryInput instanceof HTMLInputElement) || !(rowsRoot instanceof HTMLElement)) return;
-    const left = harnessFor(leftSelect.value); const right = harnessFor(rightSelect.value);
-    if (!left || !right) return;
-    updateProduct("left", left); updateProduct("right", right);
-    put("[data-short-left]", left.title); put("[data-short-right]", right.title);
-    const summary = comparisonSummary(data.rows, left.slug, right.slug);
-    put("[data-summary-different]", String(summary.different)); put("[data-summary-matched]", String(summary.matched)); put("[data-summary-gaps]", String(summary.evidenceGaps)); put("[data-summary-left]", String(summary.leftSupported)); put("[data-summary-right]", String(summary.rightSupported));
-    const visible = filterComparisonRows(data.rows, { leftSlug: left.slug, rightSlug: right.slug, lens: lensSelect.value as ComparisonLens, category: categorySelect.value || undefined, query: queryInput.value });
-    rowsRoot.replaceChildren(...visible.map((row) => makeRow(row, left.slug, right.slug)));
-    if (emptyState instanceof HTMLElement) emptyState.hidden = visible.length > 0;
-    put("[data-compare-count]", `${visible.length} of ${data.rows.length} capabilities`);
-    const url = new URL(window.location.href);
-    url.searchParams.set("a", left.slug); url.searchParams.set("b", right.slug);
-    lensSelect.value === "all" ? url.searchParams.delete("view") : url.searchParams.set("view", lensSelect.value);
-    categorySelect.value ? url.searchParams.set("category", categorySelect.value) : url.searchParams.delete("category");
-    queryInput.value.trim() ? url.searchParams.set("q", queryInput.value.trim()) : url.searchParams.delete("q");
-    history.replaceState({}, "", url);
-    const markdown = document.querySelector("[data-compare-share]");
-    if (markdown instanceof HTMLAnchorElement) markdown.href = `/compare.md?${url.searchParams.toString()}`;
-  }
-  const params = new URLSearchParams(window.location.search);
-  applyValidOption(leftSelect instanceof HTMLSelectElement ? leftSelect : null, params.get("a")); applyValidOption(rightSelect instanceof HTMLSelectElement ? rightSelect : null, params.get("b")); applyValidOption(lensSelect instanceof HTMLSelectElement ? lensSelect : null, params.get("view")); applyValidOption(categorySelect instanceof HTMLSelectElement ? categorySelect : null, params.get("category"));
-  if (queryInput instanceof HTMLInputElement) queryInput.value = params.get("q") ?? "";
-  for (const control of [leftSelect, rightSelect, lensSelect, categorySelect]) control?.addEventListener("change", paint);
-  queryInput?.addEventListener("input", paint);
-  document.querySelector("[data-compare-swap]")?.addEventListener("click", () => { if (!(leftSelect instanceof HTMLSelectElement) || !(rightSelect instanceof HTMLSelectElement)) return; const previous = leftSelect.value; leftSelect.value = rightSelect.value; rightSelect.value = previous; paint(); });
-  paint();
+ import { activateComparison } from "../lib/agent-comparison";
+ activateComparison();
 </script>

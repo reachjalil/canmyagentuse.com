@@ -164,7 +164,7 @@
   }
   .catalog-nav__links {
     justify-content: center;
-    gap: clamp(0.85rem, 5vw, 1.5rem);
+    gap: clamp(0.58rem, 3.55vw, 1.35rem);
     font-size: 0.8rem;
   }
   .catalog-nav__research > div {
