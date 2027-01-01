@@ -193,6 +193,11 @@ export type {
   SpecificationData,
   SupportRowInput,
 } from "./schema.ts";
+export {
+  agentGuideEntries,
+  agentGuideClient,
+  agentGuideMarkdown,
+} from "./agent-guides.ts";
 export { featureIndex, featureLetter, searchCatalog } from "./search.ts";
 export type {
   CatalogSearchFilters,

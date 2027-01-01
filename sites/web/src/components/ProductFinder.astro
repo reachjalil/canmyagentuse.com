@@ -1,6 +1,6 @@
 ---
 import {
-  PRODUCT_INTERFACES,productFilterRecord,
+  PRODUCT_INTERFACES,productFilterRecord,PRODUCT_CLIENTS,PRODUCT_CLIENT_LABELS,
   PRODUCT_INTERFACE_LABELS,
   PRODUCT_INTEGRATION_LABELS,
   type ProductData,
@@ -26,26 +26,32 @@ const interfaceDescriptions = {
 
 <div class="pf" data-product-finder>
   <form class="pf-controls" action="/products" method="get" role="search" aria-label="Filter products" data-product-filters>
-    <div class="pf-controls__heading">
-      <p class="eyebrow">Find your next app</p>
-      <button class="pf-reset" type="reset"><span aria-hidden="true">↺</span> Reset filters</button>
-    </div>
     <div class="pf-fields">
       <label class="pf-field">
-        <span>Category</span>
-        <select name="category" aria-label="Product category">
-          <option value="">Explore every category</option>
-          {categories.map(([slug, label]) => <option value={slug}>{label}</option>)}
+        <span>App or task</span>
+        <span class="pf-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+          <input name="q" type="search" placeholder="Search names or tasks…" />
+        </span>
+      </label>
+      <label class="pf-field">
+        <span>Agent</span>
+        <select name="client" aria-label="Agent">
+          <option value="">All agents</option>
+          {PRODUCT_CLIENTS.map(c=><option value={c}>{PRODUCT_CLIENT_LABELS[c]}</option>)}
         </select>
       </label>
       <label class="pf-field">
-        <span>Search apps</span>
-        <span class="pf-search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
-          <input name="q" type="search" placeholder="Try Notion, Gmail, Cloudflare…" />
-        </span>
+        <span>Category</span>
+        <select name="category" aria-label="Product category">
+          <option value="">All categories</option>
+          {categories.map(([slug, label]) => <option value={slug}>{label}</option>)}
+        </select>
       </label>
     </div>
+    <div class="pf-options">
+     <details class="pf-more">
+       <summary>Access filters <span data-applied-count></span></summary>
     <fieldset class="pf-requirements">
       <legend>Connect with <span>Match all selected</span></legend>
       <div class="pf-interface-options">
@@ -76,11 +82,23 @@ const interfaceDescriptions = {
       </div>
     </fieldset>
     <a class="pf-help" href="/features/mcp-apps">What’s an MCP App? <span aria-hidden="true">↗</span></a>
+     </details>
+     <button class="pf-reset" type="reset"><span aria-hidden="true">↺</span> Reset filters</button>
+    </div>
+    <p class="pf-client-notice" data-client-notice hidden><a data-client-link></a> · Access filters describe the whole app. Your agent may use a different connection.</p>
   </form>
 
   <div class="pf-section-heading">
-    <h2>Explore the apps <span class="pf-count" aria-live="polite" aria-atomic="true" data-product-count>{products.length} products</span></h2>
-    <a class="pf-submit" href="#connection-table" data-jump-table>Comparison table <span aria-hidden="true">↓</span></a>
+    <h2>Apps <span class="pf-count" aria-live="polite" aria-atomic="true" data-product-count>{products.length} products</span></h2>
+    <div class="pf-view" data-view-controls role="group" aria-label="Display apps" hidden>
+      <button type="button" data-view="cards" aria-pressed="true">
+       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg> Cards
+      </button>
+      <button type="button" data-view="table" aria-pressed="false">
+       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="1"/><path d="M1 6h14M1 10h14M6 1v14"/></svg> Table
+      </button>
+    </div>
+    <noscript><a class="pf-submit" href="#connection-table">Comparison table ↓</a></noscript>
   </div>
   <div class="pf-empty" data-product-empty hidden>
     <span class="pf-empty__symbol" aria-hidden="true">∅</span>
@@ -123,8 +141,8 @@ const interfaceDescriptions = {
                   </a>
                 </th>
                 <td>
-                  <a href={`/products/${product.slug}#before-auth`} class={`pf-status pf-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unsupported"}`} title={product.unauthenticated.summary.slice(0,150)} aria-label={`${product.title}: Before sign-in, ${product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}. View evidence.`}>
-                    <span aria-hidden="true">{product.unauthenticated.usefulWithoutAccount ? "✓" : "×"}</span>
+                  <a href={`/products/${product.slug}#before-auth`} class={`pf-status pf-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unknown"}`} title={product.unauthenticated.summary.slice(0,150)} aria-label={`${product.title}: Before sign-in, ${product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}. View evidence.`}>
+                    <span aria-hidden="true">{product.unauthenticated.usefulWithoutAccount ? "✓" : "—"}</span>
                     {product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}
                   </a>
                 </td>
@@ -151,15 +169,23 @@ const interfaceDescriptions = {
 </div>
 
 <script>
-  import { filterProducts } from "@canmyagentuse/catalog";
+  import { filterProducts,PRODUCT_CLIENTS,PRODUCT_CLIENT_LABELS } from "@canmyagentuse/catalog";
   import type { ProductFilterRecord } from "@canmyagentuse/catalog";
 
   const finder = document.querySelector("[data-product-finder]");
   const form = finder?.querySelector<HTMLFormElement>("[data-product-filters]");
   if (finder && form) {
     const products = JSON.parse(finder.querySelector("[data-finder-products]")?.textContent ?? "[]") as ProductFilterRecord[];
+    const cards=finder.querySelector<HTMLElement>("[data-product-guides]")!;
+    const table=finder.querySelector<HTMLDetailsElement>("[data-product-table]")!;
+    const more=finder.querySelector<HTMLDetailsElement>(".pf-more")!;
+    const views=finder.querySelectorAll<HTMLButtonElement>("[data-view]");
+    let view:"cards"|"table"="cards";
+    finder.querySelector<HTMLElement>("[data-view-controls]")!.hidden=false;
+    table.querySelector("summary")!.hidden=true;
     const restore = () => {
       const params = new URLSearchParams(location.search);
+      view=params.get("view")==="table"||location.hash==="#connection-table"?"table":"cards";
       for (const control of form.elements) {
         if (control instanceof HTMLSelectElement) control.value = params.get(control.name) ?? "";
         if (control instanceof HTMLInputElement) {
@@ -170,7 +196,18 @@ const interfaceDescriptions = {
     };
     const update = () => {
       const data = new FormData(form);
+      const client=PRODUCT_CLIENTS.find(c=>c===data.get("client"));
+      const notice=finder.querySelector<HTMLElement>("[data-client-notice]")!;
+      const link=finder.querySelector<HTMLAnchorElement>("[data-client-link]")!;
+      notice.hidden=!client;
+      if(client){
+        link.href=`/${client}-integrations`;
+        link.textContent=`See ${PRODUCT_CLIENT_LABELS[client]} tasks and prompts →`;
+      }
+      const checked=more.querySelectorAll("input:checked").length;
+      finder.querySelector<HTMLElement>("[data-applied-count]")!.textContent=checked?`(${checked})`:"";
       const filtered = filterProducts(products, {
+        client,
         category: String(data.get("category") ?? ""),
         query: String(data.get("q") ?? ""),
         interfaces: data.getAll("interface").map(String),
@@ -187,11 +224,18 @@ const interfaceDescriptions = {
       if (count) count.textContent = `${filtered.length} of ${products.length} products`;
       const empty = finder.querySelector<HTMLElement>("[data-product-empty]");
       if (empty) empty.hidden = filtered.length !== 0;
-      for (const section of finder.querySelectorAll<HTMLElement>("[data-product-table], [data-product-guides]")) {
-        section.hidden = filtered.length === 0;
+      table.open=view==="table";
+      table.hidden=!filtered.length||view!=="table";
+      cards.hidden=!filtered.length||view!=="cards";
+      for(const button of views)button.setAttribute("aria-pressed",String(button.dataset.view===view));
+      for(const anchor of finder.querySelectorAll<HTMLAnchorElement>("[data-product-card] a, .pf-product")){
+        const slug=anchor.closest<HTMLElement>("[data-product-card]")?.dataset.productCard??anchor.closest<HTMLElement>("[data-product-row]")?.dataset.productRow;
+        if(slug)anchor.href=`/products/${slug}${client?`#${client}`:""}`;
       }
       const url = new URL(location.href);
       url.search = "";
+      if(url.hash==="#connection-table"&&view==="cards")url.hash="";
+      if(view==="table")url.searchParams.set("view","table");
       for (const [key, value] of data.entries()) {
         if (value) url.searchParams.append(key, String(value));
       }
@@ -203,17 +247,19 @@ const interfaceDescriptions = {
       update();
     });
     form.addEventListener("reset", () => {
+      more.open=false;
       setTimeout(update, 0);
     });
     window.addEventListener("popstate", () => {
       restore();
       update();
     });
-    const table=finder.querySelector<HTMLDetailsElement>("[data-product-table]");
-    const openTable=()=>{if(table)table.open=true;};
-    finder.querySelector("[data-jump-table]")?.addEventListener("click",openTable);
-    if(location.hash==="#connection-table")openTable();
+    for(const button of views)button.addEventListener("click",()=>{
+      view=button.dataset.view==="table"?"table":"cards";
+      update();
+    });
     restore();
+    if(more.querySelector("input:checked"))more.open=true;
     update();
   }
 </script>

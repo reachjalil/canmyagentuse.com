@@ -1,0 +1,80 @@
+---
+import {absoluteUrl,agentGuideEntries,breadcrumbJsonLd,PRODUCT_CLIENTS,PRODUCT_CLIENT_LABELS,type ProductClient,resolveMetadata} from "@canmyagentuse/catalog";
+import {render} from "astro:content";
+import ClientTask from "../components/ClientTask.astro";
+import SiteChrome from "../components/SiteChrome.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {entryBySlug,publishedCollection} from "../lib/collections";
+import "../styles/integrations.css";
+export function getStaticPaths(){
+  return PRODUCT_CLIENTS.map(client=>({params:{client}}));
+}
+
+const client=Astro.params.client as ProductClient;
+const page=entryBySlug(await publishedCollection("pages"),`${client}-integrations`);
+if(!page)throw Error("Missing integration guide.");
+const {Content}=await render(page);
+const metadata=resolveMetadata(page.data);
+const path=`/${page.data.slug}`;
+const entries=agentGuideEntries(client,(await publishedCollection("products")).map(e=>e.data));
+const name=PRODUCT_CLIENT_LABELS[client];
+const updated=new Date(Math.max(page.data.updated.getTime(),...entries.map(e=>e.product.updated.getTime())));
+---
+<BaseLayout title={metadata.seoTitle} description={metadata.description} canonicalPath={path}
+ socialTitle={metadata.socialTitle} socialDescription={metadata.socialDescription} socialImageAlt={metadata.previewImageAlt}
+ modifiedTime={updated} tags={page.data.tags} jsonLd={[
+ {"@context":"https://schema.org","@type":"CollectionPage",name:page.data.title,url:absoluteUrl(path),dateModified:updated.toISOString(),description:page.data.description,
+ mainEntity:{"@type":"ItemList",numberOfItems:entries.length,itemListElement:entries.map(({product,task},i)=>({"@type":"ListItem",position:i+1,name:task.question,url:absoluteUrl(`/products/${product.slug}#${client}`)}))}},
+ breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Apps",path:"/products"},{name:page.data.title,path}])]}>
+ <SiteChrome showSearch={false}>
+  <main id="main" class="shell cg-guide">
+   <header>
+    <nav class="cg-clients" aria-label="Integration guides">{PRODUCT_CLIENTS.map(c=>
+     <a href={`/${c}-integrations`} aria-current={client===c?"page":undefined}>{PRODUCT_CLIENT_LABELS[c]}</a>)}</nav>
+    <h1>What can <em>{name}</em> do with your apps?</h1>
+    <p>{page.data.summary}</p>
+   </header>
+   <div class="cg-body">
+    <section aria-label={`Examples for ${name}`}>
+     <div class="cg-toolbar">
+       <label><span class="sr-only">Find an app or task</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="guide-search" placeholder="Find an app or task" autocomplete="off" />
+       </label>
+       <span role="status" id="guide-count">{entries.length} apps</span>
+     </div>
+     <div class="ct-items">{entries.map(({product,task})=><ClientTask {product} {task} directory />)}</div>
+     <p class="cg-empty" id="guide-empty" hidden>No matching example. <button type="button" id="guide-reset">Clear search</button> or <a href="/products">browse every app</a>.</p>
+    </section>
+    <aside>
+     <h2>Try an example</h2>
+     <p>Open a question, copy the prompt and replace the words in brackets. Review the requested access before connecting an account.</p>
+     <p>These examples come from provider documentation. An app missing from this guide still needs review.</p>
+     <a href={`/products?client=${client}&view=table`}>Compare access routes →</a>
+     <a href={`${path}.md`}>Read as Markdown ↗</a>
+    </aside>
+   </div>
+   <section class="cg-explainer prose-page"><Content/></section>
+  </main>
+ </SiteChrome>
+</BaseLayout>
+
+<script>
+ const search=document.querySelector<HTMLInputElement>("#guide-search")!;
+ const items=[...document.querySelectorAll<HTMLDetailsElement>("[data-keywords][data-client-example]")];
+ const count=document.getElementById("guide-count")!;
+ const empty=document.getElementById("guide-empty")!;
+ const update=()=>{
+   const tokens=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+   let visible=0;
+   for(const row of items){
+     row.hidden=!tokens.every(t=>row.dataset.keywords?.includes(t));
+     if(!row.hidden)visible++;
+   }
+   empty.hidden=visible!==0;
+   count.textContent=`${visible} ${visible===1?"app":"apps"}`;
+ };
+ search.addEventListener("input",update);
+ document.getElementById("guide-reset")?.addEventListener("click",()=>{search.value="";update();search.focus()});
+ window.addEventListener("pageshow",update);
+</script>

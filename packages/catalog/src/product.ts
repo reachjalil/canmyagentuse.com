@@ -595,7 +595,8 @@ export function filterProducts<T extends ProductData | ProductFilterRecord>(
           filters.publicApiWithoutCredentials) &&
       (filters.observedRead === undefined ||
         p.observedRead === filters.observedRead) &&
-      (!query || p.searchText.includes(query)) &&
+      (!query ||
+        query.split(/\s+/).every((token) => p.searchText.includes(token))) &&
       (!filters.officialOnly || p.official.length > 0) &&
       (filters.interfaces ?? []).every(
         (kind) =>

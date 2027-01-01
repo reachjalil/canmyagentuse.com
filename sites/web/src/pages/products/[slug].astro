@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import {
+  PRODUCT_CLIENT_LABELS,
   PRODUCT_ACTION_LABELS,
   PRODUCT_INTERFACE_LABELS,
   PRODUCT_INTEGRATION_LABELS,
@@ -14,6 +15,7 @@ import {
   absoluteUrl,
   breadcrumbJsonLd,
 } from "@canmyagentuse/catalog";
+import ClientTask from "../../components/ClientTask.astro";
 import ProviderMark from "../../components/ProviderMark.astro";
 import SiteChrome from "../../components/SiteChrome.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -103,9 +105,9 @@ const contents = [
           <h1>Can my agent use <span>{product.title}?</span></h1>
           <p class="pd-summary">{product.summary}</p>
           <div class="pd-preauth-badges">
-            <span class={`pd-preauth-badge ${product.unauthenticated.usefulWithoutAccount ? "pd-preauth-badge--yes" : "pd-preauth-badge--no"}`}>
+            <span class={`pd-preauth-badge ${product.unauthenticated.usefulWithoutAccount ? "pd-preauth-badge--yes" : "pd-preauth-badge--unknown"}`}>
               <i aria-hidden="true"></i>
-              {product.unauthenticated.usefulWithoutAccount ? "Useful before authentication" : "Not documented"}
+              {product.unauthenticated.usefulWithoutAccount ? "Useful before sign-in" : "Pre-sign-in access unverified"}
             </span>
             {product.unauthenticated.publicApiWithoutCredentials && (
               <span class="pd-preauth-badge pd-preauth-badge--api">
@@ -118,6 +120,10 @@ const contents = [
             <span><time datetime={sourceDates[0]}>{sourceDates[0]}</time>{sourceDates[0] !== sourceDates.at(-1) && <> to <time datetime={sourceDates.at(-1)}>{sourceDates.at(-1)}</time></>}</span>
             <a href="#sources">{product.sources.length} sources</a>
           </div>
+          {product.clientTasks && <nav aria-label="Examples by agent" class="ct-paths">
+           <span>Try with</span>
+           {product.clientTasks.map(t=><a href={`#${t.client}`}>{PRODUCT_CLIENT_LABELS[t.client]} ↓</a>)}
+          </nav>}
           {read && <section class="pd-observation" aria-label="Observed public read">
             <p class="eyebrow">Public GET · HTTP {read.status} · <time datetime={read.checkedAt}>{read.checkedAt.slice(0,10)}</time></p>
             <h2><a href={read.url}>{read.task} ↗</a></h2>
@@ -132,7 +138,7 @@ const contents = [
           <dl class="pd-snapshot__interfaces">
             <div>
               <dt><a href="#before-auth">Before sign-in</a></dt>
-              <dd><span class={`integration-status integration-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unsupported"}`}>{product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}</span></dd>
+              <dd><span class={`integration-status integration-status--${product.unauthenticated.usefulWithoutAccount ? "official" : "unknown"}`}>{product.unauthenticated.usefulWithoutAccount ? "Available" : "Not documented"}</span></dd>
             </div>
             {product.integrations.map((item) => (
               <div>
@@ -141,7 +147,7 @@ const contents = [
               </div>
             ))}
           </dl>
-          <a class="pd-snapshot__compare" href={`/products?category=${product.categorySlug}`}>Compare {product.category.toLowerCase()} products <span aria-hidden="true">↗</span></a>
+          <a class="pd-snapshot__compare" href={`/products?category=${product.categorySlug}&view=table`}>Compare {product.category.toLowerCase()} products <span aria-hidden="true">↗</span></a>
         </aside>
       </header>
 
@@ -155,6 +161,10 @@ const contents = [
         ))}
       </nav>
 
+      {product.clientTasks && <section aria-labelledby="pd-client-title" class="ct-section">
+        <h2 id="pd-client-title">Using {product.title} with your agent</h2>
+        <div class="ct-items">{product.clientTasks.map(task=><ClientTask {product} {task} />)}</div>
+      </section>}
       <div class="pd-guide-layout">
         <aside class="pd-contents">
           <nav aria-label="On this page">

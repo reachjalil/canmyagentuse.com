@@ -10,6 +10,11 @@ import {
 } from "./product.ts";
 import { markdownPathForPagePath, jsonPathForPagePath } from "./paths.ts";
 import { searchCatalog } from "./search.ts";
+import {
+  agentGuideEntries,
+  agentGuideMarkdown,
+  agentGuideClient,
+} from "./agent-guides.ts";
 
 function first<T>(items: T[]): T {
   const item = items[0];
@@ -314,6 +319,17 @@ it("makes specific agent tasks discoverable and ties the prompt to a reviewed so
   expect(productMarkdown(item)).toContain(task.question);
   expect(productMarkdown(item)).toContain(task.prompt);
   expect(productRecord(item).clientTasks).toEqual([task]);
+  expect(agentGuideClient("chatgpt-integrations")).toBe("chatgpt");
+  expect(agentGuideClient("random-integrations")).toBeUndefined();
+  expect(agentGuideEntries("claude", [item])).toEqual([]);
+  expect(agentGuideMarkdown("chatgpt", [item])).toContain(task.prompt);
+  expect(agentGuideMarkdown("chatgpt", [item])).toContain(
+    item.sources[0]?.href
+  );
+  expect(markdownPathForPagePath("/claude-code-integrations")).toBe(
+    "/claude-code-integrations.md"
+  );
+  expect(filterProducts([item], { query: "chatgpt notes" })).toHaveLength(1);
   expect(filterProducts([item], { client: "chatgpt" })).toHaveLength(1);
   expect(filterProducts([item], { client: "claude" })).toHaveLength(0);
   expect(

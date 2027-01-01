@@ -1,0 +1,71 @@
+---
+import {PRODUCT_CLIENT_LABELS,type ClientTask,type ProductData} from "@canmyagentuse/catalog";
+import ProviderMark from "./ProviderMark.astro";
+import "../styles/integrations.css";
+
+interface Props {product:ProductData; task:ClientTask; directory?:boolean; expanded?:boolean}
+const {product,task,directory=false,expanded=false}=Astro.props;
+const clientName=PRODUCT_CLIENT_LABELS[task.client];
+const citations=product.sources.filter(s=>task.sourceIds.includes(s.id));
+const id=directory?product.slug:task.client;
+const keywords=[product.title,product.category,...product.aliases,task.question,task.answer,task.prompt].join(" ").toLowerCase();
+---
+<details class="ct-example" id={id} open={expanded} data-client-example data-keywords={directory?keywords:undefined}>
+  <summary>
+   {directory && <ProviderMark provider={product.vendor} productSlug={product.slug} variant="product" />}
+   <span class="ct-title">
+     <span class="ct-name">{directory?product.title:clientName}</span>
+     <strong>{task.question}</strong>
+   </span>
+   <span class="ct-toggle" aria-hidden="true">+</span>
+  </summary>
+  <div class="ct-body">
+    <p class="ct-answer">{task.answer}</p>
+    <dl>
+      <div><dt>Set up</dt><dd>{task.setup}</dd></div>
+      <div><dt>Check</dt><dd>{task.limit}</dd></div>
+    </dl>
+    <div class="ct-prompt">
+     <div><span>Try in {clientName}</span><button type="button" hidden data-copy-prompt aria-describedby={`prompt-${id}`}>Copy prompt</button></div>
+     <p id={`prompt-${id}`}>{task.prompt}</p>
+     <small class="sr-only" role="status"></small>
+    </div>
+    <footer>
+      <span>{citations.map(s=><a href={s.href}>{s.publisher} <time datetime={s.reviewedAt}>{s.reviewedAt}</time> ↗</a>)}</span>
+      {directory?<a href={`/products/${product.slug}#${task.client}`}>{product.title} setup guide →</a>:<a href={`/${task.client}-integrations`}>More apps for {clientName} →</a>}
+    </footer>
+  </div>
+</details>
+
+<script>
+ const activateAnchor=()=>{
+   const target=document.getElementById(location.hash.slice(1));
+   if(target instanceof HTMLDetailsElement && target.hasAttribute('data-client-example')){
+     target.open=true;
+     target.scrollIntoView({block:'start',behavior:'instant'});
+   }
+ };
+ window.addEventListener("hashchange", activateAnchor);
+ if(location.hash) activateAnchor();
+ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-prompt]')){
+   const prompt=button.closest('.ct-prompt')?.querySelector('p');
+   const live=button.closest('.ct-prompt')?.querySelector('small');
+   if(!prompt || !live || !navigator.clipboard?.writeText)continue;
+   button.hidden=false;
+   let reset:number;
+   button.addEventListener("click",async()=>{
+     try{
+       await navigator.clipboard.writeText(prompt.textContent??"");
+       button.textContent="Copied";
+       live.textContent="Prompt copied to clipboard";
+     }catch{
+       const range=document.createRange();range.selectNodeContents(prompt);
+       const selection=getSelection();
+       selection?.removeAllRanges();selection?.addRange(range);
+       button.textContent="Select & copy";
+       live.textContent="Use your device’s copy command for the selected prompt.";
+     }
+     clearTimeout(reset);reset=window.setTimeout(()=>{button.textContent="Copy prompt";live.textContent="";},2400);
+   });
+ }
+</script>
