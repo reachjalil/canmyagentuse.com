@@ -460,59 +460,83 @@ export function productMarkdown(product: ProductData, body = ""): string {
   });
 }
 
-export function filterProducts(
-  products: readonly ProductData[],
+export function productFilterRecord(product: ProductData) {
+  return {
+    slug: product.slug,
+    categorySlug: product.categorySlug,
+    publicApiWithoutCredentials:
+      product.unauthenticated.publicApiWithoutCredentials,
+    usefulWithoutAccount: product.unauthenticated.usefulWithoutAccount,
+    observedRead: Boolean(product.publicRead),
+    official: product.integrations
+      .filter((i) => i.status === "official")
+      .map((i) => i.kind),
+    community: product.integrations
+      .filter((i) => i.status === "community")
+      .map((i) => i.kind),
+    searchText: [
+      product.title,
+      product.slug,
+      product.vendor,
+      product.category,
+      product.summary,
+      product.bestFor,
+      ...product.integrations
+        .filter((i) => i.status === "official" || i.status === "community")
+        .map((i) => PRODUCT_INTERFACE_LABELS[i.kind]),
+      ...product.aliases,
+      product.unauthenticated.summary,
+      product.unauthenticated.authBoundary.firstAction,
+      product.unauthenticated.authBoundary.detail,
+      ...product.unauthenticated.actions.flatMap((action) => [
+        action.name,
+        action.summary,
+        action.inputs,
+        action.outputs,
+        action.requirements ?? "",
+        UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind],
+        UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod],
+      ]),
+    ]
+      .join(" ")
+      .toLocaleLowerCase("en"),
+  };
+}
+export type ProductFilterRecord = ReturnType<typeof productFilterRecord>;
+
+export function filterProducts<T extends ProductData | ProductFilterRecord>(
+  products: readonly T[],
   filters: {
     category?: string;
     interfaces?: readonly string[];
     officialOnly?: boolean;
     query?: string;
+    observedRead?: boolean;
     usefulWithoutAccount?: boolean;
     publicApiWithoutCredentials?: boolean;
   }
 ) {
   const query = filters.query?.trim().toLocaleLowerCase("en");
-  return products.filter(
-    (product) =>
-      (!filters.category || product.categorySlug === filters.category) &&
+  return products.filter((input) => {
+    const p = "searchText" in input ? input : productFilterRecord(input);
+    return (
+      (!filters.category || p.categorySlug === filters.category) &&
       (filters.usefulWithoutAccount === undefined ||
-        product.unauthenticated.usefulWithoutAccount ===
-          filters.usefulWithoutAccount) &&
+        p.usefulWithoutAccount === filters.usefulWithoutAccount) &&
       (filters.publicApiWithoutCredentials === undefined ||
-        product.unauthenticated.publicApiWithoutCredentials ===
+        p.publicApiWithoutCredentials ===
           filters.publicApiWithoutCredentials) &&
-      (!query ||
-        [
-          product.title,
-          product.category,
-          product.summary,
-          product.bestFor,
-          ...product.aliases,
-          product.unauthenticated.summary,
-          product.unauthenticated.authBoundary.firstAction,
-          product.unauthenticated.authBoundary.detail,
-          ...product.unauthenticated.actions.flatMap((action) => [
-            action.name,
-            action.summary,
-            action.inputs,
-            action.outputs,
-            action.requirements ?? "",
-            UNAUTHENTICATED_ACTION_KIND_LABELS[action.kind],
-            UNAUTHENTICATED_ACCESS_METHOD_LABELS[action.accessMethod],
-          ]),
-        ]
-          .join(" ")
-          .toLocaleLowerCase("en")
-          .includes(query)) &&
-      (filters.interfaces ?? []).every((kind) =>
-        product.integrations.some(
-          (item) =>
-            item.kind === kind &&
-            (item.status === "official" ||
-              (!filters.officialOnly && item.status === "community"))
-        )
+      (filters.observedRead === undefined ||
+        p.observedRead === filters.observedRead) &&
+      (!query || p.searchText.includes(query)) &&
+      (!filters.officialOnly || p.official.length > 0) &&
+      (filters.interfaces ?? []).every(
+        (kind) =>
+          p.official.some((k) => k === kind) ||
+          (!filters.officialOnly && p.community.some((k) => k === kind))
       )
-  );
+    );
+  });
 }
 
 /** JSON contract mirrors the serializer, replacing in-memory Date values with ISO strings. */

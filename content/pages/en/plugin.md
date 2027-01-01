@@ -6,7 +6,7 @@ locale: en
 seoTitle: ChatGPT and Codex compatibility plugin | Can My Agent Use
 socialTitle: Ask your agent what it can use
 socialDescription: Search services and agent capabilities with sources, dates, and exact compatibility requirements.
-llmSummary: Connect to https://canmyagentuse.com/mcp over Streamable HTTP without authentication. Tools are search_catalog, get_record, check_compatibility and compare_products. Download the plugin at /plugins/can-my-agent-use.zip.
+llmSummary: Connect to https://canmyagentuse.com/mcp over Streamable HTTP without authentication. Tools are search_catalog, get_record, check_compatibility, compare_products and search_registry. Download the plugin at /plugins/can-my-agent-use.zip.
 audience: People connecting an agent to the compatibility catalog.
 contentKind: page
 status: published
@@ -27,7 +27,7 @@ Version 1.1.0 uses the portable Agent Plugins format. The ZIP is intended for im
 
 ## Use it in ChatGPT
 
-If your workspace allows custom MCP connections, add the HTTPS endpoint above with no authentication. Confirm that the four tools listed below appear, then ask “Compare connecting Notion and GitHub to an agent.” If custom connections are disabled, workspace policy or plan access may apply. See [OpenAI’s testing guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
+If your workspace allows custom MCP connections, add the HTTPS endpoint above with no authentication. Confirm that the five tools listed below appear, then ask “Compare connecting Notion and GitHub to an agent.” If custom connections are disabled, workspace policy or plan access may apply. See [OpenAI’s testing guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
 ## Connect an MCP client
 
@@ -62,6 +62,8 @@ Client configuration formats vary. Select Streamable HTTP when your client asks 
 **Get record** reads the full record, including source links, narrative guidance, requirements, and dates. Product records separate signup, connection, purchase, and useful work.
 
 **Check compatibility** looks up one specific capability on an exact agent surface and release track. It preserves qualifications, evidence classes, confidence when recorded, and unknown results. Broad capability families require checking the relevant child capabilities.
+
+**Search registry** finds names in our [MCP Registry snapshot](/mcp-registry). These unreviewed listings can help you find a project. They provide no evidence of its safety, publisher affiliation or compatibility.
 
 ## Evidence and privacy
 

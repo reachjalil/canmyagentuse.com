@@ -72,7 +72,7 @@ const scopeLabels = {
         activeSearch ? (
           <p class="mt-3 max-w-3xl text-lg text-[color:var(--color-muted)]">
             {hits.length} {hits.length === 1 ? "result" : "results"}{query ? <> for <strong>"{query}"</strong></> : null}{" "}
-            in {scopeLabels[searchScope]}.
+            in {scopeLabels[searchScope]}. {query && hits.length===0 && <a class="underline" href={`/mcp-registry#q=${encodeURIComponent(query)}`}>Search unreviewed MCP listings →</a>}
           </p>
         ) : (
           <p class="mt-3 max-w-3xl text-lg text-[color:var(--color-muted)]">

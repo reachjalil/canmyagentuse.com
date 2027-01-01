@@ -1,3 +1,5 @@
+import { env } from "cloudflare:workers";
+import type { RegistryPartition } from "@canmyagentuse/catalog";
 import type { APIRoute } from "astro";
 import { publishedCollection } from "../lib/collections";
 import { handleCatalogMcp } from "../lib/mcp";
@@ -22,6 +24,13 @@ export const ALL: APIRoute = ({ request }) =>
         features: features.map((e) => e.data),
         harnesses: harnesses.map((e) => e.data),
         specifications: specifications.map((e) => e.data),
+      },
+      registry: async (path: string) => {
+        const response = await env.ASSETS.fetch(
+          new URL(path, request.url).href
+        );
+        if (!response.ok) throw Error("Missing registry snapshot.");
+        return (await response.json()) as RegistryPartition;
       },
       body: (kind, slug) =>
         entries[kind].find((e) => e.data.slug === slug)?.body ?? "",

@@ -283,6 +283,8 @@ export {
   PRODUCT_INTERFACE_LABELS,
   PRODUCT_INTEGRATION_LABELS,
   filterProducts,
+  productFilterRecord,
+  type ProductFilterRecord,
 } from "./product.ts";
 
 export {
@@ -300,3 +302,11 @@ export {
 } from "./mcp-catalog.ts";
 export type { McpCatalog } from "./mcp-catalog.ts";
 export { compareProducts, type ComparisonFocus } from "./mcp-catalog.ts";
+
+export {
+  REGISTRY_SCOPE,
+  registryPath,
+  registrySearch,
+  type RegistryPartition,
+  type RegistryRow,
+} from "./registry.ts";

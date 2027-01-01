@@ -28,6 +28,8 @@ export const GET: APIRoute = async () => {
         "",
         "Find apps your agent can actually use. Know what works, see what needs you, and pick your next app.",
         "",
+        "- [MCP server directory](/mcp-registry.md) — search unreviewed registry names",
+        "- [ChatGPT and Codex plugin](/plugin.md) — check compatibility and compare services from an agent",
         "- [Submit your app](/submit-app.md) — free submission for independent editorial review",
         "",
         "## Products your agent can use",

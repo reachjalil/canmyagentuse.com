@@ -294,3 +294,8 @@ it("distinguishes a dated public GET from a documentation review", () => {
     }).success
   ).toBe(false);
 });
+
+it("filters official integrations even without a selected interface", () => {
+  const data = productSchema.parse(fixture());
+  expect(filterProducts([data], { officialOnly: true })).toHaveLength(0);
+});

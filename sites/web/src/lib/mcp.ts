@@ -3,6 +3,9 @@ import {
   CATALOG_EVIDENCE_POLICY,
   checkCatalogCompatibility,
   compareProducts,
+  registryPath,
+  registrySearch,
+  type RegistryPartition,
   PRODUCT_ACTIONS,
   PRODUCT_INTERFACES,
   type McpCatalog,
@@ -15,6 +18,7 @@ import { z } from "zod";
 
 export interface McpCatalogSource {
   catalog: McpCatalog;
+  registry: (path: string) => Promise<RegistryPartition>;
   body: (kind: SearchKind, slug: string) => string;
 }
 const kinds = z.enum(["product", "feature", "harness", "specification"]);
@@ -204,6 +208,46 @@ export function createCatalogMcpServer(source: McpCatalogSource) {
                 error instanceof Error
                   ? error.message
                   : "Unable to compare products.",
+            },
+          ],
+        };
+      }
+    }
+  );
+  server.registerTool(
+    "search_registry",
+    {
+      title: "Find unreviewed MCP Registry listings",
+      description:
+        "Search a dated local copy of public MCP Registry names by word prefix or exact namespace/name. Use for discovery only. A listing does not prove official status or compatibility. Use search_catalog for reviewed guides. No individual MCP servers are contacted.",
+      inputSchema: {
+        query: z.string().trim().min(2).max(256),
+        httpsOnly: z
+          .boolean()
+          .default(false)
+          .describe(
+            "Restrict to listings declaring a fixed HTTPS remote host. Availability has not been checked."
+          ),
+        limit: z.number().int().min(1).max(25).default(10),
+        offset: z.number().int().min(0).max(200000).default(0),
+      },
+      annotations,
+    },
+    async ({ query, httpsOnly, limit, offset }) => {
+      try {
+        const { items, retrieved } = await source.registry(registryPath(query));
+        return result({
+          retrieved,
+          url: absoluteUrl("/mcp-registry"),
+          ...registrySearch(items, query, httpsOnly, offset, limit),
+        });
+      } catch {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text" as const,
+              text: "No lookup completed. Use a specific name such as Notion. If that fails the registry snapshot may be unavailable.",
             },
           ],
         };

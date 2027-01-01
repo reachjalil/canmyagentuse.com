@@ -8,7 +8,8 @@ const root = new URL("../../../plugins/can-my-agent-use/", import.meta.url);
 const output = new URL("../public/plugins/", import.meta.url);
 mkdirSync(output, { recursive: true });
 const read = (name: string) => readFileSync(new URL(name, root));
-const json = (name: string) => JSON.parse(read(name).toString("utf8"));
+const json = (name: string) =>
+  JSON.parse(readFileSync(new URL(name, root), "utf8"));
 const plugin = json("plugin.json");
 const legacy = json(".codex-plugin/plugin.json");
 const settings = plugin.extensions["com.openai"];

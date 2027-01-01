@@ -4,6 +4,8 @@ Public, read-only compatibility lookup from the same published collections as [C
 
 ## Tools
 
+- `search_registry` looks up unreviewed registry names in a dated snapshot. Use it for discovery only.
+
 - `search_catalog`: ranked search of products, features, exact harness surfaces, and specifications; filter by interface, official or community provenance, and before-account access. Page with limit (1–25) and offset.
 - `compare_products` compares one action or interface across two to four services with claim-specific evidence.
 - `get_record`: full metadata, narrative, source links, dates, and requirements by kind and slug.

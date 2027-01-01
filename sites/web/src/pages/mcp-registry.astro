@@ -1,0 +1,123 @@
+---
+import {absoluteUrl,breadcrumbJsonLd,MACHINE_PATHS,resolveMetadata,SITE} from "@canmyagentuse/catalog";
+import {render} from "astro:content";
+import snapshot from "../../../../content/registry/summary.json";
+import SiteChrome from "../components/SiteChrome.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {entryBySlug,publishedCollection} from "../lib/collections";
+import "../styles/registry.css";
+
+const page=entryBySlug(await publishedCollection("pages"),"mcp-registry");
+if(!page) throw Error("Missing registry page.");
+const {Content}=await render(page);
+const metadata=resolveMetadata(page.data);
+const date=snapshot.retrieved.slice(0,10);
+const number=(value:number)=>value.toLocaleString("en-US");
+const guides=(await publishedCollection("products")).filter(({data})=>data.integrations.some(i=>i.kind==="mcp" && i.status==="official")).map(({data})=>({title:data.title,slug:data.slug}));
+---
+<BaseLayout title={metadata.seoTitle} description={metadata.description} canonicalPath="/mcp-registry"
+ socialTitle={metadata.socialTitle} socialDescription={metadata.socialDescription}
+ socialImageAlt={metadata.previewImageAlt} modifiedTime={new Date(snapshot.retrieved)}
+ jsonLd={[{"@context":"https://schema.org","@type":"Dataset",name:page.data.title,
+ description:page.data.llmSummary,url:absoluteUrl("/mcp-registry"),dateModified:snapshot.retrieved,
+ creator:{"@type":"Organization",name:SITE.name,url:SITE.url},isBasedOn:snapshot.source,
+ variableMeasured:snapshot.columns,distribution:{"@type":"DataDownload",encodingFormat:"application/json",contentUrl:absoluteUrl(MACHINE_PATHS.registryJson)}},
+ breadcrumbJsonLd([{name:"Home",path:"/"},{name:page.data.title,path:"/mcp-registry"}])]}>
+ <SiteChrome showSearch={false}>
+  <main id="main" class="shell rg-page">
+    <header class="rg-intro">
+      <p class="eyebrow">Registry snapshot · <time datetime={snapshot.retrieved}>{date}</time></p>
+      <h1>Find an <em>MCP server.</em></h1>
+      <p>Search <strong>{number(snapshot.total)} names</strong> from the <a href="https://registry.modelcontextprotocol.io/">official MCP Registry</a>. Publishers list their own servers. We haven't tested these listings.</p>
+    </header>
+    <section class="rg-search" aria-label="Registry lookup">
+     <form role="search" action="/mcp-registry" id="registry-form">
+      <div class="rg-bar"><label class="sr-only" for="registry-query">Search by project or publisher name</label>
+       <input type="search" id="registry-query" name="q" required minlength="2" maxlength="256" autocomplete="off" placeholder="Project or publisher name" />
+       <button type="submit">Search <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="rg-hints">
+       <div>Try {["GitHub","Notion","Postgres","Slack"].map(name=><a href={`#q=${name}`}>{name}</a>)}</div>
+       <label><input id="registry-https" type="checkbox" name="https" value="1"/> Lists an HTTPS host</label>
+      </div>
+     </form>
+     <noscript>Interactive lookup needs JavaScript. <a href={MACHINE_PATHS.registryJson}>Download the full registry snapshot.</a></noscript>
+     <p role="status" id="registry-message"></p>
+     <ol class="rg-results" id="registry-results"></ol>
+     <button type="button" class="rg-more" id="registry-more" hidden>Show more listings ↓</button>
+    </section>
+    <section class="rg-guides">
+      <p class="eyebrow">Reviewed separately</p>
+      <h2>Which products have official MCP tools?</h2>
+      <p>These {guides.length} guides link to provider documentation and explain account requirements.</p>
+      <div>{guides.map(g=><a href={`/products/${g.slug}`}>{g.title} <span aria-hidden="true">↗</span></a>)}</div>
+    </section>
+    <div class="rg-method prose-page">
+      <p>Of {number(snapshot.total)} active names, {number(snapshot.withHttps)} declared at least one fixed HTTPS host. We counted {number(snapshot.distinctHttpsHosts)} distinct hostnames across {number(snapshot.pages)} pages of registry results.</p>
+      <Content />
+    </div>
+  </main>
+ </SiteChrome>
+</BaseLayout>
+
+<script>
+ import {registryPath,registrySearch,type RegistryPartition} from "@canmyagentuse/catalog";
+ const field = document.querySelector<HTMLInputElement>("#registry-query")!;
+ const https = document.querySelector<HTMLInputElement>("#registry-https")!;
+ const form = document.querySelector<HTMLFormElement>("#registry-form")!;
+ const message = document.querySelector<HTMLElement>("#registry-message")!;
+ const results = document.querySelector<HTMLOListElement>("#registry-results")!;
+ const more = document.querySelector<HTMLButtonElement>("#registry-more")!;
+ let cache:{path:string;partition:RegistryPartition}|undefined;
+ let generation=0;
+ let next:number|null=null;
+ const render=async(offset=0)=>{
+    const token=++generation;
+    const params=new URLSearchParams(location.hash.slice(1)||location.search);
+    const query=(params.get("q")??"").slice(0,256).trim();
+    field.value=query;
+    https.checked=params.get("https")==="1";
+    more.hidden=true;
+    if(!offset)results.replaceChildren();
+    message.textContent="";
+    if(!query)return;
+    let path:string;
+    try{path=registryPath(query);}catch{message.textContent="Try at least two letters from a project or publisher name.";return;}
+    try{
+     if(cache?.path!==path){
+      message.textContent="Looking up registry names…";
+      const response=await fetch(path);
+      if(!response.ok)throw Error();
+      const partition=await response.json() as RegistryPartition;
+      if(token!==generation)return;
+      cache={path,partition};
+     }
+     const page=registrySearch(cache.partition.items,query,https.checked,offset,12);
+     for(const hit of page.results){
+       const item=document.createElement("li");
+       const link=document.createElement("a");
+       const name=document.createElement("strong");
+       const detail=document.createElement("span");
+       link.href=hit.url;name.textContent=hit.name;
+       detail.textContent=[hit.version,hit.updated,hit.httpsHosts?`${hit.httpsHosts} HTTPS host${hit.httpsHosts===1?"":"s"}`:"No fixed HTTPS host"].join(" · ");
+       const label=document.createElement("small");label.textContent="Registry record ↗";
+       link.append(name,detail,label);
+       item.append(link);results.append(item);
+     }
+     message.textContent=page.total?`${results.childElementCount} of ${page.total.toLocaleString("en-US")} unreviewed listings · registry data from ${cache.partition.retrieved.slice(0,10)}`:"No matching names in this snapshot. Try a shorter prefix or check the product guide.";
+     next=page.nextOffset;more.hidden=next===null;
+     if(offset) results.querySelectorAll("a")[offset]?.focus({preventScroll:true});
+    }catch{if(token===generation)message.textContent="The registry index could not load. Please retry or download the snapshot below.";}
+ };
+ const submit=()=>{
+   const params=new URLSearchParams({q:field.value.trim()});
+   if(https.checked)params.set("https","1");
+   const hash="#"+params.toString();
+   if(location.hash===hash)void render();else location.hash=hash;
+ };
+ form.addEventListener("submit",event=>{event.preventDefault();submit();});
+ https.addEventListener("change",()=>{if(field.value.trim())submit();});
+ more.addEventListener("click",()=>{if(next!==null)void render(next);});
+ window.addEventListener("hashchange",()=>void render());
+ void render();
+</script>

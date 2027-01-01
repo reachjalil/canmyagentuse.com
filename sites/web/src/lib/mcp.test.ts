@@ -35,6 +35,10 @@ const source: McpCatalogSource = {
     specifications: [],
   },
   body: () => "A published record body.",
+  registry: async () => ({
+    retrieved: "2027-01-01T00:00:00.000Z",
+    items: [["org.example/notion-mcp", "1.0", "2026-12-15", 1]],
+  }),
 };
 async function rpc(method: string, params = {}, id: number | undefined = 1) {
   const response = await handleCatalogMcp(
@@ -88,12 +92,36 @@ describe("public catalog MCP", () => {
       "get_record",
       "check_compatibility",
       "compare_products",
+      "search_registry",
     ]);
     for (const tool of listed.result.tools)
       expect(tool.annotations).toMatchObject({
         readOnlyHint: true,
         destructiveHint: false,
       });
+  });
+  it("keeps unreviewed registry listings separate from assessed products", async () => {
+    const response = await (
+      await rpc("tools/call", {
+        name: "search_registry",
+        arguments: { query: "notion" },
+      })
+    ).json();
+    expect(response.result.structuredContent).toMatchObject({
+      retrieved: "2027-01-01T00:00:00.000Z",
+      total: 1,
+      results: [{ name: "org.example/notion-mcp", version: "1.0" }],
+    });
+    expect(response.result.structuredContent.results[0]).not.toHaveProperty(
+      "status"
+    );
+    const vague = await (
+      await rpc("tools/call", {
+        name: "search_registry",
+        arguments: { query: "MCP" },
+      })
+    ).json();
+    expect(vague.result.isError).toBe(true);
   });
   it("searches real records and pages without crossing kind boundaries", async () => {
     const response = await (
