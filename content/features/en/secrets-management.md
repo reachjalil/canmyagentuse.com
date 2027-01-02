@@ -1,12 +1,12 @@
 ---
 title: Secrets management
-description: Store and provide credentials to product tools or execution environments through a documented secrets feature.
+description: "Compare session, repository and deployment secrets in Devin, GitHub Copilot cloud agent and Replit, including which tools receive each value."
 slug: secrets-management
 locale: en
-seoTitle: Secrets management compatibility — Can My Agent Use
-socialTitle: Secrets management
-socialDescription: Compare documented secret storage, scope, injection, and masking behavior.
-llmSummary: Secrets management is a documented product facility for storing credentials and providing them to tools or execution environments; plain-text configuration is not a secrets manager.
+seoTitle: "Where should I store secrets for an AI coding agent?"
+socialTitle: "Where should I store secrets for an AI coding agent?"
+socialDescription: "Compare session, repository and deployment secrets in Devin, GitHub Copilot cloud agent and Replit, including which tools receive each value."
+llmSummary: "Choose where a secret is available, which tools need it and how long access should last. These choices differ between hosted coding agents."
 audience: Security engineers and teams connecting agents to real systems.
 contentKind: feature
 status: published
@@ -14,14 +14,12 @@ tags: [security, secrets, credentials, redaction]
 updated: 2027-01-02
 published: 2026-08-28
 category: security-privacy
-summary: Store and provide credentials through a documented secrets feature.
+summary: "Choose where a secret is available, which tools need it and how long access should last. These choices differ between hosted coding agents."
 specLabel: Common product term
 aliases: [credential vault, secret redaction, environment secrets]
 parent: data-security-controls
 related: [subagent-approval-boundaries, connectors, mcp-oauth]
 notes:
-  - id: 83
-    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Copilot cloud agent uses dedicated Agents secrets. Repository owners can configure values for a project and organizations can limit which repositories receive shared values."
   - id: 82
     text: "Evidence checked 2026-08-29: Claude Desktop extensions store API keys and other sensitive values in encrypted local storage, while remote connector authorizations can be disconnected or revoked. This claim is scoped to extension and connector credentials rather than a general project secret vault."
   - id: 81
@@ -32,23 +30,17 @@ notes:
     text: "Evidence checked 2026-08-29: Perplexity Computer encrypts API credentials and injects them through a secure proxy, with session, personal-vault, and shared-Project scopes plus approval, revocation, and raw-secret isolation."
   - id: 1
     text: "Evidence checked 2026-08-28: Cursor Background Agents accept development-environment secrets, store them encrypted at rest with KMS, and inject them into the remote agent environment. The reviewed page does not document per-tool allowlists, masking behavior, or a guarantee that the model cannot read an injected value."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Devin encrypts global secrets at rest and supports organization, personal, repository, and session scopes, including raw credentials, site cookies, and TOTP material. Organization members can use global secrets while only admins can view or edit them; environment injection means Devin or executed code can access the value."
-  - id: 4
-    text: "Evidence checked 2026-08-28: Replit's Secrets tool encrypts app and account secrets with AES-256 at rest and TLS in transit and exposes linked values as environment variables to the app and Agent execution environment. Collaborators and non-owner organization members may still recover values by printing environment variables, which is an important disclosure boundary."
   - id: 5
     text: "Evidence checked 2026-08-28: Mistral organization administrators can connect shared apps once, review or add connector credentials, and make those connections available to Vibe workspaces while allowing, restricting, or blocking connector tools. The reviewed docs do not state credential encryption, masking, rotation, export prevention, or whether the model can read a stored credential, so support is partial."
   - id: 52
     text: "Evidence checked 2026-08-29: Warp securely stores reusable MCP OAuth credentials on-device, supports API tokens through environment variables or headers, and scrubs shared server configuration secrets."
+  - id: 84
+    text: "GitHub supplies Agents secrets at the repository or organization level. A secret for an MCP server can be scoped to that server through its configuration. Non-secret Agents variables are available on GitHub Actions only."
+  - id: 85
+    text: "Devin supports a secret for the current session and persistent choices for a person, repository or organization. A global secret can be used in later sessions across the organization."
+  - id: 86
+    text: "Replit encrypts project secrets and supplies them to project code as environment variables. Publishing has its own settings for production secrets."
 resources:
-  - id: review-gccsecret-2027-01
-    title: "GitHub — Secrets and variables for Copilot cloud agent"
-    href: "https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables"
-    kind: docs
-    publisher: "GitHub"
-    evidenceType: documented
-    reviewedAt: 2027-01-02
-    locator: "Repository and organization scope for Agents secrets"
   - id: anthropic-claude-desktop-extension-secrets
     title: Anthropic — Install Claude Desktop
     href: https://support.claude.com/en/articles/10065433-install-claude-desktop
@@ -110,22 +102,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Base environment setup; secrets; security
-  - id: devin-secrets
-    title: Devin Docs — Secrets and site cookies
-    href: https://docs.devin.ai/product-guides/secrets
-    kind: docs
-    publisher: Cognition
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Global, personal, repository, and session secrets; injection
-  - id: replit-secrets
-    title: Replit Docs — Secrets
-    href: https://docs.replit.com/core-concepts/project-editor/app-setup/secrets
-    kind: docs
-    publisher: Replit
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Features; app and account secrets; visibility
   - id: mistral-vibe-overview
     title: Mistral Docs — Vibe overview
     href: https://docs.mistral.ai/vibe
@@ -150,22 +126,46 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Sharing MCP servers; Authentication"
+  - id: review-secretscop23-2027-01
+    title: "Configure secrets and variables for Copilot cloud agent"
+    href: "https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Repository and organization scope, GitHub Actions and cloud sandbox availability"
+  - id: review-secretsdev23-2027-01
+    title: "Scope secrets for Devin"
+    href: "https://docs.devin.ai/product-guides/secrets"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Organization, repository and session secrets"
+  - id: review-secretsrep23-2027-01
+    title: "Secrets and configurations in Replit"
+    href: "https://docs.replit.com/core-concepts/project-editor/app-setup/secrets"
+    kind: docs
+    publisher: "Replit"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Project environment variables, deployments and collaborators"
 support:
   - harness: github-copilot-cloud
     versions:
       - track: current
         status: yes
-        noteIds: [83]
+        noteIds: [84]
         target:
           kind: dated-documentation
-          revision: "Secrets and variables for Copilot cloud agent"
+          revision: "Configure secrets and variables for Copilot cloud agent"
           observedAt: 2027-01-02
         environmentProfile: hosted-default
         qualifiers:
-          - type: policy
-            value: "The documented scope is the GitHub cloud agent. Check the destination repository and tool before granting access."
+          - type: runtime
+            value: "Agents secrets work in a cloud sandbox or on Actions. The COPILOT_MCP_ prefix restricts a secret to MCP servers that reference it."
         evidence:
-          - resourceId: review-gccsecret-2027-01
+          - resourceId: review-secretscop23-2027-01
             type: documented
             observedAt: 2027-01-02
   - harness: claude-desktop
@@ -299,44 +299,36 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [3]
+        noteIds: [85]
         target:
-          kind: hosted-observation
-          revision: 2026-08-28 Devin secrets documentation observation
-          observedAt: 2026-08-28
+          kind: dated-documentation
+          revision: "Scope secrets for Devin"
+          observedAt: 2027-01-02
         environmentProfile: hosted-default
         qualifiers:
           - type: policy
-            value: encrypted-at-rest secrets support organization-wide, personal, repository, and session scope; global values are usable by all organization members but viewable and editable only by admins
-          - type: format
-            value: supported credential forms include raw values, site cookies, and TOTP material
-          - type: runtime
-            value: configured values are injected as environment variables for sessions created after configuration, so Devin and executed code can access them
+            value: "Choose the narrowest appropriate scope. Repository secrets are tied to a repository and a session secret applies only to its session."
         evidence:
-          - resourceId: devin-secrets
+          - resourceId: review-secretsdev23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: replit-agent
     versions:
       - track: current
         status: yes
-        noteIds: [4]
+        noteIds: [86]
         target:
-          kind: hosted-observation
-          revision: 2026-08-28 Replit Secrets documentation observation
-          observedAt: 2026-08-28
+          kind: dated-documentation
+          revision: "Secrets and configurations in Replit"
+          observedAt: 2027-01-02
         environmentProfile: hosted-default
         qualifiers:
-          - type: policy
-            value: app-scoped and account-scoped secrets are encrypted with AES-256 at rest and TLS in transit and can be linked to selected Replit Apps
           - type: runtime
-            value: values are supplied to the app and Agent execution environment as environment variables; static deployments are excluded
-          - type: policy
-            value: collaborators and non-owner organization members may be unable to reveal a value in the UI yet can still access it by printing the environment variable
+            value: "Check collaborator permissions and the deployment settings. Static Deployments do not support secrets."
         evidence:
-          - resourceId: replit-secrets
+          - resourceId: review-secretsrep23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: le-chat
     versions:
       - track: current
@@ -363,6 +355,14 @@ support:
             observedAt: 2026-08-28
 ---
 
-This row asks how a harness handles credentials used by tools, connectors, repositories, terminals, MCP servers, and sub-agents. Plain environment variables or pasted API keys are not equivalent to a managed secret that can be injected without revealing its value to model context or logs.
+## Can I give one task access without sharing it with every project?
 
-Evidence should record storage boundary, encryption, user and workspace scope, tool allowlists, just-in-time grants, masking, rotation, revocation, export prevention, prompt-injection defenses, child-agent inheritance, and audit events. Redaction is best-effort unless the documented mechanism prevents the model from receiving the value in the first place.
+[Devin](https://docs.devin.ai/product-guides/secrets) supports session secrets for one task and repository secrets for recurring work in one project. Check the scope before choosing an organization-wide setting. For example, a test that runs once against a staging service can use a session secret.
+
+For [GitHub Copilot cloud agent](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables), check **Agents** secrets at the repository or organization level. GitHub supports secrets in both its cloud sandbox and GitHub Actions. Ordinary Agents variables are available on Actions only. The `COPILOT_MCP_` prefix limits a secret to the MCP servers configured to use it.
+
+## Why does a connection work in development but fail after publishing?
+
+[Replit](https://docs.replit.com/core-concepts/project-editor/app-setup/secrets) makes project secrets available as environment variables. Check the published app’s secret settings and the deployment type. Static Deployments cannot use these secrets.
+
+Verify that the expected variable is available without displaying its value. Then check [network access](/features/sandbox-network) and the tool’s [approval settings](/features/human-approval). A stored secret alone cannot grant either permission.

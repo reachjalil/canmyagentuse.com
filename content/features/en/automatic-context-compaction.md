@@ -11,7 +11,7 @@ audience: Engineers evaluating long-running agent reliability.
 contentKind: feature
 status: published
 tags: [context, compaction, summarization, runtime]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: models-context
 summary: Continue long sessions by automatically summarizing or pruning older context.
@@ -30,14 +30,14 @@ notes:
     text: "Evidence checked 2026-08-28: Claude Code documents auto-compaction that summarizes conversation history as context limits approach."
   - id: 2
     text: "Evidence checked 2026-08-28: Gemini CLI documents automatic chat-history compression near the configured model's limit and exposes a configurable compression threshold."
-  - id: 3
-    text: "Evidence checked 2026-08-28: GitHub Copilot CLI documents automatic background compaction beginning at roughly 80% context usage and waiting for completion if usage reaches roughly 95%."
   - id: 4
     text: "Evidence checked 2026-08-28: VS Code documents automatic conversation-history compaction when the context window fills."
   - id: 5
     text: "Evidence checked 2026-08-28: Cursor documents automatic summarization of older messages when a conversation exceeds the selected model's context window."
   - id: 52
     text: "Evidence checked 2026-08-29: Warp automatically summarizes a local agent conversation after it exceeds the selected model's context window so work can continue."
+  - id: 83
+    text: "GitHub documents automatic compaction for long Copilot CLI sessions as well as a manual /compact command."
 resources:
   - id: aider-v0860-options-compaction
     title: "Aider v0.86.0 — Command-line options"
@@ -103,14 +103,6 @@ resources:
     publisher: Google
     evidenceType: documented
     reviewedAt: 2026-08-28
-  - id: github-copilot-cli-context-management
-    title: GitHub — Managing context in Copilot CLI
-    href: https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/prompting-and-context/context-management
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: When compaction happens
   - id: microsoft-vscode-session-context
     title: Microsoft — Manage agent sessions in VS Code
     href: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
@@ -135,6 +127,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Context window management"
+  - id: review-cctx23-2027-01
+    title: "Managing context in GitHub Copilot"
+    href: "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Checking CLI usage and triggering compaction"
 support:
   - harness: aider
     versions:
@@ -257,19 +257,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [3]
+        noteIds: [83]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI context-management documentation
-          observedAt: 2026-08-28
+          revision: "Managing context in GitHub Copilot"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: background compaction begins at approximately 80% of the selected model's context window and the run can pause near 95% until compaction finishes
+            value: "The context window can fill with tool responses and instructions. A summary can omit details from earlier turns."
         evidence:
-          - resourceId: github-copilot-cli-context-management
+          - resourceId: review-cctx23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: vscode-copilot
     versions:
       - track: current

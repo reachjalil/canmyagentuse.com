@@ -11,7 +11,7 @@ audience: Operators diagnosing truncation, compaction, and unexpectedly expensiv
 contentKind: feature
 status: published
 tags: [context, tokens, observability]
-updated: 2026-08-29
+updated: 2027-01-02
 published: 2026-08-28
 category: models-context
 summary: Inspect consumed or remaining context budget during a conversation or run.
@@ -32,10 +32,10 @@ notes:
     text: "Evidence checked 2026-08-28: Claude Code documents /usage and a configurable status line for current token usage, plus /context for identifying major context consumers."
   - id: 3
     text: "Evidence checked 2026-08-28: VS Code's context-window control reports token count, percentage usage, category breakdown, and session AI credits for agent chats."
-  - id: 4
-    text: "Evidence checked 2026-08-28: GitHub Copilot CLI documents `/context` as a token-usage visualization and breakdown of the current context window."
   - id: 52
     text: "Evidence checked 2026-08-29: Warp shows a context-window usage bar and percentage breakdown for system prompt, tools, history, input, images, and other content."
+  - id: 90
+    text: "Run /context in a Copilot CLI session to see how much of the current context window is in use."
 resources:
   - id: aider-v0860-commands-tokens
     title: "Aider v0.86.0 — In-chat commands"
@@ -93,14 +93,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Manage session context
-  - id: github-copilot-cli-context-management
-    title: GitHub — Managing context in Copilot CLI
-    href: https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/prompting-and-context/context-management
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Checking your context usage
   - id: warp-interacting-agents
     title: "Warp — Interacting with agents"
     href: https://docs.warp.dev/agents/local-agents/interacting-with-agents/
@@ -117,6 +109,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "Token usage and task-level tracking"
+  - id: review-cctx23-2027-01
+    title: "Managing context in GitHub Copilot"
+    href: "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Checking CLI usage and triggering compaction"
 support:
   - harness: cline
     versions:
@@ -266,19 +266,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [4]
+        noteIds: [90]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI context-management documentation
-          observedAt: 2026-08-28
+          revision: "Managing context in GitHub Copilot"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: /context displays total usage plus token and percentage breakdowns for context components
+            value: "Usage includes instructions and tool data as well as the conversation. It can differ from the length of the visible chat."
         evidence:
-          - resourceId: github-copilot-cli-context-management
+          - resourceId: review-cctx23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
 ---
 
 This row asks whether the exact harness shows the operator how much context is in use or remains. An exact token count, a percentage estimate, and a warning shown only at exhaustion are materially different and should be qualified.

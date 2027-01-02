@@ -46,8 +46,6 @@ notes:
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The grok mcp add command can launch a local server over standard input and output."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop launches a single-user MCP process configured with a local command."
-  - id: 89
-    text: "Evidence checked 2026-09-02: GitHub Copilot CLI supports local stdio MCP servers via the --transport stdio option or configuration in ~/.copilot/mcp-config.json."
   - id: 81
     text: "Evidence checked 2026-09-02: OpenWork Desktop supports local command-line MCP servers over the standard stdio transport using its embedded OpenCode engine."
   - id: 86
@@ -76,8 +74,10 @@ notes:
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 supports local command-based MCP servers over stdio."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 creates the MCP SDK stdio client transport for enabled local server commands with project working directory and configured environment."
-  - id: 52
-    text: "Evidence checked 2026-08-29: Warp launches local command-based MCP servers over stdio, including documented npx and Docker configurations."
+  - id: 99
+    text: "The STDIO option in /mcp add starts a process locally. Enter the executable and the arguments from the server documentation."
+  - id: 100
+    text: "Warp accepts a local command for a CLI server. The setup guide includes examples that start a process with npx or Docker."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -160,14 +160,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-01
     locator: "How it works, protocol support, available tools and approvals"
-  - id: github-copilot-cli-mcp-servers
-    title: "GitHub — Adding MCP servers for GitHub Copilot CLI"
-    href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Local or STDIO: starts a local process and communicates over standard input/output (stdin/stdout); --transport stdio"
   - id: openwork-v01839-stdio
     title: "OpenWork Desktop v0.18.39 — OpenCode MCP client"
     href: https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/packages/docs/start-here/do-work-with-it/create-a-skill-from-chat.mdx
@@ -323,14 +315,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "connectLocal; StdioClientTransport"
-  - id: warp-mcp
-    title: "Warp — Model Context Protocol"
-    href: https://docs.warp.dev/agents/capabilities/mcp/
+  - id: review-cmcp23-2027-01
+    title: "Adding MCP servers for GitHub Copilot CLI"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Built-in GitHub server and the interactive /mcp add transport choices"
+  - id: review-wtools23-2027-01
+    title: "MCP servers for local Warp agents"
+    href: "https://docs.warp.dev/agents/capabilities/mcp/"
     kind: docs
     publisher: "Warp"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Adding an MCP Server; command-based examples selecting stdio"
+    reviewedAt: 2027-01-02
+    locator: "Managing project servers, authentication and configuration examples"
 support:
   - harness: devin-cli
     versions:
@@ -530,21 +530,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [52]
+        noteIds: [100]
         target:
           kind: dated-documentation
-          revision: "current Warp documentation, last updated through 2026-08-27"
-          observedAt: 2026-08-29
+          revision: "MCP servers for local Warp agents"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: "local process over standard input and output"
-          - type: runtime
-            value: "Warp starts the command with the app and shuts it down on exit"
+            value: "Configure the command and arguments for the local stdio server and check that its runtime is installed."
         evidence:
-          - resourceId: warp-mcp
+          - resourceId: review-wtools23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current
@@ -757,19 +755,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [89]
+        noteIds: [99]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI documentation
-          observedAt: 2026-09-02
+          revision: "Adding MCP servers for GitHub Copilot CLI"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: "stdio process execution configured in ~/.copilot/mcp-config.json or /mcp add"
+            value: "Choose STDIO for a command that reads standard input and writes standard output."
         evidence:
-          - resourceId: github-copilot-cli-mcp-servers
+          - resourceId: review-cmcp23-2027-01
             type: documented
-            observedAt: 2026-09-02
+            observedAt: 2027-01-02
   - harness: openwork-desktop
     versions:
       - track: current

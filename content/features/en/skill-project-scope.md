@@ -34,8 +34,6 @@ notes:
     text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A project can store a skill beside its code and share it through version control."
   - id: 94
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. A skill under .github/skills in the repository can be reused by the cloud agent on GitHub.com."
-  - id: 93
-    text: "GitHub Copilot CLI · Reviewed 2027-01-01. GitHub Copilot CLI accepts project skills from three repository paths."
   - id: 92
     text: "Gemini CLI · Reviewed 2027-01-01. Workspace skills in Gemini CLI can be shared through the repository."
   - id: 91
@@ -70,6 +68,8 @@ notes:
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 discovers project-scoped Agent Skills under the current project's .agents/skills directory for supported integrated agents."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
+  - id: 97
+    text: "Put SKILL.md in its own directory under .github/skills, .claude/skills or .agents/skills at the repository level."
 issues: []
 resources:
   - id: review-dlclia-2027-01
@@ -96,14 +96,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Where you can use agent skills, finding and storing skills"
-  - id: review-gc-2027-01
-    title: "GitHub — Personal and project skills for GitHub Copilot CLI"
-    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
-    kind: docs
-    publisher: "GitHub"
-    evidenceType: documented
-    reviewedAt: 2027-01-01
-    locator: "Personal skills and repository-level skills"
   - id: review-gk-2027-01
     title: "Google — Agent Skills in Gemini CLI"
     href: "https://geminicli.com/docs/cli/skills/"
@@ -275,6 +267,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
+  - id: review-cskills23-2027-01
+    title: "Adding skills for GitHub Copilot CLI"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Personal and repository skill directories"
 support:
   - harness: devin-cli
     versions:
@@ -314,19 +314,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [93]
+        noteIds: [97]
         target:
           kind: dated-documentation
-          revision: "Personal and project skills for GitHub Copilot CLI"
-          observedAt: 2027-01-01
+          revision: "Adding skills for GitHub Copilot CLI"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: "Use .github/skills/, .claude/skills/ or .agents/skills/."
+            value: "Use a project skill for repository-specific instructions, such as how to run that project’s tests."
         evidence:
-          - resourceId: review-gc-2027-01
+          - resourceId: review-cskills23-2027-01
             type: documented
-            observedAt: 2027-01-01
+            observedAt: 2027-01-02
   - harness: gemini-cli
     versions:
       - track: current

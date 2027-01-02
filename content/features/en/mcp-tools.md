@@ -74,8 +74,6 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini CLI documents configured MCP server discovery and invocation of the tools those servers expose."
   - id: 8
     text: "Evidence checked 2026-08-28: VS Code documents MCP tools as a supported agent tool type and supports local or remote MCP servers in Copilot agent mode."
-  - id: 9
-    text: "Evidence checked 2026-08-28: OpenWork Desktop documents workspace or global custom MCP servers, including an OAuth setup path, for use in agent sessions."
   - id: 10
     text: "Evidence checked 2026-08-28: xAI documents that Grok Bot connects to tools through plugins and MCP servers, while hosted MCP tool calls are run on the Bot computer's behalf; team MCP policy can disable servers or member-added configurations."
   - id: 11
@@ -92,18 +90,20 @@ notes:
     text: "Evidence checked 2026-08-28: Mistral documents custom MCP connectors whose functions Work can call, and identifies Vibe as the successor name for Le Chat with settings and plans carried over."
   - id: 21
     text: "Evidence checked 2026-08-28: Amp CLI documents local and remote MCP servers as sources of additional tools, with CLI configuration, approval, and OAuth paths."
-  - id: 22
-    text: "Evidence checked 2026-08-28: GitHub Copilot CLI documents local and remote MCP servers and automatic or explicit use of the tools they provide."
   - id: 23
     text: "Evidence checked 2026-08-29: goose CLI v1.48.0 documents MCP servers as extensions and its pinned client implementation performs paginated `tools/list` discovery and `tools/call` invocation."
   - id: 24
     text: "Evidence checked 2026-08-28: OpenCode documents local and remote MCP servers whose tools are made available to its agents."
   - id: 25
     text: "Evidence checked 2026-08-28: JetBrains AI Assistant documents connecting MCP servers so the IDE agent can access and invoke their tools."
-  - id: 26
-    text: "Evidence checked 2026-08-28: Warp documents generally available MCP support in its desktop terminal, with connected servers used in Agent Mode conversations."
   - id: 27
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
+  - id: 101
+    text: "GitHub Copilot CLI includes the GitHub MCP server. Open the /mcp dashboard to review servers or use /mcp add for another one."
+  - id: 102
+    text: "Warp agents can call tools from enabled MCP servers. Check Settings → Agents → MCP servers to see which ones are enabled."
+  - id: 103
+    text: "In Settings → Library, expand Advanced settings and choose Add workspace MCP. Enter the name and server URL for the current workspace."
 issues: []
 resources:
   - id: review-dlclim-2027-01
@@ -327,13 +327,6 @@ resources:
     publisher: Microsoft
     evidenceType: documented
     reviewedAt: 2026-08-28
-  - id: openwork-mcp
-    title: OpenWork — Add an MCP server
-    href: https://openworklabs.com/docs/start-here/connect-your-stack/add-an-mcp-server
-    kind: docs
-    publisher: OpenWork
-    evidenceType: documented
-    reviewedAt: 2026-08-28
   - id: xai-grok-bot-team-mcp
     title: xAI — Grok Bot for teams and enterprises
     href: https://docs.grok.com/grok-bot/teams-and-enterprises
@@ -406,14 +399,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: MCP; workspace trust; OAuth
-  - id: github-copilot-cli-mcp
-    title: GitHub — Add MCP servers to Copilot CLI
-    href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Adding an MCP server; using MCP servers
   - id: goose-mcp-extensions
     title: goose v1.48.0 — Using Extensions
     href: https://github.com/aaif-goose/goose/blob/25021517f12cab87c94bed0874fe7d28168dc264/documentation/docs/getting-started/using-extensions.md
@@ -446,14 +431,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Connect to an MCP server; invoke MCP tools
-  - id: warp-mcp-ga
-    title: Warp — Launch Log 3
-    href: https://www.warp.dev/blog/launch-log-3
-    kind: note
-    publisher: Warp
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: MCP support
   - id: windsurf-cascade-mcp-current
     title: Devin Desktop — Model Context Protocol for Cascade
     href: https://docs.devin.ai/desktop/cascade/mcp
@@ -478,6 +455,38 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Adding a new MCP; Configuring MCP tools; General Information"
+  - id: review-cmcp23-2027-01
+    title: "Adding MCP servers for GitHub Copilot CLI"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Built-in GitHub server and the interactive /mcp add transport choices"
+  - id: review-wtools23-2027-01
+    title: "MCP servers for local Warp agents"
+    href: "https://docs.warp.dev/agents/capabilities/mcp/"
+    kind: docs
+    publisher: "Warp"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Managing project servers, authentication and configuration examples"
+  - id: review-wpermit23-2027-01
+    title: "Warp agent profiles and permissions"
+    href: "https://docs.warp.dev/agents/capabilities/agent-profiles-permissions/"
+    kind: docs
+    publisher: "Warp"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Settings for commands and MCP server access"
+  - id: review-owapp23-2027-01
+    title: "Add a custom MCP server to OpenWork"
+    href: "https://openworklabs.com/docs/start-here/connect-your-stack/add-an-mcp-server"
+    kind: docs
+    publisher: "OpenWork"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Settings, Library, workspace scope and device OAuth"
 support:
   - harness: devin-cli
     versions:
@@ -841,19 +850,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [9]
+        noteIds: [103]
         target:
           kind: dated-documentation
-          revision: current OpenWork MCP documentation
-          observedAt: 2026-08-28
+          revision: "Add a custom MCP server to OpenWork"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: auth
-            value: documented OAuth setup currently expects dynamic client registration
+            value: "For servers that need OAuth, the documented device sign-in path expects dynamic client registration."
         evidence:
-          - resourceId: openwork-mcp
+          - resourceId: review-owapp23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: grok-bot-desktop
     versions:
       - track: current
@@ -1008,19 +1017,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [22]
+        noteIds: [101]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "Adding MCP servers for GitHub Copilot CLI"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: policy
-            value: organization registry allowlists and folder trust can restrict which servers and tools run
+            value: "An organization can limit available servers to entries on its allowlist."
         evidence:
-          - resourceId: github-copilot-cli-mcp
+          - resourceId: review-cmcp23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: goose
     versions:
       - track: current
@@ -1079,19 +1088,22 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [26]
+        noteIds: [102]
         target:
           kind: dated-documentation
-          revision: Warp MCP general-availability announcement dated 2025-06-04
-          observedAt: 2026-08-28
+          revision: "MCP servers for local Warp agents"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: runtime
-            value: MCP servers are used in Agent Mode conversations
+          - type: policy
+            value: "A profile can require approval for a server. Project servers must be enabled again after a restart."
         evidence:
-          - resourceId: warp-mcp-ga
+          - resourceId: review-wtools23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-wpermit23-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: windsurf
     versions:
       - track: current

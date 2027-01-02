@@ -11,7 +11,7 @@ audience: Web platform architects and agent-tooling engineers.
 contentKind: feature
 status: published
 tags: [interfaces, webmcp, web, draft]
-updated: 2026-08-28
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Invoke a page tool with structured arguments and return its result to the agent."
@@ -28,10 +28,10 @@ parent: webmcp
 related: []
 highlight: false
 notes:
-  - id: 1
-    text: "Evidence checked 2026-08-28: Chrome documents this WebMCP behavior through its origin-trial developer surface; availability is experimental and must not be read as stable browser-wide support."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native WebMCP browser API or page-tool implementation."
+  - id: 85
+    text: "Chrome can invoke a registered JavaScript callback or populate a form that exposes a WebMCP tool. The action runs in the page’s browser context."
 issues: []
 resources:
   - id: webmcp-draft
@@ -39,13 +39,6 @@ resources:
     href: https://webmachinelearning.github.io/webmcp/
     kind: spec
     publisher: W3C Web Machine Learning Community Group
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: chrome-webmcp-docs
-    title: Chrome for Developers — WebMCP and AI agents
-    href: https://developer.chrome.com/docs/ai/agents
-    kind: docs
-    publisher: Google Chrome
     evidenceType: documented
     reviewedAt: 2026-08-28
   - id: aider-v0860-production-tree
@@ -80,27 +73,57 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
+  - id: review-chrometrial23-2027-01
+    title: "WebMCP in Chrome"
+    href: "https://developer.chrome.com/docs/ai/webmcp"
+    kind: docs
+    publisher: "Google Chrome"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Origin trial from Chrome 149"
+  - id: review-chrometool23-2027-01
+    title: "Chrome WebMCP imperative API"
+    href: "https://developer.chrome.com/docs/ai/webmcp/imperative-api"
+    kind: docs
+    publisher: "Google Chrome"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Registration, unregistration and execution cancellation"
+  - id: review-chromeform23-2027-01
+    title: "WebMCP declarative API"
+    href: "https://developer.chrome.com/docs/ai/webmcp/declarative-api"
+    kind: docs
+    publisher: "Google Chrome"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Form attributes and registration lifetime"
 support:
   - harness: chrome-webmcp-preview
     versions:
       - track: current
         status: partial
         stage: experimental
-        noteIds: [1]
+        noteIds: [85]
         target:
           kind: dated-documentation
-          revision: Chrome WebMCP origin-trial documentation
-          observedAt: 2026-08-28
+          revision: "Chrome WebMCP imperative API"
+          observedAt: 2027-01-02
         environmentProfile: preview-enabled
         qualifiers:
           - type: origin-trial
-            value: registration in the Chrome WebMCP origin trial is required
-          - type: feature-flag
-            value: support is not claimed for stable default Chrome
+            value: "Chrome documents an origin trial starting in Chrome 149 and the enable-webmcp-testing flag for local development."
+          - type: runtime
+            value: "Page handlers, form validation and the user’s current session can affect the result."
         evidence:
-          - resourceId: chrome-webmcp-docs
+          - resourceId: review-chrometrial23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-chrometool23-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-chromeform23-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current

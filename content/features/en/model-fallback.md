@@ -1,72 +1,48 @@
 ---
 title: Model fallback
-description: Switch to another model after a capacity, policy, or service failure.
+description: "Compare automatic fallback in Claude Code and Warp with Gemini CLI prompts, VS Code model lists, and ChatGPT options after a usage limit."
 slug: model-fallback
 locale: en
-seoTitle: Model fallback compatibility — Can My Agent Use
-socialTitle: Model fallback
-socialDescription: Compare documented fallback routing, disclosure, configuration, and retry behavior.
-llmSummary: Model fallback is documented switching to another model after a capacity, policy, or service failure. Disclosure, configuration, and opt-out behavior are recorded as qualifiers.
+seoTitle: "Which AI agents switch models after a failure?"
+socialTitle: "Which AI agents switch models after a failure?"
+socialDescription: "Compare automatic fallback in Claude Code and Warp with Gemini CLI prompts, VS Code model lists, and ChatGPT options after a usage limit."
+llmSummary: "Warp can switch models during an outage. Claude Code supports an ordered list of alternatives. Some agents ask you to choose how to continue."
 audience: Engineers who need predictable model behavior and reproducible runs.
 contentKind: feature
 status: published
 tags: [models, routing, reliability, observability]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: models-context
-summary: Switch to another model after a documented failure condition.
+summary: "Warp can switch models during an outage. Claude Code supports an ordered list of alternatives. Some agents ask you to choose how to continue."
 specLabel: Common product term
 aliases: [model failover, automatic model routing, fallback model]
 parent: models-and-context
 related: [model-selection, resumable-runs]
 notes:
-  - id: 88
-    text: "Evidence checked 2026-09-02: When a ChatGPT user reaches the rate limit for advanced models (such as GPT-4o), ChatGPT automatically switches responses to GPT-4o mini with an in-chat notification, applying across web and desktop clients."
-  - id: 89
-    text: "Evidence checked 2026-09-02: VS Code custom agent declarations support a fallback list of models that the agent automatically routes to when the preferred model is unavailable."
-  - id: 53
-    text: "Evidence checked 2026-08-29: When a Google AI subscriber reaches a Gemini Apps model-usage limit, Google documents that the conversation can continue with Flash-Lite."
-  - id: 1
-    text: "Evidence checked 2026-08-28: xAI documents automatic model failover for Grok Bot and says usage analytics show the model that actually served each request, including failovers. Users and administrators cannot choose models or disable fallback."
-  - id: 2
-    text: "Evidence checked 2026-08-28: Gemini CLI enables model fallback by default after quota or server errors, normally prompts before switching, and can apply policy-authorized silent fallback for a turn or session. Some internal utility calls use a separate silent fallback chain."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Claude Code documents --fallback-model and the fallbackModel setting for automatically using an ordered fallback model or chain when the primary model is overloaded or unavailable."
   - id: 4
     text: "Evidence checked 2026-08-28: Cursor documents that Auto detects degraded output performance and automatically switches models. This is Auto-routing behavior rather than fallback for an explicitly pinned model."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 uses predefined fallback models when no model is assigned to a feature or the assigned choice is unavailable, without documenting a complete operator-controlled outage chain."
-  - id: 52
-    text: "Evidence checked 2026-08-29: Warp automatically substitutes a predefined comparable fallback during provider outage or capacity failure and returns to the selected model when it recovers."
+  - id: 90
+    text: "OpenAI describes selecting another available model or waiting for a reset. For shared limits, a new Instant chat may work when the existing chat cannot continue. Neither route confirms an automatic retry on a different model."
+  - id: 91
+    text: "A custom agent can list models in order. VS Code picks the first available entry when the user selects the agent. This documents selection time only."
+  - id: 92
+    text: "A Google AI subscriber may continue a Gemini Apps conversation with Flash-Lite after reaching a limit. The help page does not promise an automatic switch for every request."
+  - id: 93
+    text: "Claude Code can try a sequence of models when the primary model is overloaded or unavailable. The order matters, and the alternatives must be available to the account."
+  - id: 94
+    text: "An outage or lack of capacity can move a Warp conversation to a predefined alternative. Warp switches back once the original selection is available again."
+  - id: 95
+    text: "AI Assistant checks available models for a feature. Some features include another list to try if the assigned choices are unavailable."
+  - id: 96
+    text: "Grok Bot controls model selection for each task. Its usage view does not identify the serving model. For an overloaded provider, the troubleshooting guide recommends waiting and resending the message."
+  - id: 97
+    text: "Gemini CLI starts fallback by default after errors such as an exhausted quota or a service failure. The normal flow asks the user to switch."
 issues: []
 resources:
   - title: Methodology
     href: /methodology
     kind: note
-  - id: xai-grok-bot-team-models
-    title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.grok.com/grok-bot/teams-and-enterprises
-    kind: docs
-    publisher: xAI
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Models and providers
-  - id: google-gemini-cli-model-routing
-    title: Google — Gemini CLI model routing
-    href: https://geminicli.com/docs/cli/model-routing/
-    kind: docs
-    publisher: Google
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: How it works
-  - id: anthropic-claude-code-fallback-model
-    title: Anthropic — Claude Code CLI reference
-    href: https://code.claude.com/docs/en/cli-reference
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: CLI flags; --fallback-model
   - id: cursor-auto-model-switching
     title: Cursor — Models
     href: https://docs.cursor.com/advanced/models
@@ -75,181 +51,212 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Auto
-  - id: jetbrains-ai-custom-models
-    title: JetBrains AI Assistant — Use third-party and local models
-    href: https://www.jetbrains.com/help/ai-assistant/use-custom-models.html
+  - id: review-oalimits23-2027-01
+    title: "Choosing a model in ChatGPT"
+    href: "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt"
     kind: docs
-    publisher: JetBrains
+    publisher: "OpenAI"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Assign models to AI features; predefined fallback models
-  - id: warp-model-choice
-    title: "Warp — Agent model choice"
-    href: https://docs.warp.dev/agents/inference/model-choice/
+    reviewedAt: 2027-01-02
+    locator: "What happens at a model or shared usage limit"
+  - id: review-oaswitch23-2027-01
+    title: "Bringing Chat and Work together in ChatGPT"
+    href: "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
     kind: docs
-    publisher: "Warp"
+    publisher: "OpenAI"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Model fallback"
-  - id: google-gemini-web-usage-limits
-    title: "Google Gemini Apps Help — Gemini Apps limits & upgrades for Google AI subscribers"
+    reviewedAt: 2027-01-02
+    locator: "Switching back to Instant and starting a new chat"
+  - id: review-vsfallback23-2027-01
+    title: "VS Code custom agent file reference"
+    href: "https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "The ordered alternatives for the model property"
+  - id: review-gemapp23-2027-01
+    title: "Gemini Apps usage limits"
     href: "https://support.google.com/gemini/answer/16275805?hl=en"
     kind: docs
     publisher: "Google"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "More info about limits — What you can do when you reach a usage limit"
-  - id: openai-chatgpt-plus-limits
-    title: "OpenAI Help Center — What is ChatGPT Plus?"
-    href: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+    reviewedAt: 2027-01-02
+    locator: "Options for Google AI subscribers at a limit"
+  - id: review-antfallback23-2027-01
+    title: "Claude Code CLI reference"
+    href: "https://code.claude.com/docs/en/cli-reference"
     kind: docs
-    publisher: OpenAI
+    publisher: "Anthropic"
     evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Usage limits and fallback to mini models"
-  - id: microsoft-vscode-language-models
-    title: "Microsoft — AI language models in VS Code"
-    href: "https://code.visualstudio.com/docs/agent-customization/language-models"
+    reviewedAt: 2027-01-02
+    locator: "The --fallback-model flag and fallbackModel setting"
+  - id: review-wmodel23-2027-01
+    title: "Warp agent model choice"
+    href: "https://docs.warp.dev/agents/inference/model-choice/"
     kind: docs
-    publisher: Microsoft
+    publisher: "Warp"
     evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Language model fallback and resolution priority"
+    reviewedAt: 2027-01-02
+    locator: "Model fallback and per-profile defaults"
+  - id: review-jetfallback23-2027-01
+    title: "AI Assistant model assignment"
+    href: "https://www.jetbrains.com/help/ai-assistant/use-custom-models.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Feature-specific assigned and fallback lists"
+  - id: review-grokchoice23-2027-01
+    title: "Grok Bot frequently asked questions"
+    href: "https://docs.grok.com/grok-bot/faq"
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Model selection and what appears in usage views"
+  - id: review-grokretry23-2027-01
+    title: "Troubleshooting Grok Bot"
+    href: "https://docs.grok.com/grok-bot/troubleshooting"
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Overloaded providers and retrying a message"
+  - id: review-gemfallback23-2027-01
+    title: "Gemini CLI model routing"
+    href: "https://geminicli.com/docs/cli/model-routing/"
+    kind: docs
+    publisher: "Google"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Failure, consent and exceptions for internal calls"
 support:
   - harness: chatgpt-web
     versions:
       - track: current
-        status: yes
-        noteIds: [88]
+        status: unknown
+        noteIds: [90]
         target:
           kind: dated-documentation
-          revision: "2026-09-02 OpenAI ChatGPT Plus usage limits observation"
-          observedAt: 2026-09-02
-          url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: "automatic fallback to lighter model (e.g. GPT-4o mini) when rate limit reached"
-        evidence:
-          - resourceId: openai-chatgpt-plus-limits
-            type: documented
-            observedAt: 2026-09-02
-  - harness: chatgpt-desktop
-    versions:
-      - track: current
-        status: yes
-        noteIds: [88]
-        target:
-          kind: dated-documentation
-          revision: "2026-09-02 OpenAI ChatGPT Plus usage limits observation"
-          observedAt: 2026-09-02
-          url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: "automatic fallback to lighter model (e.g. GPT-4o mini) when rate limit reached"
-        evidence:
-          - resourceId: openai-chatgpt-plus-limits
-            type: documented
-            observedAt: 2026-09-02
-  - harness: vscode-copilot
-    versions:
-      - track: current
-        status: yes
-        noteIds: [89]
-        target:
-          kind: dated-documentation
-          revision: "2026-09-02 VS Code language models documentation observation"
-          observedAt: 2026-09-02
-          url: "https://code.visualstudio.com/docs/agent-customization/language-models"
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: "custom agent model fallback list when primary model is unavailable"
-        evidence:
-          - resourceId: microsoft-vscode-language-models
-            type: documented
-            observedAt: 2026-09-02
-  - harness: gemini-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [53]
-        target:
-          kind: hosted-observation
-          revision: "2026-08-29 Gemini web limits documentation observation"
-          observedAt: 2026-08-29
+          revision: "Choosing a model in ChatGPT"
+          observedAt: 2027-01-02
         environmentProfile: hosted-default
         qualifiers:
           - type: plan
-            value: "fallback is documented for Google AI subscribers"
-          - type: runtime
-            value: "trigger is exhaustion of a five-hour or weekly model limit; configuration and opt-out behavior are not documented"
-          - type: policy
-            value: "capacity and usage limits may change without notice"
+            value: "Check the limit message. On Plus, Pro and eligible Business seats, Instant text chat can remain available after the shared allowance runs out."
         evidence:
-          - resourceId: google-gemini-web-usage-limits
+          - resourceId: review-oalimits23-2027-01
             type: documented
-            observedAt: 2026-08-29
-        assessmentBasis: official-documentation
-        confidence: high
-        assessedAt: 2026-08-29
-        humanVerificationDesired: false
+            observedAt: 2027-01-02
+          - resourceId: review-oaswitch23-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-desktop
+    versions:
+      - track: current
+        status: unknown
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Choosing a model in ChatGPT"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: plan
+            value: "Check the limit message. On Plus, Pro and eligible Business seats, Instant text chat can remain available after the shared allowance runs out."
+        evidence:
+          - resourceId: review-oalimits23-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-oaswitch23-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: vscode-copilot
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "VS Code custom agent file reference"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "An ordered model list covers initial availability. Retrying an interrupted response on another model remains unverified."
+        evidence:
+          - resourceId: review-vsfallback23-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: gemini-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Gemini Apps usage limits"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Applies to eligible Google AI subscriptions. The limit notice may also require a reset."
+        evidence:
+          - resourceId: review-gemapp23-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: warp
     versions:
       - track: current
         status: yes
-        noteIds: [52]
+        noteIds: [94]
         target:
           kind: dated-documentation
-          revision: "current Warp documentation, last updated through 2026-08-27"
-          observedAt: 2026-08-29
+          revision: "Warp agent model choice"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: "fallback uses a predefined Warp chain rather than an operator-selected chain"
           - type: runtime
-            value: "Warp automatically switches back when the original model recovers"
+            value: "Warp selects the alternative and returns to the original model after recovery. Auto selection is a separate setting."
         evidence:
-          - resourceId: warp-model-choice
+          - resourceId: review-wmodel23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: jetbrains-ai
     versions:
       - track: current
         status: partial
-        noteIds: [50]
+        noteIds: [95]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "AI Assistant model assignment"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: JetBrains chooses predefined fallbacks when no assigned model is available; a user-defined ordered failure chain is not documented
+          - type: runtime
+            value: "Availability depends on the feature and provider. If neither list contains an available model, the feature is unavailable."
         evidence:
-          - resourceId: jetbrains-ai-custom-models
+          - resourceId: review-jetfallback23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: claude-cli
     versions:
       - track: current
         status: yes
-        noteIds: [3]
+        noteIds: [93]
         target:
           kind: dated-documentation
-          revision: current Claude Code CLI reference
-          observedAt: 2026-08-28
+          revision: "Claude Code CLI reference"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: --fallback-model or the fallbackModel setting supplies an ordered fallback model or comma-separated chain used when the primary model is overloaded or unavailable
-          - type: policy
-            value: fallback is operator-configured; the reviewed reference does not establish automatic fallback when no fallback model is configured
+            value: "Use --fallback-model with a comma-separated list for one invocation or save the chain in fallbackModel."
         evidence:
-          - resourceId: anthropic-claude-code-fallback-model
+          - resourceId: review-antfallback23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: cursor
     versions:
       - track: cursor-2026
@@ -272,43 +279,50 @@ support:
   - harness: grok-bot-desktop
     versions:
       - track: current
-        status: yes
-        noteIds: [1]
+        status: unknown
+        noteIds: [96]
         target:
-          kind: hosted-observation
-          revision: 2026-08-28 Grok Bot desktop documentation observation
-          observedAt: 2026-08-28
+          kind: dated-documentation
+          revision: "Grok Bot frequently asked questions"
+          observedAt: 2027-01-02
         environmentProfile: hosted-default
         qualifiers:
           - type: runtime
-            value: automatic failover is documented and the serving model appears in usage analytics, but the operator cannot configure, select, or prevent fallback
+            value: "The provider can vary between requests. Automatic recovery of the same request on another model is unconfirmed."
         evidence:
-          - resourceId: xai-grok-bot-team-models
+          - resourceId: review-grokchoice23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-grokretry23-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-cli
     versions:
       - track: current
         status: yes
-        noteIds: [2]
+        noteIds: [97]
         target:
-          kind: hosted-observation
-          revision: 2026-08-28 Gemini CLI documentation observation
-          observedAt: 2026-08-28
+          kind: dated-documentation
+          revision: "Gemini CLI model routing"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: runtime
-            value: model fallback is enabled by default and can trigger after quota or server errors; the CLI normally prompts for consent before switching
           - type: policy
-            value: a routing policy can permit silent fallback for the current turn or remainder of the session; internal utility calls have a separate silent fallback chain
-          - type: runtime
-            value: the reviewed page identifies fallback behavior but does not provide an exported per-turn routing provenance record
+            value: "Model policy affects the prompt. Some internal calls, including classification and completion, have their own silent chain."
         evidence:
-          - resourceId: google-gemini-cli-model-routing
+          - resourceId: review-gemfallback23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
 ---
 
-This row tracks whether a harness may retry or continue with a different model and what control the operator has over that change. Transparent, configurable fallback is distinct from silent automatic routing.
+## Which agents can keep working during an outage?
 
-Evidence should record triggers, candidate models, changes in context or tool compatibility, whether the operator is notified, how provenance appears in logs or exports, and whether regulated or reproducible workflows can disable fallback.
+[Warp](https://docs.warp.dev/agents/inference/model-choice/) can switch to a predefined alternative when a model is unavailable and switch back when it recovers. In [Claude Code](https://code.claude.com/docs/en/cli-reference), pass `--fallback-model` with a comma-separated list of available models in the order you want them tried. Save the same choice in `fallbackModel` for later sessions.
+
+[Gemini CLI](https://geminicli.com/docs/cli/model-routing/) usually asks before switching on a quota or service error. Certain internal requests have their own automatic rules. If you need a run to finish unattended, check whether it can continue without your reply.
+
+## Will ChatGPT automatically retry on another model?
+
+[OpenAI’s limit guidance](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt) describes waiting or choosing an available model. Depending on the plan and limit, [starting a new Instant chat](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt) can also work. We could not confirm an automatic retry of the same request across these cases.
+
+A list of alternatives can also apply only when a task starts. [VS Code](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) checks a custom agent’s model list when you select the agent. See [model selection](/features/model-selection) if you want control over that initial choice.

@@ -1,20 +1,20 @@
 ---
 title: WebMCP execution cancellation
-description: "Cancel pending tool registration or execution through abort signals and lifecycle rules. Draft and implementation support are tracked independently."
+description: "Use the execution signal to stop a pending request. See why removing a WebMCP tool in Chrome 153 lets an existing call finish."
 slug: webmcp-cancellation
 locale: en
-seoTitle: "WebMCP execution cancellation compatibility — Can My Agent Use"
-socialTitle: WebMCP execution cancellation
-socialDescription: "Cancel pending tool registration or execution through abort signals and lifecycle rules. Browser and agent evidence remains revision-specific."
-llmSummary: "WebMCP execution cancellation is an atomic WebMCP capability and does not imply every other part of the draft."
+seoTitle: "How to cancel a WebMCP tool call in Chrome"
+socialTitle: "How to cancel a WebMCP tool call in Chrome"
+socialDescription: "Use the execution signal to stop a pending request. See why removing a WebMCP tool in Chrome 153 lets an existing call finish."
+llmSummary: "Chrome passes an AbortSignal to a WebMCP tool during execution. A separate signal controls whether the tool stays registered."
 audience: Web platform architects and agent-tooling engineers.
 contentKind: feature
 status: published
 tags: [interfaces, webmcp, web, draft]
-updated: 2026-08-28
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
-summary: "Cancel pending tool registration or execution through abort signals and lifecycle rules."
+summary: "Chrome passes an AbortSignal to a WebMCP tool during execution. A separate signal controls whether the tool stays registered."
 specLabel: WebMCP draft 2026-08-26
 specification:
   id: webmcp
@@ -28,27 +28,12 @@ parent: webmcp
 related: []
 highlight: false
 notes:
-  - id: 1
-    text: "Evidence checked 2026-08-28: Chrome's WebMCP Imperative API documentation exposes AbortSignal for canceling pending execution and passes a cancellation signal into the tool callback; Chrome 153 separately changed registration abort so unregistering no longer breaks in-flight work."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native WebMCP browser API or page-tool implementation."
+  - id: 85
+    text: "A tool’s execute callback receives an AbortSignal in its second argument. Passing the signal to a fetch lets the browser stop the pending request when the user or agent cancels."
 issues: []
 resources:
-  - id: webmcp-draft
-    title: WebMCP Draft Community Group Report
-    href: https://webmachinelearning.github.io/webmcp/
-    kind: spec
-    publisher: W3C Web Machine Learning Community Group
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: chrome-webmcp-imperative-cancellation
-    title: Chrome for Developers — WebMCP Imperative API
-    href: https://developer.chrome.com/docs/ai/webmcp/imperative-api
-    kind: docs
-    publisher: Google Chrome
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Unregister tools, handle tool cancellation, and execute tool
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -81,30 +66,57 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
+  - id: review-chrometrial23-2027-01
+    title: "WebMCP in Chrome"
+    href: "https://developer.chrome.com/docs/ai/webmcp"
+    kind: docs
+    publisher: "Google Chrome"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Origin trial from Chrome 149"
+  - id: review-chrometool23-2027-01
+    title: "Chrome WebMCP imperative API"
+    href: "https://developer.chrome.com/docs/ai/webmcp/imperative-api"
+    kind: docs
+    publisher: "Google Chrome"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Registration, unregistration and execution cancellation"
+  - id: review-chromedraft23-2027-01
+    title: "WebMCP draft report"
+    href: "https://webmachinelearning.github.io/webmcp/"
+    kind: spec
+    publisher: "W3C Web Machine Learning Community Group"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Execution abort controller, cancellation and registration lifetime"
 support:
   - harness: chrome-webmcp-preview
     versions:
       - track: current
         status: yes
         stage: experimental
-        noteIds: [1]
+        noteIds: [85]
         target:
           kind: dated-documentation
-          revision: Chrome 153 WebMCP origin-trial documentation
-          observedAt: 2026-08-28
+          revision: "Chrome WebMCP imperative API"
+          observedAt: 2027-01-02
         environmentProfile: preview-enabled
         qualifiers:
           - type: origin-trial
-            value: WebMCP is an experimental origin trial and local testing requires the enable-webmcp-testing flag
+            value: "Chrome documents an origin trial starting in Chrome 149 and the enable-webmcp-testing flag for local development."
           - type: protocol-revision
-            value: Chrome 153 separates tool unregistration from cancellation of in-flight execution; execution cancellation remains exposed through AbortSignal
+            value: "From Chrome 153, aborting the registration removes the tool without cancelling an execution already in progress."
         evidence:
-          - resourceId: webmcp-draft
+          - resourceId: review-chrometrial23-2027-01
             type: documented
-            observedAt: 2026-08-28
-          - resourceId: chrome-webmcp-imperative-cancellation
+            observedAt: 2027-01-02
+          - resourceId: review-chrometool23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-chromedraft23-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current
@@ -137,6 +149,22 @@ support:
             observedAt: 2026-08-29
 ---
 
-Cancel pending tool registration or execution through abort signals and lifecycle rules.
+## How do I cancel an in-progress request?
 
-WebMCP is a draft Community Group Report, not a W3C Standard. Positive implementation cells must retain origin-trial, version, permissions, and agent-integration qualifiers.
+Use the `signal` property from the second argument to the tool’s `execute` callback. Pass it to the operation that can stop, such as a fetch. For example, this callback looks up stock without changing it.
+
+```js
+async function execute({ sku }, { signal }) {
+  const url = "/stock?sku=" + encodeURIComponent(sku)
+  const response = await fetch(url, { signal })
+  return response.json()
+}
+```
+
+Try cancelling while a test response is still pending. Check that the request stops and the tool stays available for a second lookup. A cancelled request cannot guarantee that a server has reversed a change it already made.
+
+## Does unregistering the tool stop an existing call?
+
+From Chrome 153, an active call can finish after the site removes the tool. For a JavaScript registration, use a separate controller with `document.modelContext.registerTool(tool, { signal: controller.signal })`. Calling `controller.abort()` removes the registration.
+
+[Chrome’s API guide](https://developer.chrome.com/docs/ai/webmcp/imperative-api) documents both lifetimes. Check the [preview requirements](/harnesses/chrome-webmcp-preview) and the [WebMCP draft](https://webmachinelearning.github.io/webmcp/) when comparing browser versions.

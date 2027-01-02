@@ -45,8 +45,6 @@ notes:
     text: "ChatGPT web · Reviewed 2027-01-01. ChatGPT web can connect to an MCP-backed app or plugin and use authorized tools in a conversation."
   - id: 82
     text: "Evidence checked 2026-09-01: Vibe Work can connect to Mistral's featured and custom third-party MCP services. An administrator adds the connector, while each user can choose per-function approval or pre-authorization; Mistral warns that it does not control third-party MCP servers."
-  - id: 81
-    text: "Evidence checked 2026-08-29: OpenWork Desktop connects authorized external services through local or organization-provided MCP connections and bundles a Google Workspace connector for Gmail, Calendar, Drive, and Chat actions."
   - id: 8
     text: "Evidence checked 2026-08-29: the current desktop product connects to authorized external APIs, databases, issue trackers, and services through local or remote MCP servers with documented authentication and organization controls."
   - id: 7
@@ -65,6 +63,8 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini Apps documents Connected Apps on the web, while Devin and Replit Agent document hosted MCP catalogs and custom connector configuration."
   - id: 60
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can use user-authorized email or cloud-storage connectors and lets users link or unlink them, but the reviewed page does not enumerate a stable complete connector catalog."
+  - id: 95
+    text: "An individual can add an MCP server to the current desktop workspace. Organizations can also publish a managed connector and choose which teams can use it."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -203,22 +203,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-01
     locator: "MCP Connectors; Browsing the directory; Configuring a custom Connector; Per-function permissions"
-  - id: openwork-v01839-connectors-doc
-    title: "OpenWork v0.18.39 — connectors, skills, and plugins"
-    href: "https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/packages/docs/start-here/do-work-with-it/skills-plugins-and-mcp.mdx#L6-L24"
-    kind: docs
-    publisher: OpenWork
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Choose the right unit and Connect the system first, lines 6–24"
-  - id: openwork-v01839-google-workspace
-    title: "OpenWork v0.18.39 — Google Workspace desktop extension"
-    href: "https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/apps/server/src/extensions/google-workspace.ts#L11-L46"
-    kind: docs
-    publisher: OpenWork
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "OAuth scopes and optional features at lines 11–46; Calendar, Gmail, Drive, and Chat actions begin at lines 54–240"
   - id: xai-grok-connectors
     title: xAI — Grok connectors
     href: https://docs.grok.com/grok/connectors
@@ -351,6 +335,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "How Tasks works; What data Tasks uses — Connectors"
+  - id: review-owapp23-2027-01
+    title: "Add a custom MCP server to OpenWork"
+    href: "https://openworklabs.com/docs/start-here/connect-your-stack/add-an-mcp-server"
+    kind: docs
+    publisher: "OpenWork"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Settings, Library, workspace scope and device OAuth"
+  - id: review-owteam23-2027-01
+    title: "Share an OpenWork connector with a team"
+    href: "https://openworklabs.com/connect"
+    kind: docs
+    publisher: "OpenWork"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Manage connectors, sign-in settings and team assignment"
 support:
   - harness: devin-cli
     versions:
@@ -539,24 +539,22 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [81]
+        noteIds: [95]
         target:
-          kind: release
-          revision: "OpenWork Desktop v0.18.39, commit 63625a4be566256370eebb84ad91b020a0f6cf06"
-          observedAt: 2026-08-29
+          kind: dated-documentation
+          revision: "Add a custom MCP server to OpenWork"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: auth
-            value: "service OAuth and provider or workspace scopes determine available operations"
-          - type: format
-            value: "local Google Workspace connector plus arbitrary MCP services; organization connections can provide additional services"
+          - type: policy
+            value: "Check the active workspace for a local connection. Managed connectors require assignment and the sign-in method selected by the organization."
         evidence:
-          - resourceId: openwork-v01839-connectors-doc
+          - resourceId: review-owapp23-2027-01
             type: documented
-            observedAt: 2026-08-29
-          - resourceId: openwork-v01839-google-workspace
+            observedAt: 2027-01-02
+          - resourceId: review-owteam23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: copilot-web
     versions:
       - track: current

@@ -122,3 +122,70 @@ it("provides distinct tasks and primary references for hosted client guides", ()
   }
   expect(titles.size).toBe(profiles.length);
 });
+
+it("separates automatic model recovery, changing mode and operator choice", () => {
+  for (const slug of ["chatgpt-web", "chatgpt-desktop", "grok-bot-desktop"]) {
+    const version = status("model-fallback", slug);
+    expect(version?.status, slug).toBe("unknown");
+    expect(version?.evidence.length, slug).toBeGreaterThan(0);
+  }
+  expect(status("model-selection", "grok-bot-desktop")?.status).toBe("no");
+  expect(
+    status("model-fallback", "claude-cli")?.qualifiers?.[0]?.value
+  ).toContain("--fallback-model");
+  expect(status("model-fallback", "warp")?.qualifiers?.[0]?.value).toMatch(
+    /switches back|returns/
+  );
+  expect(status("model-fallback", "gemini-web")?.status).toBe("partial");
+  expect(status("model-fallback", "cursor", "cursor-2026")?.status).toBe("yes");
+  const { meta } = read("features", "model-fallback");
+  expect(JSON.stringify(meta.notes)).not.toMatch(
+    /GPT-4o mini|model that actually served/
+  );
+});
+it("keeps browser execution cancellation distinct from registration and app approvals", () => {
+  const record = status("webmcp-cancellation", "chrome-webmcp-preview");
+  expect(record?.stage).toBe("experimental");
+  expect(record?.target?.observedAt).toBe("2027-01-02");
+  expect(record?.qualifiers.map((q) => q.value).join(" ")).toMatch(/153/);
+  expect(
+    status("human-approval", "warp")?.qualifiers.some((q) =>
+      q.value.includes("denylist")
+    )
+  ).toBe(true);
+  expect(status("mcp-legacy-sse", "copilot-cli")?.qualifiers[0]?.value).toMatch(
+    /legacy/i
+  );
+  expect(
+    status("browser-automation", "openwork-desktop")
+      ?.qualifiers.map((q) => q.value)
+      .join(" ")
+  ).toMatch(/tabs/);
+});
+it("gives first-party steps and a next action for client and feature guides", () => {
+  for (const [kind, slugs] of [
+    [
+      "features",
+      [
+        "model-fallback",
+        "secrets-management",
+        "models-and-context",
+        "webmcp-cancellation",
+      ],
+    ],
+    [
+      "harnesses",
+      ["warp", "copilot-cli", "openwork-desktop", "chrome-webmcp-preview"],
+    ],
+  ] as const) {
+    for (const slug of slugs) {
+      const { meta, body } = read(kind, slug);
+      expect(meta.seoTitle, slug).not.toMatch(
+        /compatibility —|coverage —|\(CLI\)|\(Desktop\)/
+      );
+      expect(body, slug).toMatch(/\]\(https:\/\//);
+      expect(body, slug).toMatch(/\]\(\/(features|harnesses|compare)/);
+      expect(body, slug).toContain("## ");
+    }
+  }
+});
