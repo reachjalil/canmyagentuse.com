@@ -6,7 +6,7 @@ locale: en
 seoTitle: "File upload limits for ChatGPT, Claude, Gemini and Copilot"
 socialTitle: File upload limits
 socialDescription: "Check a PDF, CSV, image, document, audio or video size against ChatGPT, Claude, Gemini and other AI file limits. Compare plans and page caps without uploading."
-llmSummary: "Check one file against the limits for ChatGPT, Claude, Gemini and more. Only the size and file type are needed."
+llmSummary: "Compare file sizes for ChatGPT, Claude, Gemini, Copilot and more."
 audience: People choosing where to attach a document, image, recording or video.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [perception, uploads, limits, quota]
 updated: 2027-01-02
 published: 2026-08-28
 category: perception
-summary: "Check one file against the limits for ChatGPT, Claude, Gemini and more. Only the size and file type are needed."
+summary: "Compare file sizes for ChatGPT, Claude, Gemini, Copilot and more."
 specLabel: Measured product property
 aliases: [attachment limit, max file size, upload quota, file count limit, PDF size, video upload, spreadsheet limit, image size, CSV size, upload checker]
 parent: file-inputs

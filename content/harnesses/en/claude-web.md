@@ -33,3 +33,7 @@ If an app has a hosted connector, start with [Claude integrations](/claude-integ
 If the provider gives you an MCP URL, check [MCP tools in Claude on the web](/features/mcp-tools#cell-claude-web-current) for the plan requirements. A command that starts a process on your laptop needs a local client.
 
 Anthropic’s [connector guide](https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors) explains the difference. [Compare Claude web and desktop](/compare?a=claude-web&b=claude-desktop) or see [Claude Code](/harnesses/claude-cli) for terminal work.
+
+## Should I attach a PDF to a chat or a Project?
+
+A [75 MB PDF](/features/upload-limits#file=pdf&size=75&unit=MB) is under Claude’s standard chat limit but exceeds the per-file limit for Project storage. Check the page count too, especially if you need Claude to read charts.

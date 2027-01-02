@@ -1,7 +1,27 @@
 import { describe, expect, it } from "vitest";
 import { featureSchema } from "./schema.ts";
-import { fileSizeMB, sizeVerdict, uploadMarkdown } from "./upload-limits.ts";
+import {
+  fileSizeMB,
+  sizeVerdict,
+  uploadMarkdown,
+  parseFileCheck,
+  fileCheckHash,
+} from "./upload-limits.ts";
 
+it("shares only a supported file type, positive size and unit in the fragment", () => {
+  const hash = fileCheckHash("pdf", "75", "MB");
+  expect(hash).toBe("#file=pdf&size=75&unit=MB");
+  expect(parseFileCheck(hash)).toEqual({ file: "pdf", size: "75", unit: "MB" });
+  for (const invalid of [
+    "#cell-chatgpt-web-current",
+    "#file=pdf&size=2&unit=KiB",
+    "#file=exe&size=50&unit=MB",
+    "#file=pdf&size=-1&unit=GB",
+    "#file=pdf&size=0&unit=MB",
+  ])
+    expect(parseFileCheck(invalid)).toBeUndefined();
+  expect(fileCheckHash("image", "-5", "GB")).toBe("");
+});
 const limit = {
   harness: "chat",
   scope: "Example chat",

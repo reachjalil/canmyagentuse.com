@@ -13,10 +13,16 @@ const { feature, harnesses }=Astro.props;
 const limits=feature.uploadLimits??[];
 const examples=[["pdf","75","MB"],["image","30","MB"],["video","1.5","GB"]] as const;
 ---
-<section data-upload-checker aria-labelledby="size-checker" class="up-checker">
+<noscript>
+  <style is:inline>
+    .up-checker [data-size-controls], .up-checker #up-size-result, .up-checker #up-info {display:none}
+    .up-checker[data-start] details[data-size-row], .up-checker[data-start] .up-formats {display:block}
+  </style>
+</noscript>
+<section data-start data-upload-checker aria-labelledby="size-checker" class="up-checker">
   <div class="up-panel">
     <h2 id="size-checker">Will my file fit?</h2>
-    <div data-size-controls hidden>
+    <div data-size-controls>
       <div class="up-fields">
         <label for="up-format">File type
           <select id="up-format">{FILE_TYPES.map(f=><option value={f}>{FILE_LABELS[f]}</option>)}</select>
@@ -33,12 +39,13 @@ const examples=[["pdf","75","MB"],["image","30","MB"],["video","1.5","GB"]] as c
         {examples.map(([type,size,unit])=><button type="button" data-try={type} data-size={size} data-unit={unit}>{size} {unit} {type==="pdf"?"PDF":type}</button>)}
       </div>
     </div>
-    <p id="up-info">No file is uploaded. The size check runs in your browser. 1 GB = 1,000 MB.</p>
-    <p class="up-note">Check the plan, page count and duration too. Open any row for details and the source.</p>
+    <p id="up-info">No upload. This runs in your browser. <span>1 GB = 1,000 MB.</span></p>
+    <p class="up-note">Open a row for plan, page or duration limits and the source.</p>
   </div>
   <div class="up-limits">
     <div class="up-result">
-      <p id="up-size-result" role="status" aria-live="polite" aria-atomic="true">Per-file limits for supported formats</p>
+      <p id="up-size-result" role="status" aria-live="polite" aria-atomic="true">PDF limits · {limits.filter(r=>r.formats.includes("pdf")).length} destinations</p>
+      <noscript>Per-file limits for supported formats</noscript>
       <button hidden type="button" data-clear-size>Clear</button>
     </div>
     {limits.map(rule=>{

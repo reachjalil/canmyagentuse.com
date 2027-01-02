@@ -8,8 +8,15 @@
   background: var(--cp-paper);
   overflow: clip;
 }
+.up-checker:where([data-start])
+  [data-size-row]:where(:not([data-formats~="pdf"])) {
+  display: none;
+}
+#up-info span {
+  white-space: nowrap;
+}
 .up-checker [hidden],
-:where(.up-checker[data-interactive]) .up-formats {
+:where(.up-checker[data-start], .up-checker[data-interactive]) .up-formats {
   display: none;
 }
 .up-panel {

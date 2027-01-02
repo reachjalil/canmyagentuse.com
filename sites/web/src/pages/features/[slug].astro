@@ -83,7 +83,7 @@ const familyProgress = feature.data.capabilityKind === "family"
           <a href="#feature-explainer-title">How it works</a>
           {feature.data.capabilityKind === "atomic" && <a href="#feature-resources">Sources ({feature.data.resources.length})</a>}
           {feature.data.issues.length > 0 && <a href="#known-issues">Known issues ({feature.data.issues.length})</a>}
-          {graph?.siblings.length ? <a href="#more-capabilities">Related checks</a> : null}
+          {!feature.data.uploadLimits && graph?.siblings.length ? <a href="#more-capabilities">Related checks</a> : null}
           <a href="#capability-data">Data</a>
         </nav>
       </header>

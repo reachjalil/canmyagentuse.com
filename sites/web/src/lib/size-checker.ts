@@ -1,4 +1,9 @@
-import { fileSizeMB, sizeVerdict } from "@canmyagentuse/catalog/upload-limits";
+import {
+  fileSizeMB,
+  sizeVerdict,
+  parseFileCheck,
+  fileCheckHash,
+} from "@canmyagentuse/catalog/upload-limits";
 
 const labels = {
   unset: "",
@@ -70,10 +75,39 @@ export function mountSizeChecker(root: HTMLElement) {
     else
       result.textContent = `${fits} within size limit · ${count - estimates - fits} too large${estimates ? ` · ${estimates} estimate` : ""}`;
   };
-  controls.hidden = false;
+  let timer: number | undefined;
+  const update = () => {
+    window.clearTimeout(timer);
+    render();
+    const hash = fileCheckHash(format.value, amount.value, unit.value);
+    if (
+      (hash || location.hash.startsWith("#file=")) &&
+      hash !== location.hash
+    ) {
+      const url = new URL(location.href);
+      url.hash = hash;
+      history.replaceState(history.state, "", url);
+    }
+  };
+  const restore = () => {
+    window.clearTimeout(timer);
+    const params = parseFileCheck(location.hash);
+    if (params) {
+      format.value = params.file;
+      amount.value = params.size;
+      unit.value = params.unit;
+    }
+    render();
+  };
+  root.removeAttribute("data-start");
   root.setAttribute("data-interactive", "");
-  controls.addEventListener("input", render);
-  controls.addEventListener("change", render);
+  controls.addEventListener("input", () => {
+    render();
+    window.clearTimeout(timer);
+    timer = window.setTimeout(update, 180);
+  });
+  controls.addEventListener("change", update);
+  window.addEventListener("hashchange", restore);
   for (const button of controls.querySelectorAll<HTMLButtonElement>(
     "[data-try]"
   )) {
@@ -81,13 +115,13 @@ export function mountSizeChecker(root: HTMLElement) {
       format.value = button.dataset.try ?? "pdf";
       amount.value = button.dataset.size ?? "";
       unit.value = button.dataset.unit ?? "MB";
-      render();
+      update();
     });
   }
   clear.addEventListener("click", () => {
     amount.value = "";
-    render();
+    update();
     amount.focus();
   });
-  render();
+  restore();
 }

@@ -34,6 +34,23 @@ export function fileSizeMB(raw: string, unit: string): number | undefined {
   return Number.isFinite(mb) && mb > 0 ? mb : undefined;
 }
 
+export function fileCheckHash(file: string, size: string, unit: string) {
+  if (
+    !FILE_TYPES.some((f) => f === file) ||
+    fileSizeMB(size, unit) === undefined
+  )
+    return "";
+  return `#${new URLSearchParams({ file, size: size.trim(), unit }).toString()}`;
+}
+export function parseFileCheck(hash: string) {
+  if (!hash.startsWith("#file=") || hash.length > 128) return;
+  const params = new URLSearchParams(hash.slice(1));
+  const file = params.get("file") ?? "",
+    size = params.get("size") ?? "",
+    unit = params.get("unit") ?? "";
+  if (fileCheckHash(file, size, unit)) return { file, size, unit };
+}
+
 export function sizeVerdict(
   mb: number | undefined,
   rule: Pick<UploadLimit, "maxMB" | "approximate">

@@ -39,3 +39,7 @@ Check [ChatGPT integrations](/chatgpt-integrations) for a task like finding a Go
 On an eligible paid plan, a [cloud browser task](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) can run on a separate computer and pause for your sign-in. Free and Go exclude this feature.
 
 For an existing Chrome tab, check [OpenAI’s browser options](https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app). The desktop app’s built-in browser has its own state. [Compare web and desktop](/compare?a=chatgpt-web&b=chatgpt-desktop).
+
+## Why is my upload too large?
+
+A spreadsheet can hit the row-dependent size limit even when a PDF of the same size would fit. [Try a 60 MB CSV](/features/upload-limits#file=csv&size=60&unit=MB) and change the file type to compare.

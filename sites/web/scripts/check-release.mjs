@@ -162,7 +162,10 @@ for (const [path, type] of checks) {
     if (type === "text/html") {
       assert.match(text, /data-upload-checker/);
       assert.doesNotMatch(text, /type="file"/);
-      assert.equal(text.match(/data-size-row/g)?.length, expected.length);
+      assert.equal(
+        text.match(/<details\b[^>]*\bdata-size-row\b/g)?.length,
+        expected.length
+      );
     }
     if (type === "text/markdown") {
       assert.ok(

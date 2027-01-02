@@ -11,7 +11,7 @@ audience: "People setting up Gemini in a browser."
 contentKind: harness
 status: published
 tags: [web, gemini, mcp, skills, integrations]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 family: Gemini
 vendor: Google
@@ -35,3 +35,7 @@ Start with the [Gemini app guide](/gemini-integrations) for prompts and links to
 Google is [transitioning Gems to skills](https://support.google.com/gemini/answer/18560919?hl=en), starting with personal accounts. Eligible users can choose a saved skill from a chat or a task. Earlier reviews referring to Gemini Spark are available under **Gemini 2026**.
 
 For terminal workflows, check [Gemini CLI](/harnesses/gemini-cli) separately.
+
+## Can I attach a video?
+
+[Compare a 1.5 GB video](/features/upload-limits#file=video&size=1.5&unit=GB) with Gemini’s size cap. For multiple clips, add up their duration. Your plan can limit the total length even when each file fits.
