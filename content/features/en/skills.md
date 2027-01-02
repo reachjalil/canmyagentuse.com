@@ -82,14 +82,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode CLI discovers reusable SKILL.md packages from project and user directories and loads them on demand through its permission-governed skill tool."
   - id: 13
     text: "Evidence checked 2026-08-29: Goose CLI's default-enabled Skills extension discovers standard SKILL.md packages, exposes their metadata, and loads matching or explicitly selected skills."
-  - id: 14
-    text: "Evidence checked 2026-08-29: GitHub documents creating, discovering, loading, invoking, and controlling Agent Skills in Copilot CLI."
   - id: 15
     text: "Evidence checked 2026-08-29: the ChatGPT desktop app supports standalone and plugin-bundled Agent Skills and exposes them in its Skills sidebar."
   - id: 50
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 discovers Agent Skills for its integrated Claude Agent and Codex agent, with project, IDE, global, and custom local directories."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
+  - id: 96
+    text: "A skill has a SKILL.md file with instructions and can include reference files or scripts. Copilot CLI loads skills from both repository and personal directories."
 issues: []
 resources:
   - id: review-dlclis-2027-01
@@ -333,14 +333,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Introduction; Skill Locations; Creating a Skill"
-  - id: github-copilot-cli-agent-skills
-    title: GitHub — About agent skills
-    href: https://docs.github.com/en/copilot/concepts/customizations/agent-skills
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "About agent skills; supported surfaces note"
   - id: openai-build-skills-current
     title: OpenAI — Build skills
     href: https://learn.chatgpt.com/docs/build-skills
@@ -397,6 +389,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Overview; What you need; Create a skill; Upload a file; Use skills for a task"
+  - id: review-cskills23-2027-01
+    title: "Adding skills for GitHub Copilot CLI"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Personal and repository skill directories"
 support:
   - harness: devin-cli
     versions:
@@ -784,19 +784,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [14]
+        noteIds: [96]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI Agent Skills documentation observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Adding skills for GitHub Copilot CLI"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: "organization-provided access requires the Copilot CLI policy to be enabled"
+          - type: runtime
+            value: "Choose a project directory to share the skill with contributors or a personal directory for reuse across repositories."
         evidence:
-          - resourceId: github-copilot-cli-agent-skills
+          - resourceId: review-cskills23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: chatgpt-desktop
     versions:
       - track: current

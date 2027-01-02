@@ -46,8 +46,6 @@ notes:
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop transport table explicitly lists Streamable HTTP for local and remote MCP endpoints."
   - id: 88
     text: "Evidence checked 2026-09-02: Grok on the web supports custom remote MCP connectors connecting over the Streamable HTTP transport."
-  - id: 89
-    text: "Evidence checked 2026-09-02: GitHub Copilot CLI supports remote MCP servers over the Streamable HTTP transport via the http transport option in ~/.copilot/mcp-config.json or /mcp add."
   - id: 86
     text: "Evidence checked 2026-09-02: Devin Desktop Cascade documents Streamable HTTP as a supported transport for remote MCP servers using serverUrl or url endpoint configuration."
   - id: 83
@@ -74,8 +72,10 @@ notes:
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 supports connecting remote MCP servers through Streamable HTTP."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 attempts Streamable HTTP first for configured remote MCP servers, carrying configured headers and OAuth state."
-  - id: 52
-    text: "Evidence checked 2026-08-29: Warp local agents connect to MCP servers over Streamable HTTP with optional custom headers."
+  - id: 98
+    text: "Select HTTP in /mcp add for a remote Streamable HTTP server and enter the endpoint provided by its publisher."
+  - id: 99
+    text: "The Warp MCP settings accept a URL for a Streamable HTTP server running locally or remotely."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -166,14 +166,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "Setting up a tunnel; Cloudflare Tunnel; Servers using the newer Streamable HTTP transport"
-  - id: github-copilot-cli-mcp-servers
-    title: "GitHub — Adding MCP servers for GitHub Copilot CLI"
-    href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "HTTP or SSE: connects to a remote MCP server; HTTP uses the Streamable HTTP transport"
   - id: cognition-devin-desktop-mcp
     title: "Cognition — Model Context Protocol (MCP)"
     href: https://docs.devin.ai/desktop/cascade/mcp
@@ -337,14 +329,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "connectRemote; StreamableHTTP transport"
-  - id: warp-mcp
-    title: "Warp — Model Context Protocol"
-    href: https://docs.warp.dev/agents/capabilities/mcp/
+  - id: review-cmcp23-2027-01
+    title: "Adding MCP servers for GitHub Copilot CLI"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Built-in GitHub server and the interactive /mcp add transport choices"
+  - id: review-wtools23-2027-01
+    title: "MCP servers for local Warp agents"
+    href: "https://docs.warp.dev/agents/capabilities/mcp/"
     kind: docs
     publisher: "Warp"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Adding an MCP Server; Streamable HTTP configuration examples"
+    reviewedAt: 2027-01-02
+    locator: "Managing project servers, authentication and configuration examples"
 support:
   - harness: devin-cli
     versions:
@@ -528,19 +528,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [52]
+        noteIds: [99]
         target:
           kind: dated-documentation
-          revision: "current Warp documentation, last updated through 2026-08-27"
-          observedAt: 2026-08-29
+          revision: "MCP servers for local Warp agents"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: "Streamable HTTP URL with optional headers"
+            value: "Use the server’s MCP endpoint. A server that starts from a local command uses the CLI server option."
         evidence:
-          - resourceId: warp-mcp
+          - resourceId: review-wtools23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current
@@ -776,19 +776,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [89]
+        noteIds: [98]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI documentation
-          observedAt: 2026-09-02
+          revision: "Adding MCP servers for GitHub Copilot CLI"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: "Streamable HTTP transport for remote MCP servers"
+            value: "HTTP and SSE are separate options. Match the selected transport to the server."
         evidence:
-          - resourceId: github-copilot-cli-mcp-servers
+          - resourceId: review-cmcp23-2027-01
             type: documented
-            observedAt: 2026-09-02
+            observedAt: 2027-01-02
 ---
 
 ### Which URL belongs in the client?

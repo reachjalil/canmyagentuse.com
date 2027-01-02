@@ -47,8 +47,6 @@ notes:
     text: "Evidence checked 2026-08-29: Warp's browser-driving tools are confined to Computer Use in sandboxed cloud environments, and the documentation explicitly says Computer Use is unavailable in local interactive terminal sessions."
   - id: 7
     text: "Evidence checked 2026-08-29: Goose CLI v1.48.0 documents a Chrome DevTools extension for browser navigation, login interaction, button clicks, DOM queries, and web-performance inspection."
-  - id: 1
-    text: "Evidence checked 2026-08-28: OpenWork Desktop can open pages, click, fill forms, read content, and take screenshots through the enabled first-party OpenWork Browser."
   - id: 2
     text: "Evidence checked 2026-08-28: Grok Bot's persistent cloud computer includes a browser that a Bot can navigate and use; the operator can watch clicks, typing, navigation, and status or take over for sensitive steps."
   - id: 3
@@ -61,6 +59,8 @@ notes:
     text: "Evidence checked 2026-08-28: Replit Agent App Testing navigates, clicks, enters mock data, validates forms and workflows, and records browser replays for supported web-app types."
   - id: 60
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can browse, click, scroll, type, and navigate websites on a user's behalf with observable progress and takeover controls."
+  - id: 86
+    text: "OpenWork Browser can read pages, type, click and use website tools including WebMCP in a session’s own tabs. Enable the browser under Settings → Library."
 issues: []
 resources:
   - id: review-ohcloud-2027-01
@@ -162,13 +162,6 @@ resources:
   - title: Methodology
     href: /methodology
     kind: note
-  - id: openwork-browser-automation
-    title: OpenWork — Control the browser
-    href: https://openworklabs.com/docs/start-here/do-work-with-it/control-the-browser
-    kind: docs
-    publisher: OpenWork
-    evidenceType: documented
-    reviewedAt: 2026-08-28
   - id: xai-grok-bot-browser
     title: xAI — Grok Bot computer and apps
     href: https://docs.grok.com/grok-bot/computer-and-apps
@@ -248,6 +241,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "What you need; Monitor & take over a task; Delete remote browser & computer data; Remote browser & computer"
+  - id: review-owbrowser23-2027-01
+    title: "Working with OpenWork Browser"
+    href: "https://openworklabs.com/docs/start-here/do-work-with-it/control-the-browser"
+    kind: docs
+    publisher: "OpenWork"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session tabs, website tools and organization restrictions"
 support:
   - harness: chatgpt-web
     versions:
@@ -517,21 +518,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [1]
+        noteIds: [86]
         target:
           kind: dated-documentation
-          revision: current OpenWork Browser documentation
-          observedAt: 2026-08-28
+          revision: "Working with OpenWork Browser"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: runtime
-            value: first-party OpenWork Browser only
           - type: policy
-            value: OpenWork Browser extension must be enabled
+            value: "Only the current session’s tabs are accessible. Your normal Chrome profile and tabs from other conversations are outside this scope. Organization restrictions still apply."
         evidence:
-          - resourceId: openwork-browser-automation
+          - resourceId: review-owbrowser23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: grok-bot-desktop
     versions:
       - track: current

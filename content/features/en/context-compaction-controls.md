@@ -32,14 +32,14 @@ notes:
     text: "Evidence checked 2026-08-28: Claude Code exposes /compact with an optional preservation instruction and also accepts durable compact instructions in CLAUDE.md."
   - id: 3
     text: "Evidence checked 2026-08-28: Gemini CLI exposes /compress and a model.compressionThreshold setting whose documented default is 0.5."
-  - id: 4
-    text: "Evidence checked 2026-08-28: GitHub Copilot CLI exposes `/compact` with optional focus instructions and lets the operator cancel manual compaction."
   - id: 5
     text: "Evidence checked 2026-08-28: VS Code exposes `/compact`, optional preservation instructions, a context-control action, and a setting that disables automatic compaction."
   - id: 50
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 lets users configure a context-percentage threshold that trims message and tool attachments for local models, but does not document general history summarization controls."
   - id: 52
     text: "Evidence checked 2026-08-29: Warp exposes slash commands that manually compact the active conversation, optionally fork first, and send a follow-up after summarization."
+  - id: 84
+    text: "Enter /compact in an interactive Copilot CLI session to summarize earlier messages and make room for more work."
 resources:
   - id: review-dlcmd-2027-01
     title: "Cognition — Devin CLI essential commands"
@@ -112,14 +112,6 @@ resources:
     publisher: Google
     evidenceType: documented
     reviewedAt: 2026-08-28
-  - id: github-copilot-cli-context-management
-    title: GitHub — Managing context in Copilot CLI
-    href: https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/prompting-and-context/context-management
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Compaction
   - id: microsoft-vscode-session-context
     title: Microsoft — Manage agent sessions in VS Code
     href: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
@@ -152,6 +144,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Using the /fork-and-compact slash command"
+  - id: review-cctx23-2027-01
+    title: "Managing context in GitHub Copilot"
+    href: "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Checking CLI usage and triggering compaction"
 support:
   - harness: devin-cli
     versions:
@@ -313,19 +313,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [4]
+        noteIds: [84]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI context-management documentation
-          observedAt: 2026-08-28
+          revision: "Managing context in GitHub Copilot"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: /compact accepts optional focus instructions and manual compaction can be canceled with Escape; the automatic threshold itself is not documented as configurable
+            value: "Keep exact requirements and decisions accessible in a file if the summary needs to preserve them."
         evidence:
-          - resourceId: github-copilot-cli-context-management
+          - resourceId: review-cctx23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: vscode-copilot
     versions:
       - track: current

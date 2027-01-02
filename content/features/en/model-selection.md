@@ -54,8 +54,6 @@ notes:
     text: "Evidence checked 2026-08-29: Signed-in Gemini Apps users can open the model menu in the web composer and select among documented Gemini Flash-Lite, Flash, and Pro model classes, subject to current availability and plan limits."
   - id: 8
     text: "Evidence checked 2026-08-29: Aider lets the operator select the main model with --model and switch it during a chat with /model; editor and weak models are separately selectable."
-  - id: 1
-    text: "Evidence checked 2026-08-28: xAI's Grok Bot team documentation says the product has no model picker and does not plan to let users or administrators choose its models; requests use a product-managed fixed model set with automatic failover."
   - id: 2
     text: "Evidence checked 2026-08-28: OpenAI documents model controls in ChatGPT Work on the web and ChatGPT desktop, plus /model and --model/-m selection in Codex CLI."
   - id: 3
@@ -72,12 +70,14 @@ notes:
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 exposes exact model selection in AI Chat and supports JetBrains-hosted, third-party, local, and Auto choices subject to configuration."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 selects an exact configured provider/model through /models, the --model flag, or persistent opencode.json configuration."
-  - id: 52
-    text: "Evidence checked 2026-08-29: Warp exposes a model picker with named models, Auto routing, custom routers, and persistent per-profile defaults."
   - id: 53
     text: "Evidence checked 2026-08-29: Devin's hosted model picker selects capability, Fusion, speed, and operating modes and remembers the chosen default across page reloads."
   - id: 60
     text: "Evidence checked 2026-08-29: Consumer Microsoft Copilot on the web exposes selectable conversation modes, including Smart explicitly powered by GPT-5, plus Quick response, Think Deeper, Study and learn, and Search."
+  - id: 94
+    text: "Grok Bot explicitly has no model picker. It selects a model per task and reports activity under Grok Bot in the usage view."
+  - id: 95
+    text: "A Warp agent profile can specify the base model for that workflow. Choosing Auto lets Warp select a model for the task."
 issues: []
 resources:
   - id: review-dlmodels-2027-01
@@ -211,14 +211,6 @@ resources:
   - title: Methodology
     href: /methodology
     kind: note
-  - id: xai-grok-bot-team-models
-    title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.grok.com/grok-bot/teams-and-enterprises
-    kind: docs
-    publisher: xAI
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Models and providers
   - id: openai-models
     title: OpenAI — Models in ChatGPT Work and Codex
     href: https://learn.chatgpt.com/docs/models
@@ -295,14 +287,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Select a model; Loading models and precedence"
-  - id: warp-model-choice
-    title: "Warp — Agent model choice"
-    href: https://docs.warp.dev/agents/inference/model-choice/
-    kind: docs
-    publisher: "Warp"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Available models; How to change models; Agent Profiles"
   - id: cognition-devin-release-notes-model-picker
     title: "Cognition — Recent Updates"
     href: https://docs.devin.ai/release-notes/overview
@@ -335,6 +319,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "Model management and custom agents"
+  - id: review-grokchoice23-2027-01
+    title: "Grok Bot frequently asked questions"
+    href: "https://docs.grok.com/grok-bot/faq"
+    kind: docs
+    publisher: "SpaceXSI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Model selection and what appears in usage views"
+  - id: review-wmodel23-2027-01
+    title: "Warp agent model choice"
+    href: "https://docs.warp.dev/agents/inference/model-choice/"
+    kind: docs
+    publisher: "Warp"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Model fallback and per-profile defaults"
+  - id: review-wpermit23-2027-01
+    title: "Warp agent profiles and permissions"
+    href: "https://docs.warp.dev/agents/capabilities/agent-profiles-permissions/"
+    kind: docs
+    publisher: "Warp"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Settings for commands and MCP server access"
 support:
   - harness: devin-cli
     versions:
@@ -653,21 +661,22 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [52]
+        noteIds: [95]
         target:
           kind: dated-documentation
-          revision: "current Warp documentation, last updated through 2026-08-27"
-          observedAt: 2026-08-29
+          revision: "Warp agent model choice"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: "availability can depend on plan, Zero Data Retention policy, and team-admin enablement"
           - type: runtime
-            value: "selection persists and can be configured per Agent Profile"
+            value: "Check which profile is active. Availability can change during a provider outage."
         evidence:
-          - resourceId: warp-model-choice
+          - resourceId: review-wmodel23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
+          - resourceId: review-wpermit23-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current
@@ -844,19 +853,19 @@ support:
     versions:
       - track: current
         status: no
-        noteIds: [1]
+        noteIds: [94]
         target:
-          kind: hosted-observation
-          revision: 2026-08-28 Grok Bot desktop documentation observation
-          observedAt: 2026-08-28
+          kind: dated-documentation
+          revision: "Grok Bot frequently asked questions"
+          observedAt: 2027-01-02
         environmentProfile: hosted-default
         qualifiers:
           - type: runtime
-            value: model choice is fully managed by the product; neither members nor administrators receive a model picker
+            value: "This applies to Grok Bot. It does not describe the model picker in Grok chat."
         evidence:
-          - resourceId: xai-grok-bot-team-models
+          - resourceId: review-grokchoice23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: copilot-cli
     versions:
       - track: current

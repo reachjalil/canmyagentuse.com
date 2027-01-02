@@ -1,24 +1,24 @@
 ---
 title: OpenWork Desktop
-description: "OpenWork's first-party desktop agent harness, represented as an independent catalog column with dated public evidence."
+description: "See which tabs OpenWork Desktop can control, add an MCP server to a workspace, and check how managed connections and sign-in work."
 slug: openwork-desktop
 locale: en
-seoTitle: "OpenWork Desktop (Desktop) — Can My Agent Use"
-socialTitle: "OpenWork Desktop (Desktop)"
-socialDescription: Independent compatibility coverage for OpenWork's first-party desktop agent harness, backed by publisher documentation.
-llmSummary: "OpenWork Desktop is OpenWork's first-party local-first agent workbench, powered by OpenCode and able to connect to remote workers. Selected cells are sourced; every unreviewed cell remains unknown."
+seoTitle: "OpenWork Desktop browser access and MCP setup"
+socialTitle: "OpenWork Desktop browser access and MCP setup"
+socialDescription: "See which tabs OpenWork Desktop can control, add an MCP server to a workspace, and check how managed connections and sign-in work."
+llmSummary: "OpenWork Desktop can use its own session tabs and connect to workspace MCP servers. Organization permissions can limit both."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: harness
 status: published
 tags:
   - desktop
   - openwork
-updated: 2026-08-28
+updated: 2027-01-02
 published: 2026-08-28
 family: OpenWork
 vendor: OpenWork
 surface: desktop
-summary: Local-first desktop agent workbench with OpenCode-backed skills, MCP, plugins, browser control, and local or remote workers.
+summary: "OpenWork Desktop can use its own session tabs and connect to workspace MCP servers. Organization permissions can limit both."
 tracks:
   - current
 order: 130
@@ -28,8 +28,14 @@ execution: local
 defaultEnvironmentProfile: local-default
 ---
 
-OpenWork Desktop is the publisher's first-party **Desktop** agent harness. It runs an OpenCode-backed host locally, can connect to remote OpenWork workers, and exposes documented flows for skills, MCP servers, native OpenCode plugins, permission decisions, and a built-in browser.
+## Can OpenWork use my existing Chrome tabs?
 
-The catalog treats it as a full comparison surface rather than a name-only placeholder.
+OpenWork Browser has its own tabs for each conversation. Your regular Chrome profile and other conversations’ tabs stay separate. Check **Settings → Library → OpenWork Browser**, then ask it to open a public page and find a heading. Sign in directly on the page if a task needs an account.
 
-Support cells for this surface are published only when a dated note cites reviewable public evidence. Platform, subscription, remote-worker, and companion-extension conditions stay attached to the relevant cells; every other cell remains **unknown**.
+Within the allowed tabs, a session can click, type, read pages and use website tools such as WebMCP. [OpenWork’s browser guide](https://openworklabs.com/docs/start-here/do-work-with-it/control-the-browser) explains what a session can do without another prompt. Compare [browser access across agents](/features/browser-automation#cell-openwork-desktop-current).
+
+## How do I connect a tool to just one workspace?
+
+In **Settings → Library**, expand **Advanced settings**, then choose **Add workspace MCP**. Enter the app name and server URL. If it needs sign-in, expand **OAuth on this device** before adding the app. This [workspace setup](https://openworklabs.com/docs/start-here/connect-your-stack/add-an-mcp-server) expects dynamic client registration. An organization can also [assign a managed connector to a team](https://openworklabs.com/connect).
+
+OpenWork is this site’s [founding sponsor](/sponsors). We apply the same evidence criteria to its entries as to other products.

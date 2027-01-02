@@ -82,8 +82,8 @@ notes:
     text: "Evidence checked 2026-08-29: goose v1.48.0 implements OAuth for protected Streamable HTTP servers, including challenge detection, refresh, browser fallback, PKCE, registration, and pre-registered clients."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 handles OAuth for protected remote MCP servers, including browser authorization, dynamic client registration, configured credentials, token storage, and logout."
-  - id: 52
-    text: "Evidence checked 2026-08-29: Warp completes browser-based OAuth for protected MCP servers, stores credentials securely on-device, reuses them, and supports revocation."
+  - id: 103
+    text: "Warp opens a browser for OAuth sign-in and saves the connection on the device. A file-based server can prompt on its first launch."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -369,14 +369,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "OAuth; Automatic; Pre-registered; Authenticating; Disabling OAuth"
-  - id: warp-mcp
-    title: "Warp — Model Context Protocol"
-    href: https://docs.warp.dev/agents/capabilities/mcp/
+  - id: review-wtools23-2027-01
+    title: "MCP servers for local Warp agents"
+    href: "https://docs.warp.dev/agents/capabilities/mcp/"
     kind: docs
     publisher: "Warp"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Authentication in MCP servers"
+    reviewedAt: 2027-01-02
+    locator: "Managing project servers, authentication and configuration examples"
 support:
   - harness: devin-cli
     versions:
@@ -684,19 +684,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [52]
+        noteIds: [103]
         target:
           kind: dated-documentation
-          revision: "current Warp documentation, last updated through 2026-08-27"
-          observedAt: 2026-08-29
+          revision: "MCP servers for local Warp agents"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: auth
-            value: "browser-based OAuth; reauthentication on a new machine; revocation in the MCP Servers pane"
+            value: "Sign in again on a different machine. Project-scoped servers also need to be turned back on after restarting Warp."
         evidence:
-          - resourceId: warp-mcp
+          - resourceId: review-wtools23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current

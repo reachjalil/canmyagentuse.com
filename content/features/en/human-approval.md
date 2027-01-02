@@ -65,8 +65,6 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini CLI requires manual confirmation for file-modifying tools and shell commands and shows the proposed diff or exact command before execution."
   - id: 6
     text: "Evidence checked 2026-08-28: VS Code can show a confirmation dialog for tool calls, with approval scopes ranging from one use through future invocations and managed rules that can continue to require approval."
-  - id: 7
-    text: "Evidence checked 2026-08-28: GitHub Copilot CLI prompts before destructive shell commands, file edits, or URL access unless the relevant permission has already been granted."
   - id: 8
     text: "Evidence checked 2026-08-28: Cline documents approval or auto-approval policies, including requiring approval for risky Bash and write/edit operations."
   - id: 9
@@ -75,8 +73,6 @@ notes:
     text: "Evidence checked 2026-08-28: OpenCode permission rules can resolve a tool call to ask, and an ask prompt offers once, session-scoped always, or reject outcomes."
   - id: 11
     text: "Evidence checked 2026-08-28: Zed Agent tool permissions support confirm, always-allow, and always-deny rules for terminal, edit, write, delete, fetch, MCP, and other tools."
-  - id: 12
-    text: "Evidence checked 2026-08-28: Warp says local Agent users can review changes and approve actions before they execute."
   - id: 13
     text: "Evidence checked 2026-08-28: Replit Plan mode waits for plan approval before Agent changes project files, but this is an opt-in plan-level gate rather than a documented per-tool approval system."
   - id: 50
@@ -85,6 +81,10 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin sessions pause for operator approval before requested blocked-network access and optional testing actions."
   - id: 60
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks requires approval or user takeover for payments, personal-data submission, communications, account changes, and other sensitive actions."
+  - id: 96
+    text: "In manual mode, the CLI asks before using tools that lack permission. Read-only operations can run automatically under the applicable policy."
+  - id: 97
+    text: "Agent profiles control approval for commands and MCP servers separately. A command on the denylist still prompts if an allow rule also matches."
 issues: []
 resources:
   - id: review-dlcmd-2027-01
@@ -288,13 +288,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Tool approval
-  - id: github-copilot-cli-tool-permissions
-    title: GitHub — Allowing and denying tool use in Copilot CLI
-    href: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-28
   - id: cline-tool-approval-controls
     title: Cline — Tools and approval controls
     href: https://docs.cline.bot/tools-reference/all-cline-tools
@@ -326,14 +319,6 @@ resources:
     publisher: Zed Industries
     evidenceType: documented
     reviewedAt: 2026-08-28
-  - id: warp-agent-overview
-    title: Warp — Getting started with Warp
-    href: https://docs.warp.dev/
-    kind: docs
-    publisher: Warp
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: In the Warp app
   - id: replit-agent-plan-mode
     title: Replit — Build with Agent
     href: https://docs.replit.com/learn/build-with-agent
@@ -382,6 +367,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "How Spark helps you keep you & your info safe; Supervise important & sensitive tasks; What Workspace actions can Gemini Spark perform?"
+  - id: review-ctools23-2027-01
+    title: "Copilot CLI tool permissions"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Manual approval, saved permissions and deny rules"
+  - id: review-wpermit23-2027-01
+    title: "Warp agent profiles and permissions"
+    href: "https://docs.warp.dev/agents/capabilities/agent-profiles-permissions/"
+    kind: docs
+    publisher: "Warp"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Settings for commands and MCP server access"
 support:
   - harness: devin-cli
     versions:
@@ -819,19 +820,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [7]
+        noteIds: [96]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI documentation
-          observedAt: 2026-08-28
+          revision: "Copilot CLI tool permissions"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: policy
-            value: command-line and saved permissions can pre-authorize calls; deny rules take precedence
+            value: "Deny rules take precedence over saved approvals. Command-line approval flags apply to the current session."
         evidence:
-          - resourceId: github-copilot-cli-tool-permissions
+          - resourceId: review-ctools23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: cline
     versions:
       - track: current
@@ -904,17 +905,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [12]
+        noteIds: [97]
         target:
           kind: dated-documentation
-          revision: current Warp documentation
-          observedAt: 2026-08-28
+          revision: "Warp agent profiles and permissions"
+          observedAt: 2027-01-02
         environmentProfile: local-default
-        qualifiers: []
+        qualifiers:
+          - type: policy
+            value: "A matching command denylist rule requires approval even when the action type is set to Always allow."
         evidence:
-          - resourceId: warp-agent-overview
+          - resourceId: review-wpermit23-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: replit-agent
     versions:
       - track: current

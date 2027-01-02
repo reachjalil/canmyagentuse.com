@@ -44,8 +44,6 @@ notes:
     text: "Grok Build desktop · Reviewed 2027-01-01. Grok Build still lists the legacy SSE endpoint option alongside Streamable HTTP."
   - id: 88
     text: "Evidence checked 2026-09-02: Grok on the web supports remote MCP servers using Server-Sent Events (SSE) through tunneling services such as ngrok."
-  - id: 89
-    text: "Evidence checked 2026-09-02: GitHub Copilot CLI supports remote MCP servers over Server-Sent Events (SSE) via the sse transport option in ~/.copilot/mcp-config.json or /mcp add."
   - id: 81
     text: "Evidence checked 2026-09-02: OpenWork Desktop retains legacy Server-Sent Events (SSE) client transport support for remote MCP servers via its underlying OpenCode engine."
   - id: 86
@@ -72,8 +70,10 @@ notes:
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 continues to support legacy remote MCP servers using Server-Sent Events."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 retains the legacy MCP SSE client transport as the fallback after Streamable HTTP for configured remote servers."
-  - id: 52
-    text: "Evidence checked 2026-08-29: Warp local agents connect to legacy MCP Server-Sent Events endpoints and retain current SSE configuration examples."
+  - id: 97
+    text: "Copilot CLI still offers SSE for older servers that use HTTP with Server-Sent Events. GitHub marks this transport deprecated."
+  - id: 98
+    text: "Warp accepts a server URL for an MCP server that supports Server-Sent Events."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -140,14 +140,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "Setting up a tunnel; ngrok; Cloudflare quick tunnels do not support Server-Sent Events (SSE)"
-  - id: github-copilot-cli-mcp-servers
-    title: "GitHub — Adding MCP servers for GitHub Copilot CLI"
-    href: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "HTTP or SSE: connects to a remote MCP server; SSE uses the legacy HTTP with Server-Sent Events transport"
   - id: openwork-v01839-legacy-sse
     title: "OpenWork Desktop v0.18.39 — OpenCode MCP client"
     href: https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/packages/docs/start-here/do-work-with-it/create-a-skill-from-chat.mdx
@@ -295,14 +287,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "connectRemote; ordered StreamableHTTP and SSE transports"
-  - id: warp-mcp
-    title: "Warp — Model Context Protocol"
-    href: https://docs.warp.dev/agents/capabilities/mcp/
+  - id: review-cmcp23-2027-01
+    title: "Adding MCP servers for GitHub Copilot CLI"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Built-in GitHub server and the interactive /mcp add transport choices"
+  - id: review-wtools23-2027-01
+    title: "MCP servers for local Warp agents"
+    href: "https://docs.warp.dev/agents/capabilities/mcp/"
     kind: docs
     publisher: "Warp"
     evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Streamable HTTP or SSE Server; SSE examples"
+    reviewedAt: 2027-01-02
+    locator: "Managing project servers, authentication and configuration examples"
 support:
   - harness: devin-cli
     versions:
@@ -438,19 +438,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [52]
+        noteIds: [98]
         target:
           kind: dated-documentation
-          revision: "current Warp documentation, last updated through 2026-08-27"
-          observedAt: 2026-08-29
+          revision: "MCP servers for local Warp agents"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: "legacy HTTP URL using Server-Sent Events"
+            value: "Use the provider’s SSE endpoint if it still offers this legacy transport."
         evidence:
-          - resourceId: warp-mcp
+          - resourceId: review-wtools23-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current
@@ -682,19 +682,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [89]
+        noteIds: [97]
         target:
           kind: dated-documentation
-          revision: current GitHub Copilot CLI documentation
-          observedAt: 2026-09-02
+          revision: "Adding MCP servers for GitHub Copilot CLI"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: "legacy HTTP with Server-Sent Events (SSE) transport for backwards compatibility"
+            value: "Use the SSE option for a legacy endpoint. New Streamable HTTP endpoints use HTTP instead."
         evidence:
-          - resourceId: github-copilot-cli-mcp-servers
+          - resourceId: review-cmcp23-2027-01
             type: documented
-            observedAt: 2026-09-02
+            observedAt: 2027-01-02
   - harness: openwork-desktop
     versions:
       - track: current
