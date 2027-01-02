@@ -1,5 +1,6 @@
 import {
   reviewMarkdown,
+  uploadMarkdown,
   type CategoryData,
   type FeatureData,
   type HarnessData,
@@ -255,6 +256,7 @@ export function featureMarkdown(input: {
     "",
     body.trim(),
     "",
+    ...(feature.uploadLimits ? [uploadMarkdown(feature), ""] : []),
     "## Catalog context",
     "",
     `- Category: [${feature.category}](${categoryMarkdownPath(feature.category)})`,
