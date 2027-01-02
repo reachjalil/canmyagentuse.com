@@ -2,6 +2,7 @@ import {
   referenceIdentity,
   PRODUCT_INTERFACE_LABELS,
 } from "@canmyagentuse/catalog";
+import { searchAgentLabel } from "@canmyagentuse/catalog/search-match";
 import type { APIRoute } from "astro";
 import { publishedCollection } from "../lib/collections";
 import { jsonResponse } from "../lib/security";
@@ -20,7 +21,12 @@ export const GET: APIRoute = async () => {
         productSlug: product.slug,
       });
       return {
+        slug: product.slug,
         title: product.title,
+        clientTasks: product.clientTasks?.map(({ client, question }) => ({
+          client,
+          question,
+        })),
         aliases: [product.slug, ...product.aliases],
         searchText: [
           product.summary,
@@ -36,7 +42,7 @@ export const GET: APIRoute = async () => {
         meta: product.category,
         path: `/products/${product.slug}`,
         kind: "product",
-        kindLabel: "Product",
+        kindLabel: "App",
         markPath:
           identity.mark?.id === "salesforce"
             ? undefined
@@ -46,6 +52,7 @@ export const GET: APIRoute = async () => {
       };
     }),
     ...features.map((feature) => ({
+      slug: feature.slug,
       title: feature.title,
       aliases: [feature.slug, ...feature.aliases],
       searchText: [
@@ -68,7 +75,8 @@ export const GET: APIRoute = async () => {
         productSlug: harness.slug,
       });
       return {
-        title: `${harness.title} (${harness.surface})`,
+        slug: harness.slug,
+        title: searchAgentLabel(harness),
         aliases: [
           harness.slug,
           harness.title,
@@ -85,13 +93,14 @@ export const GET: APIRoute = async () => {
         meta: `${harness.family} · ${harness.vendor}`,
         path: `/harnesses/${harness.slug}`,
         kind: "harness",
-        kindLabel: "Agent harness",
+        kindLabel: "Agent",
         markPath: identity.mark?.assetPath,
         monogram: identity.monogram,
         tone: identity.tone,
       };
     }),
     ...specifications.map((specification) => ({
+      slug: specification.slug,
       title: specification.title,
       aliases: [specification.slug, ...specification.aliases],
       searchText: [

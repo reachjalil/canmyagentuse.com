@@ -110,6 +110,21 @@ describe("catalog shortcuts", () => {
     ])
       expect(q(query)?.path ?? "").not.toContain("#file=");
   });
+  it("preserves the exact agent and refuses guesses from unrelated phrases", () => {
+    for (const phrase of [
+      "Gmail in ChatGPT desktop",
+      "Claude CLI GitHub",
+      "Can ChatGPT read GitHub Copilot?",
+      "ChatGPT not Gmail",
+      "Gmail from Gemini CLI and ChatGPT",
+      "Claude on GitHub Copilot",
+    ]) {
+      expect(q(phrase), phrase).toBeUndefined();
+    }
+    expect(q("GitHub in Claude Code")?.path).toBe(
+      "/products/github#claude-code"
+    );
+  });
   it("honors scope and refuses overlong or empty queries", () => {
     expect(quickSearch("Asana vs Notion", entries, "feature")).toBeUndefined();
     expect(quickSearch("75 MB PDF", entries, "product")).toBeUndefined();

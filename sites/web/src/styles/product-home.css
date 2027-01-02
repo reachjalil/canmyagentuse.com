@@ -116,6 +116,8 @@
 .search-belt--hero .search-suggestions {
   left: -0.4rem;
   right: -6.5rem;
+  width: auto;
+  top: calc(100% + 0.85rem);
   text-align: left;
 }
 .discovery-categories {
@@ -486,6 +488,15 @@
   font: 0.7rem var(--font-mono);
 }
 @media (max-width: 560px) {
+  .search-belt--hero .search-belt__controls > button {
+    padding-inline: 0.85rem;
+  }
+  .search-belt--hero input[type="search"] {
+    padding-inline: 0.4rem;
+  }
+  .search-belt--hero .search-suggestions {
+    right: -5.4rem;
+  }
   .discovery-categories {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

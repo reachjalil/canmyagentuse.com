@@ -80,7 +80,15 @@ const profiles = [
   "gemini-web",
   "gemini-cli",
 ].map((slug) => `/harnesses/${slug}`);
+const shortcuts = new Map([
+  ["/search?q=Can+ChatGPT+read+Gmail%3F", "/products/gmail#chatgpt"],
+  ["/search?q=Notion+vs+Asana", "/compare-apps#apps=notion,asana"],
+  ["/search?q=75+MB+PDF", "/features/upload-limits#file=pdf&size=75&unit=MB"],
+  ["/search?q=Codex+vs+Claude+Code", "/compare?a=codex-cli&b=claude-cli"],
+]);
 const checks = [
+  ...Array.from(shortcuts.keys(), (path) => [path, "text/html"]),
+  ["/search?harness=chatgpt-web&support=yes", "text/html"],
   ...profiles.flatMap((path) => [
     [path, "text/html"],
     [path, "text/markdown"],
@@ -412,6 +420,46 @@ for (const [path, type] of checks) {
     assert.ok(raw.equals(local(path)), `${path} differs from the release`);
   if (path === "/robots.txt")
     assert.ok(text.includes(`Sitemap: ${site}/sitemap.xml`));
+  if (path === "/") {
+    const menu = text.match(
+      /<details[^>]*data-compare-menu[^>]*>[\s\S]*?<\/details>/
+    )?.[0];
+    for (const href of [
+      "/compare-apps",
+      "/compare",
+      "/features/upload-limits",
+      "/matrix",
+    ])
+      assert.ok(
+        menu?.includes(`href="${href}"`),
+        `Missing navigation to ${href}`
+      );
+  }
+  if (path === "/search-index.json") {
+    const index = JSON.parse(text);
+    assert.ok(index.every((item) => item.slug && item.title));
+    for (const app of apps.filter((a) => a.clientTasks?.length))
+      assert.deepEqual(
+        index.find((i) => i.kind === "product" && i.slug === app.slug)
+          ?.clientTasks,
+        app.clientTasks.map(({ client, question }) => ({ client, question }))
+      );
+  }
+  if (shortcuts.has(path)) {
+    const match = text.match(/<a\b[^>]*data-search-match[^>]*>/)?.[0];
+    assert.ok(text.includes("noindex"));
+    assert.ok(
+      match?.replaceAll("&amp;", "&").includes(`href="${shortcuts.get(path)}"`),
+      `Missing shortcut ${path}`
+    );
+  }
+  if (path === "/search?harness=chatgpt-web&support=yes") {
+    const matches = text.match(
+      /<ol class="search-results[^>]*>[\s\S]*?<\/ol>/
+    )?.[0];
+    assert.ok(matches?.includes('href="/features/'));
+    assert.doesNotMatch(matches, /href="\/(products|specs|harnesses)\//);
+  }
   if (path === "/search?q=Notion")
     assert.ok(text.includes("noindex") && text.includes("/products/notion"));
   results.push([path, raw.length]);

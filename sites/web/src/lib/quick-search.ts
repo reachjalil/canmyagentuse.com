@@ -170,6 +170,11 @@ export function quickSearch(
     .replace(/\s+/g, " ")
     .trim();
   if (byLength.some((c) => contains(remaining, name(c)))) return;
+  // A generic app task cannot answer a client-specific or negated question.
+  if (
+    /\b(desktop|cli|mobile|ios|android|copilot|not|without)\b/.test(remaining)
+  )
+    return;
   const label = PRODUCT_CLIENT_LABELS[client];
   const matches = entries.filter(
     (r) => r.kind === "product" && contains(remaining, words(r.title))

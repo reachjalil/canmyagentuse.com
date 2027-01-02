@@ -37,6 +37,7 @@ export const GET: APIRoute = async () => {
             `- [${PRODUCT_CLIENT_LABELS[c]} integrations and prompts](/${c}-integrations.md)`
         ),
         "- [Compare app access](/compare-apps.md) — account requirements and agent examples",
+        "- [Compare file sizes](/features/upload-limits.md) — check per-file limits and conditions",
         "- [MCP server directory](/mcp-registry.md) — search unreviewed registry names",
         "- [ChatGPT and Codex plugin](/plugin.md) — check compatibility and compare services from an agent",
         "- [Submit your app](/submit-app.md) — free submission for independent editorial review",
