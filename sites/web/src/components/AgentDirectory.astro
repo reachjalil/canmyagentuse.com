@@ -1,0 +1,117 @@
+---
+import { SITE,websiteJsonLd,breadcrumbJsonLd,SUPPORT_STATUSES } from "@canmyagentuse/catalog";
+import ExploreTabs from "./ExploreTabs.astro";
+import ProviderMark from "./ProviderMark.astro";
+import SiteChrome from "./SiteChrome.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { publishedCollection } from "../lib/collections";
+import { buildDirectory } from "../lib/build-directory";
+import { statusLabels } from "../lib/comparison";
+import type { Directory } from "../lib/directory";
+import "../styles/directory.css";
+
+interface Props {page:Directory}
+const {page}=Astro.props;
+const path="/"+page;
+const features=page==="features";
+const [items,agents,categories]=await Promise.all([publishedCollection("features"),publishedCollection("harnesses"),publishedCollection("categories")]);
+const {entries,groups,targets,individualCount,familyCount}=buildDirectory(page,items.map(e=>e.data),agents.map(e=>e.data),categories.map(e=>e.data));
+const label=features?"Agent features":"AI agents";
+const heading=features?"Agent features":"Find an agent";
+const seo=features?"AI agent features and support by client":"AI agent directory for web, desktop and CLI";
+const description=features
+ ? "Which agents support MCP tools, skills or browser automation? Choose an agent to see its supported features, limits and sources."
+ : "Compare ChatGPT, Claude, Gemini, Codex and other agents on the web, desktop and command line. Pick a feature to see who supports it and under what conditions.";
+const pageSize=12;
+const countLabels={yes:"Yes",partial:"Partial",no:"No",unknown:"Unknown",na:"N/A"};
+---
+<BaseLayout title={`${seo} | ${SITE.name}`} description={description} canonicalPath={path}
+ jsonLd={[websiteJsonLd(),breadcrumbJsonLd([{name:"Home",path:"/"},{name:label,path}])]}>
+ <SiteChrome showSearch={false}>
+  <main id="main" class="shell ex-page dir" data-directory={page} data-page-size={pageSize}>
+   <ExploreTabs />
+   <header class="ex-head">
+    <div>
+     <h1>{heading}</h1>
+     <p>{features?`Browse ${individualCount} features and ${familyCount} overviews. Choose an agent to check support.`:`Explore ${agents.length} agents. Choose a feature to see which ones support it.`}</p>
+    </div>
+    <a class="ex-link" href={features?"/harnesses":"/harness-guide"}>{features?"Browse agents":"How to choose an agent"} →</a>
+   </header>
+   <div id={features?"all-features":"tracked-harnesses"}>
+    <form data-dir-form class="ex-tools" role="search">
+     <label class="ex-query"><span class="sr-only">{features?"Find features":"Find agents"}</span><input name="q" type="search" placeholder={features?"Search features, e.g. MCP tools":"Search agents or providers"} maxlength="128" autocomplete="off"/></label>
+     <label><span class="sr-only">{features?"Filter by topic":"Filter by surface"}</span>
+      <select name={features?"category":"surface"} data-group><option value="">{features?"All topics":"All surfaces"}</option>{groups.map(g=><option value={g.slug}>{g.title}</option>)}</select>
+     </label>
+     <label><span class="sr-only">{features?"Check support for an agent":"Check a specific feature"}</span>
+      <select name={features?"agent":"feature"} data-target><option value="">{features?"All agents":"All features"}</option>{targets.map(t=><option value={t.slug}>{t.title}</option>)}</select>
+     </label>
+     <label hidden data-status-filter><span class="sr-only">Filter by support</span>
+      <select name="status"><option value="">All statuses</option>{SUPPORT_STATUSES.map(status=><option value={status}>{statusLabels[status]}</option>)}</select>
+     </label>
+    </form>
+    <div class="ex-meta">
+     <div class="dir-summary">
+      <output aria-live="polite" data-total>{entries.length} {features?"entries":"agents"}</output>
+      <label data-scope><span class="sr-only">{features?"Entry type":"Review progress"}</span>
+       <select name={features?"kind":"review"} data-scope-picker>
+       {features?<><option value="">All types</option><option value="atomic">Features</option><option value="family">Overviews</option></>:<><option value="">All reviews</option><option value="reviewed">Reviewed</option><option value="pending">Pending</option></>}
+       </select>
+      </label>
+     </div>
+     <nav aria-label="Results actions">
+      <button data-clear type="button" hidden>Clear filters</button>
+      <button data-copy-link type="button" hidden>Copy link</button>
+     </nav>
+    </div>
+    <div class="dir-context" hidden data-dir-context>
+      <span data-context-text></span><a class="ex-link" data-open-context href={path}>Details →</a>
+    </div>
+    <p role="status" data-feedback hidden></p>
+    <ul class="dir-list">
+     {entries.map((entry,i)=>
+       <li data-result data-dir-row={entry.slug} data-terms={entry.terms} data-aliases={entry.aliases} data-group={entry.group} data-kind={entry.kind} data-review={entry.review} data-values={entry.packed} data-later={i>=pageSize?true:undefined}>
+        <div class="dir-item">
+         <div class="dir-label">
+          {entry.vendor&&<ProviderMark provider={entry.vendor} productSlug={entry.slug}/>}
+          <div>
+           <h2><a href={path+"/"+entry.slug}>{entry.title}</a></h2>
+           <p>{entry.counts?"":"Overview · "}{entry.subtitle}</p>
+          </div>
+         </div>
+         {!features&&<a class="dir-pair ex-link" href={`/compare?a=${entry.slug}`} aria-label={`Compare ${entry.title} with another agent`}>Compare</a>}
+        </div>
+        {entry.description&&<p class="dir-desc">{entry.description}</p>}
+        {entry.counts&&
+         <div data-stats class="dir-stats" role="group" aria-label={features?"Agents by current support":"Features by current support"}>
+           {SUPPORT_STATUSES.map(status=>status!=="na"||entry.counts?.na?<span data-support={status}><b>{entry.counts?.[status]}</b> {countLabels[status]}</span>:null)}
+         </div>}
+        <a data-answer class="dir-answer" hidden><span class="ex-state"></span><span class="ex-link">View details →</span></a>
+       </li>)}
+    </ul>
+    <div class="ex-empty ex-panel" hidden data-empty>
+     <strong>{features?"No features match these filters":"No agents match these filters"}</strong>
+     <p>Try fewer words or a different filter.</p>
+     <button type="button" class="ex-reset" data-clear>Clear filters</button>
+    </div>
+    <div class="ex-more" data-more-controls hidden>
+     <button type="button" data-more class="ex-button ex-primary">Show more</button>
+     <button type="button" data-all class="ex-button">Show all</button>
+    </div>
+   </div>
+   <div class="ex-info">
+    <details>
+     <summary>How to read these results</summary>
+     <p>{features?`There are ${familyCount} overviews that group related features. Selecting an agent shows only individual checks.`:`Each profile covers a specific web, desktop or command-line client. The counts cover ${individualCount} features and use the current track.`} Partial means conditions apply. Unknown means we need more evidence. Open a result for setup requirements, dates and sources.</p>
+     <p>Read the <a href="/methodology">methodology</a> or <a href="/coverage">review progress</a>.</p>
+    </details>
+    <p>Full directory in <a href={path+".md"}>Markdown</a> or <a href={`/api/v1/${page}.json`}>JSON</a>.</p>
+   </div>
+   <noscript><style is:inline>.dir-list [data-later] { display:flex; } .dir [data-dir-form],.dir [data-scope] { display:none }</style></noscript>
+  </main>
+ </SiteChrome>
+</BaseLayout>
+<script>
+ import { startDirectory } from "../lib/directory-browser";
+ startDirectory();
+</script>

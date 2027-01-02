@@ -1,0 +1,164 @@
+.grid-page {
+  --grid-topic: clamp(10rem, 20vw, 14rem);
+  --grid-cell: 7.1rem;
+  --grid-top: 6rem;
+  max-width: 1440px;
+}
+.grid-page .ex-head {
+  padding-bottom: 1.15rem;
+}
+.grid-page .ex-tools label:has(select[name="pin"]) {
+  flex-grow: 1.6;
+}
+.grid-frame {
+  border: 1px solid #cec5b6;
+  border-radius: 0.7rem;
+  overflow: auto;
+  max-height: 72svh;
+  scroll-padding: var(--grid-top) 0.5rem 0.5rem var(--grid-topic);
+  background: #f9f5ee;
+}
+.grid-frame table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  font-variant-numeric: tabular-nums;
+}
+.grid-frame td,
+.grid-frame th {
+  padding: 0;
+  vertical-align: middle;
+  border-bottom: 1px solid #e0d9cd;
+  border-right: 1px solid #e0d9cd;
+}
+.grid-frame th {
+  font-size: 0.88rem;
+  line-height: 1.2;
+  font-weight: 570;
+  letter-spacing: -0.013em;
+  overflow-wrap: anywhere;
+}
+.grid-frame th a {
+  display: flex;
+  padding: 0.53rem 0.58rem;
+  min-height: 44px;
+  width: 100%;
+  align-items: center;
+}
+.grid-frame tbody th,
+.grid-frame thead th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  min-width: var(--grid-topic);
+  max-width: var(--grid-topic);
+  width: var(--grid-topic);
+  background: var(--ex-paper);
+  z-index: 1;
+  box-shadow: 3px 0 7px #271d0d08;
+}
+.grid-frame thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: #302a22;
+  color: #fffdf6;
+  font-size: 0.85rem;
+  min-width: var(--grid-cell);
+  border-color: #554e44;
+  text-align: center;
+}
+.grid-frame thead th[data-first] {
+  background: #8b3d19;
+}
+.grid-frame thead a {
+  justify-content: center;
+}
+.grid-frame thead th:first-child {
+  background: #302a22;
+  z-index: 3;
+  padding: 0.7rem;
+}
+.grid-frame td {
+  padding: 2px;
+}
+.grid-frame td a {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  color: var(--ex-badge);
+  background: var(--ex-bg);
+  border-radius: 0.24rem;
+  font-size: 1.06rem;
+  line-height: 1;
+  font-weight: 620;
+}
+.grid-frame th a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.grid-frame tr:hover th[scope="row"] {
+  background: #f6e7d8;
+}
+.grid-frame td a:hover,
+.grid-frame a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.grid-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 0.8rem;
+}
+.grid-key .ex-state {
+  font-size: 0.82rem;
+  padding: 0.2rem 0.55rem;
+}
+.grid-key b {
+  font-size: 0.95rem;
+}
+@media (max-width: 760px) {
+  .grid-page {
+    --grid-topic: clamp(6.8rem, 32vw, 10rem);
+    --grid-cell: clamp(5.3rem, 25vw, 7rem);
+    --grid-top: 6.7rem;
+  }
+  .grid-frame th,
+  .grid-frame thead th {
+    font-size: 0.77rem;
+  }
+  .grid-frame th a {
+    padding: 0.52rem 0.35rem;
+  }
+  .grid-key {
+    gap: 0.25rem;
+    padding-bottom: 0.64rem;
+  }
+  .grid-key .ex-state {
+    font-size: 0.745rem;
+    padding: 0.24rem 0.32rem;
+    gap: 0.2rem;
+  }
+  .grid-key b {
+    font-size: 0.85rem;
+  }
+  .grid-page .ex-head {
+    padding-bottom: 1rem;
+  }
+  .grid-page .ex-head .ex-link {
+    font-size: 0.86rem;
+  }
+  .grid-frame {
+    max-height: 65svh;
+  }
+}
+@media (max-width: 380px) {
+  .grid-key .ex-state {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.3rem;
+  }
+  .grid-key b {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,122 @@
+.ref-line,
+.ref-options {
+  font-size: 0.84rem;
+  color: var(--ex-muted);
+}
+.ref-line {
+  display: flex;
+  column-gap: 0.9rem;
+  row-gap: 0.15rem;
+  flex-wrap: wrap;
+}
+.ref-line [data-publisher] {
+  font-weight: 610;
+  color: var(--ex-ink);
+}
+.ref-line [data-date] {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ref-options {
+  margin-top: 0.55rem;
+}
+.ref-options summary,
+.ref-list summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 0.4rem 0;
+}
+.ref-options > div {
+  margin-top: 0.5rem;
+  max-width: 550px;
+}
+.ref .ex-meta {
+  padding-top: 0.3rem;
+}
+.ref .ex-info details {
+  margin-bottom: 0.75rem;
+}
+.ref-list article {
+  padding: 1rem 1.15rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+.ref-list article + article,
+.ref-list li {
+  border-top: 1px solid var(--ex-line);
+}
+.ref-list h2 {
+  font-size: 1.12rem;
+  line-height: 1.32;
+  font-weight: 600;
+  letter-spacing: -0.023em;
+  margin: 0.32rem 0 0.15rem;
+}
+.ref-list h2 a::after {
+  content: " ↗";
+  color: var(--ex-link);
+  font-size: 0.9rem;
+}
+.ref-list a:hover,
+.ref-list summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--ex-link);
+}
+.ref-list summary {
+  font-size: 0.9rem;
+  color: var(--ex-link);
+  line-height: 1.42;
+}
+.ref-list ul {
+  margin: 0.4rem 0 0.3rem;
+}
+.ref-list li {
+  padding: 0.64rem 0;
+  line-height: 1.5;
+}
+.ref-list li span {
+  display: block;
+  color: var(--ex-muted);
+  font-size: 0.84rem;
+}
+.ref-list li a {
+  font-size: 0.925rem;
+  font-weight: 540;
+  text-decoration: underline;
+  text-decoration-color: var(--ex-line);
+  text-underline-offset: 0.2em;
+}
+.ref-list [open] summary {
+  font-weight: 600;
+}
+.ref-list[aria-busy="true"] {
+  opacity: 0.75;
+}
+@media (max-width: 760px) {
+  .ref .ex-head .ex-link {
+    font-size: 0.86rem;
+  }
+  .ref-line {
+    font-size: 0.79rem;
+    column-gap: 0.65rem;
+  }
+  .ref-line [data-date] {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .ref-list article {
+    padding: 0.78rem 0.87rem 0.55rem;
+  }
+  .ref-list h2 {
+    font-size: 1.01rem;
+  }
+  .ref-list summary {
+    font-size: 0.85rem;
+  }
+  .ref-options {
+    margin-top: 0.26rem;
+  }
+  .ref-options .ex-tools {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,116 +1,78 @@
 import type { APIRoute } from "astro";
 import {
-  HARNESS_SURFACES,
+  SITE,
   SUPPORT_STATUS_LABELS,
-  currentStatus,
-  expandFeatureSupport,
   featureMarkdownPath,
   harnessMarkdownPath,
 } from "@canmyagentuse/catalog";
 import { publishedCollection } from "../lib/collections";
 import { generatedPageMarkdown, latestUpdatedAt } from "../lib/markdown";
 import { markdownResponse } from "../lib/security";
-
-const COVERAGE_FILTERS = new Set(["all", "sourced", "unknown"]);
+import { buildGrid } from "../lib/build-grid";
+import { gridState, gridView, gridLink } from "../lib/grid";
+import { selectedSupport } from "../lib/directory";
+import { comparisonCellUrl } from "../lib/comparison";
 
 export const prerender = false;
-
+function name(value: string) {
+  return value.replaceAll("|", "\\|").replace(/[\n\r]+/g, " ");
+}
 export const GET: APIRoute = async ({ url }) => {
   const [features, harnesses] = await Promise.all([
     publishedCollection("features"),
     publishedCollection("harnesses"),
   ]);
-  const query = (url.searchParams.get("q") ?? "").trim().toLowerCase();
-  const requestedSurface = url.searchParams.get("surface") ?? "all";
-  const surface =
-    requestedSurface === "all" ||
-    HARNESS_SURFACES.includes(
-      requestedSurface as (typeof HARNESS_SURFACES)[number]
-    )
-      ? requestedSurface
-      : "all";
-  const requestedCoverage = url.searchParams.get("coverage") ?? "all";
-  const coverage = COVERAGE_FILTERS.has(requestedCoverage)
-    ? requestedCoverage
-    : "all";
-  const warnings = [
-    requestedSurface !== surface
-      ? `Unknown surface \`${requestedSurface}\`; using \`all\`.`
-      : undefined,
-    requestedCoverage !== coverage
-      ? `Unknown coverage filter \`${requestedCoverage}\`; using \`all\`.`
-      : undefined,
-  ].filter((warning): warning is string => Boolean(warning));
-  const harnessData = harnesses.map((entry) => entry.data);
-  const visibleHarnesses = harnessData.filter(
-    (harness) => surface === "all" || harness.surface === surface
+  const { agents, rows } = buildGrid(
+    features.map((f) => f.data),
+    harnesses.map((h) => h.data)
   );
-  const rows = features
-    .filter((entry) => {
-      if (!query) return true;
-      return `${entry.data.title} ${entry.data.aliases.join(" ")}`
-        .toLowerCase()
-        .includes(query);
-    })
-    .map((entry) => ({
-      feature: entry.data,
-      cells: expandFeatureSupport(entry.data, harnessData)
-        .filter((column) =>
-          visibleHarnesses.some(
-            (harness) => harness.slug === column.harness.slug
-          )
-        )
-        .map((column) => ({
-          harness: column.harness,
-          status: currentStatus(column.versions),
-        })),
-    }))
-    .filter((row) => {
-      if (coverage === "sourced") {
-        return row.cells.some((cell) => cell.status !== "unknown");
-      }
-      if (coverage === "unknown") {
-        return row.cells.every((cell) => cell.status === "unknown");
-      }
-      return true;
-    });
+  const state = gridState(url.searchParams, agents);
+  const result = gridView(state, agents, rows);
+  const adjusted = (["surface", "coverage", "pin", "sort"] as const).filter(
+    (key) =>
+      url.searchParams.has(key) && url.searchParams.get(key) !== state[key]
+  );
   const header = [
-    "Capability",
-    ...visibleHarnesses.map(
-      (harness) => `[${harness.title}](${harnessMarkdownPath(harness.slug)})`
+    "Feature",
+    ...result.indexes.map(
+      (i) =>
+        `[${name(agents[i].title)}](${harnessMarkdownPath(agents[i].slug)})`
     ),
   ];
   const body = [
-    "Current track only. Each status applies to an exact harness surface. Open a capability record for constraints and evidence.",
+    "Current support for individual features. Open each status for its exact agent, conditions and sources. Unknown means insufficient evidence.",
     "",
-    "Unknown means insufficient published evidence; it does not mean unsupported.",
-    ...(warnings.length ? ["", "## Request notes", "", ...warnings] : []),
+    `[View this matrix](${new URL(gridLink(state), SITE.url).href})`,
+    ...(adjusted.length
+      ? ["", `Unavailable filters were reset for ${adjusted.join(", ")}.`]
+      : []),
     "",
-    `## Matrix (${rows.length} capabilities × ${visibleHarnesses.length} surfaces)`,
+    `## Matrix (${result.items.length} ${result.items.length === 1 ? "feature" : "features"} × ${result.indexes.length} ${result.indexes.length === 1 ? "agent" : "agents"})`,
     "",
     `| ${header.join(" | ")} |`,
     `| ${header.map(() => "---").join(" | ")} |`,
-    ...rows.map((row) => {
-      const cells = visibleHarnesses.map((harness) => {
-        const status =
-          row.cells.find((cell) => cell.harness.slug === harness.slug)
-            ?.status ?? "unknown";
-        return SUPPORT_STATUS_LABELS[status];
+    ...result.items.map((row) => {
+      const cells = result.indexes.map((i) => {
+        const label = SUPPORT_STATUS_LABELS[selectedSupport(row.packed, i)];
+        return `[${label}](${new URL(comparisonCellUrl(row.slug, agents[i].slug), SITE.url).href})`;
       });
-      return `| [${row.feature.title}](${featureMarkdownPath(row.feature.slug)}) | ${cells.join(" | ")} |`;
+      return `| [${name(row.title)}](${featureMarkdownPath(row.slug)}) | ${cells.join(" | ")} |`;
     }),
+    ...(result.items.length
+      ? []
+      : ["", "No matching features. Try fewer filters."]),
   ];
   return markdownResponse(
     generatedPageMarkdown({
-      title: "Compatibility matrix",
+      title: "AI agent compatibility matrix",
       path: "/matrix",
       jsonPath: "/api/v1/matrix.json",
       description:
-        "Current-track feature-by-surface compatibility matrix with explicit unknowns.",
+        "Current feature support and exact review links for web, desktop and CLI agents.",
       body: body.join("\n"),
       updatedAt: latestUpdatedAt([
-        ...features.map((entry) => entry.data),
-        ...harnesses.map((entry) => entry.data),
+        ...features.map((f) => f.data),
+        ...harnesses.map((h) => h.data),
       ]),
     })
   );
