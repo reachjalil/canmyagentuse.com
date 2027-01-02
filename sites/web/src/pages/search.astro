@@ -181,10 +181,11 @@ const scopeLabels = {
 
 <script>
   const filters = document.querySelector(".search-filters");
-  const agent = filters?.querySelector<HTMLSelectElement>("select[name=harness]");
-  if (agent && filters) {
+  const agent = filters?.querySelector("select[name=harness]");
+  if (agent instanceof HTMLSelectElement && filters) {
     const update = () => {
-      for (const select of filters.querySelectorAll<HTMLSelectElement>("select[name=support],select[name=stage]")) {
+      for (const select of filters.querySelectorAll("select[name=support],select[name=stage]")) {
+        if (!(select instanceof HTMLSelectElement)) continue;
         select.disabled = !agent.value;
         if (select.disabled) select.value = "";
       }

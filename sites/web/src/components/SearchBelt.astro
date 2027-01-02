@@ -329,7 +329,13 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
       };
       input.addEventListener("focus", suggest);
       input.addEventListener("input", suggest);
-      input.addEventListener("blur",()=>{window.setTimeout(()=>{if(!panel?.contains(document.activeElement))closeSuggestions();},120);});
+      input.addEventListener("blur", () => {
+        // Tapping a suggestion can move focus before its click fires.
+        window.setTimeout(() => {
+          if (document.activeElement !== input && !panel?.contains(document.activeElement))
+            closeSuggestions();
+        }, 120);
+      });
       input.addEventListener("pointerenter", loadIndex, { once: true });
       if (document.activeElement === input) void suggest();
       input.addEventListener("keydown", (event) => {

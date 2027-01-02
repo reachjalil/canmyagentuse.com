@@ -241,6 +241,7 @@
     clip-path: inset(50%);
   }
   .search-belt:not(.search-belt--hero) .search-belt__controls {
+    display: block;
     width: auto;
   }
   .search-belt:not(.search-belt--hero) .search-belt__options {
