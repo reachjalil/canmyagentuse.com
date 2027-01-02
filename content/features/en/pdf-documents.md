@@ -22,6 +22,8 @@ parent: file-inputs
 related: [office-document-input, upload-limits]
 highlight: false
 notes:
+  - id: 91
+    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. The current personal account guide confirms general uploads. Microsoft lists PDFs in Word and PowerPoint for personal subscriptions. A PDF attachment limit for a free web chat remains unconfirmed."
   - id: 90
     text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Microsoft lists PDF as a supported document and presentation source for licensed Copilot work accounts."
   - id: 89
@@ -46,8 +48,6 @@ notes:
     text: "Evidence checked 2026-08-28: Claude accepts PDFs in chats on its web and desktop surfaces. Its help documentation describes visual analysis for PDFs under 100 pages, a 500 MB per-file chat limit, and a separate 30 MB project-file limit; larger or nonvisual handling has narrower fidelity."
   - id: 5
     text: "Evidence checked 2026-08-28: Perplexity web accepts PDFs as file attachments and uses their content as session context. Short files are analyzed in full while longer files may be reduced to extracted important parts; visual-PDF fidelity is not established by the reviewed page."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Microsoft Copilot web accepts PDF uploads up to 50 MB and documents analysis, extraction, summarization, and follow-up questions about uploaded files."
   - id: 7
     text: "Evidence checked 2026-08-28: Mistral's current Vibe Work documentation, which supersedes Le Chat at chat.mistral.ai, accepts PDFs and answers from their uploaded content. Mistral separately describes image and scanned-page interpretation, but complete PDF visual fidelity is not guaranteed."
   - id: 8
@@ -60,6 +60,22 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin sessions accept PDF attachments for prompt use, and current web release notes document inline PDF rendering."
 issues: []
 resources:
+  - id: review-msscope19-2027-01
+    title: "Microsoft — File formats supported by Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Scope for work or school, personal Microsoft 365 subscriptions, and separate free Copilot experience"
+  - id: review-msfree19-2027-01
+    title: "Microsoft — Copilot app updates for personal, work and school accounts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Changing the personal web app and free uploads subject to limits"
   - id: review-mspupload-2027-01
     title: "Microsoft — Add content to Copilot Chat prompts"
     href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
@@ -156,14 +172,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Upload files; file processing
-  - id: microsoft-copilot-file-upload
-    title: Microsoft Support — File upload in Microsoft Copilot
-    href: https://support.microsoft.com/en-US/microsoft-copilot/file-upload-in-microsoft-copilot
-    kind: docs
-    publisher: Microsoft
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported file formats; file analysis
   - id: mistral-vibe-files
     title: Mistral Docs — Work with Files and Canvas
     href: https://docs.mistral.ai/vibe/work/files-and-canvas
@@ -237,6 +245,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Upload and analyze files; PDF document limits"
 support:
+  - harness: copilot-web
+    versions:
+      - track: current
+        status: unknown
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot app updates for personal, work and school accounts"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "PDF support inside an Office app does not establish the behavior of the personal web chat."
+        evidence:
+          - resourceId: review-msfree19-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-msscope19-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: microsoft-365-copilot
     versions:
       - track: current
@@ -507,27 +535,6 @@ support:
             value: complete page-image, scanned-page, form, annotation, and embedded-media fidelity is not established by the reviewed page
         evidence:
           - resourceId: perplexity-file-uploads
-            type: documented
-            observedAt: 2026-08-28
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [6]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Microsoft Copilot web documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: PDF is a supported document upload; Copilot can analyze, extract, summarize, answer questions, and continue with follow-up questions about uploaded files
-          - type: runtime
-            value: each file is limited to 50 MB and up to 20 files can be attached in one conversation
-          - type: runtime
-            value: scanned-page OCR, complete visual-page fidelity, forms, annotations, and embedded media are not established by the reviewed page
-        evidence:
-          - resourceId: microsoft-copilot-file-upload
             type: documented
             observedAt: 2026-08-28
   - harness: le-chat

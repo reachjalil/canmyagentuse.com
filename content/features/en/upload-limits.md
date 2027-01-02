@@ -1,12 +1,12 @@
 ---
 title: File upload limits
-description: "Check a PDF, CSV, image, document, audio or video size against ChatGPT, Claude, Gemini and other AI file limits. Compare plans and page caps without uploading."
+description: "Compare ChatGPT, Claude and Gemini file size limits for PDF, Excel, CSV, ZIP, images, audio and video. Check plan and page limits without uploading."
 slug: upload-limits
 locale: en
-seoTitle: "File upload limits for ChatGPT, Claude, Gemini and Copilot"
+seoTitle: "File upload limits for ChatGPT, Claude, Gemini and Perplexity"
 socialTitle: File upload limits
-socialDescription: "Check a PDF, CSV, image, document, audio or video size against ChatGPT, Claude, Gemini and other AI file limits. Compare plans and page caps without uploading."
-llmSummary: "Compare file sizes for ChatGPT, Claude, Gemini, Copilot and more."
+socialDescription: "Compare ChatGPT, Claude and Gemini file size limits for PDF, Excel, CSV, ZIP, images, audio and video. Check plan and page limits without uploading."
+llmSummary: "Compare file sizes for ChatGPT, Claude, Gemini, Perplexity and more."
 audience: People choosing where to attach a document, image, recording or video.
 contentKind: feature
 status: published
@@ -14,37 +14,41 @@ tags: [perception, uploads, limits, quota]
 updated: 2027-01-02
 published: 2026-08-28
 category: perception
-summary: "Compare file sizes for ChatGPT, Claude, Gemini, Copilot and more."
+summary: "Compare file sizes for ChatGPT, Claude, Gemini, Perplexity and more."
 specLabel: Measured product property
-aliases: [attachment limit, max file size, upload quota, file count limit, PDF size, video upload, spreadsheet limit, image size, CSV size, upload checker]
+aliases: [attachment limit, max file size, upload quota, file count limit, PDF size, video upload, spreadsheet limit, image size, CSV size, XLSX size, Excel limit, ZIP archive, upload checker]
 parent: file-inputs
 related: [context-window, usage-metering, rate-limit-disclosure]
 uploadLimits:
   - {"harness":"chatgpt-web","scope":"ChatGPT web","formats":["pdf","docx"],"maxMB":512,"detail":"Text and documents also have a two-million-token limit. On Free, the daily allowance is three file uploads.","resourceId":"review-ofiles-2027-01"}
-  - {"harness":"chatgpt-web","scope":"ChatGPT web","formats":["csv"],"maxMB":50,"approximate":true,"detail":"The spreadsheet limit varies with row size. Split large tables by rows and repeat the header in each part.","resourceId":"review-ofiles-2027-01"}
+  - {"harness":"chatgpt-web","scope":"ChatGPT web","formats":["csv","xlsx"],"maxMB":50,"approximate":true,"detail":"The spreadsheet limit varies with row size. Split large tables by rows and repeat the header in each part.","resourceId":"review-ofiles-2027-01"}
   - {"harness":"chatgpt-web","scope":"ChatGPT web","formats":["image"],"maxMB":20,"detail":"This is per image. Shared storage and rolling upload limits still apply.","resourceId":"review-ofiles-2027-01"}
   - {"harness":"chatgpt-web","scope":"ChatGPT web","formats":["audio"],"maxMB":512,"detail":"Requires a supported model and eligible paid plan. GPT-6 at Instant in Chat allows six minutes per recording.","resourceId":"review-ofiles-2027-01"}
   - {"harness":"claude-web","scope":"Claude chat","formats":["pdf"],"maxMB":500,"detail":"Up to 20 files per chat. PDFs over 100 pages are text-only, up to 1,000 pages. Enterprise inspection can lower the size limit to 30 MB or less.","resourceId":"review-anfiles-2027-01"}
   - {"harness":"claude-web","scope":"Claude chat","formats":["image"],"maxMB":500,"detail":"Each image can be up to 8,000 × 8,000 pixels. Enterprise inspection can lower the file limit to 30 MB or less.","resourceId":"review-anfiles-2027-01"}
   - {"harness":"claude-web","scope":"Claude chat","formats":["csv","docx"],"maxMB":500,"detail":"Up to 20 files per chat. Enterprise inspection can lower the file limit to 30 MB or less.","resourceId":"review-anfiles-2027-01"}
+  - {"harness":"claude-web","scope":"Claude chat","formats":["xlsx"],"maxMB":500,"detail":"Turn on code execution and file creation in your Claude account. A managed workspace can lower the size limit.","resourceId":"review-anfiles-2027-01"}
   - {"harness":"claude-web","scope":"Claude Project","formats":["pdf","image","csv","docx"],"maxMB":30,"detail":"Up to 2,000 original files and 10 GB of stored files per project. Stored copies such as thumbnails count toward the total.","resourceId":"review-anfiles-2027-01"}
-  - {"harness":"gemini-web","scope":"Gemini web","formats":["pdf","image","csv","docx"],"maxMB":100,"detail":"Up to 10 files per prompt, subject to availability. Check the specific file format in Gemini Apps.","resourceId":"review-gfiles-2027-01"}
+  - {"harness":"claude-web","scope":"Claude Project","formats":["xlsx"],"maxMB":30,"detail":"Turn on code execution and file creation. A Project can hold up to 10 GB of files, including stored copies.","resourceId":"review-anfiles-2027-01"}
+  - {"harness":"gemini-web","scope":"Gemini web","formats":["pdf","image","csv","docx","xlsx"],"maxMB":100,"detail":"Up to 10 files per prompt, subject to availability. Check the specific file format in Gemini Apps.","resourceId":"review-gfiles-2027-01"}
   - {"harness":"gemini-web","scope":"Gemini web","formats":["audio"],"maxMB":100,"detail":"Total length is 10 minutes, or three hours with Google AI Pro or Ultra.","resourceId":"review-gfiles-2027-01"}
   - {"harness":"gemini-web","scope":"Gemini web","formats":["video"],"maxMB":2000,"detail":"Total length is five minutes, or one hour with Google AI Pro or Ultra.","resourceId":"review-gfiles-2027-01"}
-  - {"harness":"copilot-web","scope":"Copilot · personal","formats":["pdf","docx","image","csv"],"maxMB":50,"detail":"Up to 20 files per conversation. This limit covers personal Copilot, including PNG and JPEG images. Work accounts have separate documentation.","resourceId":"review-pfiles-2027-01"}
+  - {"harness":"gemini-web","scope":"Gemini web","formats":["zip"],"maxMB":100,"detail":"A ZIP can hold up to 10 files, subject to availability. Leave out audio and video files.","resourceId":"review-gfiles-2027-01"}
   - {"harness":"perplexity-web","scope":"Perplexity · Free","formats":["pdf","image","audio","video"],"maxMB":25,"detail":"Regular uploads use a rolling weekly allowance, including images pasted into a search.","resourceId":"review-phuploads-2027-01"}
   - {"harness":"perplexity-web","scope":"Perplexity · Pro & Max","formats":["pdf","image","audio","video"],"maxMB":50,"detail":"This applies to regular uploads. The weekly allowance varies by plan.","resourceId":"review-phuploads-2027-01"}
   - {"harness":"perplexity-web","scope":"Perplexity · Enterprise Ask","formats":["pdf","image","audio","video"],"maxMB":50,"detail":"Enterprise Pro and Enterprise Max allow up to 30 files per upload in a session.","resourceId":"review-phbusiness-2027-01"}
   - {"harness":"perplexity-web","scope":"Perplexity Computer","formats":["pdf","image","audio","video"],"maxMB":200,"detail":"Applies to Computer on Pro and Max. Regular uploads have a lower size limit.","resourceId":"review-phuploads-2027-01"}
-  - {"harness":"perplexity-web","scope":"Perplexity Project","formats":["pdf","image","audio","video","docx","csv"],"maxMB":100,"detail":"Up to 10,000 files and 5 GB of total storage per Project. A full Project can reject a smaller file.","resourceId":"review-phbusiness-2027-01"}
-  - {"harness":"grok-web","scope":"Grok web","formats":["pdf","docx","image","csv","audio"],"maxMB":150,"detail":"Applies to most files in these categories. Limits can vary. Grok may summarize long documents or process them in sections.","resourceId":"review-groku-2027-01"}
-  - {"harness":"grok-bot-desktop","scope":"Grok Bot desktop","formats":["pdf","csv","docx","audio"],"maxMB":250,"detail":"The desktop composer takes up to 20 attachments in one message.","resourceId":"review-gbu-2027-01"}
+  - {"harness":"perplexity-web","scope":"Perplexity Project","formats":["pdf","image","audio","video","docx","csv","xlsx","zip"],"maxMB":100,"detail":"Up to 10,000 files and 5 GB of total storage per Project. A full Project can reject a smaller file.","resourceId":"review-phbusiness-2027-01"}
+  - {"harness":"grok-web","scope":"Grok web","formats":["pdf","docx","image","csv","audio","xlsx"],"maxMB":150,"detail":"Applies to most files in these categories. Limits can vary. Grok may summarize long documents or process them in sections.","resourceId":"review-groku-2027-01"}
+  - {"harness":"grok-bot-desktop","scope":"Grok Bot desktop","formats":["pdf","csv","docx","audio","xlsx"],"maxMB":250,"detail":"The desktop composer takes up to 20 attachments in one message.","resourceId":"review-gbu-2027-01"}
   - {"harness":"grok-bot-desktop","scope":"Grok Bot desktop","formats":["image"],"maxMB":25,"detail":"Images together can total up to 200 MB per message. The composer accepts up to 20 attachments.","resourceId":"review-gbu-2027-01"}
   - {"harness":"grok-bot-desktop","scope":"Grok Bot desktop","formats":["video"],"maxMB":1000,"detail":"The 1 GB limit applies to an individual video in a message of up to 20 attachments.","resourceId":"review-gbu-2027-01"}
-  - {"harness":"le-chat","scope":"Mistral Vibe Library","formats":["pdf","docx","image","csv"],"maxMB":100,"detail":"Up to 100 files at once in a persistent Library. Single-chat uploads can differ.","resourceId":"review-mfiles-2027-01"}
+  - {"harness":"le-chat","scope":"Mistral Vibe Library","formats":["pdf","docx","image","csv","xlsx"],"maxMB":100,"detail":"Up to 100 files at once in a persistent Library. Single-chat uploads can differ.","resourceId":"review-mfiles-2027-01"}
   - {"harness":"claude-cli","scope":"Claude Code","formats":["pdf"],"maxMB":20,"detail":"A whole PDF attachment is limited to 100 pages. Use Read with a page range for a longer document.","resourceId":"review-ccfiles-2027-01"}
   - {"harness":"jetbrains-ai","scope":"JetBrains AI Chat","formats":["image"],"maxMB":20,"detail":"Applies when adding an image as chat context in JetBrains AI Assistant.","resourceId":"review-jbfiles-2027-01"}
 notes:
+  - id: 94
+    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. Microsoft confirms that personal accounts can upload files. The current guide does not specify a per-file size or count for the free web experience."
   - id: 93
     text: "Devin web · Reviewed 2027-01-02. Devin accepts attachments up to 1 GB in the home composer and inside sessions, including thread replies, side chats and edits. Folders can also be up to 1 GB."
   - id: 92
@@ -59,8 +63,6 @@ notes:
     text: "Grok Bot desktop · Reviewed 2027-01-02. Grok Bot accepts up to 20 attachments in a message. Images can be up to 25 MB each and 200 MB combined. Documents and audio can be up to 250 MB each and videos up to 1 GB."
   - id: 87
     text: "Grok web · Reviewed 2027-01-02. Grok lists around 100 files in a web message and a 150 MB limit for most documents, images, code and audio files."
-  - id: 86
-    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. Personal Copilot accepts up to 20 uploads in one conversation at up to 50 MB each, including PDFs, Office documents, CSV, PNG and JPEG files."
   - id: 85
     text: "Gemini web · Reviewed 2027-01-02. A prompt can take up to 10 files, subject to availability. Supported non-video files can be up to 100 MB each. Video can be up to 2 GB per file. One code folder or GitHub repository can contain up to 5,000 files totalling 100 MB."
   - id: 84
@@ -75,6 +77,22 @@ notes:
     text: "Perplexity web · Reviewed 2027-01-02. Regular uploads allow 25 MB per file on Free or 50 MB on Pro and Max. Computer accepts up to 200 MB on Pro and Max. Project files have a separate 100 MB limit."
 issues: []
 resources:
+  - id: review-msscope19-2027-01
+    title: "Microsoft — File formats supported by Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Scope for work or school, personal Microsoft 365 subscriptions, and separate free Copilot experience"
+  - id: review-msfree19-2027-01
+    title: "Microsoft — Copilot app updates for personal, work and school accounts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Changing the personal web app and free uploads subject to limits"
   - id: review-devfiles-2027-01
     title: "Cognition — Devin release notes"
     href: "https://docs.devin.ai/release-notes/overview"
@@ -131,14 +149,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Chat file types, number of uploads and size limits on the web"
-  - id: review-pfiles-2027-01
-    title: "Microsoft — File upload in Microsoft Copilot"
-    href: "https://support.microsoft.com/en-US/microsoft-copilot/file-upload-in-microsoft-copilot"
-    kind: docs
-    publisher: "Microsoft"
-    evidenceType: documented
-    reviewedAt: 2027-01-02
-    locator: "Supported file types and conversation limits for personal Copilot"
   - id: review-gfiles-2027-01
     title: "Google — Upload and analyze files in Gemini Apps"
     href: "https://support.google.com/gemini/answer/14903178?co=GENIE.Platform%3DDesktop&hl=en"
@@ -199,6 +209,26 @@ resources:
     href: /methodology
     kind: note
 support:
+  - harness: copilot-web
+    versions:
+      - track: current
+        status: unknown
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Copilot app updates for personal, work and school accounts"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Use the limit shown in your account. The Microsoft 365 app and Copilot Studio have separate rules."
+        evidence:
+          - resourceId: review-msfree19-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-msscope19-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: devin-web
     versions:
       - track: current
@@ -318,23 +348,6 @@ support:
           - resourceId: review-groku-2027-01
             type: documented
             observedAt: 2027-01-02
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [86]
-        target:
-          kind: dated-documentation
-          revision: "File upload in Microsoft Copilot"
-          observedAt: 2027-01-02
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: "Microsoft directs work accounts to separate documentation."
-        evidence:
-          - resourceId: review-pfiles-2027-01
-            type: documented
-            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current
@@ -450,13 +463,15 @@ support:
 
 ### Can I upload a 75 MB PDF?
 
-By file size alone, it fits [ChatGPT on the web](/harnesses/chatgpt-web), [Claude chat](/harnesses/claude-web) and [Gemini on the web](/harnesses/gemini-web). It exceeds the limit for a Claude Project, [personal Copilot](/harnesses/copilot-web) and a whole PDF attached to [Claude Code](/harnesses/claude-cli).
+By file size alone, it fits [ChatGPT on the web](/harnesses/chatgpt-web), [Claude chat](/harnesses/claude-web) and [Gemini on the web](/harnesses/gemini-web). It exceeds the limit for a Claude Project and a whole PDF attached to [Claude Code](/harnesses/claude-cli).
 
 Processing is a separate question. [OpenAI](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt) also limits document tokens. [Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude) reads only text in PDFs over 100 pages, up to 1,000 pages. If charts matter, extract just the pages you want to discuss and check that the assistant can describe a known figure.
 
 ### Why did a smaller file fail?
 
 Check the destination first. For example, a 40 MB PDF is under the Claude chat limit but too large for a Claude Project. A managed workspace can apply stricter checks. For a [Gemini video](https://support.google.com/gemini/answer/14903178?co=GENIE.Platform%3DDesktop&hl=en), check the combined duration as well as the file size.
+
+For Excel files, [Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude) requires code execution and file creation. For a ZIP, Gemini allows up to 10 files and excludes audio and video. On [personal Copilot](/features/upload-limits#cell-copilot-web-current), the current guide confirms uploads without specifying a size. Check the limit in your account.
 
 For repeated uploads, check the limit per message, rolling allowance and remaining storage. On ChatGPT Free, three uploads can use the daily allowance. For a large CSV, split the table into smaller parts with a header in each one. Ask for a row count before relying on the answer.
 

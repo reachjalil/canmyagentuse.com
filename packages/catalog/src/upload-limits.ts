@@ -5,6 +5,8 @@ export const FILE_TYPES = [
   "image",
   "csv",
   "docx",
+  "xlsx",
+  "zip",
   "audio",
   "video",
 ] as const;
@@ -13,6 +15,8 @@ export const FILE_LABELS = {
   image: "Image",
   csv: "CSV",
   docx: "DOCX",
+  xlsx: "XLSX",
+  zip: "ZIP",
   audio: "Audio",
   video: "Video",
 } as const;
