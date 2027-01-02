@@ -128,6 +128,13 @@ export function checkCatalogCompatibility(
       updated: harness.updated,
     },
     assessment: version,
+    ...(track === "current" && feature.uploadLimits
+      ? {
+          uploadLimits: feature.uploadLimits.filter(
+            (limit) => limit.harness === harness.slug
+          ),
+        }
+      : {}),
     notes:
       scope === "feature"
         ? feature.notes

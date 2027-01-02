@@ -14,6 +14,7 @@ import NotesPanel from "../../components/NotesPanel.astro";
 import AssertionLedger from "../../components/AssertionLedger.astro";
 import ProviderMark from "../../components/ProviderMark.astro";
 import SiteChrome from "../../components/SiteChrome.astro";
+import UploadChecker from "../../components/UploadChecker.astro";
 import VersionMatrix from "../../components/VersionMatrix.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { entryBySlug, publishedCollection } from "../../lib/collections";
@@ -78,6 +79,7 @@ const familyProgress = feature.data.capabilityKind === "family"
         <h1>{feature.data.title}</h1>
         <p>{feature.data.summary}</p>
         <nav class="cp-jumps" aria-label="On this page">
+          {feature.data.uploadLimits && <a href="#support-summary-title">All clients</a>}
           <a href="#feature-explainer-title">How it works</a>
           {feature.data.capabilityKind === "atomic" && <a href="#feature-resources">Sources ({feature.data.resources.length})</a>}
           {feature.data.issues.length > 0 && <a href="#known-issues">Known issues ({feature.data.issues.length})</a>}
@@ -85,6 +87,7 @@ const familyProgress = feature.data.capabilityKind === "family"
           <a href="#capability-data">Data</a>
         </nav>
       </header>
+      {feature.data.uploadLimits && <UploadChecker feature={feature.data} harnesses={harnessData} />}
       {(feature.data.capabilityKind === "atomic" || feature.data.support.length > 0) ? <VersionMatrix feature={feature.data} harnesses={harnessData} /> : null}
       {feature.data.capabilityKind === "family" ? (
         <section class="feature-explainer" aria-labelledby="family-progress-title">

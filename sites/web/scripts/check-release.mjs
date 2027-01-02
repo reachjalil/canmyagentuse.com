@@ -112,6 +112,9 @@ const checks = [
   ["/products/notion", "text/html"],
   ["/products/google-drive", "text/html"],
   ["/api/v1/products/github.json", "application/json"],
+  ["/features/upload-limits", "text/html"],
+  ["/features/upload-limits.md", "text/markdown"],
+  ["/api/v1/features/upload-limits.json", "application/json"],
   ["/features/data-residency", "text/html"],
   ["/features/mcp-tools", "text/html"],
   ["/api/health", "application/json"],
@@ -149,6 +152,26 @@ for (const [path, type] of checks) {
     type === "video/mp4" || type === "application/zip" ? "" : raw.toString();
   assert.ok(raw.length > 0);
   if (type.includes("json")) JSON.parse(text);
+  if (path.includes("/features/upload-limits")) {
+    const expected = JSON.parse(
+      local("/api/v1/features/upload-limits.json").toString()
+    ).uploadLimits;
+    assert.ok(expected.length >= 24);
+    if (type === "application/json")
+      assert.deepEqual(JSON.parse(text).uploadLimits, expected);
+    if (type === "text/html") {
+      assert.match(text, /data-upload-checker/);
+      assert.doesNotMatch(text, /type="file"/);
+      assert.equal(text.match(/data-size-row/g)?.length, expected.length);
+    }
+    if (type === "text/markdown") {
+      assert.ok(
+        expected.every(
+          (row) => text.includes(row.scope) && text.includes(row.detail)
+        )
+      );
+    }
+  }
   if (path === "/api/v1/harnesses.json") {
     const slugs = JSON.parse(text).items.map((client) => client.slug);
     assert.ok(!slugs.includes("chatgpt-cli"));

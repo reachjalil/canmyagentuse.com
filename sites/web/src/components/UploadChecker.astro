@@ -1,0 +1,77 @@
+---
+import type { FeatureData, HarnessData } from "@canmyagentuse/catalog";
+import {FILE_LABELS,FILE_TYPES,SIZE_UNITS,sizeLabel,formatList} from "@canmyagentuse/catalog/upload-limits";
+import ProviderMark from "./ProviderMark.astro";
+import "../styles/upload.css";
+
+interface Props {
+  feature: FeatureData;
+  harnesses: HarnessData[];
+}
+
+const { feature, harnesses }=Astro.props;
+const limits=feature.uploadLimits??[];
+const examples=[["pdf","75","MB"],["image","30","MB"],["video","1.5","GB"]] as const;
+---
+<section data-upload-checker aria-labelledby="size-checker" class="up-checker">
+  <div class="up-panel">
+    <h2 id="size-checker">Will my file fit?</h2>
+    <div data-size-controls hidden>
+      <div class="up-fields">
+        <label for="up-format">File type
+          <select id="up-format">{FILE_TYPES.map(f=><option value={f}>{FILE_LABELS[f]}</option>)}</select>
+        </label>
+        <label for="up-amount">Size
+          <input type="number" id="up-amount" step="any" min="0" placeholder="Size" inputmode="decimal" autocomplete="off" aria-describedby="up-info up-size-result" />
+        </label>
+        <label for="up-unit">Unit
+          <select id="up-unit">{SIZE_UNITS.map(u=><option selected={u==="MB"}>{u}</option>)}</select>
+        </label>
+      </div>
+      <div class="up-examples">
+        <span>Try</span>
+        {examples.map(([type,size,unit])=><button type="button" data-try={type} data-size={size} data-unit={unit}>{size} {unit} {type==="pdf"?"PDF":type}</button>)}
+      </div>
+    </div>
+    <p id="up-info">No file is uploaded. The size check runs in your browser. 1 GB = 1,000 MB.</p>
+    <p class="up-note">Check the plan, page count and duration too. Open any row for details and the source.</p>
+  </div>
+  <div class="up-limits">
+    <div class="up-result">
+      <p id="up-size-result" role="status" aria-live="polite" aria-atomic="true">Per-file limits for supported formats</p>
+      <button hidden type="button" data-clear-size>Clear</button>
+    </div>
+    {limits.map(rule=>{
+      const client=harnesses.find(h=>h.slug===rule.harness);
+      const source=feature.resources.find(r=>r.id===rule.resourceId);
+      if(!client || !source)throw new Error("Missing upload guide context");
+      return (
+        <details data-size-row data-max={rule.maxMB} data-estimate={rule.approximate?"yes":undefined} data-formats={rule.formats.join(" ")}>
+          <summary>
+            <span class="up-name">
+              <ProviderMark provider={client.vendor} productSlug={client.slug} variant="inline"/>
+              <span>{rule.scope}</span>
+            </span>
+            <span class="up-size">{sizeLabel(rule)}</span>
+            <span data-verdict hidden></span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            <span class="up-formats">{formatList(rule)}</span>
+          </summary>
+          <div class="up-details">
+            <p>{rule.detail}</p>
+            <div>
+              <a href={source.href}>{source.publisher} source ↗</a>
+              <span>Reviewed <time datetime={source.reviewedAt}>{source.reviewedAt}</time></span>
+              <a href={`#cell-${client.slug}-current`}>All {client.title} limits</a>
+            </div>
+          </div>
+        </details>
+      );
+    })}
+    <p class="up-footer">Only destinations with a documented size limit appear here. <a href="#support-summary-title">See all clients</a></p>
+  </div>
+</section>
+<script>
+  import {mountSizeChecker} from "../lib/size-checker";
+  for(const root of document.querySelectorAll<HTMLElement>("[data-upload-checker]"))mountSizeChecker(root);
+</script>
