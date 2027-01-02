@@ -114,7 +114,7 @@ resources:
     locator: "How it works, protocol support, available tools and approvals"
   - id: xai-grok-custom-mcp-tunneling
     title: "xAI — Custom MCP Server Tunneling"
-    href: https://docs.x.ai/grok/connectors/custom-mcp-tunneling
+    href: https://docs.grok.com/grok/connectors/custom-mcp-tunneling
     kind: docs
     publisher: xAI
     evidenceType: documented

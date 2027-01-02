@@ -45,7 +45,7 @@ resources:
     kind: note
   - id: xai-grok-bot-team-models
     title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -61,7 +61,7 @@ resources:
     locator: How it works
   - id: anthropic-claude-code-fallback-model
     title: Anthropic — Claude Code CLI reference
-    href: https://code.claude.com/docs/en/cli-usage
+    href: https://code.claude.com/docs/en/cli-reference
     kind: docs
     publisher: Anthropic
     evidenceType: documented

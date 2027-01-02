@@ -105,7 +105,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: github-copilot-cli-context-management
     title: GitHub — Managing context in Copilot CLI
-    href: https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/copilot-cli/context-management
+    href: https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/prompting-and-context/context-management
     kind: docs
     publisher: GitHub
     evidenceType: documented

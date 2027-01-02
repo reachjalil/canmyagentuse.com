@@ -75,7 +75,7 @@ issues: []
 resources:
   - id: mistral-vibe-work-web-search-open-url
     title: "Mistral Docs — Search the web"
-    href: https://docs.mistral.ai/vibe/work/web-search-open-url
+    href: https://docs.mistral.ai/vibe/work/web/web-search-open-url
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -139,7 +139,7 @@ resources:
     locator: "Enable web search in a chat; How web search works; Web fetch and direct links"
   - id: openai-chatgpt-desktop-search
     title: "OpenAI — ChatGPT Search"
-    href: https://help.openai.com/en/articles/9237897-chatgpt-search
+    href: https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -147,7 +147,7 @@ resources:
     locator: "availability on desktop apps; How to search in ChatGPT; source links"
   - id: openai-chatgpt-web-search
     title: "OpenAI — ChatGPT Search"
-    href: https://help.openai.com/en/articles/9237897-chatgpt-search
+    href: https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented

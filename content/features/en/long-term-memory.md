@@ -85,7 +85,7 @@ resources:
     locator: "What you need; Turn Memory on or off; Find and delete your past chats"
   - id: xai-grok-bot-memory
     title: xAI — Create and manage Grok Bots
-    href: https://docs.x.ai/grok-bot/bots
+    href: https://docs.grok.com/grok-bot/bots
     kind: docs
     publisher: xAI
     evidenceType: documented

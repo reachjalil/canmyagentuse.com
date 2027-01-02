@@ -39,7 +39,7 @@ notes:
 resources:
   - id: spacexai-grok-web-app-faq
     title: "SpaceXAI Docs — FAQ: Grok Website / Apps"
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: SpaceXAI
     evidenceType: documented

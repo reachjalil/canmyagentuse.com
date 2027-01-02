@@ -210,7 +210,7 @@
     {
       "id": "mcp-help",
       "title": "Guide to the Figma MCP server",
-      "href": "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server",
+      "href": "https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server",
       "publisher": "Figma Help",
       "reviewedAt": "2026-09-06"
     },
@@ -390,7 +390,7 @@ Figma documents a remote MCP server at `https://mcp.figma.com/mcp` and recommend
 
 The remote server is link-based. Selection-based prompting is documented for the desktop server only. Your client extracts the node id from a copied Figma URL; it does not navigate to Figma as a browser. [Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/).
 
-Figma’s help says the remote server is available on all seats and plans, and the desktop server is available on a Dev or Full seat for all paid plans. Rate limits still apply. View and Collab seats are documented at up to 20 MCP read-tool calls per month on Starter and up to 6 per month on Professional, Organization, and Enterprise. Dev and Full seats on Professional are documented at up to 200 calls per day and 10 per minute, Organization at 200 per day and 15 per minute, and Enterprise at 600 per day and 20 per minute. Education matches Professional Dev and Full limits. Some write tools, including `whoami` and `create_new_file`, are exempt. [Guide to the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server); [Rate limits & access](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/).
+Figma’s help says the remote server is available on all seats and plans, and the desktop server is available on a Dev or Full seat for all paid plans. Rate limits still apply. View and Collab seats are documented at up to 20 MCP read-tool calls per month on Starter and up to 6 per month on Professional, Organization, and Enterprise. Dev and Full seats on Professional are documented at up to 200 calls per day and 10 per minute, Organization at 200 per day and 15 per minute, and Enterprise at 600 per day and 20 per minute. Education matches Professional Dev and Full limits. Some write tools, including `whoami` and `create_new_file`, are exempt. [Guide to the Figma MCP server](https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server); [Rate limits & access](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/).
 
 Default read tools include `get_design_context` (Figma Design and Figma Make), `get_metadata`, `get_screenshot`, `get_variable_defs`, and `whoami` (remote only). Several tools are remote-only, including `download_assets`, `search_design_system`, `create_new_file`, `generate_figma_design`, `generate_diagram`, `upload_assets`, and `use_figma`. [Tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/).
 

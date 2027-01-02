@@ -134,7 +134,7 @@ resources:
     locator: "Manual Creation — Workspace Skill; Skill Scopes"
   - id: mistral-vibe-work-skills-workspace
     title: "Mistral Docs — Reuse work with Skills"
-    href: https://docs.mistral.ai/vibe/work/skills
+    href: https://docs.mistral.ai/vibe/work/web/skills
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -166,7 +166,7 @@ resources:
     locator: "Skill scope; How Agent loads skills"
   - id: perplexity-projects
     title: "Perplexity — What are Projects?"
-    href: https://www.perplexity.ai/help-center/en/articles/10352961-what-are-spaces
+    href: https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects
     kind: docs
     publisher: Perplexity
     evidenceType: documented

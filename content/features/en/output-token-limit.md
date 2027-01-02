@@ -47,7 +47,7 @@ resources:
     locator: "openRouterDefaultModelId and openRouterDefaultModelInfo maxTokens"
   - id: xai-grok-models-spec
     title: "xAI Docs — Models"
-    href: "https://docs.x.ai/developers/models"
+    href: "https://docs.grok.com/developers/models"
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -55,7 +55,7 @@ resources:
     locator: "max_completion_tokens defaults to 128,000"
   - id: xai-grok-bot-files-results
     title: "xAI — Grok Bot files and results"
-    href: "https://docs.x.ai/grok-bot/files-and-results"
+    href: "https://docs.grok.com/grok-bot/files-and-results"
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -71,7 +71,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 xAI models specification observation"
           observedAt: 2026-09-02
-          url: "https://docs.x.ai/developers/models"
+          url: "https://docs.grok.com/developers/models"
         environmentProfile: hosted-default
         qualifiers:
           - type: format
@@ -89,7 +89,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 Grok Bot documentation observation"
           observedAt: 2026-09-02
-          url: "https://docs.x.ai/grok-bot/files-and-results"
+          url: "https://docs.grok.com/grok-bot/files-and-results"
         environmentProfile: local-default
         qualifiers:
           - type: format

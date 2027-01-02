@@ -198,7 +198,7 @@ resources:
     locator: "How to Chat with Agent mode"
   - id: xai-grok-files-faq
     title: xAI — Grok files and data FAQ
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -206,7 +206,7 @@ resources:
     locator: Files & Data
   - id: xai-grok-bot-files
     title: xAI — Grok Bot files and results
-    href: https://docs.x.ai/grok-bot/files-and-results
+    href: https://docs.grok.com/grok-bot/files-and-results
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -250,7 +250,7 @@ resources:
     locator: Uploading images; formats and maximum size
   - id: mistral-vibe-files
     title: Mistral Docs — Work with Files and Canvas
-    href: https://docs.mistral.ai/vibe/work/files-and-canvas
+    href: https://docs.mistral.ai/vibe/work/web/files-and-canvas
     kind: docs
     publisher: Mistral AI
     evidenceType: documented

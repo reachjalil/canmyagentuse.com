@@ -141,7 +141,7 @@ resources:
     locator: "How it works, protocol support, available tools and approvals"
   - id: mistral-vibe-work-safety-and-approvals
     title: "Mistral Docs — Safety and approvals"
-    href: https://docs.mistral.ai/vibe/work/safety-and-approvals
+    href: https://docs.mistral.ai/vibe/work/web/safety-and-approvals
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -173,7 +173,7 @@ resources:
     locator: "Differences — Permissions model; Responding to permission requests"
   - id: openai-chatgpt-desktop-work-approvals
     title: "OpenAI — ChatGPT Work and Codex"
-    href: https://help.openai.com/en/articles/20001275
+    href: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -223,7 +223,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: xai-grok-bot-approvals
     title: xAI — Grok Bot approvals, security, and privacy
-    href: https://docs.x.ai/grok-bot/approvals-security-and-privacy
+    href: https://docs.grok.com/grok-bot/approvals-security-and-privacy
     kind: docs
     publisher: xAI
     evidenceType: documented

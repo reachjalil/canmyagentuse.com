@@ -188,7 +188,7 @@
     {
       "id": "api",
       "title": "Notion API overview",
-      "href": "https://developers.notion.com/guides/get-started/overview",
+      "href": "https://developers.notion.com/guides/connections-and-tokens/overview",
       "publisher": "Notion",
       "reviewedAt": "2026-09-04"
     },
@@ -230,14 +230,14 @@
     {
       "id": "managed-connections",
       "title": "Enterprise-managed connections for Notion MCP",
-      "href": "https://www.notion.com/help/set-up-enterprise-managed-connections-for-notion-mcp",
+      "href": "https://www.notion.com/help/set-up-auto-connect-for-notion-mcp",
       "publisher": "Notion",
       "reviewedAt": "2026-09-04"
     },
     {
       "id": "authorization",
       "title": "Authorization for Notion connections and tokens",
-      "href": "https://developers.notion.com/guides/get-started/authorization",
+      "href": "https://developers.notion.com/guides/authorization/overview",
       "publisher": "Notion",
       "reviewedAt": "2026-09-04"
     },
@@ -251,7 +251,7 @@
     {
       "id": "personal-tokens",
       "title": "Personal access tokens and workspace policies",
-      "href": "https://developers.notion.com/guides/get-started/personal-access-tokens",
+      "href": "https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens",
       "publisher": "Notion",
       "reviewedAt": "2026-09-04"
     },
@@ -416,7 +416,7 @@ The standard hosted endpoint is `https://mcp.notion.com/mcp`. Its normal setup r
 
 Hosted MCP acts with **your Notion permissions**, including content you can access in the connected workspace. Naming one page in a prompt narrows the task, but is not a technical page-only credential. Enterprise administrators can allow specific clients and block others. A previously connected client can still appear in the settings after removal from the approved list, while its requests are blocked. The documented workspace-wide `Disconnect All Users` control requires users to authenticate again. [MCP permissions and administration](https://www.notion.com/help/notion-mcp).
 
-Enterprise-managed connections are a separate configured route: an identity-provider administrator can arrange access for supported apps so each member need not individually approve the connection. That does not establish general headless signup or unrestricted access. [Enterprise-managed connections](https://www.notion.com/help/set-up-enterprise-managed-connections-for-notion-mcp).
+Enterprise-managed connections are a separate configured route: an identity-provider administrator can arrange access for supported apps so each member need not individually approve the connection. That does not establish general headless signup or unrestricted access. [Enterprise-managed connections](https://www.notion.com/help/set-up-auto-connect-for-notion-mcp).
 
 For ordinary client troubleshooting, disconnect or clear authentication in that client’s MCP settings. Workspace owners can manage access in Notion’s `Settings → Connections`; organization owners also have Admin API connection-revocation controls. Content returned to the agent may leave Notion through that client, so include the client in the access decision. [Connection troubleshooting](https://developers.notion.com/guides/mcp/get-started-with-mcp), [MCP security guidance](https://developers.notion.com/guides/mcp/mcp-security-best-practices).
 
@@ -440,7 +440,7 @@ Stopping a run, removing resource access and revoking a connection solve differe
 
 ## Custom Agent plan and usage requirements
 
-Custom Agents require Business or Enterprise. Runs consume shared workspace Notion credits; the work performed and model affect usage. Notion's examples use $10 per 1,000 credits, but they are estimates rather than a guaranteed per-task price. The credits dashboard shows actual usage, and agents pause when the workspace has insufficient credits. Check the external host's costs separately. This is not evidence that an agent can buy credits or upgrade its own plan. [Custom Agents](https://www.notion.com/help/custom-agents), [Credit pricing](https://www.notion.com/help/buy-and-track-notion-credits-for-custom-agents), [Usage dashboard](https://www.notion.com/help/track-usage-in-the-notion-credits-dashboard).
+Custom Agents require Business or Enterprise. Runs consume shared workspace Notion credits; the work performed and model affect usage. Notion's examples use $10 per 1,000 credits, but they are estimates rather than a guaranteed per-task price. The credits dashboard shows actual usage, and agents pause when the workspace has insufficient credits. Check the external host's costs separately. This is not evidence that an agent can buy credits or upgrade its own plan. [Custom Agents](https://www.notion.com/help/custom-agents), [Credit pricing](https://www.notion.com/help/buy-and-track-notion-credits-for-custom-agents), [Usage dashboard](https://www.notion.com/help/track-notion-credits-usage).
 
 ## API permissions are not all the same
 
@@ -450,11 +450,11 @@ Custom Agents require Business or Enterprise. Runs consume shared workspace Noti
 | Public connection | Each user authorizes OAuth and selects pages they have full access to share. Sharing a parent also grants access to its children. | An app installed by multiple users. |
 | Personal access token | A token acts with its creator’s permissions in one workspace; it does not use the connection page picker. | An individual’s script or trusted tool. |
 
-These are separate authorization models, not interchangeable setup instructions. [Authorization guide](https://developers.notion.com/guides/get-started/authorization), [Personal access tokens](https://developers.notion.com/guides/get-started/personal-access-tokens).
+These are separate authorization models, not interchangeable setup instructions. [Authorization guide](https://developers.notion.com/guides/authorization/overview), [Personal access tokens](https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens).
 
 For a narrowly scoped reader, an internal connection can have only **Read content** enabled and access to a designated page tree. Adding write capabilities and sharing pages are separate requirements. Access to a parent includes its children, which matters before sharing a broad team home page. [Connection capabilities](https://developers.notion.com/reference/capabilities).
 
-PAT creation also depends on membership and plan policy: guests and restricted members cannot create them; Free defaults to owners, Plus to all full members, and Business or Enterprise have administrator controls. A PAT loses page access when its creator does. Creators can revoke their own tokens in the Developer portal, while workspace administrators can revoke tokens through Connections; revocation immediately stops their use. [PAT administration](https://developers.notion.com/guides/get-started/personal-access-tokens).
+PAT creation also depends on membership and plan policy: guests and restricted members cannot create them; Free defaults to owners, Plus to all full members, and Business or Enterprise have administrator controls. A PAT loses page access when its creator does. Creators can revoke their own tokens in the Developer portal, while workspace administrators can revoke tokens through Connections; revocation immediately stops their use. [PAT administration](https://developers.notion.com/guides/connections-and-tokens/personal-access-tokens).
 
 ## Plan gates and limits that change the result
 

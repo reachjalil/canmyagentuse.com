@@ -151,7 +151,7 @@ resources:
     locator: "complete stable runtime dependency manifest"
   - id: xai-grok-bot-group-chat
     title: "xAI — Grok Bot Chat and Collaboration"
-    href: "https://docs.x.ai/grok-bot/chat-and-collaboration"
+    href: "https://docs.grok.com/grok-bot/chat-and-collaboration"
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -175,7 +175,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 Grok Bot chat documentation observation"
           observedAt: 2026-09-02
-          url: "https://docs.x.ai/grok-bot/chat-and-collaboration"
+          url: "https://docs.grok.com/grok-bot/chat-and-collaboration"
         environmentProfile: local-default
         qualifiers:
           - type: runtime

@@ -132,7 +132,7 @@ resources:
     locator: "Invoking Skills — Manual Invocation"
   - id: mistral-vibe-work-skills-invocation
     title: "Mistral Docs — Reuse work with Skills"
-    href: https://docs.mistral.ai/vibe/work/skills
+    href: https://docs.mistral.ai/vibe/work/web/skills
     kind: docs
     publisher: Mistral AI
     evidenceType: documented

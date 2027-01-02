@@ -83,7 +83,7 @@ resources:
     locator: "Interactive diff review and patching"
   - id: mistral-vibe-code-overview
     title: "Mistral Docs — Choose Chat, Work, or Code"
-    href: https://docs.mistral.ai/vibe/code/overview
+    href: https://docs.mistral.ai/vibe/code
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -206,7 +206,7 @@ resources:
     locator: "Progress Tab; Devin IDE; Integration and Workflow"
   - id: warp-code-review
     title: Warp — Code Review panel
-    href: https://docs.warp.dev/code/code-review
+    href: https://docs.warp.dev/code/code-review/
     kind: docs
     publisher: Warp
     evidenceType: documented

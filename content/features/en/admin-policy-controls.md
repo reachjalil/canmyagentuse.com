@@ -96,7 +96,7 @@ resources:
     locator: "Enterprise Policies for Extension Management; Windows Group Policies"
   - id: spacexai-grok-business-sharing-policy
     title: "SpaceXAI Docs — Manage Licenses and Users"
-    href: https://docs.x.ai/grok/management
+    href: https://docs.grok.com/grok/management
     kind: docs
     publisher: SpaceXAI
     evidenceType: documented
@@ -139,7 +139,7 @@ resources:
     kind: note
   - id: xai-grok-bot-team-controls
     title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -250,7 +250,7 @@ resources:
     locator: Organization-wide allow or block control and propagation timing
   - id: warp-admin-panel
     title: "Warp — Admin Panel for teams"
-    href: https://docs.warp.dev/enterprise/team-management/admin-panel
+    href: https://docs.warp.dev/enterprise/team-management/admin-panel/
     kind: docs
     publisher: "Warp"
     evidenceType: documented

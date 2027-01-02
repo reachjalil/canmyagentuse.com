@@ -97,7 +97,7 @@ resources:
     locator: "/copy-context and /save"
   - id: openai-chatgpt-web-data-export
     title: "OpenAI — Exporting your ChatGPT history and data"
-    href: https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data.csv
+    href: https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -212,7 +212,7 @@ resources:
     locator: "export; import"
   - id: warp-block-actions
     title: "Warp — Block Actions"
-    href: https://docs.warp.dev/terminal/blocks/block-actions
+    href: https://docs.warp.dev/terminal/blocks/block-actions/
     kind: docs
     publisher: "Warp"
     evidenceType: documented
@@ -244,7 +244,7 @@ resources:
     locator: "Chat: Export Chat... command and Copy All Markdown"
   - id: claude-code-export-command
     title: "Anthropic — Claude Code commands reference"
-    href: "https://code.claude.com/docs/en/cli-usage"
+    href: "https://code.claude.com/docs/en/cli-reference"
     kind: docs
     publisher: Anthropic
     evidenceType: documented
@@ -321,7 +321,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 Claude Code export documentation observation"
           observedAt: 2026-09-02
-          url: "https://code.claude.com/docs/en/cli-usage"
+          url: "https://code.claude.com/docs/en/cli-reference"
         environmentProfile: local-default
         qualifiers:
           - type: format

@@ -40,7 +40,7 @@ resources:
     kind: note
   - id: xai-grok-files-faq
     title: xAI — Grok files and data FAQ
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -48,7 +48,7 @@ resources:
     locator: Files & Data
   - id: xai-grok-bot-files
     title: xAI — Grok Bot files and results
-    href: https://docs.x.ai/grok-bot/files-and-results
+    href: https://docs.grok.com/grok-bot/files-and-results
     kind: docs
     publisher: xAI
     evidenceType: documented

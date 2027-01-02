@@ -192,7 +192,7 @@
     {
       "id": "about",
       "title": "About Canva MCP",
-      "href": "https://www.canva.dev/docs/mcp/",
+      "href": "https://www.canva.dev/docs/apps/mcp/",
       "publisher": "Canva",
       "reviewedAt": "2026-09-21"
     },
@@ -206,42 +206,42 @@
     {
       "id": "tools",
       "title": "MCP tools and rate limits",
-      "href": "https://www.canva.dev/docs/mcp/tools/",
+      "href": "https://www.canva.dev/docs/apps/mcp/tools/",
       "publisher": "Canva",
       "reviewedAt": "2026-09-21"
     },
     {
       "id": "generate",
       "title": "generate-design",
-      "href": "https://www.canva.dev/docs/mcp/tools/generate-design/",
+      "href": "https://www.canva.dev/docs/apps/mcp/tools/generate-design/",
       "publisher": "Canva",
       "reviewedAt": "2026-09-21"
     },
     {
       "id": "candidate",
       "title": "create-design-from-candidate",
-      "href": "https://www.canva.dev/docs/mcp/tools/create-design-from-candidate/",
+      "href": "https://www.canva.dev/docs/apps/mcp/tools/create-design-from-candidate/",
       "publisher": "Canva",
       "reviewedAt": "2026-09-21"
     },
     {
       "id": "edit",
       "title": "start-editing-transaction",
-      "href": "https://www.canva.dev/docs/mcp/tools/start-editing-transaction/",
+      "href": "https://www.canva.dev/docs/apps/mcp/tools/start-editing-transaction/",
       "publisher": "Canva",
       "reviewedAt": "2026-09-21"
     },
     {
       "id": "commit",
       "title": "commit-editing-transaction",
-      "href": "https://www.canva.dev/docs/mcp/tools/commit-editing-transaction/",
+      "href": "https://www.canva.dev/docs/apps/mcp/tools/commit-editing-transaction/",
       "publisher": "Canva",
       "reviewedAt": "2026-09-21"
     },
     {
       "id": "export",
       "title": "export-design",
-      "href": "https://www.canva.dev/docs/mcp/tools/export-design/",
+      "href": "https://www.canva.dev/docs/apps/mcp/tools/export-design/",
       "publisher": "Canva",
       "reviewedAt": "2026-09-21"
     },
@@ -316,25 +316,25 @@ Canva fits a visual task with a visible finish line: a saved design and one file
 
 > Make three candidates for the announcement I describe. Show me the links and wait. After I pick one, save that design, return its id and edit URL, and export a single PDF. Stop if the connected account cannot edit or the export asks for a license.
 
-`generate-design` returns a job whose result lists candidates, each with a candidate id, a URL, and thumbnails. Canva’s tool page says to present those candidates for a person to choose rather than auto-selecting. `create-design-from-candidate` then needs both the chosen candidate id and the generation job’s top-level id. The saved design summary includes an id plus edit and view URLs. [generate-design](https://www.canva.dev/docs/mcp/tools/generate-design/), [create-design-from-candidate](https://www.canva.dev/docs/mcp/tools/create-design-from-candidate/).
+`generate-design` returns a job whose result lists candidates, each with a candidate id, a URL, and thumbnails. Canva’s tool page says to present those candidates for a person to choose rather than auto-selecting. `create-design-from-candidate` then needs both the chosen candidate id and the generation job’s top-level id. The saved design summary includes an id plus edit and view URLs. [generate-design](https://www.canva.dev/docs/apps/mcp/tools/generate-design/), [create-design-from-candidate](https://www.canva.dev/docs/apps/mcp/tools/create-design-from-candidate/).
 
 Thumbnail URLs may redirect and are not always directly embeddable. Follow the redirect before treating a thumbnail as the exported file.
 
 ## Uncommitted edits are discarded
 
-Editing is three tools: start a transaction, perform operations, then commit. The transaction response includes element ids for text and fills. Those ids are the inputs for later edits; they do not come from `get-design-content`. If the transaction is never committed, Canva says the edits are discarded. A commit can also fail when someone edits the same design in the browser during the transaction. Retrying that same transaction does not help, because its snapshot is stale. Cancel it, start a new transaction, re-apply the changes, and commit. [start-editing-transaction](https://www.canva.dev/docs/mcp/tools/start-editing-transaction/), [commit-editing-transaction](https://www.canva.dev/docs/mcp/tools/commit-editing-transaction/).
+Editing is three tools: start a transaction, perform operations, then commit. The transaction response includes element ids for text and fills. Those ids are the inputs for later edits; they do not come from `get-design-content`. If the transaction is never committed, Canva says the edits are discarded. A commit can also fail when someone edits the same design in the browser during the transaction. Retrying that same transaction does not help, because its snapshot is stale. Cancel it, start a new transaction, re-apply the changes, and commit. [start-editing-transaction](https://www.canva.dev/docs/apps/mcp/tools/start-editing-transaction/), [commit-editing-transaction](https://www.canva.dev/docs/apps/mcp/tools/commit-editing-transaction/).
 
-`perform-editing-operations` is limited to **50 requests per minute**. Starting and committing a transaction are **20 per minute**. [MCP tools and rate limits](https://www.canva.dev/docs/mcp/tools/).
+`perform-editing-operations` is limited to **50 requests per minute**. Starting and committing a transaction are **20 per minute**. [MCP tools and rate limits](https://www.canva.dev/docs/apps/mcp/tools/).
 
 ## An export job can succeed and still be unusable
 
-`export-design` wraps the result in a job. On success, `urls` holds the download links. Those signed URLs expire, and Canva says to use them immediately rather than store or share them. Keep the job id and status beside the design id. [export-design](https://www.canva.dev/docs/mcp/tools/export-design/).
+`export-design` wraps the result in a job. On success, `urls` holds the download links. Those signed URLs expire, and Canva says to use them immediately rather than store or share them. Keep the job id and status beside the design id. [export-design](https://www.canva.dev/docs/apps/mcp/tools/export-design/).
 
-Export is listed for every plan, with a quality split: Free gets standard quality, and Pro and above add lossless PNG, transparent backgrounds, and premium-element export. On every plan, a design that contains premium elements may fail with `license_required`. That error is about the elements in the file, not proof that the design was never created. [MCP tools and rate limits](https://www.canva.dev/docs/mcp/tools/).
+Export is listed for every plan, with a quality split: Free gets standard quality, and Pro and above add lossless PNG, transparent backgrounds, and premium-element export. On every plan, a design that contains premium elements may fail with `license_required`. That error is about the elements in the file, not proof that the design was never created. [MCP tools and rate limits](https://www.canva.dev/docs/apps/mcp/tools/).
 
 ## “All plans” does not cover every brand tool
 
-The access page groups capabilities this way: generation, editing, search, exports, comments, and asset uploads on all plans; resizing on Pro and above; autofill, brand kits, and brand templates on Enterprise. The tools table is finer. `resize-design` is Pro and above at 20 requests per minute. `autofill-design` and `get-brand-template-dataset` are Enterprise only. `search-brand-templates`, `list-brand-kits`, and `create-design-from-brand-template` are listed as Pro and above. Treat the tools table as the specific gate, and re-check the account before a workflow depends on brand kits, because the access summary describes that area more coarsely. [Access and permissions](https://www.canva.dev/docs/apps/mcp/access/), [MCP tools and rate limits](https://www.canva.dev/docs/mcp/tools/).
+The access page groups capabilities this way: generation, editing, search, exports, comments, and asset uploads on all plans; resizing on Pro and above; autofill, brand kits, and brand templates on Enterprise. The tools table is finer. `resize-design` is Pro and above at 20 requests per minute. `autofill-design` and `get-brand-template-dataset` are Enterprise only. `search-brand-templates`, `list-brand-kits`, and `create-design-from-brand-template` are listed as Pro and above. Treat the tools table as the specific gate, and re-check the account before a workflow depends on brand kits, because the access summary describes that area more coarsely. [Access and permissions](https://www.canva.dev/docs/apps/mcp/access/), [MCP tools and rate limits](https://www.canva.dev/docs/apps/mcp/tools/).
 
 Compare [Figma](/products/figma) when the job is to read an existing design file and implement a selected frame. Canva’s reviewed path is generation and export inside Canva. These guides do not rank design quality.
 

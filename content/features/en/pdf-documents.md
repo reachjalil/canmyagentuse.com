@@ -102,7 +102,7 @@ resources:
     locator: "PDF extension and MIME mapping plus model-facing file-part conversion at lines 57–67, 106–125, 164–182, and 408–418"
   - id: openai-chatgpt-desktop-work-file-context
     title: "OpenAI — ChatGPT Work and Codex"
-    href: https://help.openai.com/en/articles/20001275
+    href: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -110,7 +110,7 @@ resources:
     locator: "Start on desktop — add files and constraints"
   - id: openai-chatgpt-desktop-pdf-uploads
     title: "OpenAI — File Uploads FAQ"
-    href: https://help.openai.com/en/articles/8555545-file-uploads-faq
+    href: https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -118,7 +118,7 @@ resources:
     locator: "PDF examples; file restrictions; embedded images"
   - id: openai-chatgpt-web-file-uploads
     title: "OpenAI — File Uploads FAQ"
-    href: https://help.openai.com/en/articles/8555545-file-uploads-faq
+    href: https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -142,7 +142,7 @@ resources:
     locator: "Adding files, supported file examples"
   - id: xai-grok-files-faq
     title: xAI — Grok files and data FAQ
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -150,7 +150,7 @@ resources:
     locator: Files & Data
   - id: xai-grok-bot-files
     title: xAI — Grok Bot files and results
-    href: https://docs.x.ai/grok-bot/files-and-results
+    href: https://docs.grok.com/grok-bot/files-and-results
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -174,7 +174,7 @@ resources:
     locator: Upload files; file processing
   - id: mistral-vibe-files
     title: Mistral Docs — Work with Files and Canvas
-    href: https://docs.mistral.ai/vibe/work/files-and-canvas
+    href: https://docs.mistral.ai/vibe/work/web/files-and-canvas
     kind: docs
     publisher: Mistral AI
     evidenceType: documented

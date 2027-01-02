@@ -44,7 +44,7 @@ resources:
     kind: note
   - id: openai-ekm-overview
     title: OpenAI — Enterprise Key Management overview
-    href: https://help.openai.com/en/articles/20000943
+    href: https://help.openai.com/en/articles/20000943-openai-enterprise-key-management-ekm-overview
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -83,7 +83,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 OpenAI Enterprise Key Management documentation observation"
           observedAt: 2026-09-02
-          url: "https://help.openai.com/en/articles/20000943"
+          url: "https://help.openai.com/en/articles/20000943-openai-enterprise-key-management-ekm-overview"
         environmentProfile: enterprise-managed
         qualifiers:
           - type: plan
@@ -103,7 +103,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 OpenAI Enterprise Key Management documentation observation"
           observedAt: 2026-09-02
-          url: "https://help.openai.com/en/articles/20000943"
+          url: "https://help.openai.com/en/articles/20000943-openai-enterprise-key-management-ekm-overview"
         environmentProfile: enterprise-managed
         qualifiers:
           - type: plan

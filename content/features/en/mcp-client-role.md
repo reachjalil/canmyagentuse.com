@@ -309,7 +309,7 @@ resources:
     kind: spec
   - id: xai-grok-bot-team-mcp
     title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -325,7 +325,7 @@ resources:
     locator: Grok Bot
   - id: xai-grok-web-mcp
     title: xAI — Grok connectors
-    href: https://docs.x.ai/grok/connectors
+    href: https://docs.grok.com/grok/connectors
     kind: docs
     publisher: xAI
     evidenceType: documented

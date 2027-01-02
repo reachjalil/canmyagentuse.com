@@ -196,7 +196,7 @@ resources:
     locator: "How it works, protocol support, available tools and approvals"
   - id: xai-grok-custom-mcp-tunneling
     title: "xAI — Custom MCP Server Tunneling"
-    href: https://docs.x.ai/grok/connectors/custom-mcp-tunneling
+    href: https://docs.grok.com/grok/connectors/custom-mcp-tunneling
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -204,7 +204,7 @@ resources:
     locator: "Authentication still applies; OAuth or API keys flow"
   - id: xai-grok-bot-teams-enterprise
     title: "xAI — Grok Bot for teams and enterprises"
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented

@@ -128,7 +128,7 @@ resources:
     locator: "Skills overview — progressive disclosure"
   - id: mistral-vibe-work-skills-progressive
     title: "Mistral Docs — Reuse work with Skills"
-    href: https://docs.mistral.ai/vibe/work/skills
+    href: https://docs.mistral.ai/vibe/work/web/skills
     kind: docs
     publisher: Mistral AI
     evidenceType: documented

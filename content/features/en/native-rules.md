@@ -200,7 +200,7 @@ resources:
     locator: "Instruction Files; Custom Review Rules; REVIEW.md"
   - id: microsoft-copilot-notebook-custom-instructions-2026-02
     title: "Provide custom instructions for your Microsoft Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook"
     kind: docs
     publisher: "Microsoft"
     evidenceType: documented

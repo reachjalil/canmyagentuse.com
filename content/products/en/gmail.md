@@ -246,7 +246,7 @@
     {
       "id": "quota",
       "title": "Gmail API and MCP usage limits",
-      "href": "https://developers.google.com/workspace/gmail/api/reference/quota",
+      "href": "https://developers.google.com/workspace/gmail/api/guides/quotas",
       "publisher": "Google",
       "reviewedAt": "2026-09-06"
     },

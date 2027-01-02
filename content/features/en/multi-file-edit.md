@@ -73,7 +73,7 @@ resources:
     locator: "Autonomously plan and execute multi-step development tasks across project files"
   - id: mistral-vibe-code-multi-file
     title: "Mistral Docs — Choose Chat, Work, or Code"
-    href: https://docs.mistral.ai/vibe/code/overview
+    href: https://docs.mistral.ai/vibe/code
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -196,7 +196,7 @@ resources:
     locator: "Devin extracts, builds, and verifies; Opens a PR; New files and Updated"
   - id: warp-code-multi-file
     title: Warp — Code overview
-    href: https://docs.warp.dev/code/overview
+    href: https://docs.warp.dev/code/overview/
     kind: docs
     publisher: Warp
     evidenceType: documented

@@ -346,7 +346,7 @@
     {
       "id": "quota",
       "title": "Usage limits",
-      "href": "https://developers.google.com/workspace/drive/api/guides/limits",
+      "href": "https://developers.google.com/workspace/drive/api/guides/quotas",
       "publisher": "Google for Developers",
       "reviewedAt": "2026-09-06"
     },

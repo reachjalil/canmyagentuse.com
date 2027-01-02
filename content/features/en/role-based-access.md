@@ -122,7 +122,7 @@ resources:
     publisher: NIST
     reviewedAt: 2026-08-28
   - title: OpenAI — Role-based access controls for ChatGPT Enterprise
-    href: https://help.openai.com/en/articles/11750701-rbac
+    href: https://help.openai.com/en/articles/11750701-managing-feature-access-with-role-based-access-control-in-chatgpt
     kind: docs
     publisher: OpenAI
     reviewedAt: 2026-08-28
@@ -192,7 +192,7 @@ resources:
     locator: User access by organizational unit or configuration group
   - id: warp-roles-permissions
     title: "Warp — Roles and permissions"
-    href: https://docs.warp.dev/enterprise/team-management/roles-and-permissions
+    href: https://docs.warp.dev/enterprise/team-management/roles-and-permissions/
     kind: docs
     publisher: "Warp"
     evidenceType: documented
@@ -208,7 +208,7 @@ resources:
     locator: "Creating and assigning roles; organization and account roles"
   - id: xai-grok-bot-teams-enterprise
     title: "xAI — Grok Bot for teams and enterprises"
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -216,7 +216,7 @@ resources:
     locator: "Admins manage Grok Bot from the Grok Bot page of the Cursor dashboard: network policy, team rules, setup scripts, organization-wide off switch"
   - id: spacexai-grok-organization-rbac
     title: "SpaceXAI Docs — Organization Management"
-    href: https://docs.x.ai/grok/organization
+    href: https://docs.grok.com/grok/organization
     kind: docs
     publisher: SpaceXAI
     evidenceType: documented

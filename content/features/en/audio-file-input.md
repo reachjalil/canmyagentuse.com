@@ -41,7 +41,7 @@ resources:
     kind: note
   - id: xai-grok-files-faq
     title: xAI — Grok files and data FAQ
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -49,7 +49,7 @@ resources:
     locator: Files & Data
   - id: xai-grok-bot-files
     title: xAI — Grok Bot files and results
-    href: https://docs.x.ai/grok-bot/files-and-results
+    href: https://docs.grok.com/grok-bot/files-and-results
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -81,7 +81,7 @@ resources:
     locator: Injecting file content with @{...}; multimodal support
   - id: microsoft-copilot-notebook-references-2026-06
     title: "Add references to your Microsoft Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/add-references-to-your-microsoft-365-copilot-notebook"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-references-to-your-microsoft-365-copilot-notebook"
     kind: docs
     publisher: "Microsoft"
     evidenceType: documented

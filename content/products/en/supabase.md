@@ -216,7 +216,7 @@
     {
       "id": "enterprise-auth",
       "title": "Supabase Enterprise MCP authentication and access removal",
-      "href": "https://supabase.com/docs/guides/platform/sso/enterprise-mcp-authentication",
+      "href": "https://supabase.com/docs/guides/platform/sso/enterprise-mcp-authorization",
       "publisher": "Supabase",
       "reviewedAt": "2026-09-04"
     },
@@ -370,4 +370,4 @@ Have the agent prepare a migration file, expected schema change and verification
 
 Revoking an OAuth integration's access invalidates its access tokens and prevents refresh; integrations must handle the resulting unauthorized responses. Manage PATs separately through account Access Tokens settings. [OAuth revocation](https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration), [token management](https://supabase.com/docs/reference/api/introduction).
 
-Team and Enterprise organizations with SSO can configure centrally managed MCP authorization when the identity provider and client support it. An organization owner can remove a client through Authorized Apps to revoke access across the organization; removing a member ends that person's access. This managed route requires prior administrator configuration. [Enterprise MCP authentication](https://supabase.com/docs/guides/platform/sso/enterprise-mcp-authentication).
+Team and Enterprise organizations with SSO can configure centrally managed MCP authorization when the identity provider and client support it. An organization owner can remove a client through Authorized Apps to revoke access across the organization; removing a member ends that person's access. This managed route requires prior administrator configuration. [Enterprise MCP authentication](https://supabase.com/docs/guides/platform/sso/enterprise-mcp-authorization).

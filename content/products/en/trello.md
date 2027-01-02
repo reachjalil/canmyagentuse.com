@@ -154,7 +154,7 @@
     {
       "id": "mcp-product",
       "title": "Connect Trello to your AI tools",
-      "href": "https://www.trello.com/mcp",
+      "href": "https://trello.com/mcp",
       "publisher": "Trello",
       "reviewedAt": "2026-09-06"
     },
@@ -304,7 +304,7 @@ Free Workspaces are limited to 10 collaborators. Paid plans raise that limit. No
 
 Do not treat these as one product.
 
-**Trello MCP** at `https://mcp.trello.com/v1` is the Trello data route for external AI clients. Authentication is OAuth 2.0. At launch, each connection supports one workspace; multi-workspace support is planned. Trello says it works with any MCP-capable app. ChatGPT and Claude have listing pages; other clients add the URL manually. [Connect Trello to AI Assistants with Trello MCP](https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/), [Connect Trello to your AI tools](https://www.trello.com/mcp).
+**Trello MCP** at `https://mcp.trello.com/v1` is the Trello data route for external AI clients. Authentication is OAuth 2.0. At launch, each connection supports one workspace; multi-workspace support is planned. Trello says it works with any MCP-capable app. ChatGPT and Claude have listing pages; other clients add the URL manually. [Connect Trello to AI Assistants with Trello MCP](https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/), [Connect Trello to your AI tools](https://trello.com/mcp).
 
 Trello MCP works on **all Trello plans**, including Free. Creating focus time in Planner requires Premium or Enterprise. Reading connected Google or Outlook calendar events in Planner is documented more broadly.
 

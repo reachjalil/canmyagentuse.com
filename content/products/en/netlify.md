@@ -197,7 +197,7 @@
     {
       "id": "plans",
       "title": "Credit-based pricing plans",
-      "href": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "href": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
       "publisher": "Netlify Docs",
       "reviewedAt": "2026-09-06"
     },
@@ -316,7 +316,7 @@ Revoke CLI access under Authorized applications, or delete unused personal token
 
 ## Credits and plans
 
-Accounts created on or after September 4, 2025 use credit-based plans. Free is $0 with **300 credits a month** and a hard limit. Personal is $9 a month. Pro starts at $20. Production deploys consume **15 credits**; deploy previews, branch deploys, and failed deploys are not metered that way. Free cannot buy extra credits. Personal and Pro Team Owners buy credit packs or enable auto recharge in Usage & billing. No reviewed page establishes that an external agent can complete those purchases. [Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/).
+Accounts created on or after September 4, 2025 use credit-based plans. Free is $0 with **300 credits a month** and a hard limit. Personal is $9 a month. Pro starts at $20. Production deploys consume **15 credits**; deploy previews, branch deploys, and failed deploys are not metered that way. Free cannot buy extra credits. Personal and Pro Team Owners buy credit packs or enable auto recharge in Usage & billing. No reviewed page establishes that an external agent can complete those purchases. [Credit-based pricing plans](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/).
 
 ## Sources
 

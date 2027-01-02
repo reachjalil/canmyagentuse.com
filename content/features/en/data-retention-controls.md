@@ -100,7 +100,7 @@ resources:
     locator: "Transcript path, permissions, and pruning"
   - id: openai-chatgpt-desktop-retention
     title: "OpenAI — Chat and File Retention Policies in ChatGPT"
-    href: https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt
+    href: https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -108,7 +108,7 @@ resources:
     locator: "Chats; Temporary Chats; Files; Custom GPTs and projects"
   - id: openai-chatgpt-web-retention
     title: "OpenAI — Chat and File Retention Policies in ChatGPT"
-    href: https://help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt
+    href: https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -191,7 +191,7 @@ resources:
     kind: note
   - id: xai-grok-bot-privacy
     title: xAI — Grok Bot approvals, security, and privacy
-    href: https://docs.x.ai/grok-bot/approvals-security-and-privacy
+    href: https://docs.grok.com/grok-bot/approvals-security-and-privacy
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -263,7 +263,7 @@ resources:
     locator: "Data retention and access"
   - id: warp-security-retention
     title: "Warp — Security overview"
-    href: https://docs.warp.dev/enterprise/security-and-compliance/security-overview
+    href: https://docs.warp.dev/enterprise/security-and-compliance/security-overview/
     kind: docs
     publisher: "Warp"
     evidenceType: documented

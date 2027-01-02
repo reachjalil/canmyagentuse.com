@@ -111,7 +111,7 @@ resources:
     locator: "Schedule prompts with /every and /after"
   - id: mistral-vibe-work-scheduled-tasks
     title: "Mistral Docs — Schedule tasks"
-    href: https://docs.mistral.ai/vibe/work/scheduled-tasks
+    href: https://docs.mistral.ai/vibe/work/web/scheduled-tasks
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -207,7 +207,7 @@ resources:
     locator: "What you need; Schedule an action; Pause or resume; Edit or delete"
   - id: xai-grok-bot-routines
     title: xAI — Grok Bot skills and routines
-    href: https://docs.x.ai/grok-bot/skills-routines-and-automations
+    href: https://docs.grok.com/grok-bot/skills-routines-and-automations
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -222,7 +222,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: anthropic-claude-code-routines
     title: Anthropic — Automate work with routines
-    href: https://code.claude.com/docs/en/web-scheduled-tasks
+    href: https://code.claude.com/docs/en/routines
     kind: docs
     publisher: Anthropic
     evidenceType: documented

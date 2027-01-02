@@ -37,7 +37,7 @@ issues: []
 resources:
   - id: openai-chatgpt-desktop-voice
     title: "OpenAI — ChatGPT Voice"
-    href: https://help.openai.com/en/articles/20001274
+    href: https://help.openai.com/en/articles/20001274-chatgpt-voice
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -45,7 +45,7 @@ resources:
     locator: "Overview; Voice options; Desktop Chat availability; interruption FAQ"
   - id: openai-chatgpt-web-voice
     title: "OpenAI — ChatGPT Voice"
-    href: https://help.openai.com/en/articles/20001274
+    href: https://help.openai.com/en/articles/20001274-chatgpt-voice
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -55,7 +55,7 @@ resources:
     href: /methodology
     kind: note
   - title: OpenAI — Realtime API reference
-    href: https://platform.openai.com/docs/api-reference/realtime
+    href: https://developers.openai.com/api/reference/resources/realtime
     kind: docs
     publisher: OpenAI
     reviewedAt: 2026-08-28
@@ -77,7 +77,7 @@ resources:
     locator: Web and Claude Desktop; hands-free and push-to-talk modes
   - id: mistral-vibe-voice-mode
     title: Mistral Docs — Use Voice mode
-    href: https://docs.mistral.ai/vibe/work/voice-mode
+    href: https://docs.mistral.ai/vibe/work/web/voice-mode
     kind: docs
     publisher: Mistral
     evidenceType: documented

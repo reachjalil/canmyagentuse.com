@@ -58,7 +58,7 @@ resources:
     locator: "Tool permissions, allowlists, and Autopilot autonomous mode"
   - id: xai-grok-bot-teams-enterprise
     title: "xAI — Grok Bot for teams and enterprises"
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -66,7 +66,7 @@ resources:
     locator: "Human approval gates; Auto Review evaluates sensitive actions"
   - id: xai-grok-bot-group-chat
     title: "xAI — Grok Bot Chat and Collaboration"
-    href: https://docs.x.ai/grok-bot/chat-and-collaboration
+    href: https://docs.grok.com/grok-bot/chat-and-collaboration
     kind: docs
     publisher: xAI
     evidenceType: documented

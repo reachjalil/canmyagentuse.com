@@ -58,14 +58,14 @@
     {"title": "Retire access and reconcile spending", "actor": "You", "detail": "Remove an unused MCP connection and have an authorized team administrator delete unused API keys. Check account billing and any active Agent runs separately; removing a local configuration is not cancellation evidence."}
   ],
   "sources": [
-    {"id": "mcp", "title": "Web Search MCP", "href": "https://exa.ai/docs/reference/exa-mcp", "publisher": "Exa", "reviewedAt": "2026-09-11"},
+    {"id": "mcp", "title": "Web Search MCP", "href": "https://exa.ai/docs/get-started/exa-mcp", "publisher": "Exa", "reviewedAt": "2026-09-11"},
     {"id": "search", "title": "Search API reference", "href": "https://exa.ai/docs/reference/search", "publisher": "Exa", "reviewedAt": "2026-09-11"},
     {"id": "agent", "title": "Exa Agent", "href": "https://exa.ai/docs/reference/agent-api-guide", "publisher": "Exa", "reviewedAt": "2026-09-11"},
-    {"id": "pricing", "title": "Pricing", "href": "https://exa.ai/docs/reference/pricing", "publisher": "Exa", "reviewedAt": "2026-09-11"},
-    {"id": "billing", "title": "Billing", "href": "https://exa.ai/docs/reference/billing", "publisher": "Exa", "reviewedAt": "2026-09-11"},
+    {"id": "pricing", "title": "Pricing", "href": "https://exa.ai/docs/admin/pricing", "publisher": "Exa", "reviewedAt": "2026-09-11"},
+    {"id": "billing", "title": "Billing", "href": "https://exa.ai/docs/admin/billing", "publisher": "Exa", "reviewedAt": "2026-09-11"},
     {"id": "limits", "title": "Rate Limits", "href": "https://exa.ai/docs/reference/rate-limits", "publisher": "Exa", "reviewedAt": "2026-09-11"},
     {"id": "x402", "title": "Pay with x402", "href": "https://exa.ai/docs/reference/x402-guide", "publisher": "Exa", "reviewedAt": "2026-09-11"},
-    {"id": "search-skill", "title": "Exa Search agent skill", "href": "https://exa.ai/docs/reference/agent-skills/exa-search", "publisher": "Exa", "reviewedAt": "2026-09-11"},
+    {"id": "search-skill", "title": "Exa Search agent skill", "href": "https://exa.ai/docs/get-started/agent-skills/exa-search", "publisher": "Exa", "reviewedAt": "2026-09-11"},
     {"id": "delete-key", "title": "Delete API Key", "href": "https://exa.ai/docs/reference/team-management/delete-api-key", "publisher": "Exa", "reviewedAt": "2026-09-11"}
   ],
   "locale": "en",
@@ -95,11 +95,11 @@ Search discovery and reading a known page are distinct steps. Exa’s Search API
 
 ## Free search and paid research have different boundaries
 
-Hosted MCP is the lightest documented starting point. For a larger job, `agent_run` requires authentication. A long-running call can return a run ID while work continues; keep that ID and resume readback instead of launching a duplicate job. The final research response includes grounding citations. [MCP guide](https://exa.ai/docs/reference/exa-mcp), [Agent guide](https://exa.ai/docs/reference/agent-api-guide).
+Hosted MCP is the lightest documented starting point. For a larger job, `agent_run` requires authentication. A long-running call can return a run ID while work continues; keep that ID and resume readback instead of launching a duplicate job. The final research response includes grounding citations. [MCP guide](https://exa.ai/docs/get-started/exa-mcp), [Agent guide](https://exa.ai/docs/reference/agent-api-guide).
 
 The reviewed API limits list **10 queries per second for Search** and **100 for Contents**. These are API defaults, not a promise about the anonymous MCP allowance. [Rate limits](https://exa.ai/docs/reference/rate-limits).
 
-Exa lists pay-as-you-go account credits and different prices for search, extra results, summaries and Agent effort levels. Set a budget for the actual operation. Its billing page says an auto-recharge monthly maximum of **zero or blank means unlimited**; do not treat zero as a spending lock. [Pricing](https://exa.ai/docs/reference/pricing), [Billing](https://exa.ai/docs/reference/billing).
+Exa lists pay-as-you-go account credits and different prices for search, extra results, summaries and Agent effort levels. Set a budget for the actual operation. Its billing page says an auto-recharge monthly maximum of **zero or blank means unlimited**; do not treat zero as a spending lock. [Pricing](https://exa.ai/docs/admin/pricing), [Billing](https://exa.ai/docs/admin/billing).
 
 ## No API key can still mean a paid request
 

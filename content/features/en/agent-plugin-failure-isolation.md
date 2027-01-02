@@ -39,7 +39,7 @@ resources:
     kind: spec
   - id: anthropic-claude-code-plugin-validation
     title: Anthropic — Create and distribute a Claude Code plugin marketplace
-    href: https://code.claude.com/docs/en/plugin-marketplaces
+    href: https://code.claude.com/docs/en/plugins/create-marketplace
     kind: docs
     publisher: Anthropic
     evidenceType: documented

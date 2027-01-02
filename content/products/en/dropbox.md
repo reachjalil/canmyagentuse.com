@@ -173,7 +173,7 @@
     {
       "id": "oauth",
       "title": "Dropbox OAuth Guide",
-      "href": "https://developers.dropbox.com/oauth-guide",
+      "href": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
       "publisher": "Dropbox Platform Team",
       "reviewedAt": "2026-09-06"
     },
@@ -391,7 +391,7 @@ Dropbox is a good fit for a bounded file task after a person has connected an ex
 
 Dropbox’s help describes creating an account on dropbox.com with email, name, password, and agreement to Dropbox terms, or signing up from the desktop or mobile app. The same article says you can continue with a 2 GB Dropbox Basic plan or choose a paid plan. That is an account prerequisite, not proof that an agent can create an account. [How to create and set up a Dropbox account](https://help.dropbox.com/account-access/create-account).
 
-For an API integration, register one app in the Dropbox App Console, choose Scoped access, choose App Folder unless the task needs existing files across the account, and select only the scopes the first task needs. Dropbox OAuth 2.0 returns a short-lived access token. Apps that must call the API while the user is away need `token_access_type=offline` so the token endpoint also returns a refresh token. Generated tokens in the App Console are only for the developer’s own account. [OAuth Guide](https://developers.dropbox.com/oauth-guide); [App Console](https://www.dropbox.com/developers/apps).
+For an API integration, register one app in the Dropbox App Console, choose Scoped access, choose App Folder unless the task needs existing files across the account, and select only the scopes the first task needs. Dropbox OAuth 2.0 returns a short-lived access token. Apps that must call the API while the user is away need `token_access_type=offline` so the token endpoint also returns a refresh token. Generated tokens in the App Console are only for the developer’s own account. [OAuth Guide](https://docs.dropboxapi.com/dropbox-api/docs/oauth); [App Console](https://www.dropbox.com/developers/apps).
 
 The scope is the real data boundary. `files.metadata.read` is the documented scope for `files/list_folder` and `files/get_metadata`. `files.content.read` is required to download; `files.content.write` is required to upload. App Folder limits the app to its own folder under Apps; Full Dropbox covers the user’s account. Asking an agent to “look at one file” does not turn a Full Dropbox grant into a one-file token. [files/list_folder](https://www.dropbox.com/developers/documentation/http/documentation#files-list_folder); [files/download](https://www.dropbox.com/developers/documentation/http/documentation#files-download); [files/upload](https://www.dropbox.com/developers/documentation/http/documentation#files-upload).
 

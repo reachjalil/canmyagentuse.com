@@ -109,7 +109,7 @@ resources:
     locator: "External registries – remote sources that provide access to published skills; Manage External Registries"
   - id: xai-grok-bot-skills-marketplace
     title: xAI — Grok Bot skills and routines
-    href: https://docs.x.ai/grok-bot/skills-routines-and-automations
+    href: https://docs.grok.com/grok-bot/skills-routines-and-automations
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -125,7 +125,7 @@ resources:
     locator: Universal plugin directory
   - id: anthropic-claude-code-discover-plugins
     title: Anthropic — Discover and install Claude Code plugins
-    href: https://code.claude.com/docs/en/discover-plugins
+    href: https://code.claude.com/docs/en/plugins/install
     kind: docs
     publisher: Anthropic
     evidenceType: documented

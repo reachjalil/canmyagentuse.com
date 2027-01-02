@@ -44,7 +44,7 @@ issues: []
 resources:
   - id: xai-grok-bot-group-chat
     title: "xAI — Grok Bot Chat and Collaboration"
-    href: https://docs.x.ai/grok-bot/chat-and-collaboration
+    href: https://docs.grok.com/grok-bot/chat-and-collaboration
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -52,7 +52,7 @@ resources:
     locator: "Redirect work in progress; Stop now command"
   - id: xai-grok-bot-teams-enterprise
     title: "xAI — Grok Bot for teams and enterprises"
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -60,7 +60,7 @@ resources:
     locator: "Admins can terminate a member's computer from the Grok Bot page"
   - id: github-copilot-cli-cancel
     title: "GitHub Copilot CLI — Cancel and roll back"
-    href: https://docs.github.com/en/copilot/concepts/agents/copilot-cli/cancel-and-roll-back
+    href: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes
     kind: docs
     publisher: GitHub
     evidenceType: documented

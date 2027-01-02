@@ -104,7 +104,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: xai-grok-bot-computer
     title: xAI — Grok Bot computer and apps
-    href: https://docs.x.ai/grok-bot/computer-and-apps
+    href: https://docs.grok.com/grok-bot/computer-and-apps
     kind: docs
     publisher: xAI
     evidenceType: documented
