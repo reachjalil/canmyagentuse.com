@@ -72,6 +72,22 @@ describe("searchable references", () => {
       "/features/mcp-tools"
     );
   });
+  it("prioritizes a matching feature over words split across titles and documents", () => {
+    const client = {
+      ...doc,
+      feature: { slug: "mcp-client-role", title: "MCP client role" },
+      locator: "Configure a server",
+    };
+    const rowsWithClient = [client, rows[1]];
+    const found = sourceGroups(rowsWithClient, names, { q: "role server" });
+    expect(found[0].records.map((row) => row.feature.slug)).toEqual([
+      "mcp-server-role",
+    ]);
+    expect(
+      sourceGroups(rowsWithClient, names, { q: "configure server" })[0]
+        .records[0].feature.slug
+    ).toBe("mcp-client-role");
+  });
   it("requires every selected facet to apply to the same record and the same client", () => {
     expect(
       sourceGroups(rows, names, { q: "server", agent: "first" })

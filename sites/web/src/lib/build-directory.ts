@@ -19,6 +19,7 @@ interface Entry extends DirectoryRow {
   subtitle: string;
   description?: string;
   vendor?: string;
+  aliases?: string;
   counts: Record<SupportStatus, number> | null;
 }
 function summary(statuses: SupportStatus[]) {
@@ -76,6 +77,7 @@ export function buildDirectory(
             title: f.title,
             subtitle,
             description: f.summary,
+            aliases: f.aliases.join(" ") || undefined,
             group: f.category,
             kind: f.capabilityKind,
             terms: supportTerms(

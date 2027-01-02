@@ -31,7 +31,7 @@ const description="Find original product documentation and specifications behind
     <a href="/methodology" class="ex-link">How we review claims →</a>
    </header>
    <section aria-label="Search reviewed sources" id="sources-title">
-    <form role="search" data-ref-form hidden>
+    <form role="search" data-ref-form>
      <div class="ex-tools">
       <label class="ex-query"><span class="sr-only">Search sources</span><input type="search" name="q" placeholder="Search features or documents" maxlength="128" autocomplete="off"/></label>
       <label><span class="sr-only">Agent</span><select name="agent"><option value="">All agents</option>{agents.map(a=><option value={a.slug}>{a.title}</option>)}</select></label>
@@ -82,7 +82,7 @@ const description="Find original product documentation and specifications behind
      <button class="ex-button ex-primary" data-more type="button">Show more</button>
      <button class="ex-button" data-all type="button">Show all</button>
     </div>
-    <noscript><p>Showing recent documents. <a class="ex-link" href="/evidence.md">Read all records in Markdown</a>.</p></noscript>
+    <noscript><style is:inline>.ref [data-ref-form] {display:none}</style><p>Showing recent documents. <a class="ex-link" href="/evidence.md">Read all records in Markdown</a>.</p></noscript>
    </section>
    <div class="ex-info">
     <details>

@@ -6,6 +6,7 @@ import {
   selectedSupport,
   type Directory,
 } from "./directory";
+import { preferredFeatures } from "./support";
 import { symbols, statusLabels } from "./comparison";
 import {
   choiceValues,
@@ -41,6 +42,8 @@ export function startDirectory() {
     (el) => ({
       el,
       slug: el.dataset.dirRow ?? "",
+      title: el.querySelector("h2")?.textContent ?? "",
+      aliases: [el.dataset.aliases ?? ""],
       kind: el.dataset.kind ?? "",
       review: el.dataset.review ?? "",
       terms: el.dataset.terms ?? "",
@@ -62,7 +65,11 @@ export function startDirectory() {
       params.set(control.name, control.value);
     const state = directoryParams(page, params, targets, groups);
     const link = directoryLink(state);
-    const matches = cards.filter((card) => directoryMatch(card, state));
+    const prefer = features ? preferredFeatures(cards, state.q) : undefined;
+    const matches = cards.filter(
+      (card) =>
+        (!prefer || prefer.has(card.slug)) && directoryMatch(card, state)
+    );
     const end = pager.update(matches.length);
     const visible = new Set(matches.slice(0, end));
     const focused = Boolean(state.target);

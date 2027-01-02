@@ -33,12 +33,12 @@ const countLabels={yes:"Yes",partial:"Partial",no:"No",unknown:"Unknown",na:"N/A
    <header class="ex-head">
     <div>
      <h1>{heading}</h1>
-     <p>{features?`Explore ${individualCount} features. Choose an agent to see what it can do.`:`Explore ${agents.length} agents. Choose a feature to see which ones support it.`}</p>
+     <p>{features?`Browse ${individualCount} features and ${familyCount} overviews. Choose an agent to check support.`:`Explore ${agents.length} agents. Choose a feature to see which ones support it.`}</p>
     </div>
     <a class="ex-link" href={features?"/harnesses":"/harness-guide"}>{features?"Browse agents":"How to choose an agent"} →</a>
    </header>
    <div id={features?"all-features":"tracked-harnesses"}>
-    <form data-dir-form class="ex-tools" role="search" hidden>
+    <form data-dir-form class="ex-tools" role="search">
      <label class="ex-query"><span class="sr-only">{features?"Find features":"Find agents"}</span><input name="q" type="search" placeholder={features?"Search features, e.g. MCP tools":"Search agents or providers"} maxlength="128" autocomplete="off"/></label>
      <label><span class="sr-only">{features?"Filter by topic":"Filter by surface"}</span>
       <select name={features?"category":"surface"} data-group><option value="">{features?"All topics":"All surfaces"}</option>{groups.map(g=><option value={g.slug}>{g.title}</option>)}</select>
@@ -53,7 +53,7 @@ const countLabels={yes:"Yes",partial:"Partial",no:"No",unknown:"Unknown",na:"N/A
     <div class="ex-meta">
      <div class="dir-summary">
       <output aria-live="polite" data-total>{entries.length} {features?"entries":"agents"}</output>
-      <label data-scope hidden><span class="sr-only">{features?"Entry type":"Review progress"}</span>
+      <label data-scope><span class="sr-only">{features?"Entry type":"Review progress"}</span>
        <select name={features?"kind":"review"} data-scope-picker>
        {features?<><option value="">All types</option><option value="atomic">Features</option><option value="family">Overviews</option></>:<><option value="">All reviews</option><option value="reviewed">Reviewed</option><option value="pending">Pending</option></>}
        </select>
@@ -70,7 +70,7 @@ const countLabels={yes:"Yes",partial:"Partial",no:"No",unknown:"Unknown",na:"N/A
     <p role="status" data-feedback hidden></p>
     <ul class="dir-list">
      {entries.map((entry,i)=>
-       <li data-result data-dir-row={entry.slug} data-terms={entry.terms} data-group={entry.group} data-kind={entry.kind} data-review={entry.review} data-values={entry.packed} data-later={i>=pageSize?true:undefined}>
+       <li data-result data-dir-row={entry.slug} data-terms={entry.terms} data-aliases={entry.aliases} data-group={entry.group} data-kind={entry.kind} data-review={entry.review} data-values={entry.packed} data-later={i>=pageSize?true:undefined}>
         <div class="dir-item">
          <div class="dir-label">
           {entry.vendor&&<ProviderMark provider={entry.vendor} productSlug={entry.slug}/>}
@@ -107,7 +107,7 @@ const countLabels={yes:"Yes",partial:"Partial",no:"No",unknown:"Unknown",na:"N/A
     </details>
     <p>Full directory in <a href={path+".md"}>Markdown</a> or <a href={`/api/v1/${page}.json`}>JSON</a>.</p>
    </div>
-   <noscript><style is:inline>.dir-list [data-later] { display:flex; }</style></noscript>
+   <noscript><style is:inline>.dir-list [data-later] { display:flex; } .dir [data-dir-form],.dir [data-scope] { display:none }</style></noscript>
   </main>
  </SiteChrome>
 </BaseLayout>

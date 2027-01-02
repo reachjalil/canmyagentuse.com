@@ -1,6 +1,6 @@
 import type { SupportStatus, HarnessData } from "@canmyagentuse/catalog";
 
-import { supportTerms } from "./support";
+import { supportTerms, preferredFeatures } from "./support";
 
 export function clientLabel(
   client: Pick<HarnessData, "title" | "slug" | "surface">
@@ -180,7 +180,9 @@ export function filterComparisonRows(
   const words = supportTerms(options.query ?? "")
     .split(" ")
     .filter(Boolean);
+  const prefer = preferredFeatures(rows, options.query ?? "");
   return rows.filter((row) => {
+    if (prefer && !prefer.has(row.slug)) return false;
     if (options.category && row.category !== options.category) return false;
     if (words.length) {
       const text = supportTerms(

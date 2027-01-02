@@ -52,6 +52,22 @@ describe("finding a client on a capability page", () => {
     expect(matchesClient(title, "grok cli")).toBe(false);
     expect(matchesClient(title, "")).toBe(true);
   });
+  it("distinguishes a complete legacy CLI alias from a current ChatGPT client", () => {
+    const legacy = clientTerms({
+      title: "Codex CLI",
+      slug: "codex-cli",
+      family: "Codex",
+      vendor: "OpenAI",
+      surface: "cli",
+      tags: ["chatgpt-cli"],
+    });
+    expect(matchesClient(legacy, "ChatGPT")).toBe(false);
+    expect(matchesClient(legacy, "ChatGPT CLI")).toBe(true);
+    expect(matchesClient(legacy, "chatgpt-cli")).toBe(true);
+    expect(matchesClient(legacy, "CLI ChatGPT")).toBe(true);
+    expect(matchesClient(legacy, "ChatGPT desktop")).toBe(false);
+    expect(matchesClient(legacy, "Codex")).toBe(true);
+  });
   it("matches the everyday and catalog names for terminal clients", () => {
     const cli = clientTerms({
       title: "Claude Code",

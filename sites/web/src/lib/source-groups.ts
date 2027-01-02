@@ -3,7 +3,7 @@ import type {
   SupportStatus,
 } from "@canmyagentuse/catalog";
 import { statusLabels } from "./comparison";
-import { supportTerms } from "./support";
+import { supportTerms, preferredFeatures } from "./support";
 
 type Names = ReadonlyMap<string, string>;
 export interface SourceFilter {
@@ -35,7 +35,15 @@ export function sourceGroups(
     .split(" ")
     .filter(Boolean);
   const groups = new Map<string, EvidenceLedgerRecord[]>();
+  const prefer =
+    terms.length > 1
+      ? preferredFeatures(
+          rows.map((r) => r.feature),
+          filter.q ?? ""
+        )
+      : undefined;
   for (const row of rows) {
+    if (prefer && !prefer.has(row.feature.slug)) continue;
     if (filter.publisher && filter.publisher !== row.publisher?.toLowerCase())
       continue;
     if (filter.kind && filter.kind !== recordClass(row).toLowerCase()) continue;
