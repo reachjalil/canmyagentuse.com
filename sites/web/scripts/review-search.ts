@@ -56,7 +56,20 @@ if (values.json) {
     );
   for (const d of data.devices)
     console.log(`\n${clean(d.label)}\n    Current   ${pair(d)}`);
+  if (data.disclosed) {
+    for (const [name, summary] of Object.entries(data.disclosed)) {
+      if (!summary) continue;
+      console.log(
+        `\nVisible queries · ${name} · ${summary.rows} terms · ${summary.clicks} clicks · ${summary.impressions} impressions`
+      );
+      for (const group of summary.byIntent)
+        console.log(
+          `  ${group.group} · ${group.clicks} clicks · ${group.impressions} impressions`
+        );
+    }
+  }
   for (const key of ["pages", "queries"] as const) {
+    if (key === "queries" && report === "ai") continue;
     if (!data[key].length) {
       console.log("\nNo", key, "in this export.");
       continue;

@@ -230,8 +230,42 @@ function total(rows: Table["rows"], period: "current" | "previous") {
     known && impressions ? weighted / impressions : null
   );
 }
+function intents(queries: Entry[], period: "current" | "previous") {
+  const byIntent = new Map<
+    string,
+    { group: string; clicks: number; impressions: number; rows: number }
+  >();
+  let rows = 0,
+    clicks = 0,
+    impressions = 0;
+  for (const q of queries) {
+    const m = q[period];
+    if (!m?.impressions) continue;
+    const bucket = byIntent.get(q.group) ?? {
+      group: q.group,
+      rows: 0,
+      clicks: 0,
+      impressions: 0,
+    };
+    bucket.rows++;
+    bucket.clicks += m.clicks;
+    bucket.impressions += m.impressions;
+    byIntent.set(q.group, bucket);
+    rows++;
+    clicks += m.clicks;
+    impressions += m.impressions;
+  }
+  return {
+    rows,
+    clicks,
+    impressions,
+    byIntent: [...byIntent.values()].sort(
+      (a, b) => b.impressions - a.impressions
+    ),
+  };
+}
 function queryGroup(q: string) {
-  if (/\bcan\s*my\s*agent\s*use(?:\.com)?\b/i.test(q)) return "Possible brand";
+  if (/^can\s*my\s*agent\s*use(?:\.com)?\??$/i.test(q)) return "Possible brand";
   if (/\b(versus|vs|compare|comparison|alternatives?)\b/i.test(q))
     return "Comparison";
   if (
@@ -241,7 +275,7 @@ function queryGroup(q: string) {
   )
     return "Agent technology";
   if (
-    /\b(chatgpt|claude|codex|gemini|copilot|ai agents?|ai assistant|connectors?|integrations?|upload limits?)\b/i.test(
+    /\b(can my agent use|chatgpt|claude|codex|gemini|copilot|ai agents?|ai assistant|connectors?|integrations?|upload limits?)\b/i.test(
       q
     )
   )
@@ -370,6 +404,12 @@ export function reviewSearch(
     devices: devices.map(({ key, ...data }) => ({ ...data, label: key })),
     pages,
     queries,
+    disclosed: queries.length
+      ? {
+          current: intents(queries, "current"),
+          previous: periods.length === 2 ? intents(queries, "previous") : null,
+        }
+      : null,
     warnings,
   };
 }

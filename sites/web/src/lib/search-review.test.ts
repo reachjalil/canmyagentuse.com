@@ -116,6 +116,52 @@ describe("Search Console analysis", () => {
     expect(data.queries).toHaveLength(0);
     expect(data.warnings.length).toBeGreaterThan(0);
   });
+  it("reports disclosed intent separately and leaves a gap when Google withholds terms", () => {
+    const analysis = reviewSearch(
+      readTables(
+        pack({
+          "Queries.csv":
+            "Top queries,Clicks,Impressions\ncan my agent use slack,1,4\ncanmyagentuse.com,0,2\nfoo,0,3",
+          "Devices.csv": "Device,Clicks,Impressions\nDesktop,1,12",
+        })
+      )
+    );
+    expect(analysis.disclosed).toMatchObject({
+      current: { rows: 3, impressions: 9, clicks: 1 },
+    });
+    expect(
+      analysis.disclosed?.current.byIntent.find(
+        (item) => item.group === "App or agent task"
+      )?.impressions
+    ).toBe(4);
+    expect(
+      analysis.disclosed?.current.byIntent.find(
+        (item) => item.group === "Possible brand"
+      )?.impressions
+    ).toBe(2);
+    expect(analysis.disclosed?.previous).toBeNull();
+    expect(
+      reviewSearch(readTables(csv("Top queries,Clicks,Impressions\n")))
+        .disclosed
+    ).toBeNull();
+  });
+  it("orders explicit equal periods chronologically and rejects overlapping ranges", () => {
+    const dates = (a: string, b: string) =>
+      reviewSearch(
+        readTables(
+          csv(
+            `Top pages,${a} Clicks,${a} Impressions,${b} Clicks,${b} Impressions\n${base}/,0,2,1,4`
+          )
+        )
+      );
+    const a = "2026-11-06 - 2026-12-03",
+      b = "2026-12-04 - 2026-12-31";
+    expect(dates(a, b).pages[0]?.current?.impressions).toBe(4);
+    expect(dates(a, b).periods).toEqual([b, a]);
+    expect(() => dates(a, "2026-12-02 - 2026-12-29")).toThrow();
+    expect(() => dates(a, "2026-12-04 - 2026-12-05")).toThrow();
+    expect(() => reviewSearch(readTables(example), { report: "ai" })).toThrow();
+  });
   it("refuses malformed data, foreign sites and contradictory periods", () => {
     for (const source of [
       "Top pages,Clicks,Impressions\nhttps://other.example/,1,3",
