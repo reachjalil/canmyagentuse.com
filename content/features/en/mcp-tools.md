@@ -78,12 +78,6 @@ notes:
     text: "Evidence checked 2026-08-28: xAI documents that Grok Bot connects to tools through plugins and MCP servers, while hosted MCP tool calls are run on the Bot computer's behalf; team MCP policy can disable servers or member-added configurations."
   - id: 11
     text: "Evidence checked 2026-08-28: xAI documents that Grok Web discovers tools exposed by a custom remote MCP connector and makes them available in conversations."
-  - id: 12
-    text: "Evidence checked 2026-08-28: Cline documents discovering tools from configured MCP servers and testing or invoking those tools from the desktop extension."
-  - id: 13
-    text: "Evidence checked 2026-08-28: Continue documents MCP servers as custom Agent-mode tools, and its pinned desktop client lists and calls server tools."
-  - id: 14
-    text: "Evidence checked 2026-08-28: Zed explicitly lists MCP Tools as supported and documents MCP tools in the Agent Panel and per-tool permission surface."
   - id: 16
     text: "Evidence checked 2026-08-28: Gemini web can connect a custom app by its MCP server URL and use that app in prompts, but only through Gemini Spark under narrow account, age, language, and region eligibility."
   - id: 18
@@ -94,8 +88,6 @@ notes:
     text: "Evidence checked 2026-08-29: goose CLI v1.48.0 documents MCP servers as extensions and its pinned client implementation performs paginated `tools/list` discovery and `tools/call` invocation."
   - id: 24
     text: "Evidence checked 2026-08-28: OpenCode documents local and remote MCP servers whose tools are made available to its agents."
-  - id: 25
-    text: "Evidence checked 2026-08-28: JetBrains AI Assistant documents connecting MCP servers so the IDE agent can access and invoke their tools."
   - id: 27
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
   - id: 101
@@ -104,6 +96,14 @@ notes:
     text: "Warp agents can call tools from enabled MCP servers. Check Settings → Agents → MCP servers to see which ones are enabled."
   - id: 103
     text: "In Settings → Library, expand Advanced settings and choose Add workspace MCP. Enter the name and server URL for the current workspace."
+  - id: 104
+    text: "Zed Agent can use an installed MCP server. In Settings → AI → MCP Servers, the indicator should show Server is active."
+  - id: 105
+    text: "Open MCP Servers in the Cline extension to add a local server or a remote URL. The Configure tab opens the extension’s MCP configuration."
+  - id: 106
+    text: "Continue can use tools from MCP servers in its editor extension. Workspace configuration can live under .continue/mcpServers/."
+  - id: 107
+    text: "Connect a server under Settings → Tools → AI Assistant → Model Context Protocol and click Apply. In chat, available tools can be invoked manually with a slash command."
 issues: []
 resources:
   - id: review-dlclim-2027-01
@@ -343,30 +343,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Custom MCP connectors
-  - id: cline-mcp-docs
-    title: Cline — Model Context Protocol
-    href: https://docs.cline.bot/mcp/mcp-overview
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: What MCP gives you; quick start; managing servers
-  - id: continue-mcp-client-source
-    title: Continue source — MCP desktop client at 5522c6f
-    href: https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/context/mcp/MCPConnection.ts
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: listTools and desktop MCP connection
-  - id: zed-mcp-docs
-    title: Zed — Model Context Protocol
-    href: https://zed.dev/docs/ai/mcp
-    kind: docs
-    publisher: Zed Industries
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported Features; Agent Panel Usage; tool permissions
   - id: google-gemini-spark-custom-apps
     title: Google — Connect custom MCP apps for Gemini Spark
     href: https://support.google.com/gemini/answer/17209137
@@ -423,14 +399,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Configure servers; local and remote servers
-  - id: jetbrains-ai-mcp
-    title: JetBrains — Model Context Protocol in AI Assistant
-    href: https://www.jetbrains.com/help/ai-assistant/mcp.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Connect to an MCP server; invoke MCP tools
   - id: windsurf-cascade-mcp-current
     title: Devin Desktop — Model Context Protocol for Cascade
     href: https://docs.devin.ai/desktop/cascade/mcp
@@ -487,6 +455,54 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Settings, Library, workspace scope and device OAuth"
+  - id: review-zedmcp-2027-01
+    title: "MCP servers in Zed"
+    href: "https://zed.dev/docs/ai/mcp"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported features, custom servers and the active indicator"
+  - id: review-zedext-2027-01
+    title: "External agents in Zed"
+    href: "https://zed.dev/docs/ai/external-agents"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Agent Client Protocol and tool ownership"
+  - id: review-clinemcp-2027-01
+    title: "Adding MCP servers in Cline"
+    href: "https://docs.cline.bot/mcp/mcp-overview"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "IDE configuration and local and remote server examples"
+  - id: review-contmcp-2027-01
+    title: "MCP servers in Continue"
+    href: "https://docs.continue.dev/customize/deep-dives/mcp"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Agent mode, workspace YAML and transport options"
+  - id: review-contmode-2027-01
+    title: "Getting started with Continue Agent mode"
+    href: "https://docs.continue.dev/ide-extensions/agent/quick-start"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Mode selector and model support"
+  - id: review-jetmcp-2027-01
+    title: "Connect JetBrains AI Assistant to an MCP server"
+    href: "https://www.jetbrains.com/help/ai-assistant/mcp.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transports, server levels, command selection and status"
 support:
   - harness: devin-cli
     versions:
@@ -886,53 +902,59 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [12]
+        noteIds: [105]
         target:
           kind: dated-documentation
-          revision: current Cline MCP documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "Adding MCP servers in Cline"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: tool calls can require approval unless the operator places a tool in the server's auto-approval configuration
+          - type: runtime
+            value: "Check the configuration used by the extension. The separate CLI can have a different settings file."
         evidence:
-          - resourceId: cline-mcp-docs
+          - resourceId: review-clinemcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
         status: yes
-        noteIds: [13]
+        noteIds: [106]
         target:
           kind: dated-documentation
-          revision: Continue source commit 5522c6f44ca0 observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "MCP servers in Continue"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: MCP tools are available in Agent mode and only from connected servers that declare the tools capability
+          - type: runtime
+            value: "Select Agent mode with a model that supports tools. Chat mode has no tools and Plan limits operations to a read-only set."
         evidence:
-          - resourceId: continue-mcp-client-source
+          - resourceId: review-contmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-contmode-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: zed-agent
     versions:
       - track: current
         status: yes
-        noteIds: [14]
+        noteIds: [104]
         target:
           kind: dated-documentation
-          revision: current Zed MCP documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "MCP servers in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: Agent profiles, server enablement, and global or per-tool permission rules determine whether a discovered MCP tool can run
+          - type: runtime
+            value: "External agents can also have their own MCP configuration. Check which agent owns the thread."
         evidence:
-          - resourceId: zed-mcp-docs
+          - resourceId: review-zedmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-zedext-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current
@@ -1071,19 +1093,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [25]
+        noteIds: [107]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "Connect JetBrains AI Assistant to an MCP server"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: centrally managed IDE deployments can preconfigure servers or prevent users from adding their own
+          - type: runtime
+            value: "Open the Status icon to review the available tools. The Level column determines whether the connection is project-specific or global."
         evidence:
-          - resourceId: jetbrains-ai-mcp
+          - resourceId: review-jetmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: warp
     versions:
       - track: current

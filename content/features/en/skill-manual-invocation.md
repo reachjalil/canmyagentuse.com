@@ -1,12 +1,12 @@
 ---
 title: Agent Skills manual invocation
-description: "Let a user or agent explicitly select and activate a named skill. This is tracked as an independent compatibility claim."
+description: "Use a slash command or @skill to load a skill directly, check which copy was selected, and keep control of when a Zed skill runs."
 slug: skill-manual-invocation
 locale: en
-seoTitle: "Agent Skills manual invocation compatibility — Can My Agent Use"
-socialTitle: Agent Skills manual invocation
-socialDescription: "Let a user or agent explicitly select and activate a named skill. Unreviewed product cells remain unknown."
-llmSummary: "Agent Skills manual invocation is atomic and does not follow automatically from broader agent-skills support."
+seoTitle: "How to run an agent skill by name in Zed and Cline"
+socialTitle: "How to run an agent skill by name in Zed and Cline"
+socialDescription: "Use a slash command or @skill to load a skill directly, check which copy was selected, and keep control of when a Zed skill runs."
+llmSummary: "Zed and Cline support slash commands for skills. Zed also accepts @skill in its message editor."
 audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [runtime, agent-skills]
 updated: 2027-01-02
 published: 2026-08-28
 category: runtime
-summary: "Let a user or agent explicitly select and activate a named skill."
+summary: "Zed and Cline support slash commands for skills. Zed also accepts @skill in its message editor."
 specLabel: Agent Skills specification
 specification:
   id: agent-skills
@@ -76,6 +76,10 @@ notes:
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 lets users invoke an installed Agent Skill explicitly by naming it as $skill-name in chat with a supported integrated agent."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
+  - id: 95
+    text: "Select a skill from the message editor to load its instructions into the thread. Its entry in the conversation links back to the skill file."
+  - id: 96
+    text: "Enabled skills are available as slash commands in Cline’s chat input."
 issues: []
 resources:
   - id: review-dlclis-2027-01
@@ -305,6 +309,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Use skills for a task; Manage Gemini's automatic use of a skill"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-clineskill-2027-01
+    title: "Installing and invoking Cline skills"
+    href: "https://docs.cline.bot/customization/skills"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Slash commands, discovery, precedence and bundled files"
 support:
   - harness: devin-cli
     versions:
@@ -734,8 +754,48 @@ support:
           - resourceId: mistral-vibe-work-skills-invocation
             type: documented
             observedAt: 2026-09-02
+  - harness: zed-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Skills in Zed"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use / or @skill to find a skill. Setting disable-model-invocation to true keeps the slash command available."
+        evidence:
+          - resourceId: review-zedskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: cline
+    versions:
+      - track: current
+        status: yes
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Installing and invoking Cline skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Select the skill by name after typing / to load its full instructions."
+        evidence:
+          - resourceId: review-clineskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
 ---
 
-Let a user or agent explicitly select and activate a named skill.
+## How do I choose a skill without waiting for a match?
 
-Support is recorded only when exact, dated evidence covers this behavior.
+In [Zed](https://zed.dev/docs/ai/skills), type `/` or `@skill` and select the installed skill. Click its entry in the conversation to open the file and verify the instructions. To reserve a skill for manual use, put `disable-model-invocation: true` in the skill’s frontmatter.
+
+In [Cline](https://docs.cline.bot/customization/skills), type `/` in chat and select an enabled skill. Try a read-only task first, such as “Use review-notes to summarize the test results.”
+
+## Why can’t I find the skill?
+
+Check the [project folder](/features/skill-project-scope) and your [personal folder](/features/skill-user-scope). Each skill needs its own directory containing `SKILL.md`. Cline uses a global skill first when two names match. A skill that loads successfully may still need [approval](/features/human-approval) to run a command.

@@ -1,12 +1,12 @@
 ---
 title: Agent Skills progressive loading
-description: "Load skill metadata first and defer full instructions or resources until relevant. This is tracked as an independent compatibility claim."
+description: "Check how Zed and Cline discover skills, what enters context first and where to put optional examples, references and templates."
 slug: skill-progressive-loading
 locale: en
-seoTitle: "Agent Skills progressive loading compatibility — Can My Agent Use"
-socialTitle: Agent Skills progressive loading
-socialDescription: "Load skill metadata first and defer full instructions or resources until relevant. Unreviewed product cells remain unknown."
-llmSummary: "Agent Skills progressive loading is atomic and does not follow automatically from broader agent-skills support."
+seoTitle: "When do agent skills load instructions and extra files?"
+socialTitle: "When do agent skills load instructions and extra files?"
+socialDescription: "Check how Zed and Cline discover skills, what enters context first and where to put optional examples, references and templates."
+llmSummary: "Zed and Cline read skill names and descriptions before loading full instructions. Supporting files can stay separate until a task needs them."
 audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
@@ -14,7 +14,7 @@ tags: [runtime, agent-skills]
 updated: 2027-01-02
 published: 2026-08-28
 category: runtime
-summary: "Load skill metadata first and defer full instructions or resources until relevant."
+summary: "Zed and Cline read skill names and descriptions before loading full instructions. Supporting files can stay separate until a task needs them."
 specLabel: Agent Skills specification
 specification:
   id: agent-skills
@@ -70,6 +70,10 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT desktop begins with skill metadata and loads the full SKILL.md only when it selects a skill."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
+  - id: 93
+    text: "The system prompt includes a catalog of names and descriptions. Zed loads the full skill when invoked."
+  - id: 94
+    text: "Cline sees the description first. When a skill matches, it loads SKILL.md and then accesses supporting files as needed."
 issues: []
 resources:
   - id: review-dlcustom-2027-01
@@ -267,6 +271,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Skills basics — How skills work"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-clineskill-2027-01
+    title: "Installing and invoking Cline skills"
+    href: "https://docs.cline.bot/customization/skills"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Slash commands, discovery, precedence and bundled files"
 support:
   - harness: codex-cli
     versions:
@@ -632,8 +652,48 @@ support:
           - resourceId: jetbrains-ai-agent-skills
             type: documented
             observedAt: 2026-09-02
+  - harness: zed-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Skills in Zed"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The agent can choose a matching skill unless its metadata disables model invocation."
+        evidence:
+          - resourceId: review-zedskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: cline
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Installing and invoking Cline skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Keep the trigger in the description. Put detailed examples in referenced files inside the package."
+        evidence:
+          - resourceId: review-clineskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
 ---
 
-Load skill metadata first and defer full instructions or resources until relevant.
+## What does the agent see before a skill runs?
 
-Support is recorded only when exact, dated evidence covers this behavior.
+[Zed](https://zed.dev/docs/ai/skills) includes names and descriptions in a catalog, then loads a chosen skill on demand. [Cline](https://docs.cline.bot/customization/skills) also matches requests against descriptions before reading the full instructions. Make the description specific enough for the agent to distinguish a release checklist from a code review.
+
+## Where should I put a long example?
+
+Put the basic procedure in `SKILL.md`. For a Cline skill that summarizes test failures, link a worked example under `docs/` and a report template under `templates/`. Zed documents `references/` and `assets/` for supporting materials.
+
+Try [invoking the skill directly](/features/skill-manual-invocation) and ask it to use one example. Check that the file exists in the installed copy and the agent has [access to the referenced files](/features/skill-references-assets).

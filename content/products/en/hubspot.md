@@ -385,6 +385,6 @@ The install guide’s recommended CLI version on review was `8.14.0`, with Node.
 
 Account & Billing is an in-app surface for subscriptions, seats, credits, invoices, and auto-renewal. Billing admin permissions are required to change billing. HubSpot documents that a 14-day tool trial does not automatically charge when it ends. No reviewed page establishes that an external agent can complete a paid hub or seat purchase. [Manage your HubSpot subscription](https://knowledge.hubspot.com/account/manage-your-hubspot-subscription).
 
-## Sources
+## Source review notes
 
 Every source in the structured record was opened or read on 2026-09-06 except the HubSpot MCP FAQ page, which was re-opened on **2026-09-09** and still describes an older OAuth 2.0 / later-in-2025 OAuth 2.1 timeline. Prefer the April 2026 changelog and integrate guide already cited above. The dates below are editorial review dates; they are not claims that every page was published on that date. No HubSpot account was created and no CRM, MCP, or billing operation was performed.

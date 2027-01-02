@@ -70,12 +70,8 @@ notes:
     text: "Evidence checked 2026-08-28: GitHub Copilot CLI reads files in the current repository or directory and can edit them, with writes governed by its tool-permission system."
   - id: 10
     text: "Evidence checked 2026-08-28: Cline provides built-in tools for reading files, searching a workspace, editing or writing files, and applying patches."
-  - id: 11
-    text: "Evidence checked 2026-08-28: Continue Agent mode exposes read, create, and edit tools for files in the project; Plan mode restricts the session to read-only tools."
   - id: 12
     text: "Evidence checked 2026-08-28: OpenCode's built-in tools read codebase files and edit, create, overwrite, or patch files relative to the project."
-  - id: 13
-    text: "Evidence checked 2026-08-28: Zed's native Agent is documented as able to read, edit, and search code in the open project."
   - id: 14
     text: "Evidence checked 2026-08-28: Aider accepts source files or a repository as its working context, reads related code, and edits or creates files requested in the session."
   - id: 15
@@ -84,6 +80,10 @@ notes:
     text: "Evidence checked 2026-08-28: Devin works in a hosted VS Code environment loaded with the user's repositories and performs code edits there; this is not direct access to an arbitrary local folder."
   - id: 17
     text: "Evidence checked 2026-08-28: Replit Agent writes code and sets up a hosted project in the Project Editor, including projects imported from GitHub or uploaded files; the workspace is Replit-hosted rather than an arbitrary local directory."
+  - id: 90
+    text: "Zed’s built-in tools can list directories and read a file from the project for the current discussion."
+  - id: 91
+    text: "Plan can read files from the project. Agent mode adds tools to create files and edit existing ones."
 issues: []
 resources:
   - id: review-dlcli-2027-01
@@ -302,14 +302,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: editor, read_files, and apply_patch
-  - id: continue-agent-files
-    title: Continue — How Agent mode works
-    href: https://docs.continue.dev/features/agent/how-it-works
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: What Built-in Tools Are Available
   - id: opencode-tools-files
     title: OpenCode — Tools
     href: https://opencode.ai/docs/tools/
@@ -318,14 +310,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: edit, write, read, and apply_patch
-  - id: zed-agent-files
-    title: Zed — AI quick start
-    href: https://zed.dev/docs/ai/quick-start
-    kind: docs
-    publisher: Zed Industries
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Use the Zed Agent
   - id: aider-workspace-files
     title: Aider — Usage
     href: https://aider.chat/docs/usage.html
@@ -405,6 +389,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Create a task; Check files Gemini read or updated; What Workspace actions can Gemini Spark perform?"
+  - id: review-zedtools-2027-01
+    title: "Tools for Zed Agent"
+    href: "https://zed.dev/docs/ai/tools"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Built-in file, search and terminal tools"
+  - id: review-contmode-2027-01
+    title: "Getting started with Continue Agent mode"
+    href: "https://docs.continue.dev/ide-extensions/agent/quick-start"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Mode selector and model support"
+  - id: review-conttools-2027-01
+    title: "How Continue calls tools"
+    href: "https://docs.continue.dev/ide-extensions/agent/how-it-works"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Mode-specific tools and per-tool approval"
 support:
   - harness: devin-cli
     versions:
@@ -854,19 +862,22 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [11]
+        noteIds: [91]
         target:
           kind: dated-documentation
-          revision: current Continue documentation
-          observedAt: 2026-08-28
+          revision: "Getting started with Continue Agent mode"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: create and edit tools require Agent mode and model tool-use support; Plan mode is read-only
+          - type: runtime
+            value: "Make sure the selected model and provider support tools. Chat mode can accept supplied context but has no tools."
         evidence:
-          - resourceId: continue-agent-files
+          - resourceId: review-contmode-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-conttools-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current
@@ -888,19 +899,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [13]
+        noteIds: [90]
         target:
           kind: dated-documentation
-          revision: current Zed documentation
-          observedAt: 2026-08-28
+          revision: "Tools for Zed Agent"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: file operations remain subject to Agent profiles, tool permissions, and workspace trust
+          - type: runtime
+            value: "Check that the intended project is open in the editor. External agents may provide different tools."
         evidence:
-          - resourceId: zed-agent-files
+          - resourceId: review-zedtools-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current

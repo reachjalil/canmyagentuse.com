@@ -395,6 +395,6 @@ Asana also documents “app components” as embedded UI for Asana tasks and rul
 
 The public `pleaseai/asana` repository, maintained by Minsu Lee, documents a CLI distributed through Homebrew or npm. Its README describes OAuth and PAT authentication, task create/list/complete/delete commands, direct REST calls, JSON output, and JSON/CSV batch plus attachment upload/download workflows. The repository is community software and was not installed or live-tested for this review. Use a dedicated token, inspect the command and payload before writing, and treat its local file support as client-side input/output around Asana’s remote API. [Asana CLI](https://github.com/pleaseai/asana/tree/9beea21458b82d9e78278619382b81707401686c).
 
-## Sources
+## Source review notes
 
 All sources above were opened and reviewed on 2026-09-05 except the V2 MCP guide and developer overview, which were re-opened on **2026-09-09**. Signup is a human browser step (free account or developer sandbox). The V1 SSE endpoint remains documented for shutdown on **5 August 2026**. This is a documentation review, not a live agent test.

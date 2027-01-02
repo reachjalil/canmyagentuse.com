@@ -72,12 +72,16 @@ notes:
     text: "Evidence checked 2026-08-29: Claude.ai supports personal uploaded skills and Team or Enterprise organization-wide provisioning, subject to code-execution and policy controls."
   - id: 10
     text: "Evidence checked 2026-08-29: ChatGPT desktop exposes Personal and System skills in its Skills sidebar beyond a single project."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 discovers reusable skills from IDE-level, global, and configured local directories for its supported integrated agents."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
   - id: 98
     text: "Copilot CLI looks for personal skills in ~/.copilot/skills and ~/.agents/skills, with one folder containing SKILL.md for each skill."
+  - id: 99
+    text: "Zed loads skills from the user’s home directory across projects. The User tab in settings shows the global collection."
+  - id: 100
+    text: "On macOS and Linux the user directory is ~/.cline/skills/. Windows uses .cline under the user’s home folder."
+  - id: 101
+    text: "The IDE can register a Global skill directory across projects. An IDE-level installation is also shared across projects in that IDE."
 issues: []
 resources:
   - id: review-dlclis-2027-01
@@ -259,14 +263,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "ChatGPT desktop Skills sidebar; Where Codex loads local skills"
-  - id: jetbrains-ai-agent-skills
-    title: JetBrains AI Assistant — Agent Skills
-    href: https://www.jetbrains.com/help/ai-assistant/agent-skills.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Skill locations; IDE and Global directories
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -315,6 +311,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Personal and repository skill directories"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-clineskill-2027-01
+    title: "Installing and invoking Cline skills"
+    href: "https://docs.cline.bot/customization/skills"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Slash commands, discovery, precedence and bundled files"
+  - id: review-jetskill-2027-01
+    title: "Agent skills in JetBrains AI Assistant"
+    href: "https://www.jetbrains.com/help/ai-assistant/agent-skills.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported agents, project installs and global directories"
 support:
   - harness: devin-cli
     versions:
@@ -543,21 +563,19 @@ support:
     versions:
       - track: current
         status: partial
-        noteIds: [50]
+        noteIds: [101]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Agent skills in JetBrains AI Assistant"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: user-level skill discovery is documented for integrated Claude Agent and Codex
-          - type: format
-            value: IDE, global, and configured local skill directories
+          - type: runtime
+            value: "Only supported agents can use these skills. Configuring a global directory does not imply all installed IDEs share it."
         evidence:
-          - resourceId: jetbrains-ai-agent-skills
+          - resourceId: review-jetskill-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: cursor
     versions:
       - track: current
@@ -766,6 +784,40 @@ support:
           - resourceId: mistral-vibe-work-skills-user
             type: documented
             observedAt: 2026-09-02
+  - harness: zed-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [99]
+        target:
+          kind: dated-documentation
+          revision: "Skills in Zed"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Place the skill directory under ~/.agents/skills/ or create the skill under User in settings."
+        evidence:
+          - resourceId: review-zedskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: cline
+    versions:
+      - track: current
+        status: yes
+        noteIds: [100]
+        target:
+          kind: dated-documentation
+          revision: "Installing and invoking Cline skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A global skill with the same name takes precedence over the project version."
+        evidence:
+          - resourceId: review-clineskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
 ---
 
 ### Where should a personal skill go?
@@ -777,6 +829,8 @@ For a skill called `review-notes`, put its instructions in a folder named `revie
 - **Gemini CLI** accepts `~/.gemini/skills/` and the `~/.agents/skills/` alias. [Gemini discovery order](https://geminicli.com/docs/cli/skills/)
 - **GitHub Copilot CLI** reads `~/.copilot/skills/` and `~/.agents/skills/`. [Copilot CLI setup](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
 - **Grok Build** shares `~/.agents/skills/` across the Agents Window and Terminal UI. For one interface only, use `~/.cursor/skills/` in the editor or `~/.grok/skills/` in the terminal. [Grok Build search paths](https://docs.grok.com/build/agents-window/skills)
+- **Zed Agent** reads `~/.agents/skills/`. Use the User tab to see what is available across projects. [Zed skill settings](https://zed.dev/docs/ai/skills)
+- **Cline** uses `~/.cline/skills/` on macOS and Linux. Check for a name conflict if a local copy seems to be ignored. [Cline skill locations](https://docs.cline.bot/customization/skills)
 
 ### Why does it appear in only one project?
 

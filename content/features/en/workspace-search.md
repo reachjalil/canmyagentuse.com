@@ -57,10 +57,6 @@ notes:
     text: "Evidence checked 2026-08-28: VS Code documents workspace-context search tools that locate relevant files, symbols, and text."
   - id: 6
     text: "Evidence checked 2026-08-28: Copilot CLI documents automatic read-only codebase search plus grep and glob tools."
-  - id: 7
-    text: "Evidence checked 2026-08-28: Cline documents a ripgrep-powered codebase search built-in."
-  - id: 8
-    text: "Evidence checked 2026-08-28: Continue documents glob search, grep search, repository map, subdirectory, and codebase tools in Plan and Agent modes."
   - id: 9
     text: "Evidence checked 2026-08-28: OpenCode documents built-in grep and glob tools for codebase content and path search."
   - id: 10
@@ -69,6 +65,10 @@ notes:
     text: "Evidence checked 2026-08-28: Aider analyzes the repository to build a compact map and uses that map to identify relevant code, but does not document it as an explicit queryable search tool."
   - id: 12
     text: "Evidence checked 2026-08-28: Windsurf documents Search and Analyze among Cascade's codebase tools."
+  - id: 907
+    text: "Plan mode can read and search the workspace to locate relevant code before changes are made."
+  - id: 908
+    text: "Continue provides file-name and content searches, directory listings and a repository map in Plan and Agent modes."
 issues: []
 resources:
   - id: review-mspwork-2027-01
@@ -186,22 +186,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Introduction and available tools
-  - id: cline-codebase-search
-    title: Cline — Tools reference
-    href: https://docs.cline.bot/tools-reference/all-cline-tools
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Built-In Tools
-  - id: continue-agent-tools
-    title: Continue — How Agent mode works
-    href: https://docs.continue.dev/features/agent/how-it-works
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Tools available in Plan mode
   - id: opencode-search-tools
     title: OpenCode — Tools
     href: https://opencode.ai/docs/tools
@@ -282,6 +266,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "What Workspace actions can Gemini Spark perform? — Docs, Sheets, Slides & Drive"
+  - id: review-clineplan-2027-01
+    title: "Cline Plan and Act modes"
+    href: "https://docs.cline.bot/core-workflows/plan-and-act"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Which actions each mode permits"
+  - id: review-conttools-2027-01
+    title: "How Continue calls tools"
+    href: "https://docs.continue.dev/ide-extensions/agent/how-it-works"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Mode-specific tools and per-tool approval"
 support:
   - harness: microsoft-365-copilot
     versions:
@@ -631,32 +631,36 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [7]
+        noteIds: [907]
         target:
           kind: dated-documentation
-          revision: current Cline tools reference
-          observedAt: 2026-08-28
+          revision: "Cline Plan and Act modes"
+          observedAt: 2027-01-02
         environmentProfile: local-default
-        qualifiers: []
+        qualifiers:
+          - type: runtime
+            value: "Use Act when you are ready for file changes or commands."
         evidence:
-          - resourceId: cline-codebase-search
+          - resourceId: review-clineplan-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
         status: yes
-        noteIds: [8]
+        noteIds: [908]
         target:
           kind: dated-documentation
-          revision: current Continue Agent mode documentation
-          observedAt: 2026-08-28
+          revision: "How Continue calls tools"
+          observedAt: 2027-01-02
         environmentProfile: local-default
-        qualifiers: []
+        qualifiers:
+          - type: runtime
+            value: "Choose Plan to search without exposing file edit or terminal tools."
         evidence:
-          - resourceId: continue-agent-tools
+          - resourceId: review-conttools-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current

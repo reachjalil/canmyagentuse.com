@@ -50,12 +50,8 @@ notes:
     text: "Evidence checked 2026-08-29: Claude Desktop discovers enabled Skills, can load provider and custom reusable packages centered on a skill.md file, and supports uploaded custom Skill archives across Claude plans when code execution is enabled."
   - id: 85
     text: "Evidence checked 2026-08-29: Gemini Spark at gemini.google.com imports reusable Agent Skills packages centered on a root SKILL.md, discovers enabled skills by name and description, and loads a relevant skill automatically or by explicit selection."
-  - id: 76
-    text: "Evidence checked 2026-08-29: Zed v1.17.2 discovers global and project-local SKILL.md packages, catalogs names and descriptions, loads full instructions on demand, and supports model-driven, slash-command, and @-mention invocation."
   - id: 75
     text: "Evidence checked 2026-08-29: Replit Agent discovers standard Agent Skills centered on SKILL.md, offers predefined Skills, supports custom and imported Skills, and stores project Skills under /.agents/skills."
-  - id: 74
-    text: "Evidence checked 2026-08-29: Cline v4.1.16 discovers SKILL.md packages from project and global locations, loads metadata at startup and instructions on demand, and supports automatic matching or explicit slash-command activation."
   - id: 72
     text: "Evidence checked 2026-08-29: Continue v2.0.0 discovers SKILL.md packages from workspace, global, and compatible locations, exposes skill metadata, and loads selected instructions plus supporting-file paths through its Agent tool."
   - id: 70
@@ -84,12 +80,16 @@ notes:
     text: "Evidence checked 2026-08-29: Goose CLI's default-enabled Skills extension discovers standard SKILL.md packages, exposes their metadata, and loads matching or explicitly selected skills."
   - id: 15
     text: "Evidence checked 2026-08-29: the ChatGPT desktop app supports standalone and plugin-bundled Agent Skills and exposes them in its Skills sidebar."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 discovers Agent Skills for its integrated Claude Agent and Codex agent, with project, IDE, global, and custom local directories."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
   - id: 96
     text: "A skill has a SKILL.md file with instructions and can include reference files or scripts. Copilot CLI loads skills from both repository and personal directories."
+  - id: 97
+    text: "Zed discovers installed skills by name and description. It can call the skill tool to load the instructions when a task matches."
+  - id: 98
+    text: "Cline matches requests against installed skill descriptions and loads the selected SKILL.md. Users can also invoke a skill directly."
+  - id: 99
+    text: "JetBrains AI Assistant can import, install and manage skills for Claude Agent and Codex in the IDE."
 issues: []
 resources:
   - id: review-dlclis-2027-01
@@ -172,14 +172,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "Reuse work with Skills; Built-in Skills; Personal and workspace Skills"
-  - id: zed-v1-17-2-skills
-    title: "Zed v1.17.2 — Agent Skills"
-    href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/skills.md#L6-L22"
-    kind: docs
-    publisher: "Zed Industries"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Overview and adding skills, lines 6–22; Using Skills, lines 57–75; locations and limitations, lines 166–200"
   - id: replit-agent-skills-current
     title: "Replit — Agent Skills"
     href: "https://docs.replit.com/features/agent/skills"
@@ -188,14 +180,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "What is a Skill?; Pre-defined Skills; Skill scope; Create a custom Skill; Import Skills from GitHub; How Agent loads skills"
-  - id: cline-v4-1-16-skills
-    title: "Cline v4.1.16 — Skills"
-    href: "https://github.com/cline/cline/blob/ebee8ca912a3fd6a4aa97ae615b88f60f8d8ef20/docs/customization/skills.mdx#L7-L35"
-    kind: docs
-    publisher: "Cline Bot Inc."
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "How skills work and Invoking a skill; discovery and precedence at lines 89–97 and 149–164"
   - id: continue-v2-skill-loader
     title: "Continue v2.0.0 — SKILL.md loader"
     href: https://github.com/continuedev/continue/blob/03b05ef60c378ff06f9e39ada2e22c95fe9ef6ad/core/config/markdown/loadMarkdownSkills.ts
@@ -341,14 +325,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Availability paragraphs; Skills sidebar"
-  - id: jetbrains-ai-agent-skills
-    title: JetBrains AI Assistant — Agent Skills
-    href: https://www.jetbrains.com/help/ai-assistant/agent-skills.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Supported agents; skill locations; use skills
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -397,6 +373,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Personal and repository skill directories"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-clineskill-2027-01
+    title: "Installing and invoking Cline skills"
+    href: "https://docs.cline.bot/customization/skills"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Slash commands, discovery, precedence and bundled files"
+  - id: review-jetskill-2027-01
+    title: "Agent skills in JetBrains AI Assistant"
+    href: "https://www.jetbrains.com/help/ai-assistant/agent-skills.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported agents, project installs and global directories"
 support:
   - harness: devin-cli
     versions:
@@ -562,25 +562,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [76]
+        noteIds: [97]
         target:
-          kind: release
-          revision: "Zed v1.17.2, tag commit c8e44cfa7bda9b2e22c8d6934d78969352e7f61a"
-          observedAt: 2026-08-29
+          kind: dated-documentation
+          revision: "Skills in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: format
-            value: "folder-centered SKILL.md with required name and description frontmatter and optional scripts, references, and assets"
-          - type: runtime
-            value: "loads direct children of ~/.agents/skills and <worktree>/.agents/skills; nested skill folders and custom search paths are unsupported"
           - type: policy
-            value: "project-local skills require a trusted worktree; model invocation follows tool permissions; catalog metadata is capped at 50KB"
-          - type: host-role
-            value: "Zed Skills apply to native Zed Agent, not automatically to External Agents or Terminal Threads"
+            value: "For an installed skill, the agent can prompt for permission. Built-in skills follow different defaults."
         evidence:
-          - resourceId: zed-v1-17-2-skills
+          - resourceId: review-zedskill-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: replit-agent
     versions:
       - track: current
@@ -604,23 +598,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [74]
+        noteIds: [98]
         target:
-          kind: release
-          revision: "Cline VS Code extension v4.1.16, tag commit ebee8ca912a3fd6a4aa97ae615b88f60f8d8ef20"
-          observedAt: 2026-08-29
+          kind: dated-documentation
+          revision: "Installing and invoking Cline skills"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: format
-            value: "SKILL.md with YAML frontmatter"
           - type: runtime
-            value: "automatically selected from metadata or invoked with /skill-name"
-          - type: policy
-            value: "project skills override same-named global skills"
+            value: "Check that the skill is enabled and that a global copy with the same name is not taking precedence."
         evidence:
-          - resourceId: cline-v4-1-16-skills
+          - resourceId: review-clineskill-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
@@ -666,19 +656,19 @@ support:
     versions:
       - track: current
         status: partial
-        noteIds: [50]
+        noteIds: [99]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Agent skills in JetBrains AI Assistant"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: support is documented for integrated Claude Agent and Codex, not every JetBrains AI Assistant mode
+          - type: runtime
+            value: "Check which coding agent is selected and whether the skill is enabled. Other integrations can have different support."
         evidence:
-          - resourceId: jetbrains-ai-agent-skills
+          - resourceId: review-jetskill-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: windsurf
     versions:
       - track: current

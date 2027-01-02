@@ -377,6 +377,6 @@ The reviewed sources do not establish MCP Apps for arbitrary hosts.
 
 `npm install @zendesk/zcli -g` installs the official Zendesk Command Line Interface. It requires Node.js 20.17.0 or later. Authenticate with `zcli login`. Commands create, preview, validate, and package Zendesk apps. That is not a ticket search shell. [Using ZCLI](https://developer.zendesk.com/documentation/apps/getting-started/using-zcli/).
 
-## Sources
+## Source review notes
 
 Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Zendesk account was created and no ticket, Help Center, MCP, or billing operation was performed.

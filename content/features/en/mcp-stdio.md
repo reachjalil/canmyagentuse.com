@@ -62,22 +62,22 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini CLI documents spawning local MCP subprocesses and communicating over stdin/stdout."
   - id: 4
     text: "Evidence checked 2026-08-28: Cursor documents stdio as a supported local MCP transport managed by Cursor and provides its command, arguments, and environment configuration fields."
-  - id: 5
-    text: "Evidence checked 2026-08-28: Cline documents local MCP servers using the stdio transport with command, arguments, environment, and optional working-directory configuration."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Continue documents local MCP server configurations using a command and arguments, and its pinned desktop client constructs a Stdio client transport."
   - id: 7
     text: "Evidence checked 2026-08-28: Zed documents local custom MCP servers configured with a command, arguments, and environment, and its pinned client uses a dedicated stdio transport."
   - id: 8
     text: "Evidence checked 2026-08-29: goose CLI v1.48.0 supports command-line MCP extensions, spawns the configured child process, and connects through standard input/output."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 supports local command-based MCP servers over stdio."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 creates the MCP SDK stdio client transport for enabled local server commands with project working directory and configured environment."
   - id: 99
     text: "The STDIO option in /mcp add starts a process locally. Enter the executable and the arguments from the server documentation."
   - id: 100
     text: "Warp accepts a local command for a CLI server. The setup guide includes examples that start a process with npx or Docker."
+  - id: 101
+    text: "Cline supports local MCP processes with a command and arguments under mcpServers in the extension settings."
+  - id: 102
+    text: "A local server in the mcpServers list uses type stdio, a command and its arguments."
+  - id: 103
+    text: "JetBrains AI Assistant starts a local MCP process and exchanges messages through standard input and output."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -251,30 +251,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Transport table and STDIO server configuration
-  - id: cline-mcp-docs
-    title: Cline — Model Context Protocol
-    href: https://docs.cline.bot/mcp/mcp-overview
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Configuration examples — Local server (STDIO)
-  - id: continue-mcp-docs
-    title: Continue — Model Context Protocol
-    href: https://docs.continue.dev/customize/deep-dives/mcp
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: local MCP server configuration
-  - id: continue-mcp-client-source
-    title: Continue source — MCP desktop client at 5522c6f
-    href: https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/context/mcp/MCPConnection.ts
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: constructStdioTransport
   - id: zed-mcp-docs
     title: Zed — Model Context Protocol
     href: https://zed.dev/docs/ai/mcp
@@ -299,14 +275,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Command-line and stdio extension configuration, lines 149-164 and 266-365"
-  - id: jetbrains-ai-mcp-2026-2
-    title: JetBrains AI Assistant — Model Context Protocol
-    href: https://www.jetbrains.com/help/ai-assistant/mcp.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Supported transports; Stdio server configuration
   - id: opencode-v1-18-25-mcp-stdio
     title: "OpenCode v1.18.25 — MCP client implementation"
     href: https://github.com/anomalyco/opencode/blob/cb7d8b2f5e44876ef98b661dc10590c915af3a9f/packages/opencode/src/mcp/index.ts#L340-L370
@@ -331,6 +299,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Managing project servers, authentication and configuration examples"
+  - id: review-clinemcp-2027-01
+    title: "Adding MCP servers in Cline"
+    href: "https://docs.cline.bot/mcp/mcp-overview"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "IDE configuration and local and remote server examples"
+  - id: review-contmcp-2027-01
+    title: "MCP servers in Continue"
+    href: "https://docs.continue.dev/customize/deep-dives/mcp"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Agent mode, workspace YAML and transport options"
+  - id: review-jetmcp-2027-01
+    title: "Connect JetBrains AI Assistant to an MCP server"
+    href: "https://www.jetbrains.com/help/ai-assistant/mcp.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transports, server levels, command selection and status"
 support:
   - harness: devin-cli
     versions:
@@ -566,19 +558,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [50]
+        noteIds: [103]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Connect JetBrains AI Assistant to an MCP server"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: local server command over standard input and output
+            value: "Use the executable and arguments from the local server’s configuration and check its status after applying."
         evidence:
-          - resourceId: jetbrains-ai-mcp-2026-2
+          - resourceId: review-jetmcp-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: goose
     versions:
       - track: current
@@ -666,39 +658,36 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [5]
+        noteIds: [101]
         target:
           kind: dated-documentation
-          revision: current Cline MCP documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "Adding MCP servers in Cline"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: Cline launches the configured command; executable availability, environment, working directory, and enterprise policy can prevent connection
+            value: "For a stdio process, the command must be available in the environment running the extension."
         evidence:
-          - resourceId: cline-mcp-docs
+          - resourceId: review-clinemcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
         status: yes
-        noteIds: [6]
+        noteIds: [102]
         target:
           kind: dated-documentation
-          revision: Continue source commit 5522c6f44ca0 and current documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "MCP servers in Continue"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: Continue launches the configured local command; executable availability, environment, working directory, and server health can prevent connection
+            value: "Run the server through a local executable and use Agent mode in the editor."
         evidence:
-          - resourceId: continue-mcp-docs
+          - resourceId: review-contmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
-          - resourceId: continue-mcp-client-source
-            type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: zed-agent
     versions:
       - track: current

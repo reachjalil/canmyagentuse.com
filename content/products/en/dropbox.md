@@ -429,6 +429,6 @@ The `dropbox/dbxcli` repository at tag `v3.3.1` documents a terminal client for 
 
 The Dropbox desktop app can sync a local folder. This review does not establish that folder as an agent local-file workspace. Keep the CLI row separate from MCP and keep local-files unverified.
 
-## Sources
+## Source review notes
 
 Every source in the structured record was opened or read on 2026-09-06 except the Dropbox remote MCP help article, which was re-opened on **2026-09-09** and still describes an open beta at `https://mcp.dropbox.com/mcp` with DCR for a named client list. The dates below are editorial review dates; they are not claims that every page was published on that date.

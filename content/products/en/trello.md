@@ -332,6 +332,6 @@ Users revoke tokens from the Applications list on their Trello account page or w
 
 No official Trello CLI was found in the reviewed first-party pages.
 
-## Sources
+## Source review notes
 
 Every source in the structured record was opened or read on 2026-09-06 except the Trello MCP help article, which was re-opened on **2026-09-09** and still documents one workspace per connection, OAuth 2.0, and no permanent deletes. The dates below are editorial review dates; they are not claims that every page was published on that date. No Trello account was created and no board, MCP, or billing operation was performed.

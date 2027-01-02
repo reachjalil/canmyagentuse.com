@@ -22,8 +22,6 @@ related: [context-window, context-compaction-controls, long-term-memory]
 notes:
   - id: 82
     text: "Evidence checked 2026-08-29: Aider v0.86.0 automatically summarizes older chat history after a soft token threshold, using the weak model with the main model as fallback."
-  - id: 76
-    text: "Evidence checked 2026-08-29: Zed v1.17.2 enables automatic compaction by default at 90% of the selected model's context window, replacing earlier messages with a visible summary so the thread can continue."
   - id: 73
     text: "Evidence checked 2026-08-29: the rebuilt Amp CLI automatically compacts a thread at 90% context use by summarizing the current context and continuing in a fresh window."
   - id: 1
@@ -38,6 +36,8 @@ notes:
     text: "Evidence checked 2026-08-29: Warp automatically summarizes a local agent conversation after it exceeds the selected model's context window so work can continue."
   - id: 83
     text: "GitHub documents automatic compaction for long Copilot CLI sessions as well as a manual /compact command."
+  - id: 84
+    text: "Zed Agent summarizes earlier messages automatically when the thread reaches a configurable share of the context window."
 resources:
   - id: aider-v0860-options-compaction
     title: "Aider v0.86.0 — Command-line options"
@@ -55,22 +55,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "ChatSummary.summarize, summarize_real, and summarize_all"
-  - id: zed-v1-17-2-agent-settings
-    title: "Zed v1.17.2 — Agent Settings"
-    href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/agent-settings.md#L58-L85"
-    kind: docs
-    publisher: "Zed Industries"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Automatic Compaction, lines 58–85"
-  - id: zed-v1-17-2-agent-panel
-    title: "Zed v1.17.2 — Agent Panel"
-    href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/agent-panel.md#L151-L159"
-    kind: docs
-    publisher: "Zed Industries"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Token Usage and Compaction, lines 151–159"
   - id: amp-2026-08-auto-compaction
     title: "Amp — Amp, Rebuilt"
     href: https://ampcode.com/news/neo
@@ -135,6 +119,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Checking CLI usage and triggering compaction"
+  - id: review-zedctx-2027-01
+    title: "Zed Agent settings"
+    href: "https://zed.dev/docs/ai/agent-settings"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Automatic compaction, threshold units and /compact"
 support:
   - harness: aider
     versions:
@@ -164,24 +156,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [76]
+        noteIds: [84]
         target:
-          kind: release
-          revision: "Zed v1.17.2, tag commit c8e44cfa7bda9b2e22c8d6934d78969352e7f61a"
-          observedAt: 2026-08-29
+          kind: dated-documentation
+          revision: "Zed Agent settings"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: "automatic compaction requires at least an 80,000-token selected-model window; smaller windows show a start-new-thread path"
-          - type: policy
-            value: "default threshold is 90% and can be changed or disabled"
+            value: "Automatic compaction is on by default at 90% of the selected model’s context window. A zero threshold is invalid."
         evidence:
-          - resourceId: zed-v1-17-2-agent-settings
+          - resourceId: review-zedctx-2027-01
             type: documented
-            observedAt: 2026-08-29
-          - resourceId: zed-v1-17-2-agent-panel
-            type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: amp-cli
     versions:
       - track: current

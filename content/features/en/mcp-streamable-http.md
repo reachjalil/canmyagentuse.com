@@ -60,22 +60,22 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini CLI documents Streamable HTTP as a supported MCP transport using HTTP streaming."
   - id: 4
     text: "Evidence checked 2026-08-28: Cursor documents Streamable HTTP as a supported local or remote MCP transport using an HTTP endpoint."
-  - id: 5
-    text: "Evidence checked 2026-08-28: Cline documents Streamable HTTP as its recommended remote MCP transport and provides an explicit `streamableHttp` configuration."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Continue documents `streamable-http` remote MCP configuration and its pinned desktop client constructs the MCP SDK Streamable HTTP client transport."
   - id: 7
     text: "Evidence checked 2026-08-28: Zed documents a single remote MCP endpoint, while its pinned HTTP transport sends JSON-RPC with POST and accepts JSON or request-scoped SSE responses."
   - id: 8
     text: "Evidence checked 2026-08-29: goose CLI v1.48.0 offers remote Streamable HTTP extensions and constructs a Streamable HTTP MCP client for the configured URI."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 supports connecting remote MCP servers through Streamable HTTP."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 attempts Streamable HTTP first for configured remote MCP servers, carrying configured headers and OAuth state."
   - id: 98
     text: "Select HTTP in /mcp add for a remote Streamable HTTP server and enter the endpoint provided by its publisher."
   - id: 99
     text: "The Warp MCP settings accept a URL for a Streamable HTTP server running locally or remotely."
+  - id: 100
+    text: "For a hosted server, select Streamable HTTP in Remote Servers or set the JSON type to streamableHttp."
+  - id: 101
+    text: "Continue can use a remote MCP endpoint with a URL and the type streamable-http in a YAML server entry."
+  - id: 102
+    text: "JetBrains AI Assistant supports Streamable HTTP for a local or remote MCP server."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -265,30 +265,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Transport table — Streamable HTTP
-  - id: cline-mcp-docs
-    title: Cline — Model Context Protocol
-    href: https://docs.cline.bot/mcp/mcp-overview
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Remote server (Streamable HTTP); transport types
-  - id: continue-mcp-docs
-    title: Continue — Model Context Protocol
-    href: https://docs.continue.dev/customize/deep-dives/mcp
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: How to use Streamable HTTP transport
-  - id: continue-mcp-client-source
-    title: Continue source — MCP desktop client at 5522c6f
-    href: https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/context/mcp/MCPConnection.ts
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: StreamableHTTPClientTransport
   - id: zed-mcp-docs
     title: Zed — Model Context Protocol
     href: https://zed.dev/docs/ai/mcp
@@ -313,14 +289,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Remote Extension Streamable HTTP choice and configuration, lines 149-164 and 266-365"
-  - id: jetbrains-ai-mcp-2026-2
-    title: JetBrains AI Assistant — Model Context Protocol
-    href: https://www.jetbrains.com/help/ai-assistant/mcp.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Supported transports; HTTP stream server configuration
   - id: opencode-v1-18-25-mcp-http
     title: "OpenCode v1.18.25 — MCP client implementation"
     href: https://github.com/anomalyco/opencode/blob/cb7d8b2f5e44876ef98b661dc10590c915af3a9f/packages/opencode/src/mcp/index.ts#L236-L284
@@ -345,6 +313,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Managing project servers, authentication and configuration examples"
+  - id: review-clinemcp-2027-01
+    title: "Adding MCP servers in Cline"
+    href: "https://docs.cline.bot/mcp/mcp-overview"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "IDE configuration and local and remote server examples"
+  - id: review-contmcp-2027-01
+    title: "MCP servers in Continue"
+    href: "https://docs.continue.dev/customize/deep-dives/mcp"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Agent mode, workspace YAML and transport options"
+  - id: review-jetmcp-2027-01
+    title: "Connect JetBrains AI Assistant to an MCP server"
+    href: "https://www.jetbrains.com/help/ai-assistant/mcp.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transports, server levels, command selection and status"
 support:
   - harness: devin-cli
     versions:
@@ -564,19 +556,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [50]
+        noteIds: [102]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Connect JetBrains AI Assistant to an MCP server"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: Streamable HTTP remote server endpoint
+            value: "Use the server’s HTTP endpoint. Check the connection status after applying the configuration."
         evidence:
-          - resourceId: jetbrains-ai-mcp-2026-2
+          - resourceId: review-jetmcp-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: goose
     versions:
       - track: current
@@ -668,39 +660,36 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [5]
+        noteIds: [100]
         target:
           kind: dated-documentation
-          revision: current Cline MCP documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "Adding MCP servers in Cline"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: the endpoint must be reachable and `type` must be set to `streamableHttp`; omitted remote types retain legacy SSE behavior for compatibility
+            value: "Use the full endpoint URL and choose the transport explicitly. The documented JSON default is SSE."
         evidence:
-          - resourceId: cline-mcp-docs
+          - resourceId: review-clinemcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
         status: yes
-        noteIds: [6]
+        noteIds: [101]
         target:
           kind: dated-documentation
-          revision: Continue source commit 5522c6f44ca0 and current documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "MCP servers in Continue"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: the configured endpoint must be reachable and may require API-key or custom-header configuration; native desktop OAuth is separately limited
+            value: "Use streamable-http with hyphens for the documented YAML configuration."
         evidence:
-          - resourceId: continue-mcp-docs
+          - resourceId: review-contmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
-          - resourceId: continue-mcp-client-source
-            type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: zed-agent
     versions:
       - track: current

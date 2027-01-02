@@ -76,14 +76,14 @@ notes:
     text: "Evidence checked 2026-08-28: Cline's pinned desktop implementation performs MCP OAuth discovery, client registration, browser authorization, callback validation, code exchange, token storage, and refresh for remote SSE and Streamable HTTP servers."
   - id: 5
     text: "Evidence checked 2026-08-28: Continue's pinned desktop implementation includes the MCP OAuth authorization-code flow, but its connection path states that native OAuth is currently supported only for the legacy SSE transport."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Zed documents prompting the user through the standard MCP OAuth flow when a remote server has no configured Authorization header."
   - id: 7
     text: "Evidence checked 2026-08-29: goose v1.48.0 implements OAuth for protected Streamable HTTP servers, including challenge detection, refresh, browser fallback, PKCE, registration, and pre-registered clients."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 handles OAuth for protected remote MCP servers, including browser authorization, dynamic client registration, configured credentials, token storage, and logout."
   - id: 103
     text: "Warp opens a browser for OAuth sign-in and saves the connection on the device. A file-based server can prompt on its first launch."
+  - id: 104
+    text: "Zed can initiate the standard MCP OAuth flow when a remote server has no configured Authorization header."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -345,14 +345,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: native OAuth transport scope
-  - id: zed-mcp-docs
-    title: Zed — Model Context Protocol
-    href: https://zed.dev/docs/ai/mcp
-    kind: docs
-    publisher: Zed Industries
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: custom remote server OAuth note
   - id: goose-v1-48-extension-manager-source
     title: goose v1.48.0 — MCP extension manager
     href: https://github.com/aaif-goose/goose/blob/25021517f12cab87c94bed0874fe7d28168dc264/crates/goose/src/agents/extension_manager.rs
@@ -377,6 +369,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Managing project servers, authentication and configuration examples"
+  - id: review-zedmcp-2027-01
+    title: "MCP servers in Zed"
+    href: "https://zed.dev/docs/ai/mcp"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported features, custom servers and the active indicator"
 support:
   - harness: devin-cli
     versions:
@@ -830,19 +830,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [6]
+        noteIds: [104]
         target:
           kind: dated-documentation
-          revision: current Zed MCP documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "MCP servers in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: auth
-            value: automatic OAuth prompting applies when a remote server has no configured Authorization header
+            value: "A server with its own configured Authorization header follows the supplied credentials instead."
         evidence:
-          - resourceId: zed-mcp-docs
+          - resourceId: review-zedmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: windsurf
     versions:
       - track: current

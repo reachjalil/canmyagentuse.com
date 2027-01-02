@@ -68,6 +68,10 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT desktop skills support bundled references, templates, resources, and presentation assets."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
+  - id: 93
+    text: "A Zed skill can carry supporting documents under references/ and templates or static resources under assets/."
+  - id: 94
+    text: "A skill can bundle guides in docs/ and reusable project files in templates/. Cline loads supporting files when it needs them."
 issues: []
 resources:
   - id: review-dlcustom-2027-01
@@ -265,6 +269,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Upload requirements — Supported file types; Structure and naming"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-clineskill-2027-01
+    title: "Installing and invoking Cline skills"
+    href: "https://docs.cline.bot/customization/skills"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Slash commands, discovery, precedence and bundled files"
 support:
   - harness: codex-cli
     versions:
@@ -624,6 +644,40 @@ support:
           - resourceId: jetbrains-ai-agent-skills
             type: documented
             observedAt: 2026-09-02
+  - harness: zed-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Skills in Zed"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Install the entire skill directory so referenced files are available alongside SKILL.md."
+        evidence:
+          - resourceId: review-zedskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: cline
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Installing and invoking Cline skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Keep links relative to the skill and include referenced files when sharing it."
+        evidence:
+          - resourceId: review-clineskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
 ---
 
 Resolve supporting reference files, templates, and assets from a skill package.

@@ -24,8 +24,6 @@ notes:
     text: "Devin CLI · Reviewed 2027-01-02. Use /compact to request a shorter representation of the ongoing conversation."
   - id: 82
     text: "Evidence checked 2026-08-29: Aider v0.86.0 lets operators configure the automatic history-summarization threshold and weak model and offers destructive /clear, /drop, and /reset context-reduction commands."
-  - id: 76
-    text: "Evidence checked 2026-08-29: Zed v1.17.2 exposes /compact, displays an expandable Context Compacted summary, accepts percentage or token-count thresholds, and lets users disable automatic compaction or choose a separate model."
   - id: 1
     text: "Evidence checked 2026-08-28: ChatGPT desktop exposes /compact to compact the current chat context."
   - id: 2
@@ -40,6 +38,8 @@ notes:
     text: "Evidence checked 2026-08-29: Warp exposes slash commands that manually compact the active conversation, optionally fork first, and send a follow-up after summarization."
   - id: 84
     text: "Enter /compact in an interactive Copilot CLI session to summarize earlier messages and make room for more work."
+  - id: 85
+    text: "Use /compact in the Agent Panel or edit agent.auto_compact in settings. New From Summary starts a separate thread from a summary."
 resources:
   - id: review-dlcmd-2027-01
     title: "Cognition — Devin CLI essential commands"
@@ -65,22 +65,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "/clear, /drop, and /reset"
-  - id: zed-v1-17-2-agent-settings
-    title: "Zed v1.17.2 — Agent Settings"
-    href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/agent-settings.md#L58-L108"
-    kind: docs
-    publisher: "Zed Industries"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Automatic Compaction and Compaction Model, lines 58–108"
-  - id: zed-v1-17-2-agent-panel
-    title: "Zed v1.17.2 — Agent Panel"
-    href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/agent-panel.md#L151-L159"
-    kind: docs
-    publisher: "Zed Industries"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Token Usage and Compaction, lines 151–159"
   - title: Methodology
     href: /methodology
     kind: note
@@ -152,6 +136,22 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Checking CLI usage and triggering compaction"
+  - id: review-zedctx-2027-01
+    title: "Zed Agent settings"
+    href: "https://zed.dev/docs/ai/agent-settings"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Automatic compaction, threshold units and /compact"
+  - id: review-zedpanel-2027-01
+    title: "Agent Panel in Zed"
+    href: "https://zed.dev/docs/ai/agent-panel"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Starting a thread and creating one from a summary"
 support:
   - harness: devin-cli
     versions:
@@ -198,24 +198,22 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [76]
+        noteIds: [85]
         target:
-          kind: release
-          revision: "Zed v1.17.2, tag commit c8e44cfa7bda9b2e22c8d6934d78969352e7f61a"
-          observedAt: 2026-08-29
+          kind: dated-documentation
+          revision: "Zed Agent settings"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: format
-            value: "threshold accepts a percentage, positive used-token count, or negative remaining-token count; invalid values fall back to 90%"
           - type: runtime
-            value: "manual and automatic compaction use the thread model unless agent.compaction_model selects another configured model"
+            value: "The automatic threshold defaults to 90%. Set a percentage, a positive token count used or a negative token count remaining."
         evidence:
-          - resourceId: zed-v1-17-2-agent-settings
+          - resourceId: review-zedctx-2027-01
             type: documented
-            observedAt: 2026-08-29
-          - resourceId: zed-v1-17-2-agent-panel
+            observedAt: 2027-01-02
+          - resourceId: review-zedpanel-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: warp
     versions:
       - track: current

@@ -52,6 +52,8 @@ const titles = new Map<string, string>();
 const summaries = new Map<string, string>();
 const linked = new Set<string>();
 const images = new Set<string>();
+const pageIds = new Map<string, Set<string>>();
+const anchors: { from: string; to: string; id: string }[] = [];
 let markup = 0,
   links = 0,
   markdown = 0,
@@ -133,14 +135,34 @@ for (const url of urls) {
       errors.add(`Invalid JSON-LD ${path}`);
     }
   }
+  const visible = content.replace(
+    /<(script|template)\b[^>]*>[\s\S]*?<\/\1>/gi,
+    ""
+  );
+  const ids = new Set<string>();
+  for (const match of visible.matchAll(/\sid="([^"]+)"/g)) {
+    const id = match[1];
+    if (!id) continue;
+    if (ids.has(id)) errors.add(`Duplicate id #${id} on ${path}`);
+    ids.add(id);
+  }
+  pageIds.set(path, ids);
   const hrefs = content
     .replace(/<script[\s\S]*?<\/script>/g, "")
     .matchAll(/<a\s[^>]*?href="([^"]+)"/g);
   for (const m of hrefs) {
-    if (!m[1] || m[1].startsWith("#")) continue;
+    if (!m[1]) continue;
     const target = new URL(m[1].replaceAll("&amp;", "&"), url);
     if (target.origin !== SITE.url) continue;
     const to = target.pathname.replace(/\/+$/, "") || "/";
+    // Hash parameters carry comparison and form state. Only check ordinary page anchors.
+    if (target.hash && !target.hash.includes("=") && paths.has(to))
+      anchors.push({
+        from: path,
+        to,
+        id: decodeURIComponent(target.hash.slice(1)),
+      });
+    if (m[1].startsWith("#")) continue;
     if (!exists(to)) errors.add(`Broken link to ${to} (e.g. ${path})`);
     if (to === "/report" && target.search)
       errors.add(`Crawlable correction variant on ${path}`);
@@ -148,6 +170,9 @@ for (const url of urls) {
     links++;
   }
 }
+for (const { from, to, id } of anchors)
+  if (!pageIds.get(to)?.has(id))
+    errors.add(`Missing anchor ${to}#${id} linked from ${from}`);
 for (const path of paths)
   if (!linked.has(path)) warnings.add(`No incoming links to ${path}`);
 for (const item of all) {
@@ -179,6 +204,7 @@ console.log(
     titles: titles.size,
     descriptions: summaries.size,
     links,
+    anchors: anchors.length,
     markdown,
     json,
     jsonLd: markup,

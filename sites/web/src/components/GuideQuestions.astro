@@ -1,0 +1,15 @@
+---
+interface Props {
+  headings: readonly { depth: number; slug: string; text: string }[];
+}
+const questions = Astro.props.headings.filter(
+  ({depth, text, slug}) => (depth === 2 || depth === 3) && slug && text.trim().endsWith("?")
+).slice(0, 2);
+---
+{questions.length > 0 && (
+  <nav class="cp-questions" aria-label="Quick answers">
+    {questions.map(({slug, text}) => (
+      <a href={`#${slug}`}><span>{text}</span><span aria-hidden="true">↓</span></a>
+    ))}
+  </nav>
+)}

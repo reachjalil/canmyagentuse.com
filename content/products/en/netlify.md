@@ -318,6 +318,6 @@ Revoke CLI access under Authorized applications, or delete unused personal token
 
 Accounts created on or after September 4, 2025 use credit-based plans. Free is $0 with **300 credits a month** and a hard limit. Personal is $9 a month. Pro starts at $20. Production deploys consume **15 credits**; deploy previews, branch deploys, and failed deploys are not metered that way. Free cannot buy extra credits. Personal and Pro Team Owners buy credit packs or enable auto recharge in Usage & billing. No reviewed page establishes that an external agent can complete those purchases. [Credit-based pricing plans](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/).
 
-## Sources
+## Source review notes
 
 Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Netlify account was created and no deploy, MCP, or billing operation was performed.

@@ -412,6 +412,6 @@ Box documents an official CLI installed with `npm install --global @box/cli` on 
 
 Box Drive can sync a local folder. This review does not establish that folder as an agent local-file workspace. Keep the CLI row separate from MCP and keep local-files unverified.
 
-## Sources
+## Source review notes
 
 Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Box account was created and no file operation was performed.
