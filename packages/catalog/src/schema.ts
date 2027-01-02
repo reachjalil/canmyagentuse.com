@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { reviewSchema } from "./review.ts";
+import { FILE_TYPES } from "./upload-limits.ts";
 import { LOCALES } from "./site.ts";
 import {
   ASSESSMENT_BASES,
@@ -138,6 +139,16 @@ export const specificationReferenceSchema = z.object({
   canonicalUrl: z.string().url(),
 });
 
+const uploadLimitSchema = z.object({
+  harness: z.string().min(1),
+  scope: z.string().trim().min(1),
+  formats: z.array(z.enum(FILE_TYPES)).min(1),
+  maxMB: z.number().positive().finite(),
+  approximate: z.boolean().optional(),
+  detail: z.string().min(1),
+  resourceId: z.string().min(1),
+});
+
 export const featureSchema = seoSchema("feature")
   .extend({
     category: z.string().min(1),
@@ -154,6 +165,7 @@ export const featureSchema = seoSchema("feature")
     issues: z.array(catalogNoteSchema).default([]),
     resources: z.array(catalogResourceSchema).default([]),
     support: z.array(supportRowSchema).default([]),
+    uploadLimits: z.array(uploadLimitSchema).min(1).optional(),
   })
   .superRefine((feature, context) => {
     if (feature.capabilityKind === "family" && feature.parent) {
@@ -215,6 +227,49 @@ export const featureSchema = seoSchema("feature")
         });
       }
       resourceIds.add(resource.id);
+    }
+
+    if (feature.uploadLimits) {
+      if (
+        feature.slug !== "upload-limits" ||
+        feature.capabilityKind !== "atomic"
+      )
+        context.addIssue({
+          code: "custom",
+          message: "File limits belong on the upload-limits feature.",
+          path: ["uploadLimits"],
+        });
+      const pairs = new Set<string>();
+      for (const [index, limit] of feature.uploadLimits.entries()) {
+        const current = feature.support
+          .find((row) => row.harness === limit.harness)
+          ?.versions?.find((cell) => cell.track === "current");
+        if (
+          !current ||
+          !["yes", "partial"].includes(current.status) ||
+          !current.evidence.some(
+            (item) =>
+              item.resourceId === limit.resourceId && item.type === "documented"
+          )
+        ) {
+          context.addIssue({
+            code: "custom",
+            message:
+              "Each file limit must cite documentation for the current supported client.",
+            path: ["uploadLimits", index, "resourceId"],
+          });
+        }
+        for (const format of limit.formats) {
+          const key = `${limit.scope.toLowerCase()}/${format}`;
+          if (pairs.has(key))
+            context.addIssue({
+              code: "custom",
+              message: `Duplicate file limit for ${key}.`,
+              path: ["uploadLimits", index, "formats"],
+            });
+          pairs.add(key);
+        }
+      }
     }
 
     let hasSourcedCell = false;

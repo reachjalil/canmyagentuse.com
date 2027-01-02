@@ -40,3 +40,7 @@ Start with a request you can verify, such as “Find the most recent document wi
 - For a coding task, see [GitHub Copilot in VS Code](/harnesses/vscode-copilot), [Copilot CLI](/harnesses/copilot-cli) or the [GitHub cloud agent](/harnesses/github-copilot-cloud).
 
 [Compare personal and work accounts](/compare?a=copilot-web&b=microsoft-365-copilot).
+
+## Can I attach a document instead?
+
+If you only need one document, [check the size of a PDF](/features/upload-limits#file=pdf&size=55&unit=MB) before connecting an account. A 55 MB example exceeds the per-file limit for personal Copilot.

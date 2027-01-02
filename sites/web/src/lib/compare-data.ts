@@ -17,6 +17,7 @@ const first = [
   "subagent-delegation",
   "mcp-streamable-http",
   "connectors",
+  "upload-limits",
   "skill-user-scope",
   "data-residency",
   "terminal",

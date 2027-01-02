@@ -22,6 +22,46 @@ const feature = featureSchema.parse(entry("features/en/mcp-apps.md"));
 const harnesses = feature.support.map((row) =>
   harnessSchema.parse(entry(`harnesses/en/${row.harness}.md`))
 );
+it("returns only the selected client's current numeric rules with matching citations", () => {
+  const guide = featureSchema.parse(entry("features/en/upload-limits.md"));
+  const client = harnessSchema.parse(entry("harnesses/en/chatgpt-web.md"));
+  const catalog = {
+    features: [guide],
+    harnesses: guide.support.map((row) =>
+      harnessSchema.parse(entry(`harnesses/en/${row.harness}.md`))
+    ),
+    specifications: [],
+    products: [],
+  };
+  const answer = checkCatalogCompatibility(
+    catalog,
+    guide.slug,
+    client.slug,
+    "current",
+    "assessment"
+  );
+  expect(
+    answer.uploadLimits?.find((r) => r.formats.includes("csv"))
+  ).toMatchObject({ approximate: true, maxMB: 50 });
+  expect(
+    answer.uploadLimits?.find((r) => r.formats.includes("pdf"))
+  ).toMatchObject({ maxMB: 512 });
+  for (const rule of answer.uploadLimits ?? []) {
+    expect(rule.harness).toEqual(client.slug);
+    expect(
+      answer.resources.some((r) => "id" in r && r.id === rule.resourceId)
+    ).toBe(true);
+  }
+  expect(
+    checkCatalogCompatibility(
+      catalog,
+      guide.slug,
+      client.slug,
+      "preview",
+      "assessment"
+    ).uploadLimits
+  ).toBeUndefined();
+});
 const firstHarness = harnesses[0];
 assert.ok(firstHarness);
 const source: McpCatalogSource = {
