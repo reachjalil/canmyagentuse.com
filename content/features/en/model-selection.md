@@ -94,7 +94,7 @@ resources:
     locator: "Session, export, model and reasoning options"
   - id: xai-grok-web-models
     title: "xAI — Models"
-    href: https://docs.x.ai/developers/models
+    href: https://docs.grok.com/developers/models
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -185,7 +185,7 @@ resources:
     kind: note
   - id: xai-grok-bot-team-models
     title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented

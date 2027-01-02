@@ -125,7 +125,7 @@ resources:
     kind: note
   - id: xai-grok-bot-collaboration
     title: xAI — Grok Bot messaging and collaboration
-    href: https://docs.x.ai/grok-bot/chat-and-collaboration
+    href: https://docs.grok.com/grok-bot/chat-and-collaboration
     kind: docs
     publisher: xAI
     evidenceType: documented

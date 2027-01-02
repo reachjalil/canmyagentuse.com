@@ -177,7 +177,7 @@
     {
       "id": "mcp-setup",
       "title": "Setting up the GitHub MCP Server",
-      "href": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/set-up-the-github-mcp-server",
+      "href": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server",
       "publisher": "GitHub Docs",
       "reviewedAt": "2026-09-09"
     },
@@ -233,7 +233,7 @@
     {
       "id": "signup",
       "title": "Creating an account on GitHub",
-      "href": "https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github",
+      "href": "https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github",
       "publisher": "GitHub Docs",
       "reviewedAt": "2026-09-09"
     },
@@ -438,11 +438,11 @@ Unauthenticated REST can fetch public repositories, issues, commits, and release
 
 ## Account, connection, and billing
 
-Signup is a browser flow at `https://github.com/signup`, with email verification required for tasks such as creating a repository. Social login with Google or Apple is documented. Enterprise Managed Users skip this personal signup. [Creating an account on GitHub](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github).
+Signup is a browser flow at `https://github.com/signup`, with email verification required for tasks such as creating a repository. Social login with Google or Apple is documented. Enterprise Managed Users skip this personal signup. [Creating an account on GitHub](https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github).
 
 `gh auth login` defaults to a web-based browser flow and stores a token in the system credential store when possible. `--with-token` reads a **classic** PAT from stdin; GitHub warns that fine-grained PATs may behave confusingly with `--with-token` and favours `GH_TOKEN` instead. Classic PAT minimum scopes for that flag are `repo`, `read:org`, and `gist`. [gh auth login](https://cli.github.com/manual/gh_auth_login).
 
-Remote MCP OAuth is limited to scopes approved at sign-in and by organization policy. A PAT is subject to organization PAT restrictions. Enterprise Managed Users have PAT disabled by default unless an administrator enables it. Copilot Business or Enterprise organizations must enable the “MCP servers in Copilot” policy to use MCP with Copilot. [Setting up the GitHub MCP Server](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/set-up-the-github-mcp-server).
+Remote MCP OAuth is limited to scopes approved at sign-in and by organization policy. A PAT is subject to organization PAT restrictions. Enterprise Managed Users have PAT disabled by default unless an administrator enables it. Copilot Business or Enterprise organizations must enable the “MCP servers in Copilot” policy to use MCP with Copilot. [Setting up the GitHub MCP Server](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server).
 
 GitHub says the MCP server is available to all GitHub users regardless of plan, while tools that wrap a paid feature inherit that feature’s license. That is not proof an agent can buy Copilot or upgrade a plan. [GitHub’s plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans).
 

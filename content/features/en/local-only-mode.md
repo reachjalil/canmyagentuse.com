@@ -43,7 +43,7 @@ resources:
     kind: note
   - id: xai-grok-bot-get-started
     title: xAI — Get started with Grok Bot
-    href: https://docs.x.ai/grok-bot/get-started
+    href: https://docs.grok.com/grok-bot/get-started
     kind: docs
     publisher: xAI
     evidenceType: documented

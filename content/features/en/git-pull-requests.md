@@ -71,7 +71,7 @@ resources:
     locator: "Copilot cloud agent, branches and pull requests"
   - id: mistral-vibe-code-pr
     title: "Mistral Docs — Choose Chat, Work, or Code"
-    href: https://docs.mistral.ai/vibe/code/overview
+    href: https://docs.mistral.ai/vibe/code
     kind: docs
     publisher: Mistral AI
     evidenceType: documented

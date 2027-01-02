@@ -151,7 +151,7 @@ resources:
     locator: "Start a Cowork session; What to expect during a task; Schedule recurring tasks"
   - id: openai-chatgpt-desktop-cloud-work
     title: "OpenAI — ChatGPT Work and Codex"
-    href: https://help.openai.com/en/articles/20001275
+    href: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -225,7 +225,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: xai-grok-bot-background
     title: xAI — Grok Bot computer and apps
-    href: https://docs.x.ai/grok-bot/computer-and-apps
+    href: https://docs.grok.com/grok-bot/computer-and-apps
     kind: docs
     publisher: xAI
     evidenceType: documented

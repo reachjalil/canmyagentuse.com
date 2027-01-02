@@ -116,7 +116,7 @@ resources:
     locator: Overview and Use and install plugins
   - id: anthropic-claude-code-discover-plugins
     title: Anthropic — Discover and install Claude Code plugins
-    href: https://code.claude.com/docs/en/discover-plugins
+    href: https://code.claude.com/docs/en/plugins/install
     kind: docs
     publisher: Anthropic
     evidenceType: documented
@@ -148,7 +148,7 @@ resources:
     locator: The Agent Plugins standard
   - id: xai-grok-bot-native-plugins
     title: xAI — Grok Bot skills and routines
-    href: https://docs.x.ai/grok-bot/skills-routines-and-automations
+    href: https://docs.grok.com/grok-bot/skills-routines-and-automations
     kind: docs
     publisher: xAI
     evidenceType: documented

@@ -43,4 +43,4 @@ Start with a request you can verify, such as “Find the most recent document wi
 
 ## Can I attach a document instead?
 
-If you only need one document, [check the size of a PDF](/features/upload-limits#file=pdf&size=55&unit=MB) before connecting an account. A 55 MB example exceeds the per-file limit for personal Copilot.
+[Microsoft confirms file uploads](https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app) in personal Copilot, subject to capacity. Check your account for the size limit. To find another place to work with a large PDF, [compare the published file limits](/features/upload-limits#file=pdf&size=55&unit=MB).

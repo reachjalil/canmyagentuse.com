@@ -115,7 +115,7 @@ resources:
     kind: note
   - id: xai-grok-bot-team-audit
     title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -139,7 +139,7 @@ resources:
     locator: Export logs; log structure; recorded events
   - id: mistral-vibe-audit-logs
     title: Mistral Docs — Audit logs overview
-    href: https://docs.mistral.ai/admin/monitor-comply/audit-logs/overview
+    href: https://docs.mistral.ai/admin/monitor-comply/audit-logs
     kind: docs
     publisher: Mistral
     evidenceType: documented
@@ -155,7 +155,7 @@ resources:
     locator: Audit logs; streaming; format; filtering; hooks
   - id: perplexity-enterprise-audit-logs
     title: Perplexity Enterprise — Enabling Audit Logs
-    href: https://www.perplexity.ai/enterprise/videos/enabling-audit-logs
+    href: https://www.perplexity.ai/help-center/en/articles/11652747-audit-logs
     kind: docs
     publisher: Perplexity
     evidenceType: documented
@@ -187,7 +187,7 @@ resources:
     locator: Organization and user reports; Gemini app chats; Reporting API audit data
   - id: warp-security-overview
     title: "Warp — Security overview"
-    href: https://docs.warp.dev/enterprise/security-and-compliance/security-overview
+    href: https://docs.warp.dev/enterprise/security-and-compliance/security-overview/
     kind: docs
     publisher: "Warp"
     evidenceType: documented

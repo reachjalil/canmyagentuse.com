@@ -99,7 +99,7 @@ resources:
     locator: "Run modes and sandboxing"
   - id: xai-python-code-execution
     title: "xAI — Python Code Execution Tool"
-    href: https://docs.x.ai/developers/tools/code-execution
+    href: https://docs.grok.com/developers/tools/code-execution
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -107,7 +107,7 @@ resources:
     locator: "write and execute Python code in real-time in a sandboxed environment"
   - id: xai-grok-faq
     title: "xAI — Grok FAQ"
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -269,7 +269,7 @@ resources:
     locator: Local agents
   - id: xai-grok-bot-code-execution
     title: xAI — Grok Bot overview
-    href: https://docs.x.ai/grok-bot/overview
+    href: https://docs.grok.com/grok-bot/overview
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -325,7 +325,7 @@ resources:
     locator: "Analyzing data; Python-based calculations; stateful Jupyter environment; constraints"
   - id: openai-chatgpt-desktop-data-analysis
     title: "OpenAI Help Center — ChatGPT macOS app release notes"
-    href: "https://help.openai.com/en/articles/9703738-desktop-app-release-notes"
+    href: "https://help.openai.com/en/articles/9703738-chatgpt-macos-app-release-notes"
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -436,7 +436,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-03 OpenAI macOS data-analysis release-note observation"
           observedAt: 2026-09-03
-          url: "https://help.openai.com/en/articles/9703738-desktop-app-release-notes"
+          url: "https://help.openai.com/en/articles/9703738-chatgpt-macos-app-release-notes"
         environmentProfile: local-default
         qualifiers:
           - type: runtime

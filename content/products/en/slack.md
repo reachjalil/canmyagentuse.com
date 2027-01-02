@@ -181,7 +181,7 @@
     {
       "id": "history",
       "title": "conversations.history method",
-      "href": "https://docs.slack.dev/reference/methods/conversations.history",
+      "href": "https://docs.slack.dev/reference/methods/conversations.history/",
       "publisher": "Slack",
       "reviewedAt": "2026-09-09"
     },
@@ -209,7 +209,7 @@
     {
       "id": "revoke",
       "title": "auth.revoke method",
-      "href": "https://docs.slack.dev/reference/methods/auth.revoke",
+      "href": "https://docs.slack.dev/reference/methods/auth.revoke/",
       "publisher": "Slack",
       "reviewedAt": "2026-09-09"
     },
@@ -392,11 +392,11 @@ GET https://slack.com/api/conversations.history?channel=C123ABC456&limit=20
 Authorization: Bearer xoxp-...
 ```
 
-Default `limit` is 100 (maximum 999) for Marketplace and internal apps. As of 29 May 2025, new commercially distributed non-Marketplace apps are limited to 1 request per minute and a `limit` of 15. [conversations.history](https://docs.slack.dev/reference/methods/conversations.history).
+Default `limit` is 100 (maximum 999) for Marketplace and internal apps. As of 29 May 2025, new commercially distributed non-Marketplace apps are limited to 1 request per minute and a `limit` of 15. [conversations.history](https://docs.slack.dev/reference/methods/conversations.history/).
 
 The official Slack CLI can run `slack api conversations.history` after an app is authorized. Its primary job is creating and managing Slack apps. [Slack CLI](https://docs.slack.dev/tools/slack-cli/).
 
-Revoke a token with `auth.revoke`. Uninstalling an org-wide app can require an org admin. [auth.revoke](https://docs.slack.dev/reference/methods/auth.revoke).
+Revoke a token with `auth.revoke`. Uninstalling an org-wide app can require an org admin. [auth.revoke](https://docs.slack.dev/reference/methods/auth.revoke/).
 
 The reviewed sources establish MCP **tools**, not MCP Apps.
 

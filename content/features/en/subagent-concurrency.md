@@ -60,7 +60,7 @@ resources:
     locator: "Context, execution modes, model selection and FAQ"
   - id: xai-grok-bot-group-chat
     title: "xAI — Grok Bot Chat and Collaboration"
-    href: https://docs.x.ai/grok-bot/chat-and-collaboration
+    href: https://docs.grok.com/grok-bot/chat-and-collaboration
     kind: docs
     publisher: xAI
     evidenceType: documented

@@ -20,6 +20,8 @@ aliases: [document upload, DOCX input, spreadsheet upload, presentation upload]
 parent: file-inputs
 related: [pdf-documents, upload-limits]
 notes:
+  - id: 91
+    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. Microsoft documents work with Office files in Word, Excel and PowerPoint for personal subscriptions. Which files can be directly attached in a free web chat remains unconfirmed."
   - id: 90
     text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Work and school users with a Copilot license can add Word documents, Excel data or PowerPoint files to a prompt."
   - id: 89
@@ -42,12 +44,26 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini Apps document uploads for documents, spreadsheets, notebooks, and code folders or repositories, but the reviewed help page does not enumerate every office extension or promise formula, chart, presentation, comment, or embedded-object fidelity."
   - id: 6
     text: "Evidence checked 2026-08-28: Perplexity Enterprise file connectors support Google Docs, Slides, and Sheets plus DOCX, XLSX, PPTX, XLS, CSV, RTF, ODT, Markdown, JSON, and TXT. The reviewed direct-upload page describes textual-file uploads without enumerating those office extensions, so this cell is limited to the connector path."
-  - id: 7
-    text: "Evidence checked 2026-08-28: Microsoft Copilot web accepts DOCX, XLSX, PPTX, CSV, TXT, JSON, and Markdown uploads and can analyze and extract information from them."
   - id: 8
     text: "Evidence checked 2026-08-28: Mistral's current Vibe Work documentation, which supersedes Le Chat at chat.mistral.ai, accepts Word, PowerPoint, Excel, CSV, ODT, RTF, ODS, Numbers, and other document formats and reads their content as task context."
 issues: []
 resources:
+  - id: review-msscope19-2027-01
+    title: "Microsoft — File formats supported by Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Scope for work or school, personal Microsoft 365 subscriptions, and separate free Copilot experience"
+  - id: review-msfree19-2027-01
+    title: "Microsoft — Copilot app updates for personal, work and school accounts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Changing the personal web app and free uploads subject to limits"
   - id: review-mspupload-2027-01
     title: "Microsoft — Add content to Copilot Chat prompts"
     href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
@@ -82,7 +98,7 @@ resources:
     locator: "formats and safety limits plus extraction and message transform at lines 7–28 and 640–725"
   - id: openai-chatgpt-desktop-work-documents
     title: "OpenAI — ChatGPT Work and Codex"
-    href: https://help.openai.com/en/articles/20001275
+    href: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -117,7 +133,7 @@ resources:
     kind: note
   - id: xai-grok-files-faq
     title: xAI — Grok files and data FAQ
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -125,7 +141,7 @@ resources:
     locator: Files & Data
   - id: xai-grok-bot-files
     title: xAI — Grok Bot files and results
-    href: https://docs.x.ai/grok-bot/files-and-results
+    href: https://docs.grok.com/grok-bot/files-and-results
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -155,17 +171,9 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Supported file formats
-  - id: microsoft-copilot-file-upload
-    title: Microsoft Support — File upload in Microsoft Copilot
-    href: https://support.microsoft.com/en-US/microsoft-copilot/file-upload-in-microsoft-copilot
-    kind: docs
-    publisher: Microsoft
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported file formats; file analysis
   - id: mistral-vibe-files
     title: Mistral Docs — Work with Files and Canvas
-    href: https://docs.mistral.ai/vibe/work/files-and-canvas
+    href: https://docs.mistral.ai/vibe/work/web/files-and-canvas
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -188,6 +196,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "VS Code attachment picker and spreadsheet support"
 support:
+  - harness: copilot-web
+    versions:
+      - track: current
+        status: unknown
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot app updates for personal, work and school accounts"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "App-specific support for files stored in OneDrive is separate from an upload into a personal chat."
+        evidence:
+          - resourceId: review-msfree19-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-msscope19-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: microsoft-365-copilot
     versions:
       - track: current
@@ -420,27 +448,6 @@ support:
             value: formula, macro, slide-layout, comment, and embedded-object fidelity is not established
         evidence:
           - resourceId: perplexity-file-connectors
-            type: documented
-            observedAt: 2026-08-28
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [7]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Microsoft Copilot web documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: documented web uploads include DOCX, XLSX, PPTX, CSV, TXT, JSON, and Markdown and can be analyzed, extracted, summarized, and queried with follow-up prompts
-          - type: runtime
-            value: each file is limited to 50 MB and up to 20 files can be attached in one conversation
-          - type: runtime
-            value: macro, formula, chart, slide-layout, comment, and embedded-object fidelity is not established
-        evidence:
-          - resourceId: microsoft-copilot-file-upload
             type: documented
             observedAt: 2026-08-28
   - harness: le-chat

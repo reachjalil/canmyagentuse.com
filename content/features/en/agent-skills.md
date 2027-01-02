@@ -116,7 +116,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-chatgpt-desktop
     title: "OpenAI Skills documentation"
-    href: "https://help.openai.com/en/articles/20001066"
+    href: "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"
     kind: docs
     publisher: "OpenAI"
     evidenceType: documented
@@ -124,7 +124,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-chatgpt-web
     title: "OpenAI Skills documentation"
-    href: "https://help.openai.com/en/articles/20001066"
+    href: "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"
     kind: docs
     publisher: "OpenAI"
     evidenceType: documented
@@ -188,7 +188,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-copilot-cli
     title: "GitHub — About agent skills"
-    href: "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+    href: "https://docs.github.com/en/copilot/concepts/customizations/agent-skills"
     kind: docs
     publisher: "GitHub"
     evidenceType: documented
@@ -196,7 +196,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-copilot-web
     title: "Microsoft — Custom instructions for a Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook"
     kind: docs
     publisher: "Microsoft"
     evidenceType: documented
@@ -244,7 +244,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-grok-bot-desktop
     title: "xAI — Grok Bot skills and routines"
-    href: "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+    href: "https://docs.grok.com/grok-bot/skills-routines-and-automations"
     kind: docs
     publisher: "xAI"
     evidenceType: documented
@@ -268,7 +268,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-le-chat
     title: "Mistral Vibe — Skills"
-    href: "https://docs.mistral.ai/vibe/work/skills"
+    href: "https://docs.mistral.ai/vibe/work/web/skills"
     kind: docs
     publisher: "Mistral AI"
     evidenceType: documented
@@ -308,7 +308,7 @@ resources:
     locator: "Reusable skills, instructions, workflows, commands, or product-surface scope"
   - id: practical-skills-vscode-copilot
     title: "Visual Studio Code — Use Agent Skills"
-    href: "https://code.visualstudio.com/docs/copilot/customization/agent-skills"
+    href: "https://code.visualstudio.com/docs/agent-customization/agent-skills"
     kind: docs
     publisher: "Microsoft"
     evidenceType: documented

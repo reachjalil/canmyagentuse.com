@@ -158,7 +158,7 @@ resources:
     locator: "Manual Creation — Global Skill; Skill Scopes"
   - id: mistral-vibe-work-skills-user
     title: "Mistral Docs — Reuse work with Skills"
-    href: https://docs.mistral.ai/vibe/work/skills
+    href: https://docs.mistral.ai/vibe/work/web/skills
     kind: docs
     publisher: Mistral AI
     evidenceType: documented

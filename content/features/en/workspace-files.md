@@ -148,7 +148,7 @@ resources:
     locator: "Eligibility, browser control, files and confirmation"
   - id: mistral-vibe-work-projects
     title: "Mistral Docs — Group tasks with Projects"
-    href: https://docs.mistral.ai/vibe/work/projects
+    href: https://docs.mistral.ai/vibe/work/web/projects
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -164,7 +164,7 @@ resources:
     locator: "Code Mode; Restricted Mode"
   - id: openai-chatgpt-desktop-work-files
     title: "OpenAI — ChatGPT Work and Codex"
-    href: https://help.openai.com/en/articles/20001275
+    href: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -245,7 +245,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: xai-grok-bot-workspace
     title: xAI — Grok Bot files and results
-    href: https://docs.x.ai/grok-bot/files-and-results
+    href: https://docs.grok.com/grok-bot/files-and-results
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -347,7 +347,7 @@ resources:
     locator: "For personal accounts (preview); What you can do with Cowork; Review files and results; Limitations"
   - id: microsoft-copilot-notebook-references-2026-06
     title: "Add references to your Microsoft Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/add-references-to-your-microsoft-365-copilot-notebook"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-references-to-your-microsoft-365-copilot-notebook"
     kind: docs
     publisher: "Microsoft"
     evidenceType: documented

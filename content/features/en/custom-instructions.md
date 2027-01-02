@@ -64,7 +64,7 @@ resources:
     locator: "Project and user rules, AGENTS.md and subdirectories"
   - id: mistral-vibe-work-projects
     title: "Mistral Docs — Group tasks with Projects"
-    href: https://docs.mistral.ai/vibe/work/projects
+    href: https://docs.mistral.ai/vibe/work/web/projects
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -88,7 +88,7 @@ resources:
     locator: "YAML config file; home, repository-root, and current-directory search order"
   - id: openai-chatgpt-web-custom-instructions
     title: "OpenAI — ChatGPT Custom Instructions"
-    href: https://help.openai.com/en/articles/8096356-chat-preferences-for-chatgpt
+    href: https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -112,7 +112,7 @@ resources:
     locator: "How replit.md works; Manual creation; Limitations"
   - id: perplexity-projects
     title: "Perplexity — What are Projects?"
-    href: https://www.perplexity.ai/help-center/en/articles/10352961-what-are-spaces
+    href: https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects
     kind: docs
     publisher: Perplexity
     evidenceType: documented
@@ -206,7 +206,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: opencode-rules
     title: OpenCode — Rules
-    href: https://opencode.ai/docs/rules/
+    href: https://opencode.ai/docs/instructions/
     kind: docs
     publisher: OpenCode
     evidenceType: documented
@@ -220,7 +220,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: warp-ai-rules
     title: Warp — Rules for Agent Mode
-    href: https://docs.warp.dev/knowledge-and-collaboration/warp-drive/ai-objects
+    href: https://docs.warp.dev/knowledge-and-collaboration/warp-drive/ai-objects/
     kind: docs
     publisher: Warp
     evidenceType: documented
@@ -275,7 +275,7 @@ resources:
     locator: "Describe the job once; automation instructions"
   - id: microsoft-copilot-notebook-custom-instructions-2026-02
     title: "Provide custom instructions for your Microsoft Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook"
     kind: docs
     publisher: "Microsoft"
     evidenceType: documented

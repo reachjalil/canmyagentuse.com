@@ -93,7 +93,7 @@ resources:
     kind: spec
   - id: microsoft-vscode-enterprise-mcp-registry
     title: Microsoft VS Code — Configure MCP server access and custom registries
-    href: https://code.visualstudio.com/docs/enterprise/ai-settings#_configure-a-custom-mcp-registry
+    href: https://code.visualstudio.com/docs/enterprise/manage-ai-settings#_configure-a-custom-mcp-registry
     kind: docs
     publisher: Microsoft
     evidenceType: documented

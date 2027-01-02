@@ -67,7 +67,7 @@ resources:
     locator: "Session settings, tool permissions, model selection and pull requests"
   - id: spacexai-grok-web-app-faq
     title: "SpaceXAI Docs — FAQ: Grok Website / Apps"
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: SpaceXAI
     evidenceType: documented
@@ -150,7 +150,7 @@ resources:
     locator: Manage session context
   - id: warp-credits
     title: "Warp — Credits and billing"
-    href: https://docs.warp.dev/support-and-community/plans-and-billing/credits
+    href: https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/
     kind: docs
     publisher: "Warp"
     evidenceType: documented

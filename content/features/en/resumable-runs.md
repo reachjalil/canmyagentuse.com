@@ -93,7 +93,7 @@ resources:
     locator: "--restore-chat-history and History Files"
   - id: openai-chatgpt-desktop-work-resume
     title: "OpenAI — ChatGPT Work and Codex"
-    href: https://help.openai.com/en/articles/20001275
+    href: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -101,7 +101,7 @@ resources:
     locator: "Where Work and Codex are available; Start Work on web or mobile"
   - id: openai-chatgpt-web-work-sync
     title: "OpenAI — ChatGPT Work and Codex"
-    href: https://help.openai.com/en/articles/20001275
+    href: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented

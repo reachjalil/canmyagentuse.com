@@ -25,7 +25,7 @@ summary: Persistent AI teammates reached through a desktop client and executed o
 tracks:
   - current
 order: 51
-homepage: https://docs.x.ai/grok-bot/overview
+homepage: https://docs.grok.com/grok-bot/overview
 targetKind: hosted-observation
 execution: hosted
 defaultEnvironmentProfile: hosted-default

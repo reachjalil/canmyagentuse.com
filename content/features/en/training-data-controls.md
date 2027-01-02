@@ -133,7 +133,7 @@ resources:
     kind: note
   - id: xai-grok-bot-privacy
     title: xAI — Grok Bot approvals, security, and privacy
-    href: https://docs.x.ai/grok-bot/approvals-security-and-privacy
+    href: https://docs.grok.com/grok-bot/approvals-security-and-privacy
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -181,7 +181,7 @@ resources:
     locator: Version 1.5; detailed code-related data; AI training and settings
   - id: warp-security-overview
     title: "Warp — Security overview"
-    href: https://docs.warp.dev/enterprise/security-and-compliance/security-overview
+    href: https://docs.warp.dev/enterprise/security-and-compliance/security-overview/
     kind: docs
     publisher: "Warp"
     evidenceType: documented
@@ -189,7 +189,7 @@ resources:
     locator: "Zero Data Retention; Disabling telemetry"
   - id: warp-admin-privacy-controls
     title: "Warp — Admin Panel for teams"
-    href: https://docs.warp.dev/enterprise/team-management/admin-panel
+    href: https://docs.warp.dev/enterprise/team-management/admin-panel/
     kind: docs
     publisher: "Warp"
     evidenceType: documented

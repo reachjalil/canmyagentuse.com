@@ -82,7 +82,7 @@ resources:
     kind: note
   - id: anthropic-claude-code-subagents
     title: Anthropic — Create custom subagents
-    href: https://code.claude.com/docs/en/subagents
+    href: https://code.claude.com/docs/en/sub-agents
     kind: docs
     publisher: Anthropic
     evidenceType: documented

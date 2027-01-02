@@ -39,7 +39,7 @@ resources:
     kind: spec
   - id: anthropic-claude-code-plugins-reference
     title: Anthropic — Claude Code plugins reference
-    href: https://code.claude.com/docs/en/plugins-reference
+    href: https://code.claude.com/docs/en/plugins/manifest-reference
     kind: docs
     publisher: Anthropic
     evidenceType: documented

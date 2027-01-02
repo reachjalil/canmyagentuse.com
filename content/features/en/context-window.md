@@ -44,7 +44,7 @@ notes:
 resources:
   - id: xai-developer-models
     title: "xAI — Models and Pricing"
-    href: https://docs.x.ai/developers/models
+    href: https://docs.grok.com/developers/models
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -124,7 +124,7 @@ resources:
     locator: Configure context window and message trimming for local models
   - id: openai-chatgpt-context-window
     title: "OpenAI Documentation — Models: GPT-4o context window"
-    href: "https://platform.openai.com/docs/models#gpt-4o"
+    href: "https://developers.openai.com/api/docs/models#gpt-4o"
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -148,7 +148,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 OpenAI model documentation observation"
           observedAt: 2026-09-02
-          url: "https://platform.openai.com/docs/models#gpt-4o"
+          url: "https://developers.openai.com/api/docs/models#gpt-4o"
         environmentProfile: hosted-default
         qualifiers:
           - type: runtime
@@ -166,7 +166,7 @@ support:
           kind: dated-documentation
           revision: "2026-09-02 OpenAI model documentation observation"
           observedAt: 2026-09-02
-          url: "https://platform.openai.com/docs/models#gpt-4o"
+          url: "https://developers.openai.com/api/docs/models#gpt-4o"
         environmentProfile: local-default
         qualifiers:
           - type: runtime

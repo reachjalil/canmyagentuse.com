@@ -42,6 +42,28 @@ it("records browser environments, connector transports and file limits against t
   ).toBeGreaterThanOrEqual(2);
 });
 
+it("keeps file size estimates, archive limits and unknown quotas distinct", () => {
+  const feature = featureSchema.parse(read("features", "upload-limits").meta);
+  const limits = feature.uploadLimits ?? [];
+  expect(limits.map((rule) => rule.harness)).not.toContain(personal);
+  expect(status("upload-limits", personal)?.status).toBe("unknown");
+  expect(
+    limits.find(
+      (rule) => rule.harness === "gemini-web" && rule.formats.includes("zip")
+    )
+  ).toMatchObject({ maxMB: 100, detail: expect.stringMatching(/video/) });
+  expect(
+    limits.find(
+      (rule) => rule.harness === "claude-web" && rule.formats.includes("xlsx")
+    )?.detail
+  ).toMatch(/code execution/);
+  expect(
+    limits.find(
+      (rule) => rule.harness === "chatgpt-web" && rule.formats.includes("xlsx")
+    )?.approximate
+  ).toBe(true);
+});
+
 describe("scoping Copilot evidence", () => {
   it("assigns organizational controls only to the work profile", () => {
     for (const slug of ["audit-logs", "data-residency", "role-based-access"]) {

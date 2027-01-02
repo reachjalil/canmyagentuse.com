@@ -148,7 +148,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: xai-grok-bot-collaboration
     title: xAI — Grok Bot messaging and collaboration
-    href: https://docs.x.ai/grok-bot/chat-and-collaboration
+    href: https://docs.grok.com/grok-bot/chat-and-collaboration
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -185,7 +185,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: github-copilot-cli-custom-agents
     title: GitHub — Custom agents and subagents in Copilot CLI
-    href: https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-custom-agents
+    href: https://docs.github.com/en/copilot/concepts/customizations/custom-agents
     kind: docs
     publisher: GitHub
     evidenceType: documented

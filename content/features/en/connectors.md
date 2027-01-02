@@ -177,7 +177,7 @@ resources:
     locator: "Availability, creation permissions, plugin setup and tool discovery"
   - id: mistral-vibe-work-mcp-connectors
     title: "Mistral Docs — MCP Connectors"
-    href: https://docs.mistral.ai/vibe/work/connectors/mcp-connectors
+    href: https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -201,14 +201,14 @@ resources:
     locator: "OAuth scopes and optional features at lines 11–46; Calendar, Gmail, Drive, and Chat actions begin at lines 54–240"
   - id: xai-grok-connectors
     title: xAI — Grok connectors
-    href: https://docs.x.ai/grok/connectors
+    href: https://docs.grok.com/grok/connectors
     kind: docs
     publisher: xAI
     evidenceType: documented
     reviewedAt: 2026-08-28
   - id: xai-grok-bot-computer-apps
     title: xAI — Grok Bot computer and apps
-    href: https://docs.x.ai/grok-bot/computer-and-apps
+    href: https://docs.grok.com/grok-bot/computer-and-apps
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -294,7 +294,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: warp-mcp
     title: Warp — MCP servers
-    href: https://docs.warp.dev/reference/cli/mcp-servers
+    href: https://docs.warp.dev/agents/cli/oz-cli/mcp-servers/
     kind: docs
     publisher: Warp
     evidenceType: documented

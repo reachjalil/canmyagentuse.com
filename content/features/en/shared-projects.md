@@ -61,7 +61,7 @@ resources:
     locator: "Eligibility and sharing restrictions"
   - id: spacexai-grok-business-sharing-policy
     title: "SpaceXAI Docs — Manage Licenses and Users"
-    href: https://docs.x.ai/grok/management
+    href: https://docs.grok.com/grok/management
     kind: docs
     publisher: SpaceXAI
     evidenceType: documented
@@ -111,7 +111,7 @@ resources:
     href: /methodology
     kind: note
   - title: OpenAI — Projects in ChatGPT
-    href: https://help.openai.com/en/articles/10169521-chatgpt-projects
+    href: https://help.openai.com/en/articles/10169521-projects-in-chatgpt
     kind: docs
     publisher: OpenAI
     reviewedAt: 2026-08-28

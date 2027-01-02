@@ -146,7 +146,7 @@ resources:
     locator: "Skill discovery, search paths, slash menu and supporting files"
   - id: mistral-vibe-work-skills
     title: "Mistral Docs — Reuse work with Skills"
-    href: https://docs.mistral.ai/vibe/work/skills
+    href: https://docs.mistral.ai/vibe/work/web/skills
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -202,7 +202,7 @@ resources:
     locator: "What Are Skills?; Upload a Skill; How Skills Work During a Conversation"
   - id: openai-chatgpt-skills
     title: OpenAI — Skills in ChatGPT
-    href: https://help.openai.com/en/articles/20001066
+    href: https://help.openai.com/en/articles/20001066-skills-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -260,7 +260,7 @@ resources:
     reviewedAt: 2027-01-01
   - id: xai-grok-bot-skills
     title: xAI — Grok Bot skills and routines
-    href: https://docs.x.ai/grok-bot/skills-routines-and-automations
+    href: https://docs.grok.com/grok-bot/skills-routines-and-automations
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -315,7 +315,7 @@ resources:
     locator: "Introduction; Skill Locations; Creating a Skill"
   - id: github-copilot-cli-agent-skills
     title: GitHub — About agent skills
-    href: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+    href: https://docs.github.com/en/copilot/concepts/customizations/agent-skills
     kind: docs
     publisher: GitHub
     evidenceType: documented

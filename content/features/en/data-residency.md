@@ -128,7 +128,7 @@ resources:
     publisher: OpenAI
     reviewedAt: 2026-08-28
   - title: OpenAI — Data residency and inference residency for ChatGPT
-    href: https://help.openai.com/en/articles/9903489-eu-data-residency
+    href: https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt
     kind: docs
     publisher: OpenAI
     reviewedAt: 2026-08-28
@@ -414,7 +414,7 @@ Yes. A service can store conversations in Europe while sending requests elsewher
 - **ChatGPT Enterprise and Edu.** In the web admin console, open General, then Workspace Settings. Workspace Details shows the storage region and, if configured, a separate inference region. These are read-only fields. For eligible direct customers OpenAI lists storage in Australia, Canada, Europe, India, Japan, Singapore, South Korea, the UAE, the UK and the US. Regional inference requires matching storage in the US, Europe (EEA and Switzerland) or the UAE. Check model and feature restrictions, especially for the UAE. [OpenAI’s regional coverage](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)
 - **Claude Enterprise.** In a usage-based organization, an authorized owner can check US-only inference under Data and privacy. It applies across Claude clients including Claude Code. Anthropic [documents US storage for its commercial products](https://privacy.claude.com/en/articles/7996890-where-are-your-servers-located-do-you-host-your-models-on-eu-servers) separately. The [inference setting](https://support.claude.com/en/articles/15422948-enable-us-only-inference-for-your-organization) excludes connectors and other processing such as support.
 - **Gemini in Google Workspace.** In [Google’s coverage table](https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions?hl=en), look for the Gemini app row and check both columns for your edition. The US and Europe are available for covered data. Some editions cover prompts and responses at rest without covering their processing.
-- **Microsoft 365 Copilot.** Identify the tenant and contract first. [Microsoft’s commitments](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy) distinguish the EU Data Boundary and enterprise residency arrangements. A consumer Copilot account has a different scope.
+- **Microsoft 365 Copilot.** Identify the tenant and contract first. [Microsoft’s commitments](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy) distinguish the EU Data Boundary and enterprise residency arrangements. A consumer Copilot account has a different scope.
 - **Grok Build.** Enterprise teams can opt into US coverage for eligible models, including storage, backups and processing. [The exclusions](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance) include external MCP servers and bring-your-own-key paths.
 
 ### What to record for a real workflow

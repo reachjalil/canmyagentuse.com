@@ -97,7 +97,7 @@ resources:
     locator: "Instant Grep and local indexing"
   - id: openai-chatgpt-web-unified-search
     title: "OpenAI — ChatGPT release notes"
-    href: https://help.openai.com/en/articles/6825453
+    href: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
     kind: docs
     publisher: OpenAI
     evidenceType: documented

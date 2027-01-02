@@ -316,7 +316,7 @@ resources:
     reviewedAt: 2026-08-28
   - id: xai-grok-bot-team-mcp
     title: xAI — Grok Bot for teams and enterprises
-    href: https://docs.x.ai/grok-bot/teams-and-enterprises
+    href: https://docs.grok.com/grok-bot/teams-and-enterprises
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -324,7 +324,7 @@ resources:
     locator: Plugins and MCP policy
   - id: xai-grok-web-mcp
     title: xAI — Grok connectors
-    href: https://docs.x.ai/grok/connectors
+    href: https://docs.grok.com/grok/connectors
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -364,7 +364,7 @@ resources:
     locator: What you need; connect a custom app
   - id: mistral-work-mcp-connectors
     title: Mistral — MCP connectors for Work
-    href: https://docs.mistral.ai/vibe/work/connectors/mcp-connectors
+    href: https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -412,7 +412,7 @@ resources:
     locator: "tools/list and tools/call, lines 867-958"
   - id: opencode-mcp-servers-v2
     title: OpenCode — MCP servers
-    href: https://opencode.ai/v2/docs/mcp-servers/
+    href: https://opencode.ai/docs/mcp-servers/
     kind: docs
     publisher: OpenCode
     evidenceType: documented

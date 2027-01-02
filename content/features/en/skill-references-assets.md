@@ -126,7 +126,7 @@ resources:
     locator: "Adding Supporting Resources"
   - id: mistral-vibe-work-skills-assets
     title: "Mistral Docs — Reuse work with Skills"
-    href: https://docs.mistral.ai/vibe/work/skills
+    href: https://docs.mistral.ai/vibe/work/web/skills
     kind: docs
     publisher: Mistral AI
     evidenceType: documented

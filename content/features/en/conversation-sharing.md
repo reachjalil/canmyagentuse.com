@@ -57,7 +57,7 @@ resources:
     locator: "Link audience and sharing limits"
   - id: openai-chatgpt-web-shared-links
     title: "OpenAI — ChatGPT shared links"
-    href: https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq
+    href: https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt
     kind: docs
     publisher: OpenAI
     evidenceType: documented
@@ -75,7 +75,7 @@ resources:
     href: /methodology
     kind: note
   - title: OpenAI — ChatGPT shared links
-    href: https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq
+    href: https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt
     kind: docs
     publisher: OpenAI
     reviewedAt: 2026-08-28

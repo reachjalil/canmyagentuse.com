@@ -93,7 +93,7 @@ resources:
     locator: Basic usage; JSON output
   - id: anthropic-claude-code-streaming
     title: Anthropic — Claude Code CLI reference
-    href: https://code.claude.com/docs/en/cli-usage
+    href: https://code.claude.com/docs/en/cli-reference
     kind: docs
     publisher: Anthropic
     evidenceType: documented

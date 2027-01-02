@@ -24,6 +24,8 @@ parent: file-inputs
 related: [screenshots, video-input, upload-limits]
 highlight: true
 notes:
+  - id: 91
+    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. Microsoft describes image creation and file uploads for personal users. The current personal web guide does not identify a supported list of image inputs."
   - id: 90
     text: "Microsoft Copilot (work) · Reviewed 2027-01-02. A work user can ask questions about an uploaded image or an image in a supported file."
   - id: 88
@@ -58,8 +60,6 @@ notes:
     text: "Evidence checked 2026-08-28: Cursor Agent can read PNG, JPEG, GIF, WebP, and SVG files and place them in conversation context for a vision-capable model."
   - id: 7
     text: "Evidence checked 2026-08-28: Perplexity web accepts JPEG, HEF, and PNG images up to 40 MB and uses multimodal models to identify images and interpret graphics and captions."
-  - id: 8
-    text: "Evidence checked 2026-08-28: Microsoft Copilot web accepts PNG, JPEG, PJP, and JFIF uploads and documents prompts that ask Copilot to describe and analyze the attached image."
   - id: 9
     text: "Evidence checked 2026-08-28: Mistral's current Vibe Work documentation, which supersedes Le Chat at chat.mistral.ai, accepts PNG, JPEG, WebP, and GIF uploads and interprets photos, diagrams, screenshots, and scanned pages."
   - id: 10
@@ -76,6 +76,22 @@ notes:
     text: "Evidence checked 2026-08-29: Local Warp Agent conversations accept images through upload, paste, or drag-and-drop and send them as visual context."
 issues: []
 resources:
+  - id: review-msscope19-2027-01
+    title: "Microsoft — File formats supported by Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Scope for work or school, personal Microsoft 365 subscriptions, and separate free Copilot experience"
+  - id: review-msfree19-2027-01
+    title: "Microsoft — Copilot app updates for personal, work and school accounts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Changing the personal web app and free uploads subject to limits"
   - id: review-mspupload-2027-01
     title: "Microsoft — Add content to Copilot Chat prompts"
     href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
@@ -182,7 +198,7 @@ resources:
     locator: "How to Chat with Agent mode"
   - id: xai-grok-files-faq
     title: xAI — Grok files and data FAQ
-    href: https://docs.x.ai/grok/faq
+    href: https://docs.grok.com/grok/faq
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -190,7 +206,7 @@ resources:
     locator: Files & Data
   - id: xai-grok-bot-files
     title: xAI — Grok Bot files and results
-    href: https://docs.x.ai/grok-bot/files-and-results
+    href: https://docs.grok.com/grok-bot/files-and-results
     kind: docs
     publisher: xAI
     evidenceType: documented
@@ -232,17 +248,9 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Uploading images; formats and maximum size
-  - id: microsoft-copilot-file-upload
-    title: Microsoft Support — File upload in Microsoft Copilot
-    href: https://support.microsoft.com/en-US/microsoft-copilot/file-upload-in-microsoft-copilot
-    kind: docs
-    publisher: Microsoft
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported file formats; how to use file upload
   - id: mistral-vibe-files
     title: Mistral Docs — Work with Files and Canvas
-    href: https://docs.mistral.ai/vibe/work/files-and-canvas
+    href: https://docs.mistral.ai/vibe/work/web/files-and-canvas
     kind: docs
     publisher: Mistral AI
     evidenceType: documented
@@ -329,6 +337,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Goose Desktop vs CLI image capabilities"
 support:
+  - harness: copilot-web
+    versions:
+      - track: current
+        status: unknown
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot app updates for personal, work and school accounts"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Image creation alone does not verify that the chat can analyze an uploaded picture."
+        evidence:
+          - resourceId: review-msfree19-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-msscope19-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: microsoft-365-copilot
     versions:
       - track: current
@@ -760,25 +788,6 @@ support:
             value: maximum image size is 40 MB; animation, metadata, and exact resolution handling are not established
         evidence:
           - resourceId: perplexity-image-uploads
-            type: documented
-            observedAt: 2026-08-28
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [8]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Microsoft Copilot web documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: supported image uploads are PNG, JPEG, PJP, and JFIF; the file-upload workflow documents asking Copilot to describe or analyze the image
-          - type: runtime
-            value: each file is limited to 50 MB and up to 20 files can be added to one conversation
-        evidence:
-          - resourceId: microsoft-copilot-file-upload
             type: documented
             observedAt: 2026-08-28
   - harness: le-chat
