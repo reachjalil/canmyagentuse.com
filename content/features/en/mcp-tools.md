@@ -13,7 +13,7 @@ status: published
 tags:
   - interfaces
   - mcp
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "An MCP tool lets an agent take an action such as finding a ticket. The right setup depends on where the server runs and which actions your account can approve."
@@ -30,6 +30,16 @@ parent: mcp
 related: [mcp-resources, mcp-prompts, mcp-apps]
 highlight: true
 notes:
+  - id: 98
+    text: "Replit Agent · Reviewed 2027-01-02. Replit retrieves tools from a connected MCP server. Mention the service and task in chat to use them in a project."
+  - id: 97
+    text: "Devin web · Reviewed 2027-01-02. Use Test tools for a saved HTTP or SSE connection. For a stdio server, select Use MCP and check the available tools in a session."
+  - id: 96
+    text: "Perplexity web · Reviewed 2027-01-02. Open Plugins, choose Add custom and add a remote MCP connector. After authorization, the server’s tools can be available to Perplexity."
+  - id: 95
+    text: "ChatGPT desktop · Reviewed 2027-01-02. Open an installed plugin in a new desktop chat to use the MCP tools it provides. Some plugins contain skills alone."
+  - id: 94
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Choose tools from a configured server for the cloud agent to call. GitHub documents autonomous invocation for these tools."
   - id: 93
     text: "Gemini web · Reviewed 2027-01-01. In Gemini web, add a custom MCP server and select the connected app with @ to use its tools in chat or tasks."
   - id: 92
@@ -72,18 +82,10 @@ notes:
     text: "Evidence checked 2026-08-28: Continue documents MCP servers as custom Agent-mode tools, and its pinned desktop client lists and calls server tools."
   - id: 14
     text: "Evidence checked 2026-08-28: Zed explicitly lists MCP Tools as supported and documents MCP tools in the Agent Panel and per-tool permission surface."
-  - id: 15
-    text: "Evidence checked 2026-08-28: OpenAI documents that plugins work in ChatGPT desktop Chat and Work, and that installed plugins can add MCP tools to new chats."
   - id: 16
     text: "Evidence checked 2026-08-28: Gemini web can connect a custom app by its MCP server URL and use that app in prompts, but only through Gemini Spark under narrow account, age, language, and region eligibility."
-  - id: 17
-    text: "Evidence checked 2026-08-28: Perplexity web can use the MCP-backed Carbon Arc managed connector, while Perplexity separately says arbitrary remote MCP support is still coming to all platforms."
   - id: 18
     text: "Evidence checked 2026-08-28: Mistral documents custom MCP connectors whose functions Work can call, and identifies Vibe as the successor name for Le Chat with settings and plans carried over."
-  - id: 19
-    text: "Evidence checked 2026-08-28: Devin documents marketplace and custom MCP servers whose discovered tools it can use in sessions."
-  - id: 20
-    text: "Evidence checked 2026-08-28: Replit's shipped-feature retrospective says Replit Agents can connect custom remote MCP servers and access hundreds of external tools."
   - id: 21
     text: "Evidence checked 2026-08-28: Amp CLI documents local and remote MCP servers as sources of additional tools, with CLI configuration, approval, and OAuth paths."
   - id: 22
@@ -100,6 +102,62 @@ notes:
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
 issues: []
 resources:
+  - id: review-rhcatalog-2027-01
+    title: "Replit — Replit MCP server catalog"
+    href: "https://docs.replit.com/features/mcp/overview"
+    kind: docs
+    publisher: "Replit"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Install an integration and authorize the project"
+  - id: review-rhmcp-2027-01
+    title: "Replit — Connect Replit to MCP servers"
+    href: "https://docs.replit.com/build/connect-via-mcp"
+    kind: docs
+    publisher: "Replit"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Listed services, authorization and custom servers"
+  - id: review-dhmcp-2027-01
+    title: "Cognition — Devin MCP servers and plugin marketplace"
+    href: "https://docs.devin.ai/work-with-devin/mcp"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Customize, OAuth and supported transports"
+  - id: review-phremote-2027-01
+    title: "Perplexity — Custom remote connectors"
+    href: "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Account and organization setup, authorization and adding a plugin"
+  - id: review-ohdir-2027-01
+    title: "OpenAI — Find and connect ChatGPT plugins"
+    href: "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Directory, workspace permissions and connected apps"
+  - id: review-ohplugins-2027-01
+    title: "OpenAI — Plugins in ChatGPT and Codex"
+    href: "https://learn.chatgpt.com/docs/plugins"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported surfaces, plugin components and MCP tools"
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-gmdev-2027-01
     title: "Google — Gemini Apps Developer Mode"
     href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
@@ -296,14 +354,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Supported Features; Agent Panel Usage; tool permissions
-  - id: openai-chatgpt-desktop-plugins
-    title: OpenAI — Plugins in ChatGPT and Codex
-    href: https://learn.chatgpt.com/docs/plugins
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Overview; supported surfaces; plugin parts
   - id: google-gemini-spark-custom-apps
     title: Google — Connect custom MCP apps for Gemini Spark
     href: https://support.google.com/gemini/answer/17209137
@@ -312,22 +362,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: What you need; connect a custom app
-  - id: perplexity-carbon-arc-mcp
-    title: Perplexity — Connecting Perplexity with Carbon Arc
-    href: https://www.perplexity.ai/help-center/en/articles/14809930-connecting-perplexity-with-carbon-arc
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: How to activate it; trying it out
-  - id: perplexity-mcp-platform-status
-    title: Perplexity — Local and remote MCPs
-    href: https://www.perplexity.ai/help-center/en/articles/11502712-local-and-remote-mcps-for-perplexity
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Local versus remote MCPs; remote MCP status
   - id: mistral-work-mcp-connectors
     title: Mistral — MCP connectors for Work
     href: https://docs.mistral.ai/vibe/work/connectors/mcp-connectors
@@ -344,22 +378,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Le Chat is now Vibe; Vibe for work
-  - id: devin-mcp-marketplace
-    title: Devin — MCP marketplace and custom servers
-    href: https://docs.devin.ai/work-with-devin/mcp
-    kind: docs
-    publisher: Cognition
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Why use MCP; custom MCP server; test listing tools
-  - id: replit-agent-custom-mcp
-    title: Replit — 2025 in review
-    href: https://replit.com/blog/2025-replit-in-review
-    kind: note
-    publisher: Replit
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: December; custom MCP server support
   - id: amp-cli-mcp-tools
     title: Amp — MCP
     href: https://ampcode.com/docs/customize/mcp
@@ -441,6 +459,97 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding a new MCP; Configuring MCP tools; General Information"
 support:
+  - harness: replit-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [98]
+        target:
+          kind: dated-documentation
+          revision: "Connect Replit to MCP servers"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Install or enable the server and sign in if prompted. Check which account the workspace uses."
+        evidence:
+          - resourceId: review-rhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-rhcatalog-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: devin-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [97]
+        target:
+          kind: dated-documentation
+          revision: "Devin MCP servers and plugin marketplace"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: transport
+            value: "A successful connection and a successful tool call are different checks. Verify the enabled tools using an account with the required access."
+        evidence:
+          - resourceId: review-dhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Custom remote connectors"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "An organization must enable its connector before members can connect it. Adding a plugin alone may leave the service disconnected."
+        evidence:
+          - resourceId: review-phremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Plugins in ChatGPT and Codex"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Check for the relevant tool in the chosen mode and connect the service account when required. The plugin cannot grant additional provider permissions."
+        evidence:
+          - resourceId: review-ohplugins-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ohdir-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Review the repository’s tool allowlist. The separate code review feature has additional read-only requirements."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-desktop
     versions:
       - track: current
@@ -778,23 +887,6 @@ support:
           - resourceId: zed-mcp-docs
             type: documented
             observedAt: 2026-08-28
-  - harness: chatgpt-desktop
-    versions:
-      - track: current
-        status: yes
-        noteIds: [15]
-        target:
-          kind: dated-documentation
-          revision: current ChatGPT plugin documentation observed 2026-08-28
-          observedAt: 2026-08-28
-        environmentProfile: local-default
-        qualifiers:
-          - type: policy
-            value: the plugin must be available to the account and installed before its MCP tools become available in a new chat
-        evidence:
-          - resourceId: openai-chatgpt-desktop-plugins
-            type: documented
-            observedAt: 2026-08-28
   - harness: gemini-web
     versions:
       - track: current
@@ -834,30 +926,6 @@ support:
           - resourceId: google-gemini-spark-custom-apps
             type: documented
             observedAt: 2026-08-28
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [17]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Perplexity connector documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: plan
-            value: the documented Carbon Arc MCP connector requires Perplexity Pro and a separate Carbon Arc subscription
-          - type: transport
-            value: arbitrary remote MCP support is still documented as coming soon to all platforms
-          - type: policy
-            value: an organization administrator can need to enable the managed connector
-        evidence:
-          - resourceId: perplexity-carbon-arc-mcp
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: perplexity-mcp-platform-status
-            type: documented
-            observedAt: 2026-08-28
   - harness: le-chat
     versions:
       - track: current
@@ -880,40 +948,6 @@ support:
             type: documented
             observedAt: 2026-08-28
           - resourceId: mistral-le-chat-vibe-rename
-            type: documented
-            observedAt: 2026-08-28
-  - harness: devin-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [19]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Devin MCP documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: policy
-            value: organization permissions control who can add and authenticate custom MCP servers and how connections are shared
-        evidence:
-          - resourceId: devin-mcp-marketplace
-            type: documented
-            observedAt: 2026-08-28
-  - harness: replit-agent
-    versions:
-      - track: current
-        status: yes
-        noteIds: [20]
-        target:
-          kind: dated-documentation
-          revision: Replit shipped-feature retrospective updated 2026-01-01
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: the first-party evidence specifically documents custom remote MCP servers
-        evidence:
-          - resourceId: replit-agent-custom-mcp
             type: documented
             observedAt: 2026-08-28
   - harness: amp-cli

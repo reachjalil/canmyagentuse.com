@@ -13,13 +13,19 @@ status: published
 tags:
   - workspace
   - files
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Read or edit files inside a user-selected project.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 87
+    text: "Perplexity web · Reviewed 2027-01-02. Perplexity Projects can hold persistent files, folders and connected imports. Computer can create and update project files with appropriate access."
+  - id: 86
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Choose a repository to work on. The cloud agent can inspect project files and make changes in its development environment."
+  - id: 85
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Add a file to a prompt or choose an accessible work item as context. Broader organizational grounding depends on the license."
   - id: 84
     text: "Gemini web · Reviewed 2027-01-01. Gemini task threads show files read or updated during a task. A GitHub repository attached to a chat is a separate read-only snapshot."
   - id: 83
@@ -36,8 +42,6 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT web Projects accept user-selected PDFs, spreadsheets, documents, images, and pasted text as persistent project sources that can be previewed, downloaded, deleted, and used as model context."
   - id: 73
     text: "Evidence checked 2026-08-29: Amp CLI works in the current repository, reads and edits workspace files, and exposes file discovery, read, create, edit, glob, and grep tools."
-  - id: 70
-    text: "Evidence checked 2026-08-29: Perplexity Projects provide persistent hosted files, including folders and connected-source imports, and Computer can create, update, and manage those Project files."
   - id: 19
     text: "Evidence checked 2026-08-29: Goose CLI v1.48.0 enables its Developer extension by default and provides file-write and exact-text-edit tools for accessible local files; permission mode controls whether operations require approval."
   - id: 18
@@ -78,6 +82,54 @@ notes:
     text: "Evidence checked 2026-08-28: Replit Agent writes code and sets up a hosted project in the Project Editor, including projects imported from GitHub or uploaded files; the workspace is Replit-hosted rather than an arbitrary local directory."
 issues: []
 resources:
+  - id: review-phfiles-2027-01
+    title: "Perplexity — File connectors on Perplexity Pro"
+    href: "https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Selecting files and refreshing attachments"
+  - id: review-phproject-2027-01
+    title: "Perplexity — Projects and file permissions"
+    href: "https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Share a Project, contributor limits and Project files"
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
+  - id: review-gccenv-2027-01
+    title: "GitHub — Development environment for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Environment choices and test execution"
+  - id: review-mspupload-2027-01
+    title: "Microsoft — Add content to Copilot Chat prompts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Select content, upload files and ask about images"
+  - id: review-mspwork-2027-01
+    title: "Microsoft — Microsoft Copilot overview and licensing"
+    href: "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "License comparison and organizational grounding"
   - id: review-gmhub-2027-01
     title: "Google — Import a GitHub repository into Gemini"
     href: "https://support.google.com/gemini/answer/16176929?hl=en"
@@ -142,14 +194,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Init tool inventory"
-  - id: perplexity-projects
-    title: "Perplexity — What are Projects?"
-    href: https://www.perplexity.ai/help-center/en/articles/10352961-what-are-spaces
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Project files"
   - id: anthropic-desktop-files
     title: Anthropic — Local MCP servers on Claude Desktop
     href: https://support.anthropic.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop
@@ -326,6 +370,66 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Create a task; Check files Gemini read or updated; What Workspace actions can Gemini Spark perform?"
 support:
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Projects and file permissions"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Viewers can read shared files. Editors can upload and change them. A selected Pro attachment may need a fresh upload after the source changes."
+        evidence:
+          - resourceId: review-phproject-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-phfiles-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Development environment for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "The selected repository must be accessible to the agent. Files on your laptop are outside that environment."
+        evidence:
+          - resourceId: review-gccenv-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: partial
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Microsoft Copilot overview and licensing"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: auth
+            value: "A user-selected attachment is a narrower source than an entire project directory. Use a signed-in work account with access to the selected content."
+        evidence:
+          - resourceId: review-mspwork-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-mspupload-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: le-chat
     versions:
       - track: current
@@ -500,25 +604,6 @@ support:
             type: documented
             observedAt: 2026-08-29
           - resourceId: amp-2026-08-file-inventory
-            type: documented
-            observedAt: 2026-08-29
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [70]
-        target:
-          kind: hosted-observation
-          revision: "2026-08-29 Perplexity web documentation observation"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: "Perplexity-hosted Project storage rather than local filesystem access"
-          - type: policy
-            value: "Project viewers can view files while editors can edit them"
-        evidence:
-          - resourceId: perplexity-projects
             type: documented
             observedAt: 2026-08-29
   - harness: goose

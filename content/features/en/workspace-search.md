@@ -12,19 +12,21 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Search file names, text, or symbols across a workspace.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 906
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Eligible Copilot licenses allow answers grounded in authorized organizational content via Microsoft Graph and Work IQ."
+  - id: 905
+    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. Copilot can locate recent OneDrive or Google Drive files and answer questions using a connected personal account."
   - id: 904
     text: "Grok Build desktop · Reviewed 2027-01-01. The editor searches files with a local index and supports regular expressions and word boundaries."
   - id: 903
     text: "Evidence checked 2026-08-29: Gemini Spark can search connected Google Drive for files, read file contents, inspect metadata, and view recent documents from the Gemini web task workflow."
-  - id: 902
-    text: "Evidence checked 2026-08-29: Copilot Notebooks for consumer Microsoft 365 subscribers can search by reference name while assembling a Notebook and can answer questions, summarize information, identify themes, and draw insights across the curated Notebook reference set. The sources do not establish a general full-text, symbol, or arbitrary OneDrive-wide search API."
   - id: 901
     text: "Evidence checked 2026-08-29: Claude Desktop Cowork searches and analyzes files in explicitly connected local folders."
   - id: 77
@@ -69,6 +71,22 @@ notes:
     text: "Evidence checked 2026-08-28: Windsurf documents Search and Analyze among Cascade's codebase tools."
 issues: []
 resources:
+  - id: review-mspwork-2027-01
+    title: "Microsoft — Microsoft Copilot overview and licensing"
+    href: "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "License comparison and organizational grounding"
+  - id: review-mspjoin-2027-01
+    title: "Microsoft — Connect services to personal Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "How to enable or disable Copilot connectors and how Copilot connects"
   - id: grok-build-d-search
     title: "Grok Build — Code search"
     href: https://docs.grok.com/build/agents-window/agent/tools/search
@@ -256,22 +274,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
-  - id: microsoft-copilot-notebook-references-2026-06
-    title: "Add references to your Microsoft Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/Microsoft-365-Copilot/add-references-to-your-microsoft-365-copilot-notebook"
-    kind: docs
-    publisher: "Microsoft"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Availability note; How to add references to your notebook; About references in a shared notebook"
-  - id: microsoft-copilot-notebook-insights-2026-06
-    title: "Get answers and insights about your Microsoft Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/get-answers-and-insights-about-your-microsoft-365-copilot-notebook"
-    kind: docs
-    publisher: "Microsoft"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Ask Copilot about the contents in your notebook; Reference limits and supported file types"
   - id: google-gemini-web-spark-tasks
     title: "Google Gemini Apps Help — Use Gemini Spark to manage your tasks & workflows in Gemini Apps"
     href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
@@ -281,6 +283,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "What Workspace actions can Gemini Spark perform? — Docs, Sheets, Slides & Drive"
 support:
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: partial
+        noteIds: [906]
+        target:
+          kind: dated-documentation
+          revision: "Microsoft Copilot overview and licensing"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: plan
+            value: "Basic web chat alone does not establish access to the entire work graph. Check the license, enabled agents and file permissions."
+        evidence:
+          - resourceId: review-mspwork-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: copilot-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [905]
+        target:
+          kind: dated-documentation
+          revision: "Connect services to personal Microsoft Copilot"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Choose the right connector and account. Retrieval applies to accessible items, without a guarantee of complete workspace or code indexing."
+        evidence:
+          - resourceId: review-mspjoin-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current
@@ -304,36 +340,6 @@ support:
             value: "Gemini Spark is experimental and in early development"
         evidence:
           - resourceId: google-gemini-web-spark-tasks
-            type: documented
-            observedAt: 2026-08-29
-        assessmentBasis: official-documentation
-        confidence: high
-        assessedAt: 2026-08-29
-        humanVerificationDesired: false
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [902]
-        target:
-          kind: hosted-observation
-          revision: "Microsoft Copilot web personal-subscription Notebooks documentation observed 2026-08-29"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: plan
-            value: "Microsoft 365 Personal, Family, or Premium subscription and applicable OneDrive service"
-          - type: auth
-            value: "signed-in personal Microsoft account"
-          - type: runtime
-            value: "search and semantic retrieval are scoped to a curated Copilot Notebook; no arbitrary source-code symbol search or complete OneDrive-wide index is established"
-          - type: feature-flag
-            value: "some Notebook capabilities are rolling out gradually"
-        evidence:
-          - resourceId: microsoft-copilot-notebook-references-2026-06
-            type: documented
-            observedAt: 2026-08-29
-          - resourceId: microsoft-copilot-notebook-insights-2026-06
             type: documented
             observedAt: 2026-08-29
         assessmentBasis: official-documentation

@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - interfaces
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: Read MCP resources as live context.
@@ -29,6 +29,8 @@ parent: mcp
 related: [mcp-tools, mcp-prompts]
 highlight: false
 notes:
+  - id: 87
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub explicitly limits the cloud agent’s MCP support to tools. The client cannot consume MCP resources through this integration."
   - id: 86
     text: "VS Code Copilot · Reviewed 2027-01-01. Copilot can read resources used by MCP Apps. Native servers may be absent from the editor’s resource browser."
   - id: 85
@@ -65,6 +67,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp's local MCP client lists available server resources and current release notes explicitly document MCP resource reads respecting autonomy settings."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-vs-2027-01
     title: "Microsoft — Copilot MCP capability table"
     href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
@@ -258,6 +268,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "2026.03.25 resource reads respect autonomy settings"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: no
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: host-role
+            value: "A tool that returns a file is a different operation from reading an MCP resource."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: chrome-webmcp-preview
     versions:
       - track: current

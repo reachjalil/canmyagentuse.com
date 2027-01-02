@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Start a task on a schedule without a new human prompt.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 89
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. An eligible repository can start a cloud-agent task on a schedule. Event and API triggers are also available."
   - id: 88
     text: "Gemini web · Reviewed 2027-01-01. Gemini can prepare responses on a schedule. Chat schedules and scheduled tasks have different availability."
   - id: 87
@@ -67,6 +69,14 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations on grok.com run once, daily, weekdays, weekly, monthly, or yearly at a user-selected local time, with pause, resume, edit, delete, and Run now controls."
 issues: []
 resources:
+  - id: review-gccauto-2027-01
+    title: "GitHub — Automation triggers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Repository requirements, availability and triggers"
   - id: review-gmtask-2027-01
     title: "Google — Tasks and workflows in Gemini Apps"
     href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
@@ -274,6 +284,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "On a schedule or trigger; automation controls"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: partial
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Automation triggers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "GitHub restricts this feature to eligible Copilot plans and private or internal repositories with the feature enabled. Check organization and repository policy."
+        evidence:
+          - resourceId: review-gccauto-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: le-chat
     versions:
       - track: current

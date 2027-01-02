@@ -1,24 +1,24 @@
 ---
 title: ChatGPT
-description: "ChatGPT compatibility profile for the exact web product surface."
+description: "Find apps in ChatGPT on the web, authorize a service and check which MCP tools and browser features work for your account."
 slug: chatgpt-web
 locale: en
-seoTitle: "ChatGPT (Web) — Can My Agent Use"
+seoTitle: "ChatGPT web plugins, connected apps and browser access"
 socialTitle: "ChatGPT (Web)"
-socialDescription: Evidence-backed capability profile for ChatGPT on web.
-llmSummary: "ChatGPT is listed as a web harness column. Selected cells are sourced; every unreviewed cell remains unknown."
+socialDescription: "Find apps in ChatGPT on the web, authorize a service and check which MCP tools and browser features work for your account."
+llmSummary: "In ChatGPT on the web, open Plugins to see the apps and skills available in your workspace. A connected service can still ask you to sign in."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: harness
 status: published
 tags:
   - web
   - chatgpt
-updated: 2026-08-28
+updated: 2027-01-02
 published: 2026-08-28
 family: ChatGPT
 vendor: OpenAI
 surface: web
-summary: ChatGPT in the browser.
+summary: "In ChatGPT on the web, open Plugins to see the apps and skills available in your workspace. A connected service can still ask you to sign in."
 tracks:
   - current
   - preview
@@ -26,6 +26,16 @@ order: 10
 homepage: https://chatgpt.com
 ---
 
-ChatGPT appears here as a **Web** column so a capability page can show this harness next to others.
+## Can ChatGPT use my app?
 
-Support cells for this surface are published only when a dated note cites reviewable public evidence; every other cell remains **unknown**.
+Check [ChatGPT integrations](/chatgpt-integrations) for a task like finding a Google Drive file or reading a GitHub issue. Choose the task first. Reading a file and changing it may require different permissions.
+
+1. Open **Plugins** in the sidebar and select the entry. Look for the app or skill that performs the task.
+2. Connect the relevant account if prompted. A plugin can contain skills alone, or several apps that each need authorization. Availability depends on your plan, region and workspace. See [OpenAI’s guide to plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+3. Try a narrow request such as “Find the project brief and link to it.” Confirm the file and account before asking for changes.
+
+## Which browser will handle a website?
+
+On an eligible paid plan, a [cloud browser task](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt) can run on a separate computer and pause for your sign-in. Free and Go exclude this feature.
+
+For an existing Chrome tab, check [OpenAI’s browser options](https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app). The desktop app’s built-in browser has its own state. [Compare web and desktop](/compare?a=chatgpt-web&b=chatgpt-desktop).

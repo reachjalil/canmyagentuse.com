@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: "Use .claude/skills/ for Claude Code and .agents/skills/ for Codex. Gemini CLI and GitHub Copilot CLI also recognize .agents/skills/ in a repository."
@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 94
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. A skill under .github/skills in the repository can be reused by the cloud agent on GitHub.com."
   - id: 93
     text: "GitHub Copilot CLI · Reviewed 2027-01-01. GitHub Copilot CLI accepts project skills from three repository paths."
   - id: 92
@@ -66,6 +68,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gccskills-2027-01
+    title: "GitHub — GitHub Copilot agent skills"
+    href: "https://docs.github.com/en/copilot/concepts/customizations/agent-skills"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Where you can use agent skills, finding and storing skills"
   - id: review-gc-2027-01
     title: "GitHub — Personal and project skills for GitHub Copilot CLI"
     href: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
@@ -246,6 +256,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "GitHub Copilot agent skills"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: format
+            value: "The skill must be present in the repository available to that session."
+        evidence:
+          - resourceId: review-gccskills-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: copilot-cli
     versions:
       - track: current

@@ -11,7 +11,7 @@ audience: Enterprise administrators, security teams, and platform owners.
 contentKind: feature
 status: published
 tags: [security, governance, policy, enterprise]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: security-privacy
 summary: Centrally configure and enforce product settings for an organization.
@@ -20,6 +20,10 @@ aliases: [enterprise policy, organization controls, managed settings]
 parent: data-security-controls
 related: [audit-logs, training-data-controls, human-approval]
 notes:
+  - id: 91
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. An enterprise can govern access to Copilot in the cloud, restrict eligible repositories and control agent autonomy and third-party access."
+  - id: 90
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. The Microsoft 365 admin center exposes Copilot settings, including links to the services that enforce individual policies."
   - id: 89
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI supports enterprise administrative policies that centrally control MCP usage, enforce private registries, set session token limits, and govern custom agents."
   - id: 86
@@ -58,6 +62,22 @@ notes:
     text: "Evidence checked 2026-08-29: Devin Enterprise security profiles centrally enforce network, MCP, git, and management-tool restrictions and prevent lower-level profiles or child sessions from loosening them."
 issues: []
 resources:
+  - id: review-gccsand-2027-01
+    title: "GitHub — Copilot in the cloud and cloud sandbox policy"
+    href: "https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Cloud policy, execution environments, network and spending controls"
+  - id: review-mspadmin-2027-01
+    title: "Microsoft — Manage Copilot settings in the Microsoft 365 admin center"
+    href: "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Check permissions for the task"
   - id: github-copilot-cli-enterprise
     title: "GitHub — Administer Copilot CLI for your enterprise"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise
@@ -245,6 +265,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Bindings; mandatory enforcement; permissions and governance"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Copilot in the cloud and cloud sandbox policy"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Managed settings apply to supported cloud environments. GitHub Mobile also has its own control."
+        evidence:
+          - resourceId: review-gccsand-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Manage Copilot settings in the Microsoft 365 admin center"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: policy
+            value: "The controlling portal and required role depend on the setting. These controls apply to work accounts in the tenant."
+        evidence:
+          - resourceId: review-mspadmin-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-web
     versions:
       - track: current

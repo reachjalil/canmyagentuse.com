@@ -11,7 +11,7 @@ audience: Privacy, legal, security, and procurement teams.
 contentKind: feature
 status: published
 tags: [security, privacy, training, data-use]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: security-privacy
 summary: Control or document model-training and service-improvement use of product content.
@@ -20,6 +20,8 @@ aliases: [training opt-out, data use, improve models, human review]
 parent: data-security-controls
 related: [data-retention-controls, admin-policy-controls]
 notes:
+  - id: 86
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Microsoft excludes covered prompts, responses and Microsoft Graph data from training its foundation models."
   - id: 85
     text: "Grok Build desktop · Reviewed 2027-01-01. Privacy Mode restricts use of submitted code for training. Provider retention and model eligibility are separate settings."
   - id: 84
@@ -54,6 +56,22 @@ notes:
     text: "Evidence checked 2026-08-29: Signed-in Grok.com users can disable Improve the Model for future conversations, while Private Chat content is excluded from model training."
 issues: []
 resources:
+  - id: review-mspdata-2027-01
+    title: "Microsoft — Data protection for Microsoft Copilot at work"
+    href: "https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "EU Data Boundary and data residency"
+  - id: review-mspprivacy-2027-01
+    title: "Microsoft — Privacy and protections for Copilot Chat"
+    href: "https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Enterprise data protection, service boundary and web grounding"
   - id: grok-build-d-priv
     title: "Grok Build — Privacy and data governance"
     href: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
@@ -202,6 +220,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Model training; Grok.com Data Controls; Private Chat"
 support:
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Privacy and protections for Copilot Chat"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: policy
+            value: "This is the documented Microsoft 365 work-account commitment. Check separate terms for connected services and external tools."
+        evidence:
+          - resourceId: review-mspprivacy-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-mspdata-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: le-chat
     versions:
       - track: current

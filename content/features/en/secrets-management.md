@@ -11,7 +11,7 @@ audience: Security engineers and teams connecting agents to real systems.
 contentKind: feature
 status: published
 tags: [security, secrets, credentials, redaction]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: security-privacy
 summary: Store and provide credentials through a documented secrets feature.
@@ -20,6 +20,8 @@ aliases: [credential vault, secret redaction, environment secrets]
 parent: data-security-controls
 related: [subagent-approval-boundaries, connectors, mcp-oauth]
 notes:
+  - id: 83
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Copilot cloud agent uses dedicated Agents secrets. Repository owners can configure values for a project and organizations can limit which repositories receive shared values."
   - id: 82
     text: "Evidence checked 2026-08-29: Claude Desktop extensions store API keys and other sensitive values in encrypted local storage, while remote connector authorizations can be disconnected or revoked. This claim is scoped to extension and connector credentials rather than a general project secret vault."
   - id: 81
@@ -30,8 +32,6 @@ notes:
     text: "Evidence checked 2026-08-29: Perplexity Computer encrypts API credentials and injects them through a secure proxy, with session, personal-vault, and shared-Project scopes plus approval, revocation, and raw-secret isolation."
   - id: 1
     text: "Evidence checked 2026-08-28: Cursor Background Agents accept development-environment secrets, store them encrypted at rest with KMS, and inject them into the remote agent environment. The reviewed page does not document per-tool allowlists, masking behavior, or a guarantee that the model cannot read an injected value."
-  - id: 2
-    text: "Evidence checked 2026-08-28: GitHub Copilot cloud agent has dedicated Agents secrets at repository and organization scope, repository allowlists for organization secrets, masked session logs, and an MCP-only prefix that withholds designated values from the general agent environment. It cannot access Actions, Codespaces, or Dependabot secrets."
   - id: 3
     text: "Evidence checked 2026-08-28: Devin encrypts global secrets at rest and supports organization, personal, repository, and session scopes, including raw credentials, site cookies, and TOTP material. Organization members can use global secrets while only admins can view or edit them; environment injection means Devin or executed code can access the value."
   - id: 4
@@ -41,6 +41,14 @@ notes:
   - id: 52
     text: "Evidence checked 2026-08-29: Warp securely stores reusable MCP OAuth credentials on-device, supports API tokens through environment variables or headers, and scrubs shared server configuration secrets."
 resources:
+  - id: review-gccsecret-2027-01
+    title: "GitHub — Secrets and variables for Copilot cloud agent"
+    href: "https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Repository and organization scope for Agents secrets"
   - id: anthropic-claude-desktop-extension-secrets
     title: Anthropic — Install Claude Desktop
     href: https://support.claude.com/en/articles/10065433-install-claude-desktop
@@ -102,14 +110,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Base environment setup; secrets; security
-  - id: github-copilot-agent-secrets
-    title: GitHub Docs — Configure secrets and variables for Copilot cloud agent
-    href: https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables
-    kind: docs
-    publisher: GitHub
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Scope; repository access; injection and masking
   - id: devin-secrets
     title: Devin Docs — Secrets and site cookies
     href: https://docs.devin.ai/product-guides/secrets
@@ -151,6 +151,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Sharing MCP servers; Authentication"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [83]
+        target:
+          kind: dated-documentation
+          revision: "Secrets and variables for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "The documented scope is the GitHub cloud agent. Check the destination repository and tool before granting access."
+        evidence:
+          - resourceId: review-gccsecret-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-desktop
     versions:
       - track: current
@@ -276,27 +293,6 @@ support:
             value: per-tool access controls, log masking, rotation, and prevention of model or shell access to injected values are not established by the reviewed page
         evidence:
           - resourceId: cursor-background-agent-secrets
-            type: documented
-            observedAt: 2026-08-28
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [2]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Copilot cloud-agent secrets documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: enterprise-managed
-        qualifiers:
-          - type: policy
-            value: dedicated Agents secrets can be scoped to a repository or organization, with all, private, or selected repository access for organization values
-          - type: runtime
-            value: values are injected as environment variables and masked in session logs; COPILOT_MCP_-prefixed values are exposed only to MCP servers
-          - type: policy
-            value: the cloud agent cannot access Actions, Codespaces, or Dependabot secrets and variables
-        evidence:
-          - resourceId: github-copilot-agent-secrets
             type: documented
             observedAt: 2026-08-28
   - harness: devin-web

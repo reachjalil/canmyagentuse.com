@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Codex, Claude Code and VS Code support OAuth for compatible remote MCP servers. ChatGPT availability depends on the connection and workspace permissions."
@@ -28,6 +28,16 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 100
+    text: "Devin web · Reviewed 2027-01-02. Devin can direct the user to a sign-in page to authorize an MCP connector."
+  - id: 99
+    text: "Perplexity web · Reviewed 2027-01-02. The remote connector setup accepts OAuth. When a server cannot register a client dynamically, the external service needs a registered client and the Perplexity redirect URL."
+  - id: 98
+    text: "Claude desktop · Reviewed 2027-01-02. For a compatible remote MCP connector, Claude offers OAuth sign-in with a client identity document, automatic registration or a separately registered client."
+  - id: 97
+    text: "Claude web · Reviewed 2027-01-02. For a compatible remote MCP connector, Claude offers OAuth sign-in with a client identity document, automatic registration or a separately registered client."
+  - id: 96
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub excludes remote OAuth for MCP servers configured in repository settings or custom agent profiles."
   - id: 95
     text: "Gemini web · Reviewed 2027-01-01. Google documents OAuth 2.1 for connected MCP apps. The setup flow also covers servers without dynamic registration."
   - id: 94
@@ -72,6 +82,38 @@ notes:
     text: "Evidence checked 2026-08-29: Warp completes browser-based OAuth for protected MCP servers, stores credentials securely on-device, reuses them, and supports revocation."
 issues: []
 resources:
+  - id: review-dhmcp-2027-01
+    title: "Cognition — Devin MCP servers and plugin marketplace"
+    href: "https://docs.devin.ai/work-with-devin/mcp"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Customize, OAuth and supported transports"
+  - id: review-phremote-2027-01
+    title: "Perplexity — Custom remote connectors"
+    href: "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Account and organization setup, authorization and adding a plugin"
+  - id: review-ahremote-2027-01
+    title: "Anthropic — Custom connectors using remote MCP"
+    href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Availability, plan limits and remote connections"
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-gmdev-2027-01
     title: "Google — Gemini Apps Developer Mode"
     href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
@@ -316,6 +358,91 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Authentication in MCP servers"
 support:
+  - harness: devin-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [100]
+        target:
+          kind: dated-documentation
+          revision: "Devin MCP servers and plugin marketplace"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "A personal connection uses individual sign-ins. A shared organization connection uses a common service identity."
+        evidence:
+          - resourceId: review-dhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [99]
+        target:
+          kind: dated-documentation
+          revision: "Custom remote connectors"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "The exact OAuth setup depends on the server. Complete account sign-in for a connector that requires it."
+        evidence:
+          - resourceId: review-phremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: claude-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [98]
+        target:
+          kind: dated-documentation
+          revision: "Custom connectors using remote MCP"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Use the method the server supports. Free users have one custom connector. Managed workspaces can restrict who adds it."
+        evidence:
+          - resourceId: review-ahremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: claude-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [97]
+        target:
+          kind: dated-documentation
+          revision: "Custom connectors using remote MCP"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "Use the method the server supports. Free users have one custom connector. Managed workspaces can restrict who adds it."
+        evidence:
+          - resourceId: review-ahremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: no
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "This finding is limited to those two configuration paths. A GitHub-verified connector has its own sign-in process."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current

@@ -11,7 +11,7 @@ audience: Compliance, security, and procurement teams with geographic requiremen
 contentKind: feature
 status: published
 tags: [security, privacy, residency, region]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: security-privacy
 summary: "Storage and model processing can happen in different regions. For eligible direct customers, ChatGPT lists ten storage regions and three inference regions."
@@ -20,8 +20,8 @@ aliases: [regional processing, data location, EU data residency]
 parent: data-security-controls
 related: [local-only-mode, data-retention-controls]
 notes:
-  - id: 98
-    text: "Microsoft 365 Copilot · Reviewed 2027-01-01. The Microsoft 365 service has data residency commitments for organizational customers, including its EU Data Boundary and eligible Advanced Data Residency or Multi-Geo arrangements."
+  - id: 99
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Microsoft documents residency commitments for eligible Microsoft 365 customers and an EU Data Boundary for covered traffic."
   - id: 97
     text: "Gemini in Workspace · Reviewed 2027-01-01. Google Workspace Data Regions covers Gemini app prompts and responses for eligible editions, with a choice of the United States or Europe."
   - id: 96
@@ -47,14 +47,14 @@ notes:
   - id: 53
     text: "Evidence checked 2026-08-29: Cognition's dedicated hosted deployment stores customer data in a customer-dedicated tenant with a documented AWS deployment region, but no public selectable region menu is listed."
 resources:
-  - id: review-mr-2027-01
-    title: "Microsoft — Microsoft 365 Copilot data residency"
-    href: "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"
+  - id: review-mspdata-2027-01
+    title: "Microsoft — Data protection for Microsoft Copilot at work"
+    href: "https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy"
     kind: docs
     publisher: "Microsoft"
     evidenceType: documented
-    reviewedAt: 2027-01-01
-    locator: "EU Data Boundary, data at rest and processing geography"
+    reviewedAt: 2027-01-02
+    locator: "EU Data Boundary and data residency"
   - id: review-gg-2027-01
     title: "Google — Workspace Data Regions"
     href: "https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions?hl=en"
@@ -157,23 +157,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "AWS KMS key must use the same deployment region"
 support:
-  - harness: copilot-web
+  - harness: microsoft-365-copilot
     versions:
       - track: current
         status: partial
-        noteIds: [98]
+        noteIds: [99]
         target:
           kind: dated-documentation
-          revision: "Microsoft 365 Copilot data residency"
-          observedAt: 2027-01-01
+          revision: "Data protection for Microsoft Copilot at work"
+          observedAt: 2027-01-02
         environmentProfile: enterprise-managed
         qualifiers:
           - type: region
-            value: "This evidence is for Microsoft 365. It does not establish a selectable region for personal accounts. Processing outside the EU can span regions."
+            value: "Check the tenant’s product terms. Inference may use capacity across regions. Storage and processing commitments differ."
         evidence:
-          - resourceId: review-mr-2027-01
+          - resourceId: review-mspdata-2027-01
             type: documented
-            observedAt: 2027-01-01
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current

@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [runtime, skills, instructions, packaging]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Recognize, discover, and load reusable instruction packages centered on SKILL.md.
@@ -28,6 +28,8 @@ parent: agent-skills
 related: [custom-instructions, plugins]
 highlight: true
 notes:
+  - id: 93
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Copilot cloud agent can load a reusable skill for a matching task. A skill folder may include instructions, scripts and related resources."
   - id: 92
     text: "Gemini web · Reviewed 2027-01-01. Gemini web accepts a SKILL.md file, a folder or a ZIP with SKILL.md at the root. Relevant skills can be used across chats and tasks."
   - id: 91
@@ -86,6 +88,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gccskills-2027-01
+    title: "GitHub — GitHub Copilot agent skills"
+    href: "https://docs.github.com/en/copilot/concepts/customizations/agent-skills"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Where you can use agent skills, finding and storing skills"
   - id: review-gmgems-2027-01
     title: "Google — Transition from Gems to skills"
     href: "https://support.google.com/gemini/answer/18560919?hl=en"
@@ -368,6 +378,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Overview; What you need; Create a skill; Upload a file; Use skills for a task"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "GitHub Copilot agent skills"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: format
+            value: "Put shared skills in the repository for repeatable use across sessions."
+        evidence:
+          - resourceId: review-gccskills-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: codex-cli
     versions:
       - track: current

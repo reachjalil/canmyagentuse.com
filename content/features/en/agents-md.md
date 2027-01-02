@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, instructions]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Discover and apply the cross-agent AGENTS.md convention at repository scope."
@@ -28,6 +28,8 @@ parent: instructions
 related: []
 highlight: false
 notes:
+  - id: 56
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. The GitHub.com cloud agent reads AGENTS.md as an agent instruction file in a repository."
   - id: 55
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The CLI loads AGENTS.md as project instructions at session start."
   - id: 54
@@ -60,6 +62,14 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin discovers AGENTS.md in the project root or other project locations and reads the file before it starts coding."
 issues: []
 resources:
+  - id: review-gccrules-2027-01
+    title: "GitHub — Custom instruction support across Copilot clients"
+    href: "https://docs.github.com/en/copilot/reference/custom-instructions-support"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "GitHub.com, Copilot cloud agent row"
   - id: grok-build-t-rule
     title: "Grok Build — Terminal project rules"
     href: https://docs.grok.com/build/features/project-rules
@@ -184,6 +194,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "AGENTS.md; Creating an AGENTS.md File"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [56]
+        target:
+          kind: dated-documentation
+          revision: "Custom instruction support across Copilot clients"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: host-role
+            value: "Check the cloud agent row of GitHub’s support table. Support in ordinary repository chat can differ."
+        evidence:
+          - resourceId: review-gccrules-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

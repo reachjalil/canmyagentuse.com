@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Open or review pull requests through a documented integration.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 90
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Assign an issue to the cloud agent or start a repository session on GitHub.com. Copilot can prepare a branch, change code and open a pull request for review."
   - id: 89
     text: "Evidence checked 2026-09-02: Cline's Kanban workflow supports creating pull requests (Open PR) to ship task changes, and Cline provides automated PR review workflows via GitHub Actions."
   - id: 75
@@ -51,6 +53,22 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 can create and review pull requests through its separately installed GitHub Actions integration rather than through local TUI-native PR handling."
 issues: []
 resources:
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
+  - id: review-gcctasks-2027-01
+    title: "GitHub — GitHub Copilot agent environments"
+    href: "https://docs.github.com/en/copilot/responsible-use/agents"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Copilot cloud agent, branches and pull requests"
   - id: mistral-vibe-code-pr
     title: "Mistral Docs — Choose Chat, Work, or Code"
     href: https://docs.mistral.ai/vibe/code/overview
@@ -196,6 +214,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Open PR action in Kanban and GitHub PR Review action"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "GitHub Copilot agent environments"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Check repository permissions and the organization’s cloud policy. Opening a pull request does not grant permission to merge it."
+        evidence:
+          - resourceId: review-gcctasks-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: cline
     versions:
       - track: current

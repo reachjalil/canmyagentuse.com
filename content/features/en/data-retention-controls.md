@@ -11,7 +11,7 @@ audience: Privacy, compliance, and security teams evaluating agent data lifecycl
 contentKind: feature
 status: published
 tags: [security, privacy, retention, deletion]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: security-privacy
 summary: Configure or document retention and deletion for covered product data.
@@ -20,6 +20,8 @@ aliases: [retention policy, delete chat data, zero retention, data lifecycle]
 parent: data-security-controls
 related: [conversation-export, audit-logs]
 notes:
+  - id: 83
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. A Microsoft Purview retention policy can preserve or delete prompts and responses for covered Copilot interactions."
   - id: 82
     text: "Grok Build desktop · Reviewed 2027-01-01. The desktop Privacy Mode policy covers provider retention for eligible models. The provider names exceptions for models that require safety reviews."
   - id: 81
@@ -64,6 +66,14 @@ notes:
     text: "Evidence checked 2026-08-29: Grok.com users can delete selected conversations, all history, or the account; deleted and Private Chat conversations are removed within 30 days subject to de-identification and legal or safety exceptions."
 issues: []
 resources:
+  - id: review-mspgov-2027-01
+    title: "Microsoft — Microsoft Purview for Copilot and Copilot Chat"
+    href: "https://learn.microsoft.com/en-us/purview/ai-m365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Auditing and AI interactions, data lifecycle management"
   - id: grok-build-d-priv
     title: "Grok Build — Privacy and data governance"
     href: https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance
@@ -292,6 +302,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Private Chat; data and account deletion; retention"
 support:
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [83]
+        target:
+          kind: dated-documentation
+          revision: "Microsoft Purview for Copilot and Copilot Chat"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: policy
+            value: "Retention and holds apply at the organization level. An individual deleting a chat does not determine every retained copy."
+        evidence:
+          - resourceId: review-mspgov-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: le-chat
     versions:
       - track: current

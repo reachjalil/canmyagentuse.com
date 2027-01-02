@@ -12,13 +12,17 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Control a browser for navigation, clicks, forms, and page reading.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 85
+    text: "ChatGPT web · Reviewed 2027-01-02. For an eligible task started on the web, ChatGPT can navigate pages and fill forms on a separate cloud computer. It can stop for sign-in or confirmation."
+  - id: 84
+    text: "ChatGPT desktop · Reviewed 2027-01-02. Open the built-in browser and ask ChatGPT to work with the current page. The desktop app can navigate across tabs and handle downloads."
   - id: 83
     text: "Gemini web · Reviewed 2027-01-01. An eligible Gemini task can navigate and interact with a page through a remote browser or local Chrome on desktop. A person can take over."
   - id: 82
@@ -31,8 +35,6 @@ notes:
     text: "Evidence checked 2026-08-29: Gemini Spark in the Gemini web app can open a remote browser, navigate websites, interact with pages such as by adding items to a cart, and hand browser control to the user."
   - id: 78
     text: "Evidence checked 2026-08-29: Claude Desktop Cowork can navigate, click, and fill forms in a built-in browser or the user's Chrome browser, with availability tied to Cowork and connector or computer-use configuration."
-  - id: 77
-    text: "Evidence checked 2026-08-29: ChatGPT Work on the web can use an isolated cloud browser to read pages, click controls, fill forms, and complete supported steps on public and signed-in websites."
   - id: 74
     text: "Evidence checked 2026-08-29: Cline v4.1.16 retains browser_action automation for Chromium navigation, screenshots, clicking, typing, and scrolling in the legacy VS Code runtime, while the same release's exhaustive ClineCore tool table omits browser automation."
   - id: 72
@@ -61,6 +63,22 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can browse, click, scroll, type, and navigate websites on a user's behalf with observable progress and takeover controls."
 issues: []
 resources:
+  - id: review-ohcloud-2027-01
+    title: "OpenAI — Use the cloud browser in ChatGPT"
+    href: "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Eligible plans, sign-in requests and confirmations"
+  - id: review-ohdesk-2027-01
+    title: "OpenAI — Use the built-in browser in ChatGPT desktop"
+    href: "https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Open the browser and choose the correct browsing session"
   - id: review-gmtask-2027-01
     title: "Google — Tasks and workflows in Gemini Apps"
     href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
@@ -117,14 +135,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "How computer use works with Cowork — browser operation; Current limitations"
-  - id: openai-chatgpt-web-cloud-browser
-    title: "OpenAI — Using cloud browser in ChatGPT"
-    href: https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "opening capability statement; Availability; Start a cloud browser task; limitations FAQ"
   - id: cline-v4-1-16-browser-automation
     title: "Cline v4.1.16 — BrowserSession"
     href: "https://github.com/cline/cline/blob/ebee8ca912a3fd6a4aa97ae615b88f60f8d8ef20/apps/vscode/src/services/browser/BrowserSession.ts#L155-L225"
@@ -239,6 +249,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "What you need; Monitor & take over a task; Delete remote browser & computer data; Remote browser & computer"
 support:
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Use the cloud browser in ChatGPT"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Check the supported region and workspace settings. The cloud browser is excluded from Free and Go. In accounts with separate modes, choose Work."
+        evidence:
+          - resourceId: review-ohcloud-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [84]
+        target:
+          kind: dated-documentation
+          revision: "Use the built-in browser in ChatGPT desktop"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "On macOS or Windows the built-in browser uses its own session. Existing Chrome sign-ins require a different route. Check plan and workspace access."
+        evidence:
+          - resourceId: review-ohdesk-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: chrome-webmcp-preview
     versions:
       - track: current
@@ -349,27 +393,6 @@ support:
             value: "the user grants computer-use and per-app permissions; some sites or actions may still require manual participation"
         evidence:
           - resourceId: anthropic-claude-desktop-browser-use
-            type: documented
-            observedAt: 2026-08-29
-  - harness: chatgpt-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [77]
-        target:
-          kind: hosted-observation
-          revision: "ChatGPT web documentation observed 2026-08-29"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: plan
-            value: "available in ChatGPT Work on eligible paid plans in supported regions, excluding Free and Go, subject to rollout and workspace permissions"
-          - type: runtime
-            value: "remote isolated browser with its own cookies and sign-ins; site automation controls may block tasks"
-          - type: policy
-            value: "ChatGPT may use a connected app or plugin instead and may require operator takeover or a final manual step"
-        evidence:
-          - resourceId: openai-chatgpt-web-cloud-browser
             type: documented
             observedAt: 2026-08-29
   - harness: cline
