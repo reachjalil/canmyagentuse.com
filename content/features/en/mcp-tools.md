@@ -13,7 +13,7 @@ status: published
 tags:
   - interfaces
   - mcp
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "An MCP tool lets an agent take an action such as finding a ticket. The right setup depends on where the server runs and which actions your account can approve."
@@ -30,6 +30,8 @@ parent: mcp
 related: [mcp-resources, mcp-prompts, mcp-apps]
 highlight: true
 notes:
+  - id: 94
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Choose tools from a configured server for the cloud agent to call. GitHub documents autonomous invocation for these tools."
   - id: 93
     text: "Gemini web · Reviewed 2027-01-01. In Gemini web, add a custom MCP server and select the connected app with @ to use its tools in chat or tasks."
   - id: 92
@@ -100,6 +102,14 @@ notes:
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-gmdev-2027-01
     title: "Google — Gemini Apps Developer Mode"
     href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
@@ -441,6 +451,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding a new MCP; Configuring MCP tools; General Information"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Review the repository’s tool allowlist. The separate code review feature has additional read-only requirements."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-desktop
     versions:
       - track: current

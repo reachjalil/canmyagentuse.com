@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - perception
-updated: 2026-08-29
+updated: 2027-01-02
 published: 2026-08-28
 category: perception
 summary: Upload a PDF for use as model input.
@@ -22,6 +22,8 @@ parent: file-inputs
 related: [office-document-input, upload-limits]
 highlight: false
 notes:
+  - id: 90
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Microsoft lists PDF as a supported document and presentation source for licensed Copilot work accounts."
   - id: 89
     text: "Evidence checked 2026-09-02: Google Gemini Apps on the web accept PDF uploads up to 100 MB each (up to 10 files per prompt), providing document analysis, summarization, and question answering from document content."
   - id: 81
@@ -58,6 +60,22 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin sessions accept PDF attachments for prompt use, and current web release notes document inline PDF rendering."
 issues: []
 resources:
+  - id: review-mspupload-2027-01
+    title: "Microsoft — Add content to Copilot Chat prompts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Select content, upload files and ask about images"
+  - id: review-mspformat-2027-01
+    title: "Microsoft — Supported file formats in Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Work and school accounts with a Copilot license"
   - id: openwork-v01839-pdf-attachments
     title: "OpenWork v0.18.39 — PDF attachment conversion"
     href: "https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/apps/app/src/react-app/domains/session/sync/attachment-file-part.ts#L57-L67"
@@ -219,6 +237,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Upload and analyze files; PDF document limits"
 support:
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Supported file formats in Microsoft Copilot"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: plan
+            value: "Select an accessible PDF as context. The documented workflows do not guarantee extraction from every scanned or protected file."
+        evidence:
+          - resourceId: review-mspformat-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-mspupload-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current

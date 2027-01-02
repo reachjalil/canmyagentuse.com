@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Pause before a tool action or file change until a person confirms.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 91
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub.com sessions offer an Always ask setting for tool requests. GitHub separately documents autonomous tool use for MCP servers configured for the cloud agent."
   - id: 90
     text: "Gemini web · Reviewed 2027-01-01. Gemini asks before using connected local Chrome for a browsing task. A sign-in step can require confirmation or manual takeover."
   - id: 89
@@ -81,6 +83,22 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks requires approval or user takeover for payments, personal-data submission, communications, account changes, and other sensitive actions."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
   - id: review-gmtask-2027-01
     title: "Google — Tasks and workflows in Gemini Apps"
     href: "https://support.google.com/gemini/answer/17094507?co=GENIE.Platform%3DDesktop&hl=en"
@@ -337,6 +355,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Spark helps you keep you & your info safe; Supervise important & sensitive tasks; What Workspace actions can Gemini Spark perform?"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Use Copilot in the cloud on GitHub.com"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Confirm the session mode and how the tool was connected. Review which MCP tools are enabled before starting the task."
+        evidence:
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

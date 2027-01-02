@@ -12,13 +12,17 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: "A connector lets an agent use another service through an authorized account. Check whether you need a built-in app, a remote server or a local extension."
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 88
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub-verified service connectors can supply context to a session running in a cloud sandbox."
+  - id: 87
+    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. On Copilot.com, open the plus menu and choose Use connectors. Enable a service for the conversation. Copilot can then retrieve relevant information from authorized accounts."
   - id: 86
     text: "Gemini web · Reviewed 2027-01-01. Gemini can connect to Gmail, Drive, Tasks and other Google services. Custom MCP connections use a different setup."
   - id: 85
@@ -53,6 +57,30 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can use user-authorized email or cloud-storage connectors and lets users link or unlink them, but the reviewed page does not enumerate a stable complete connector catalog."
 issues: []
 resources:
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
+  - id: review-gccclient-2027-01
+    title: "GitHub — Model Context Protocol for GitHub Copilot"
+    href: "https://docs.github.com/en/copilot/concepts/customizations/mcp"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "MCP in Copilot cloud sandboxes and GitHub Actions sessions"
+  - id: review-mspjoin-2027-01
+    title: "Microsoft — Connect services to personal Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "How to enable or disable Copilot connectors and how Copilot connects"
   - id: review-gmc-2027-01
     title: "Google — Custom connected apps in Gemini"
     href: "https://support.google.com/gemini/answer/17209137?hl=en"
@@ -288,6 +316,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Tasks works; What data Tasks uses — Connectors"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: partial
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Model Context Protocol for GitHub Copilot"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "These connectors are unavailable in sessions running on GitHub Actions. Repository-configured MCP tools follow their own setup rules."
+        evidence:
+          - resourceId: review-gccclient-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-desktop
     versions:
       - track: current
@@ -408,6 +456,21 @@ support:
             observedAt: 2026-08-29
   - harness: copilot-web
     versions:
+      - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Connect services to personal Microsoft Copilot"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "OneDrive and Outlook.com must use the same Microsoft account as Copilot. Google services require a separate grant. Each service enforces its own permissions."
+        evidence:
+          - resourceId: review-mspjoin-2027-01
+            type: documented
+            observedAt: 2027-01-02
       - track: preview
         status: partial
         noteIds: [60]

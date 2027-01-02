@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: "Codex reads personal skills from ~/.agents/skills/. Claude Code uses ~/.claude/skills/. Each skill goes in its own folder with a SKILL.md file."
@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 95
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Personal skills can reach cloud sandbox sessions through the .copilot/skills folder in a user’s dotfiles repository."
   - id: 94
     text: "Gemini web · Reviewed 2027-01-01. A person can create or import a reusable skill on the Skills page, then use it across chats and tasks."
   - id: 93
@@ -74,6 +76,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-gccskills-2027-01
+    title: "GitHub — GitHub Copilot agent skills"
+    href: "https://docs.github.com/en/copilot/concepts/customizations/agent-skills"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Where you can use agent skills, finding and storing skills"
   - id: review-gmgems-2027-01
     title: "Google — Transition from Gems to skills"
     href: "https://support.google.com/gemini/answer/18560919?hl=en"
@@ -286,6 +296,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Overview; Create a skill; Use skills for a task; Manage your skills"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: partial
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "GitHub Copilot agent skills"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "GitHub excludes Actions-based sessions from this dotfiles behavior. A skill installed only on your laptop will not follow you automatically."
+        evidence:
+          - resourceId: review-gccskills-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: copilot-cli
     versions:
       - track: current

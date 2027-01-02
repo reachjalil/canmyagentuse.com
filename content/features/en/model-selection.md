@@ -11,7 +11,7 @@ audience: Engineers comparing model access and routing control.
 contentKind: feature
 status: published
 tags: [models, routing, control]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: models-context
 summary: Choose the model or documented model class used for a run.
@@ -20,6 +20,8 @@ aliases: [model picker, model choice, model routing]
 parent: models-and-context
 related: [local-models, reasoning-effort-controls, model-fallback]
 notes:
+  - id: 91
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Use the model picker before starting a session to leave selection on Auto or choose an available model."
   - id: 90
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The user can list available models and choose a model for a session."
   - id: 88
@@ -74,6 +76,14 @@ notes:
     text: "Evidence checked 2026-08-29: Consumer Microsoft Copilot on the web exposes selectable conversation modes, including Smart explicitly powered by GPT-5, plus Quick response, Think Deeper, Study and learn, and Search."
 issues: []
 resources:
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
   - id: grok-build-t-cli
     title: "Grok Build — CLI reference"
     href: https://docs.grok.com/build/cli/reference
@@ -298,6 +308,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Model management and custom agents"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Use Copilot in the cloud on GitHub.com"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "The available list depends on the account and its policies."
+        evidence:
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

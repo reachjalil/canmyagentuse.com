@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Codex, Claude Code and VS Code support OAuth for compatible remote MCP servers. ChatGPT availability depends on the connection and workspace permissions."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 96
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub excludes remote OAuth for MCP servers configured in repository settings or custom agent profiles."
   - id: 95
     text: "Gemini web · Reviewed 2027-01-01. Google documents OAuth 2.1 for connected MCP apps. The setup flow also covers servers without dynamic registration."
   - id: 94
@@ -72,6 +74,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp completes browser-based OAuth for protected MCP servers, stores credentials securely on-device, reuses them, and supports revocation."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-gmdev-2027-01
     title: "Google — Gemini Apps Developer Mode"
     href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
@@ -316,6 +326,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Authentication in MCP servers"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: no
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: auth
+            value: "This finding is limited to those two configuration paths. A GitHub-verified connector has its own sign-in process."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current

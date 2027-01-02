@@ -11,7 +11,7 @@ audience: Engineers comparing document-heavy knowledge workflows.
 contentKind: feature
 status: published
 tags: [perception, documents, uploads]
-updated: 2026-08-28
+updated: 2027-01-02
 published: 2026-08-28
 category: perception
 summary: Upload common document formats for use as model input.
@@ -20,6 +20,8 @@ aliases: [document upload, DOCX input, spreadsheet upload, presentation upload]
 parent: file-inputs
 related: [pdf-documents, upload-limits]
 notes:
+  - id: 90
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Work and school users with a Copilot license can add Word documents, Excel data or PowerPoint files to a prompt."
   - id: 89
     text: "Evidence checked 2026-09-02: Cline's attachment picker in VS Code accepts CSV and Excel (XLSX) spreadsheets alongside text documents and images as prompt context."
   - id: 81
@@ -46,6 +48,22 @@ notes:
     text: "Evidence checked 2026-08-28: Mistral's current Vibe Work documentation, which supersedes Le Chat at chat.mistral.ai, accepts Word, PowerPoint, Excel, CSV, ODT, RTF, ODS, Numbers, and other document formats and reads their content as task context."
 issues: []
 resources:
+  - id: review-mspupload-2027-01
+    title: "Microsoft — Add content to Copilot Chat prompts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Select content, upload files and ask about images"
+  - id: review-mspformat-2027-01
+    title: "Microsoft — Supported file formats in Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Work and school accounts with a Copilot license"
   - id: openwork-v01839-office-routing
     title: "OpenWork v0.18.39 — Office attachment routing"
     href: "https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/apps/app/src/react-app/domains/session/sync/attachment-file-part.ts#L17-L20"
@@ -170,6 +188,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "VS Code attachment picker and spreadsheet support"
 support:
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Supported file formats in Microsoft Copilot"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: format
+            value: "Accepted file types depend on the task. For example, use DOCX for a document, XLSX for analysis or PPTX as presentation content."
+        evidence:
+          - resourceId: review-mspformat-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-mspupload-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: cline
     versions:
       - track: current

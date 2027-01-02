@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - interfaces
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: Invoke reusable MCP prompt templates.
@@ -29,6 +29,8 @@ parent: mcp
 related: [mcp-tools, mcp-resources]
 highlight: false
 notes:
+  - id: 86
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. The cloud agent integration does not accept prompts advertised by an MCP server."
   - id: 85
     text: "VS Code Copilot · Reviewed 2027-01-01. The editor’s slash completion for MCP prompts is absent in current Copilot sessions. Older Local workflows remain documented separately."
   - id: 84
@@ -59,6 +61,14 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 pages through prompt templates from connected MCP servers and retrieves a selected prompt with optional arguments."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-vs-2027-01
     title: "Microsoft — Copilot MCP capability table"
     href: "https://code.visualstudio.com/api/extension-guides/ai/mcp"
@@ -212,6 +222,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP.prompts; MCP.getPrompt"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: no
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: host-role
+            value: "Instructions written in a repository and prompts published by an MCP server are separate mechanisms."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current

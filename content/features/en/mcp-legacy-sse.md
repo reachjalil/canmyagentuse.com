@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Connect through the superseded HTTP plus SSE transport when migration compatibility is required."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 93
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. The cloud agent accepts an sse connection type for a configured remote server."
   - id: 92
     text: "Claude Code · Reviewed 2027-01-01. Claude Code still accepts the sse transport for servers that require the older event-stream interface."
   - id: 91
@@ -68,6 +70,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to legacy MCP Server-Sent Events endpoints and retain current SSE configuration examples."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-clc-2027-01
     title: "Anthropic — MCP in Claude Code"
     href: "https://code.claude.com/docs/en/mcp"
@@ -264,6 +274,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Streamable HTTP or SSE Server; SSE examples"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: transport
+            value: "Use the transport supported by the endpoint. Remote OAuth is unavailable in repository and custom agent configurations."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-cli
     versions:
       - track: current

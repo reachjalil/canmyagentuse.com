@@ -11,7 +11,7 @@ audience: Teams organizing ongoing agent work.
 contentKind: feature
 status: published
 tags: [collaboration, projects, context, teams]
-updated: 2026-09-01
+updated: 2027-01-02
 published: 2026-08-28
 category: collaboration
 summary: Share a product-defined project workspace with other people.
@@ -20,14 +20,16 @@ aliases: [team workspace, shared workspace, project context]
 parent: collaboration-and-portability
 related: [role-based-access, long-term-memory, instructions]
 notes:
+  - id: 87
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Work users can invite people to a Copilot Notebook. It can contain files and shared references used to answer questions."
+  - id: 86
+    text: "Microsoft Copilot (personal) · Reviewed 2027-01-02. Microsoft includes Personal, Family, Premium and Pro in its Copilot Notebooks guide. Use Share in the notebook to invite collaborators."
   - id: 85
     text: "Evidence checked 2026-09-01: Grok Business lets organization administrators set the maximum sharing audience for Projects, from Private to Team or Organization; members may share more narrowly, and a tighter policy immediately restricts existing wider shares. The reviewed policy does not enumerate which Project context objects are shared."
   - id: 84
     text: "Evidence checked 2026-08-29: Claude Projects are available in the Claude client, but member and organization sharing is limited to Team and Enterprise. Shared projects can include project knowledge and instructions and support invited members with view or edit access."
   - id: 83
     text: "Evidence checked 2026-08-29: Shared Gems are multi-person Gemini workspaces containing persistent Gem instructions and uploaded files, with Viewer and Editor access, optional expiry, and ownership transfer."
-  - id: 82
-    text: "Evidence checked 2026-08-29: Microsoft describes Copilot Notebooks as AI-powered workspaces containing chats, files, pages, links, references, and instructions, but explicitly says Notebook sharing is not yet available for Microsoft 365 Personal, Family, or Premium subscribers. This no is limited to the consumer surface documented Notebook workspace and does not deny separate one-page sharing or ordinary conversation-link sharing."
   - id: 81
     text: "Evidence checked 2026-08-29: OpenWork Desktop can expose a live local workspace to trusted collaborators through scoped credentials and can open one hosted workspace in Desktop for multiple organization members."
   - id: 77
@@ -41,6 +43,14 @@ notes:
   - id: 4
     text: "Evidence checked 2026-08-28: Replit projects can be shared with teammates who run separate Agent threads against the same project, see a shared task board, review completed work, and apply it to the main version. Team Workspaces extend access across projects, and owners can revoke project or workspace membership."
 resources:
+  - id: review-mspshare-2027-01
+    title: "Microsoft — Share a Copilot Notebook"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/share-a-microsoft-365-copilot-notebook"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Eligibility and sharing restrictions"
   - id: spacexai-grok-business-sharing-policy
     title: "SpaceXAI Docs — Manage Licenses and Users"
     href: https://docs.x.ai/grok/management
@@ -139,22 +149,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Workspace access; member management
-  - id: microsoft-copilot-notebook-sharing-2026-06
-    title: "Share a Microsoft Copilot Notebook"
-    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/share-a-microsoft-365-copilot-notebook"
-    kind: docs
-    publisher: "Microsoft"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Availability notes immediately before the sharing steps"
-  - id: microsoft-copilot-notebooks-get-started-2026-04
-    title: "Get started with Microsoft Copilot Notebooks"
-    href: "https://support.microsoft.com/en-US/Microsoft-365-Copilot/get-started-with-microsoft-365-copilot-notebooks"
-    kind: docs
-    publisher: "Microsoft"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Introduction; Why use Copilot Notebooks?"
   - id: google-gemini-web-shared-gems
     title: "Google Gemini Apps Help — Share a Gem from Gemini Apps"
     href: "https://support.google.com/gemini/answer/16504957?co=GENIE.Platform%3DDesktop&hl=en"
@@ -164,6 +158,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Share a Gem; Share access to files uploaded to the shared Gem; Transfer ownership; Gem access levels; Work or school users"
 support:
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: partial
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Share a Copilot Notebook"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: policy
+            value: "Creation needs an eligible account with SharePoint or OneDrive. File permissions and the recipient’s license can limit individual sources."
+        evidence:
+          - resourceId: review-mspshare-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: copilot-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Share a Copilot Notebook"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Notebook availability depends on the subscription and storage service. Linked files have separate sharing permissions and premium sources may remain restricted."
+        evidence:
+          - resourceId: review-mspshare-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-web
     versions:
       - track: current
@@ -231,34 +259,6 @@ support:
             value: "shared context includes Gem instructions and uploaded files and is distinct from a public chat link"
         evidence:
           - resourceId: google-gemini-web-shared-gems
-            type: documented
-            observedAt: 2026-08-29
-        assessmentBasis: official-documentation
-        confidence: high
-        assessedAt: 2026-08-29
-        humanVerificationDesired: false
-  - harness: copilot-web
-    versions:
-      - track: current
-        status: no
-        noteIds: [82]
-        target:
-          kind: dated-documentation
-          revision: "Microsoft Copilot Notebook sharing documentation, last updated June 2026"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: plan
-            value: "Microsoft 365 Personal, Family, and Premium consumer subscribers"
-          - type: auth
-            value: "personal Microsoft account"
-          - type: runtime
-            value: "Copilot Notebook workspace sharing; individual Copilot Page and conversation-link sharing are separate capabilities"
-        evidence:
-          - resourceId: microsoft-copilot-notebook-sharing-2026-06
-            type: documented
-            observedAt: 2026-08-29
-          - resourceId: microsoft-copilot-notebooks-get-started-2026-04
             type: documented
             observedAt: 2026-08-29
         assessmentBasis: official-documentation

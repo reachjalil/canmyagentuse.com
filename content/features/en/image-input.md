@@ -14,7 +14,7 @@ tags:
   - perception
   - image
   - uploads
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: perception
 summary: Attach, paste, or select an image for use as model input.
@@ -24,6 +24,8 @@ parent: file-inputs
 related: [screenshots, video-input, upload-limits]
 highlight: true
 notes:
+  - id: 90
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. A work user can ask questions about an uploaded image or an image in a supported file."
   - id: 88
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI accepts image input via direct terminal drag-and-drop, clipboard paste, the --attachment flag, or @image prompt references for vision-capable models."
   - id: 89
@@ -74,6 +76,22 @@ notes:
     text: "Evidence checked 2026-08-29: Local Warp Agent conversations accept images through upload, paste, or drag-and-drop and send them as visual context."
 issues: []
 resources:
+  - id: review-mspupload-2027-01
+    title: "Microsoft — Add content to Copilot Chat prompts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Select content, upload files and ask about images"
+  - id: review-mspformat-2027-01
+    title: "Microsoft — Supported file formats in Microsoft Copilot"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Work and school accounts with a Copilot license"
   - id: openwork-v01839-composer-attachments
     title: "OpenWork v0.18.39 — composer attachment UI"
     href: "https://github.com/different-ai/openwork/blob/63625a4be566256370eebb84ad91b020a0f6cf06/apps/app/src/react-app/domains/session/surface/composer/composer.tsx#L1118-L1129"
@@ -311,6 +329,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Goose Desktop vs CLI image capabilities"
 support:
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Supported file formats in Microsoft Copilot"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: format
+            value: "Microsoft lists PNG, JPEG, GIF and BMP for licensed work or school accounts. The task and permissions still apply."
+        evidence:
+          - resourceId: review-mspformat-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-mspupload-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: copilot-cli
     versions:
       - track: current

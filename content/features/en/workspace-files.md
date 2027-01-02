@@ -13,13 +13,17 @@ status: published
 tags:
   - workspace
   - files
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Read or edit files inside a user-selected project.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 86
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Choose a repository to work on. The cloud agent can inspect project files and make changes in its development environment."
+  - id: 85
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Add a file to a prompt or choose an accessible work item as context. Broader organizational grounding depends on the license."
   - id: 84
     text: "Gemini web · Reviewed 2027-01-01. Gemini task threads show files read or updated during a task. A GitHub repository attached to a chat is a separate read-only snapshot."
   - id: 83
@@ -78,6 +82,38 @@ notes:
     text: "Evidence checked 2026-08-28: Replit Agent writes code and sets up a hosted project in the Project Editor, including projects imported from GitHub or uploaded files; the workspace is Replit-hosted rather than an arbitrary local directory."
 issues: []
 resources:
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
+  - id: review-gccenv-2027-01
+    title: "GitHub — Development environment for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Environment choices and test execution"
+  - id: review-mspupload-2027-01
+    title: "Microsoft — Add content to Copilot Chat prompts"
+    href: "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Select content, upload files and ask about images"
+  - id: review-mspwork-2027-01
+    title: "Microsoft — Microsoft Copilot overview and licensing"
+    href: "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "License comparison and organizational grounding"
   - id: review-gmhub-2027-01
     title: "Google — Import a GitHub repository into Gemini"
     href: "https://support.google.com/gemini/answer/16176929?hl=en"
@@ -326,6 +362,46 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Create a task; Check files Gemini read or updated; What Workspace actions can Gemini Spark perform?"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Development environment for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "The selected repository must be accessible to the agent. Files on your laptop are outside that environment."
+        evidence:
+          - resourceId: review-gccenv-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: microsoft-365-copilot
+    versions:
+      - track: current
+        status: partial
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Microsoft Copilot overview and licensing"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: auth
+            value: "A user-selected attachment is a narrower source than an entire project directory. Use a signed-in work account with access to the selected content."
+        evidence:
+          - resourceId: review-mspwork-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-mspupload-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: le-chat
     versions:
       - track: current

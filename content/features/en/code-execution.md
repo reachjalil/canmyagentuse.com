@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Run generated code in a documented execution environment.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 91
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. A cloud session can change a repository, run tests and execute linters in its development environment."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The agent can execute programs through the terminal in the current development environment."
   - id: 89
@@ -53,6 +55,14 @@ notes:
     text: "Evidence checked 2026-08-28: Devin documents commands executed in its hosted development environment, and Grok Bot documents a persistent account-scoped cloud VM with a terminal."
 issues: []
 resources:
+  - id: review-gccenv-2027-01
+    title: "GitHub — Development environment for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Environment choices and test execution"
   - id: grok-build-d-term
     title: "Grok Build — Desktop terminal"
     href: https://docs.grok.com/build/agents-window/agent/tools/terminal
@@ -312,6 +322,23 @@ resources:
     reviewedAt: 2026-09-03
     locator: "Improvements to data analysis"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Development environment for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Tooling and dependencies depend on the chosen cloud sandbox, Actions runner or custom environment."
+        evidence:
+          - resourceId: review-gccenv-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-web
     versions:
       - track: current

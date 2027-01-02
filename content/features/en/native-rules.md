@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, instructions]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Load persistent or path-scoped instructions from a documented product rule format."
@@ -21,6 +21,8 @@ parent: instructions
 related: []
 highlight: false
 notes:
+  - id: 80
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Use .github/copilot-instructions.md for repository guidance or .github/instructions/**/*.instructions.md for rules that apply to specific paths."
   - id: 79
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The terminal can include rule files alongside AGENTS.md and other project instructions."
   - id: 78
@@ -57,6 +59,14 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin Review discovers path-scoped REVIEW.md instructions and administrator-configured review globs, but this native-rules behavior is not established for ordinary Agent sessions."
 issues: []
 resources:
+  - id: review-gccrules-2027-01
+    title: "GitHub — Custom instruction support across Copilot clients"
+    href: "https://docs.github.com/en/copilot/reference/custom-instructions-support"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "GitHub.com, Copilot cloud agent row"
   - id: grok-build-t-rule
     title: "Grok Build — Terminal project rules"
     href: https://docs.grok.com/build/features/project-rules
@@ -197,6 +207,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Availability notes; Provide specific guidelines for Copilot"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [80]
+        target:
+          kind: dated-documentation
+          revision: "Custom instruction support across Copilot clients"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: format
+            value: "Use the paths supported by the GitHub.com cloud agent and check for conflicting project instructions."
+        evidence:
+          - resourceId: review-gccrules-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

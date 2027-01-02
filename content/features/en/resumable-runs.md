@@ -11,7 +11,7 @@ audience: Operators relying on long-running or mobile agent workflows.
 contentKind: feature
 status: published
 tags: [operations, reliability, resume, checkpoints]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: operations
 summary: Continue a previously saved product session.
@@ -20,6 +20,8 @@ aliases: [resume agent, reconnect run, run checkpoint, session recovery]
 parent: usage-and-reliability
 related: [background-agents, conversation-export]
 notes:
+  - id: 903
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Continue an existing cloud conversation across supported clients, inspect its progress and steer the work with a follow-up prompt."
   - id: 902
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The client can resume a saved session by identifier or continue the most recent one."
   - id: 901
@@ -57,6 +59,22 @@ notes:
   - id: 61
     text: "Evidence checked 2026-08-29: Every Grok Automation run is saved as a full conversation that users can open and continue where the automation left off."
 resources:
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
+  - id: review-gccsand-2027-01
+    title: "GitHub — Copilot in the cloud and cloud sandbox policy"
+    href: "https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Cloud policy, execution environments, network and spending controls"
   - id: grok-build-t-cli
     title: "Grok Build — CLI reference"
     href: https://docs.grok.com/build/cli/reference
@@ -234,6 +252,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [903]
+        target:
+          kind: dated-documentation
+          revision: "Copilot in the cloud and cloud sandbox policy"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "This covers continuing a hosted session. A local CLI session does not move to the cloud automatically."
+        evidence:
+          - resourceId: review-gccsand-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

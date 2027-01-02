@@ -11,7 +11,7 @@ audience: Teams requiring least-privilege collaboration.
 contentKind: feature
 status: published
 tags: [collaboration, permissions, RBAC, teams]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: collaboration
 summary: Assign and enforce permissions through documented roles.
@@ -20,8 +20,8 @@ aliases: [RBAC, team roles, collaborator permissions]
 parent: collaboration-and-portability
 related: [admin-policy-controls, audit-logs, conversation-sharing]
 notes:
-  - id: 89
-    text: "Evidence checked 2026-09-02: Microsoft 365 Copilot administrators manage Copilot capabilities and data access through Microsoft 365 admin center roles (such as Global Administrator, Copilot Administrator, and Compliance Administrator)."
+  - id: 90
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. An administrator needs a role appropriate to the Copilot setting, such as AI Administrator. Users can access organizational material within their own permissions."
   - id: 86
     text: "Evidence checked 2026-09-02: Devin Desktop Enterprise supports role-based access control with default Admin and User roles, custom role creation, and granular permission assignments across team and editor resources."
   - id: 80
@@ -49,6 +49,22 @@ notes:
   - id: 53
     text: "Evidence checked 2026-08-29: Devin Enterprise implements organization- and account-level RBAC with custom roles assembled from named permissions and assigned to users or identity-provider groups."
 resources:
+  - id: review-mspwork-2027-01
+    title: "Microsoft — Microsoft Copilot overview and licensing"
+    href: "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "License comparison and organizational grounding"
+  - id: review-mspadmin-2027-01
+    title: "Microsoft — Manage Copilot settings in the Microsoft 365 admin center"
+    href: "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Check permissions for the task"
   - id: cognition-devin-desktop-rbac
     title: "Cognition — Role Based Access & Management"
     href: https://docs.devin.ai/desktop/accounts/rbac-role-management
@@ -206,33 +222,27 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-01
     locator: "Understanding Organizations; Map groups to roles; Configure roles with teams, permissions, and licenses; Managing roles after activation"
-  - id: microsoft-copilot-m365-roles
-    title: "Microsoft Learn — Configure Copilot settings in the admin center"
-    href: "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"
-    kind: docs
-    publisher: Microsoft
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Check permissions for the task"
 support:
-  - harness: copilot-web
+  - harness: microsoft-365-copilot
     versions:
       - track: current
         status: yes
-        noteIds: [89]
+        noteIds: [90]
         target:
           kind: dated-documentation
-          revision: "2026-09-02 Microsoft 365 Copilot admin roles documentation observation"
-          observedAt: 2026-09-02
-          url: "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"
-        environmentProfile: hosted-default
+          revision: "Manage Copilot settings in the Microsoft 365 admin center"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
         qualifiers:
-          - type: auth
-            value: "Microsoft 365 admin roles govern Copilot licensing, policies, and tenant access"
+          - type: policy
+            value: "Roles govern tenant administration. A license alone does not grant every employee access to every document."
         evidence:
-          - resourceId: microsoft-copilot-m365-roles
+          - resourceId: review-mspadmin-2027-01
             type: documented
-            observedAt: 2026-09-02
+            observedAt: 2027-01-02
+          - resourceId: review-mspwork-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-web
     versions:
       - track: current

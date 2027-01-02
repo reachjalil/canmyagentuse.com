@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Codex CLI, Claude Code and VS Code can connect to MCP servers. Start with what the provider gives you, either a command to run or a URL to connect to."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 96
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. On GitHub.com, a repository can configure MCP servers for the cloud agent. The agent acts as the client of the enabled servers."
   - id: 95
     text: "Gemini web · Reviewed 2027-01-01. Gemini web can connect to a remote MCP server from Connected Apps. A person adds the server URL and selects the app in a conversation."
   - id: 94
@@ -78,6 +80,22 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 instantiates the official MCP SDK Client and connects configured local or remote servers for tools, prompts, resources, and server metadata."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
+  - id: review-gccclient-2027-01
+    title: "GitHub — Model Context Protocol for GitHub Copilot"
+    href: "https://docs.github.com/en/copilot/concepts/customizations/mcp"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "MCP in Copilot cloud sandboxes and GitHub Actions sessions"
   - id: review-gmdev-2027-01
     title: "Google — Gemini Apps Developer Mode"
     href: "https://developers.google.com/connected-apps/mcp/dev-mode?hl=en"
@@ -338,6 +356,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP SDK Client and transport imports; createClient; connectTransport"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Model Context Protocol for GitHub Copilot"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Repository settings, environment and organization policy determine which servers can be used."
+        evidence:
+          - resourceId: review-gccclient-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current

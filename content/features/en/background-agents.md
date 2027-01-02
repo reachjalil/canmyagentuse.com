@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Keep a run going after the operator leaves the session.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 86
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Hand off a repository task and close the browser. The cloud session can keep working and take follow-up instructions when you return."
   - id: 85
     text: "Gemini web · Reviewed 2027-01-01. Gemini can run tasks in the background and prepare scheduled responses while a person is away. Some actions still require confirmation."
   - id: 84
@@ -67,6 +69,22 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations run on their own after setup, including before the user is awake or when matching email arrives, then save and report results."
 issues: []
 resources:
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
+  - id: review-gccsand-2027-01
+    title: "GitHub — Copilot in the cloud and cloud sandbox policy"
+    href: "https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Cloud policy, execution environments, network and spending controls"
   - id: review-gmsched-2027-01
     title: "Google — Gemini schedules"
     href: "https://support.google.com/gemini/answer/16316416?hl=en"
@@ -270,6 +288,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Automations introduction; schedules and triggers; reporting"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Copilot in the cloud and cloud sandbox policy"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "The run executes in a hosted environment selected for the task. Check the compute allowance and usage budget."
+        evidence:
+          - resourceId: review-gccsand-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

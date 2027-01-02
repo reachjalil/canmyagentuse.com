@@ -11,7 +11,7 @@ audience: Security operations, compliance, and platform teams.
 contentKind: feature
 status: published
 tags: [security, audit, observability, enterprise]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: security-privacy
 summary: Record security-relevant activity in an administrative audit log.
@@ -20,10 +20,10 @@ aliases: [activity log, security log, admin audit]
 parent: data-security-controls
 related: [admin-policy-controls, subagent-approval-boundaries, conversation-export]
 notes:
+  - id: 91
+    text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Microsoft Purview records Copilot interactions in the unified audit log. An audit event can contain the service and references to accessed files."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. The plan comparison lists audit logs for Enterprise workspaces."
-  - id: 89
-    text: "Evidence checked 2026-09-02: Microsoft Purview Audit records Microsoft 365 Copilot activity, logging events such as Copilot prompt entered, Copilot response generated, and sensitivity labels accessed across enterprise tenants."
   - id: 82
     text: "Evidence checked 2026-08-31: configured Cascade audit hooks can record file reads, edits, commands, and prompt or response boundaries, but this is legacy hook output rather than a complete built-in administrative audit system."
   - id: 81
@@ -54,6 +54,14 @@ notes:
     text: "Evidence checked 2026-08-29: Devin Enterprise exposes customer-facing security and administrative audit records with actor, action, organization, timestamp, data, filters, and pagination."
 issues: []
 resources:
+  - id: review-mspgov-2027-01
+    title: "Microsoft — Microsoft Purview for Copilot and Copilot Chat"
+    href: "https://learn.microsoft.com/en-us/purview/ai-m365-copilot"
+    kind: docs
+    publisher: "Microsoft"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Auditing and AI interactions, data lifecycle management"
   - id: grok-build-d-cost
     title: "Grok Build — Pricing and plans"
     href: https://docs.grok.com/build/agents-window/help/account-and-billing/pricing
@@ -201,33 +209,24 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Account-Level Roles — View Audit Logs"
-  - id: microsoft-purview-copilot-audit
-    title: "Microsoft Purview — Copilot activities in audit log"
-    href: "https://learn.microsoft.com/en-us/purview/audit-log-activities#copilot-activities"
-    kind: docs
-    publisher: Microsoft
-    evidenceType: documented
-    reviewedAt: 2026-09-02
-    locator: "Copilot activities; CopilotInteraction event details"
 support:
-  - harness: copilot-web
+  - harness: microsoft-365-copilot
     versions:
       - track: current
         status: yes
-        noteIds: [89]
+        noteIds: [91]
         target:
           kind: dated-documentation
-          revision: "2026-09-02 Microsoft Purview documentation observation"
-          observedAt: 2026-09-02
-          url: "https://learn.microsoft.com/en-us/purview/audit-log-activities#copilot-activities"
-        environmentProfile: hosted-default
+          revision: "Microsoft Purview for Copilot and Copilot Chat"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
         qualifiers:
-          - type: auth
-            value: "Purview Audit logs Copilot interactions for enterprise Microsoft 365 tenants"
+          - type: policy
+            value: "Applies to a managed Microsoft 365 organization with appropriate auditing and Purview access."
         evidence:
-          - resourceId: microsoft-purview-copilot-audit
+          - resourceId: review-mspgov-2027-01
             type: documented
-            observedAt: 2026-09-02
+            observedAt: 2027-01-02
   - harness: windsurf
     versions:
       - track: current

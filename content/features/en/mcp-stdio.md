@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Codex CLI, Claude Code and VS Code can start a local MCP server over stdio. The executable and its dependencies must be available to the process that launches it."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 95
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. The cloud agent accepts a local or stdio server definition with a command and arguments."
   - id: 94
     text: "Claude Code · Reviewed 2027-01-01. Claude Code can launch a local command as an MCP server. The child process receives the project directory in its environment."
   - id: 93
@@ -72,6 +74,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp launches local command-based MCP servers over stdio, including documented npx and Docker configurations."
 issues: []
 resources:
+  - id: review-gccconfig-2027-01
+    title: "GitHub — Configure MCP servers for Copilot cloud agent"
+    href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool access, limitations and required keys for local and remote servers"
   - id: review-clc-2027-01
     title: "Anthropic — MCP in Claude Code"
     href: "https://code.claude.com/docs/en/mcp"
@@ -292,6 +302,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; command-based examples selecting stdio"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Configure MCP servers for Copilot cloud agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "The command must run in the cloud agent’s environment. A local server on your laptop is outside it."
+        evidence:
+          - resourceId: review-gccconfig-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-cli
     versions:
       - track: current

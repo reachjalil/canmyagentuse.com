@@ -11,7 +11,7 @@ audience: Engineers balancing latency, cost, and task quality.
 contentKind: feature
 status: published
 tags: [models, reasoning, latency, cost]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: models-context
 summary: Choose a documented reasoning depth, effort, or budget for a run.
@@ -20,6 +20,8 @@ aliases: [thinking budget, reasoning mode, thinking level]
 parent: models-and-context
 related: [model-selection, usage-metering]
 notes:
+  - id: 92
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. A model that offers configurable reasoning exposes a reasoning choice in the session’s model picker."
   - id: 91
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. A terminal session accepts an explicit reasoning effort option."
   - id: 90
@@ -51,6 +53,14 @@ notes:
   - id: 60
     text: "Evidence checked 2026-08-29: Consumer Microsoft Copilot offers a Think Deeper mode that spends additional time reasoning, but does not expose a numeric token or adjustable low-to-high effort budget."
 resources:
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
   - id: grok-build-t-cli
     title: "Grok Build — CLI reference"
     href: https://docs.grok.com/build/cli/reference
@@ -196,6 +206,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Think Deeper"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: partial
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Use Copilot in the cloud on GitHub.com"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Only models with a configurable reasoning setting offer this control."
+        evidence:
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

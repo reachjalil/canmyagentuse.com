@@ -11,7 +11,7 @@ audience: Engineers and administrators controlling agent spend.
 contentKind: feature
 status: published
 tags: [operations, usage, cost, metering]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: operations
 summary: Inspect documented product usage such as requests, tokens, or cost.
@@ -20,6 +20,8 @@ aliases: [cost meter, token usage, spend dashboard, usage dashboard]
 parent: usage-and-reliability
 related: [prompt-cache-telemetry, context-usage-visibility, rate-limit-disclosure]
 notes:
+  - id: 86
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Use /usage in a cloud session to inspect usage. Sandbox compute has a separate allowance from model credits."
   - id: 85
     text: "Evidence checked 2026-09-01: Grok's current web/app FAQ describes one shared weekly usage pool across Grok products and says it provides clear usage visibility in one place. The reviewed FAQ does not establish token, cost, per-run, tool, or export telemetry."
   - id: 84
@@ -47,6 +49,22 @@ notes:
   - id: 53
     text: "Evidence checked 2026-08-29: Devin reports per-session and account consumption through actions, VM time, bandwidth, ACUs, quota, remaining credits, and enterprise organization totals."
 resources:
+  - id: review-gccsand-2027-01
+    title: "GitHub — Copilot in the cloud and cloud sandbox policy"
+    href: "https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Cloud policy, execution environments, network and spending controls"
+  - id: review-gccsession-2027-01
+    title: "GitHub — Use Copilot in the cloud on GitHub.com"
+    href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session settings, tool permissions, model selection and pull requests"
   - id: spacexai-grok-web-app-faq
     title: "SpaceXAI Docs — FAQ: Grok Website / Apps"
     href: https://docs.x.ai/grok/faq
@@ -171,6 +189,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "About Deep Research models & limits"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: partial
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Use Copilot in the cloud on GitHub.com"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Treat model credits and sandbox compute as separate budgets. The session readout may not include every billing detail."
+        evidence:
+          - resourceId: review-gccsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-gccsand-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-web
     versions:
       - track: current

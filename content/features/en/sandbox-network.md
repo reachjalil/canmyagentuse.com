@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Allow, deny, or restrict outbound network access from a tool sandbox.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 80
+    text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub-managed cloud sandboxes provide outbound firewall controls separate from the policy that permits access to Copilot in the cloud."
   - id: 79
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. Linux can limit child-process network access in sandboxed sessions. On macOS the documented strict and read-only child network settings have no effect."
   - id: 78
@@ -43,6 +45,14 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin security profiles enforce outbound hostname or CIDR allowlists on managed session VMs and block every other destination across shells, browsers, packages, and scripts."
 issues: []
 resources:
+  - id: review-gccsand-2027-01
+    title: "GitHub — Copilot in the cloud and cloud sandbox policy"
+    href: "https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud"
+    kind: docs
+    publisher: "GitHub"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Cloud policy, execution environments, network and spending controls"
   - id: grok-build-t-sandbox
     title: "Grok Build — Terminal sandbox"
     href: https://docs.grok.com/build/features/sandbox
@@ -132,6 +142,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Restrictions in a profile; Network policy"
 support:
+  - harness: github-copilot-cloud
+    versions:
+      - track: current
+        status: yes
+        noteIds: [80]
+        target:
+          kind: dated-documentation
+          revision: "Copilot in the cloud and cloud sandbox policy"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "A cloud sandbox and a GitHub Actions runner have different environment controls. Check the one selected for the session."
+        evidence:
+          - resourceId: review-gccsand-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current
