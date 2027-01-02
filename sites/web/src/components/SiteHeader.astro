@@ -2,19 +2,22 @@
 import { SITE, type NewsData } from "@canmyagentuse/catalog";
 interface Props { latest?: NewsData; }
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const compareLinks = [
+  { href: "/compare-apps", label: "Compare apps", hint: "Account setup, access and first tasks" },
+  { href: "/compare", label: "Compare agents", hint: "Two agents, feature by feature" },
+  { href: "/features/upload-limits", label: "Check a file size", hint: "Upload limits by plan and format" },
+  { href: "/matrix", label: "Compatibility matrix", hint: "Compare several agents at once" },
+];
 const researchLinks = [
-  { href: "/mcp-registry", label: "MCP server directory" },
-  { href: "/plugin", label: "ChatGPT & Codex plugin" },
-  { href: "/news", label: "App usage guides" },
   { href: "/features", label: "Browse capabilities" },
-  { href: "/matrix", label: "Compatibility matrix" },
-  { href: "/harnesses", label: "Agent directory" },
-  { href: "/compare", label: "Compare agents" },
-  { href: "/atlas", label: "Evidence atlas" },
+  { href: "/mcp-registry", label: "MCP server directory" },
+  { href: "/news", label: "App usage guides" },
   { href: "/reports", label: "Research reports" },
   { href: "/specs", label: "Specifications" },
   { href: "/evidence", label: "Sources" },
+  { href: "/atlas", label: "Evidence atlas" },
   { href: "/coverage", label: "Research coverage" },
+  { href: "/methodology", label: "Our methodology" },
 ];
 const active = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
@@ -24,11 +27,27 @@ const active = (href: string) => path === href || path.startsWith(`${href}/`);
     <nav aria-label="Primary"><ul class="catalog-nav__links">
       <li><a href="/products" aria-current={active('/products') ? 'page' : undefined}>Apps</a></li>
       <li><a href="/harnesses" aria-current={active('/harnesses') ? 'page' : undefined}>Agents</a></li>
-      <li><a href="/compare-apps" aria-current={active('/compare-apps') ? 'page' : undefined}>Compare</a></li>
+      <li>
+        <details name="catalog-navigation" class="catalog-nav__research catalog-nav__compare" data-compare-menu>
+          <summary>Compare <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 6 5 5 5-5" /></svg></summary>
+          <div>{compareLinks.map(link => (
+            <a href={link.href} aria-current={active(link.href) ? "page" : undefined}>
+              <strong>{link.label}</strong><small>{link.hint}</small>
+            </a>
+          ))}</div>
+        </details>
+      </li>
       <li><a href="/plugin" aria-current={active('/plugin') ? 'page' : undefined}>Plugin</a></li>
-      <li><details class="catalog-nav__research"><summary>Research <span aria-hidden="true">⌄</span></summary><div>{researchLinks.map((link) => <a href={link.href} aria-current={active(link.href) ? 'page' : undefined}>{link.label}</a>)}<a href="/methodology">Our methodology</a></div></details></li>
+      <li>
+        <details name="catalog-navigation" class="catalog-nav__research">
+          <summary>More <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 6 5 5 5-5" /></svg></summary>
+          <div>{researchLinks.map(link => (
+            <a href={link.href} aria-current={active(link.href) ? "page" : undefined}>{link.label}</a>
+          ))}</div>
+        </details>
+      </li>
     </ul></nav>
-    <a class="catalog-nav__submit" href="/submit-app">Submit your app <span aria-hidden="true">＋</span></a>
+    <a class="catalog-nav__submit" href="/submit-app">Submit app <span aria-hidden="true">＋</span></a>
   </div>
 </header>
 <script>

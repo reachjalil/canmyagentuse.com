@@ -2,6 +2,8 @@
 export const prerender = false;
 
 import { SITE, SUPPORT_STAGES, SUPPORT_STATUSES, searchCatalog, websiteJsonLd } from "@canmyagentuse/catalog";
+import { searchAgentLabel } from "@canmyagentuse/catalog/search-match";
+import { quickSearch } from "../lib/quick-search";
 import ProviderMark from "../components/ProviderMark.astro";
 import SiteChrome from "../components/SiteChrome.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -9,7 +11,7 @@ import { publishedCollection } from "../lib/collections";
 
 const query = Astro.url.searchParams.get("q")?.trim() ?? "";
 const requestedScope = Astro.url.searchParams.get("scope") ?? "all";
-const searchScope = (["all", "product", "feature", "harness", "specification"] as const).find(
+const desiredScope = (["all", "product", "feature", "harness", "specification"] as const).find(
   (scope) => scope === requestedScope
 ) ?? "all";
 const [products, features, harnesses, specifications] = await Promise.all([
@@ -21,9 +23,10 @@ const [products, features, harnesses, specifications] = await Promise.all([
 const family = Astro.url.searchParams.get("family")?.trim() ?? "";
 const harness = Astro.url.searchParams.get("harness")?.trim() ?? "";
 const requestedSupport = Astro.url.searchParams.get("support")?.trim() ?? "";
-const support = SUPPORT_STATUSES.find((candidate) => candidate === requestedSupport);
+const support = harness ? SUPPORT_STATUSES.find((candidate) => candidate === requestedSupport) : undefined;
 const requestedStage = Astro.url.searchParams.get("stage")?.trim() ?? "";
-const stage = SUPPORT_STAGES.find((candidate) => candidate === requestedStage);
+const stage = harness ? SUPPORT_STAGES.find((candidate) => candidate === requestedStage) : undefined;
+const searchScope = family || harness ? "feature" : desiredScope;
 const activeSearch = Boolean(query || family || harness || support || stage || searchScope !== "all");
 const results = searchCatalog(query, {
   products: products.map((entry) => entry.data),
@@ -39,10 +42,14 @@ const results = searchCatalog(query, {
 const hits = searchScope === "all"
   ? results.hits
   : results.hits.filter((hit) => hit.kind === searchScope);
+const quick=query&&!family&&!harness&&!support&&!stage?quickSearch(query,[
+  ...products.map(({data})=>({...data,kind:"product" as const})),
+  ...harnesses.map(({data})=>({slug:data.slug,title:searchAgentLabel(data),aliases:[data.slug,data.title,data.family,data.vendor,data.surface],kind:"harness" as const})),
+],searchScope):undefined;
 const kindLabels = {
   feature: "Capability",
-  product: "Product",
-  harness: "Agent harness",
+  product: "App",
+  harness: "Agent",
   specification: "Specification",
 } as const;
 const harnessBySlug = new Map(
@@ -51,38 +58,43 @@ const harnessBySlug = new Map(
 const scopeLabels = {
   all: "the complete catalog",
   feature: "capabilities",
-  product: "products",
-  harness: "agent harnesses",
+  product: "apps",
+  harness: "agents",
   specification: "specifications",
 } as const;
 ---
 
 <BaseLayout
   title={`${query ? `Search: ${query}` : "Search the catalog"} | ${SITE.name}`}
-  description="Search products, agent capabilities, exact harnesses, and specification references from one catalog index."
+  description="Search apps, AI agents, capabilities and specifications."
   canonicalPath="/search"
   noindex
   jsonLd={[websiteJsonLd()]}
 >
   <SiteChrome searchValue={query} searchScope={searchScope}>
-    <main id="main" class="shell py-8">
-      <p class="eyebrow">Products, agent capabilities, and specifications</p>
+    <main id="main" class="shell py-8 search-page">
+      <p class="eyebrow">Apps, agents and capabilities</p>
       <h1 class="text-4xl font-semibold tracking-tight">Search the catalog</h1>
+      {quick&&<a href={quick.path} data-search-match class="query-match">
+        <span><small>{quick.label}</small><strong>{quick.title}</strong>{quick.detail}</span><span aria-hidden="true">→</span>
+      </a>}
       {
-        activeSearch ? (
+        activeSearch && (!quick||hits.length>0) ? (
           <p class="mt-3 max-w-3xl text-lg text-[color:var(--color-muted)]">
             {hits.length} {hits.length === 1 ? "result" : "results"}{query ? <> for <strong>"{query}"</strong></> : null}{" "}
-            in {scopeLabels[searchScope]}. {query && hits.length===0 && <a class="underline" href={`/mcp-registry#q=${encodeURIComponent(query)}`}>Search unreviewed MCP listings →</a>}
+            in {scopeLabels[searchScope]}. {query && hits.length===0 && (searchScope==="all" || searchScope==="product") && <a class="underline" href={`/mcp-registry#q=${encodeURIComponent(query)}`}>Search unreviewed MCP listings →</a>}
           </p>
-        ) : (
+        ) : quick ? null : (
           <p class="mt-3 max-w-3xl text-lg text-[color:var(--color-muted)]">
-            Enter a capability, product, provider, protocol, alias, or revision
-            in the search box above.
+            Try “Gmail with ChatGPT”, “Notion vs Asana” or “75 MB PDF”.
           </p>
         )
       }
 
-      <form class="search-filters mt-6" method="get" action="/search">
+      {(searchScope === "feature" || searchScope === "all") && (
+      <details class="query-options" open={Boolean(family||harness||support||stage)}>
+       <summary>Filter capabilities by agent and support</summary>
+      <form class="search-filters" method="get" action="/search">
         <input type="hidden" name="q" value={query} />
         {searchScope !== "all" ? <input type="hidden" name="scope" value={searchScope} /> : null}
         <label>Capability family
@@ -91,10 +103,10 @@ const scopeLabels = {
             {features.filter((entry) => entry.data.capabilityKind === "family").map((entry) => <option value={entry.data.slug} selected={entry.data.slug === family}>{entry.data.title}</option>)}
           </select>
         </label>
-        <label>Agent harness
+        <label>Agent
           <select name="harness">
-            <option value="">All agent harnesses</option>
-            {harnesses.map((entry) => <option value={entry.data.slug} selected={entry.data.slug === harness}>{entry.data.title} ({entry.data.surface})</option>)}
+            <option value="">All agents</option>
+            {harnesses.map((entry) => <option value={entry.data.slug} selected={entry.data.slug === harness}>{searchAgentLabel(entry.data)}</option>)}
           </select>
         </label>
         <label>Current support
@@ -109,12 +121,14 @@ const scopeLabels = {
             {SUPPORT_STAGES.map((candidate) => <option value={candidate} selected={candidate === stage}>{candidate}</option>)}
           </select>
         </label>
-        <button type="submit">Apply filters</button>
-        {activeSearch ? <a href="/search">Clear</a> : null}
+        <button type="submit">Find capabilities</button>
+        {activeSearch ? <a href={query ? `/search?q=${encodeURIComponent(query)}` : "/search"}>Clear filters</a> : null}
       </form>
+      </details>
+      )}
 
       {
-        activeSearch && hits.length === 0 ? (
+        activeSearch && !quick && hits.length === 0 ? (
           <div class="empty-state mt-8">
             <h2>No catalog record matched</h2>
             <p>
@@ -154,8 +168,9 @@ const scopeLabels = {
       {
         !activeSearch ? (
           <nav class="search-starts mt-8" aria-label="Catalog starting points">
+            <a href="/products"><strong>{products.length}</strong><span>Apps</span></a>
             <a href="/features"><strong>{features.length}</strong><span>Capabilities</span></a>
-            <a href="/harnesses"><strong>{harnesses.length}</strong><span>Harness surfaces</span></a>
+            <a href="/harnesses"><strong>{harnesses.length}</strong><span>Agents</span></a>
             <a href="/specs"><strong>{specifications.length}</strong><span>Specifications</span></a>
           </nav>
         ) : null
@@ -163,3 +178,19 @@ const scopeLabels = {
     </main>
   </SiteChrome>
 </BaseLayout>
+
+<script>
+  const filters = document.querySelector(".search-filters");
+  const agent = filters?.querySelector("select[name=harness]");
+  if (agent instanceof HTMLSelectElement && filters) {
+    const update = () => {
+      for (const select of filters.querySelectorAll("select[name=support],select[name=stage]")) {
+        if (!(select instanceof HTMLSelectElement)) continue;
+        select.disabled = !agent.value;
+        if (select.disabled) select.value = "";
+      }
+    };
+    agent.addEventListener("change", update);
+    update();
+  }
+</script>

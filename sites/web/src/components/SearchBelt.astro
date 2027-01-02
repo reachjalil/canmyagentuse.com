@@ -13,10 +13,10 @@ const {
   variant = "default",
 } = Astro.props;
 const scopeOptions = [
-  { value: "product", label: "Products", hint: "Services your agent can sign up for, connect, and use" },
-  { value: "all", label: "Everything", hint: "Products, capabilities, agent harnesses, and specifications" },
-  { value: "feature", label: "Capabilities", hint: "Atomic things an agent may be able to do" },
-  { value: "harness", label: "Agent harnesses", hint: "Exact web, desktop, and CLI agents" },
+  { value: "product", label: "Apps", hint: "Account setup and tasks your agent can do" },
+  { value: "all", label: "Everything", hint: "Apps, agents, capabilities and specifications" },
+  { value: "feature", label: "Capabilities", hint: "Tools, formats and permissions" },
+  { value: "harness", label: "Agents", hint: "Web, desktop and command-line clients" },
   { value: "specification", label: "Specifications", hint: "Protocols, formats, and conventions" },
 ] as const;
 const currentScope = scopeOptions.find((option) => option.value === scope) ?? scopeOptions[0];
@@ -32,7 +32,7 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
             id="capability-search"
             name="q"
             type="search"
-            placeholder={variant === "hero" ? "Search apps or tasks…" : "Search the catalog…"}
+            placeholder={variant === "hero" ? "Apps, agents or tasks…" : "Search the catalog…"}
             value={value}
             autocomplete="off"
             autocapitalize="none"
@@ -94,15 +94,15 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
 </div>
 
 <script>
-  type SearchKind = "product" | "feature" | "harness" | "specification";
-  type SearchItem = {
+  import { relevance } from "@canmyagentuse/catalog/search-match";
+  import { quickSearch, uniqueRecord, type QuickRecord } from "../lib/quick-search";
+  type SearchItem = QuickRecord & {
     title: string;
     aliases: string[];
     searchText: string;
     summary: string;
     meta: string;
     path: string;
-    kind: SearchKind;
     kindLabel: string;
     markPath?: string;
     monogram?: string;
@@ -117,69 +117,12 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
       if (!response.ok) throw new Error("Unable to load suggestions");
       return response.json();
     })
-    .then((data) => { if (Array.isArray(data)) items = data as SearchItem[]; })
+    .then((data) => { if (Array.isArray(data)) items = data.map(item=>({...item,slug:item.slug??item.path.split("/").at(-1)})); })
     .catch(() => { pending = undefined; });
   const recentKey = "canmyagentuse:recent-searches";
 
-  const normalize = (text: string) =>
-    text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-
-  const editDistance = (left: string, right: string) => {
-    let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
-    for (let leftIndex = 1; leftIndex <= left.length; leftIndex += 1) {
-      const current = [leftIndex];
-      for (let rightIndex = 1; rightIndex <= right.length; rightIndex += 1) {
-        current[rightIndex] = Math.min(
-          (current[rightIndex - 1] ?? 0) + 1,
-          (previous[rightIndex] ?? 0) + 1,
-          (previous[rightIndex - 1] ?? 0) +
-            (left[leftIndex - 1] === right[rightIndex - 1] ? 0 : 1)
-        );
-      }
-      previous = current;
-    }
-    return previous[right.length] ?? Math.max(left.length, right.length);
-  };
-
-  const fuzzyMatch = (needle: string, word: string) => {
-    if (needle.length < 4 || word.length < 4) return false;
-    const allowance = needle.length >= 8 ? 2 : 1;
-    if (needle.length === word.length) {
-      const mismatches = [...needle].flatMap((character, index) =>
-        character === word[index] ? [] : [index]
-      );
-      if (
-        mismatches.length === 2 &&
-        mismatches[1] === (mismatches[0] ?? 0) + 1 &&
-        needle[mismatches[0] ?? 0] === word[mismatches[1]] &&
-        needle[mismatches[1]] === word[mismatches[0] ?? 0]
-      )
-        return true;
-    }
-    return Math.abs(needle.length - word.length) <= allowance &&
-      editDistance(needle, word) <= allowance;
-  };
-
-  const scoreItem = (query: string, item: SearchItem) => {
-    const needle = normalize(query);
-    const title = normalize(item.title);
-    const aliases = item.aliases.map(normalize);
-    if (title === needle) return 100;
-    if (title.startsWith(needle)) return 90;
-    if (aliases.some((alias) => alias === needle)) return 85;
-
-    const tokens = needle.split(/\s+/).filter(Boolean);
-    const titleWords = title.split(/[^a-z0-9]+/).filter(Boolean);
-    if (tokens.every((token) => titleWords.some((word) => word.startsWith(token)))) return 80;
-
-    const haystack = normalize([item.title, ...item.aliases, item.searchText].join(" "));
-    if (haystack.includes(needle)) return 70;
-    if (tokens.every((token) => haystack.includes(token))) return 60;
-
-    const words = haystack.split(/[^a-z0-9]+/).filter(Boolean);
-    if (tokens.every((token) => words.some((word) => word.startsWith(token) || fuzzyMatch(token, word)))) return 35;
-    return 0;
-  };
+  const scoreItem = (query: string, item: SearchItem) =>
+    relevance(query, item.title, [item.title, ...item.aliases, item.searchText]);
 
   if (form instanceof HTMLFormElement) {
     const input = form.querySelector("input[name='q']");
@@ -210,7 +153,10 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
 
     const remember = (path: string) => {
       try {
-        const paths = [path, ...readRecent().map((item) => item.path).filter((itemPath) => itemPath !== path)].slice(0, 3);
+        // Only persist known catalog pages. Queries and numeric checks stay out of local storage.
+        const base = path.split("#")[0];
+        if(!base||!items.some(item=>item.path===base))return;
+        const paths = [base, ...readRecent().map((item) => item.path).filter((itemPath) => itemPath !== base)].slice(0, 3);
         localStorage.setItem(recentKey, JSON.stringify(paths));
       } catch {
         // Search remains fully functional when storage is unavailable.
@@ -253,6 +199,7 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
       link.className = "search-suggestion";
       link.href = path;
       link.setAttribute("role", "option");
+      link.tabIndex = -1;
       link.setAttribute("aria-selected", "false");
       link.dataset.searchPath = path;
 
@@ -303,17 +250,21 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
       activeIndex = -1;
       input.removeAttribute("aria-activedescendant");
       const query = input.value.trim();
+      panel.scrollTop = 0;
 
       if (query) {
+        const shortcut=quickSearch(query,items,selectedScope());
         const matches = scopedItems()
+          .filter(item=>!shortcut||item.path!==shortcut.path.split("#")[0])
           .map((item) => ({ item, score: scoreItem(query, item) }))
           .filter((result) => result.score > 0)
           .sort((left, right) => right.score - left.score || left.item.title.localeCompare(right.item.title))
-          .slice(0, 7);
-        addHeading(matches.length ? "Best matches" : "No close suggestions");
+          .slice(0, shortcut?5:6);
+        addHeading(shortcut||matches.length ? "Best matches" : "No close suggestions");
+        if(shortcut)addOption(shortcut.title,shortcut.path,shortcut.label,"Open →",shortcut.detail);
         for (const { item } of matches) addOption(item.title, item.path, item.kindLabel, item.meta, item.summary, item.markPath, item.monogram, item.tone);
-        if (!matches.length && (selectedScope()==="product"||selectedScope()==="all")) addOption("Search MCP registry listings", "/mcp-registry#q="+encodeURIComponent(query),"Registry","Unreviewed server names");
-        if (!matches.length) addOption(`Search for “${query}”`, `/search?q=${encodeURIComponent(query)}`, "Search", "See the complete catalog results");
+        if (!shortcut && !matches.length && (selectedScope()==="product"||selectedScope()==="all")) addOption("Search MCP registry listings", "/mcp-registry#q="+encodeURIComponent(query),"Registry","Unreviewed server names");
+        if (!shortcut && !matches.length) addOption(`Search for “${query}”`, `/search?q=${encodeURIComponent(query)}&scope=${selectedScope()}`, "Search", "See the complete catalog results");
       } else {
         const scope = selectedScope();
         const recent = readRecent().filter((item) => scope === "all" || item.kind === scope);
@@ -322,9 +273,9 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
           for (const item of recent) addOption(item.title, item.path, item.kindLabel, item.meta, "", item.markPath, item.monogram, item.tone);
         }
         addHeading(recent.length ? "Or explore" : "Explore the catalog");
-        if (scope === "all" || scope === "product") addOption("Browse products", "/products", "Explore", "Account setup, access, and first tasks");
+        if (scope === "all" || scope === "product") addOption("Browse apps", "/products", "Explore", "Account setup, access, and first tasks");
         if (scope === "all" || scope === "feature") addOption("Browse capabilities", "/features", "Explore", `${items.filter((item) => item.kind === "feature").length} cataloged capabilities`);
-        if (scope === "all" || scope === "harness") addOption("Browse agent harnesses", "/harnesses", "Explore", `${items.filter((item) => item.kind === "harness").length} exact agent surfaces`);
+        if (scope === "all" || scope === "harness") addOption("Browse agents", "/harnesses", "Explore", `${items.filter((item) => item.kind === "harness").length} web, desktop and CLI clients`);
         if (scope === "all" || scope === "specification") addOption("Browse specifications", "/specs", "Explore", `${items.filter((item) => item.kind === "specification").length} protocols and conventions`);
       }
 
@@ -342,8 +293,12 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
         harness: "/harnesses",
         specification: "/specs",
       }[selectedScope()] ?? "/features";
-      const normalizedQuery = normalize(query);
-      const exact = scopedItems().find((item) => normalize(item.title) === normalizedQuery || item.aliases.some((alias) => normalize(alias) === normalizedQuery));
+      const shortcut=quickSearch(query,items,selectedScope());
+      if(shortcut?.direct){
+        remember(shortcut.path);
+        return shortcut.path;
+      }
+      const exact = shortcut ? undefined : uniqueRecord(query,scopedItems());
       if (exact) {
         remember(exact.path);
         return exact.path;
@@ -374,9 +329,17 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
       };
       input.addEventListener("focus", suggest);
       input.addEventListener("input", suggest);
+      input.addEventListener("blur", () => {
+        // Tapping a suggestion can move focus before its click fires.
+        window.setTimeout(() => {
+          if (document.activeElement !== input && !panel?.contains(document.activeElement))
+            closeSuggestions();
+        }, 120);
+      });
       input.addEventListener("pointerenter", loadIndex, { once: true });
       if (document.activeElement === input) void suggest();
       input.addEventListener("keydown", (event) => {
+        if (event.isComposing) return;
         if (event.key === "ArrowDown") {
           event.preventDefault();
           if (panel instanceof HTMLElement && panel.hidden) renderSuggestions();
@@ -384,7 +347,7 @@ const currentScope = scopeOptions.find((option) => option.value === scope) ?? sc
         } else if (event.key === "ArrowUp") {
           event.preventDefault();
           if (panel instanceof HTMLElement && panel.hidden) renderSuggestions();
-          setActive(activeIndex - 1);
+          setActive(activeIndex < 0 ? -1 : activeIndex - 1);
         } else if (event.key === "Escape") {
           event.preventDefault();
           closeSuggestions();

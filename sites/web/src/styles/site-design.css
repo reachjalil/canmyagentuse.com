@@ -3,6 +3,8 @@
   --color-paper: #fffcf5;
 }
 .site-header--catalog {
+  position: relative;
+  z-index: 45;
   background: #fffcf5;
   color: var(--color-ink);
   border-bottom: 1px solid #ded7ca;
@@ -10,7 +12,7 @@
 .catalog-nav {
   display: flex;
   align-items: center;
-  gap: 2.8rem;
+  gap: clamp(1rem, 3vw, 2.8rem);
   min-height: 82px;
 }
 .catalog-nav .brand-lockup {
@@ -29,7 +31,7 @@
 }
 .catalog-nav__links {
   display: flex;
-  gap: 1.9rem;
+  gap: clamp(0.9rem, 2.2vw, 1.9rem);
   align-items: center;
   font-size: 0.84rem;
   color: #675d50;
@@ -51,7 +53,7 @@
 .catalog-nav__research > summary {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.28rem;
   cursor: pointer;
   list-style: none;
   padding-block: 0.6rem;
@@ -59,7 +61,16 @@
 .catalog-nav__research > summary::-webkit-details-marker {
   display: none;
 }
+.catalog-nav__research[open] > summary,
+.catalog-nav__research > summary:hover {
+  color: var(--color-copper-deep);
+}
+.catalog-nav__research[open] > summary svg {
+  transform: rotate(180deg);
+}
 .catalog-nav__research > div {
+  max-height: min(70dvh, 32rem);
+  overflow-y: auto;
   position: absolute;
   right: 0;
   top: calc(100% + 0.5rem);
@@ -76,6 +87,27 @@
   padding: 0.55rem 0.65rem;
   border-radius: 3px;
 }
+.catalog-nav__compare > div {
+  width: 18.5rem;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+.catalog-nav .catalog-nav__compare strong,
+.catalog-nav .catalog-nav__compare small {
+  display: block;
+}
+.catalog-nav .catalog-nav__compare strong {
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.catalog-nav .catalog-nav__compare small {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: #695d50;
+}
+.catalog-nav__research > div a:focus-visible,
 .catalog-nav__research > div a:hover {
   background: #f4eee2;
 }
@@ -154,21 +186,38 @@
 }
 @media (max-width: 760px) {
   .catalog-nav {
-    gap: 0.75rem 1.5rem;
+    gap: 0.25rem 0.45rem;
     flex-wrap: wrap;
-    padding-block: 0.85rem;
+    padding-block: 0.6rem 0.2rem;
   }
   .catalog-nav nav {
+    position: relative;
     order: 3;
     flex: 1 1 100%;
   }
   .catalog-nav__links {
-    justify-content: center;
-    gap: clamp(0.58rem, 3.55vw, 1.35rem);
-    font-size: 0.8rem;
+    justify-content: space-between;
+    gap: 0.25rem;
+    font-size: 0.83rem;
+  }
+  .catalog-nav__research {
+    position: static;
   }
   .catalog-nav__research > div {
-    right: -1rem;
+    right: 0;
+    max-width: 100%;
+    top: 100%;
+    max-height: 64dvh;
+  }
+  .catalog-nav__research > summary {
+    gap: 0.15rem;
+  }
+  .catalog-nav__links > li > a,
+  .catalog-nav__research > summary {
+    padding-block: 0.7rem;
+  }
+  .catalog-nav__compare > div {
+    right: auto;
   }
   .catalog-nav__submit {
     padding: 0.6rem 0.7rem;
@@ -192,6 +241,7 @@
     clip-path: inset(50%);
   }
   .search-belt:not(.search-belt--hero) .search-belt__controls {
+    display: block;
     width: auto;
   }
   .search-belt:not(.search-belt--hero) .search-belt__options {
@@ -199,6 +249,23 @@
   }
 }
 
+@media (max-width: 365px) {
+  .catalog-nav__submit {
+    padding: 0.58rem 0.56rem;
+  }
+  .catalog-nav__submit span {
+    display: none;
+  }
+  .catalog-nav__links {
+    font-size: 0.78rem;
+  }
+  .catalog-nav .brand-lockup {
+    gap: 0.42rem;
+  }
+  .catalog-nav .brand-lockup strong {
+    font-size: 0.9rem;
+  }
+}
 /* Preserve the minimum width of Salesforce's cloud with its wordmark. */
 [data-mark-id="salesforce"] {
   min-width: 56px;
