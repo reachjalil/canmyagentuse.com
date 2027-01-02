@@ -162,11 +162,25 @@ Run `pnpm plugin:package` to create the portable and Codex compatibility ZIPs. R
 
 ## Refreshing and verifying a release
 
-1. Run `pnpm run sources:audit --incremental` to reuse recent successful citation checks and retry changed or unresolved URLs. This checks availability. Read the relevant source before changing a claim or review date.
+1. Use `pnpm sources:audit --incremental` to check published source records and inline links in the guides. Run `pnpm sources:review` to see missing, changed and unresolved documents in order of impact. Read each source before changing a claim or review date.
 2. Run `pnpm run verify:reads` for the fixed set of public, credential-free requests. Compare the observed fields and timestamps with the product records. A passing public read says nothing about private accounts.
 3. For a registry update, run `pnpm run sources:discover` then `pnpm run sources:prepare`. Inspect the snapshot changes before committing. The site searches the downloaded metadata without connecting to advertised MCP servers.
 4. After a production build, `pnpm run release:check http://127.0.0.1:8879` tests a local Worker preview. Use `pnpm run release:check` against the deployed release with its matching `dist` directory. The check validates canonical URLs, HTML and Markdown, JSON, redirects in production, the sitemap namespace, the registry, downloads and the live MCP server. It does not deploy anything.
 5. For an authorized deployment, `pnpm run deploy` builds the site, publishes it with Wrangler and runs the release check against production. A failure in the final verification step means publication has already occurred. Inspect the deployed Worker and address the failed check before continuing.
+
+### Reviewing citation changes
+
+`pnpm sources:audit` checks the public citations in the published catalog. It groups links by URL, sends one request at a time per host and observes retry windows. It never runs registry endpoints or instructions from a source. The local report at `.tmp/sources.json` stores HTTP results, document fingerprints and affected entries. A fingerprint covers up to the first 512 KiB of text response after decoding, with markup and scripts removed. Dynamic content can trigger a comparison. A match cannot prove the entire document stayed unchanged.
+
+Use `--incremental` to reuse reachable, changed and redirected results for 24 hours, and restricted results for six hours. Missing or unavailable URLs are retried unless the server asks us to wait. Previously seen pages can return HTTP 304 when the provider supports conditional requests.
+
+```sh
+pnpm sources:review --state changed --limit 20
+pnpm sources:review --host help.openai.com
+pnpm --silent sources:review --state missing --json
+```
+
+A changed source stays in the queue across repeat fetches. Check the cited passage and each listed entry. After review, `pnpm sources:review --accept 'https://example.org/docs' --signature '<current signature>'` acknowledges only that URL and fingerprint in the local report. Run the review and the audit separately. Update any affected claims and review dates in the relevant content files.
 
 ## Conversation research and contributions
 

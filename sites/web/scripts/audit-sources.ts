@@ -10,52 +10,75 @@ import {
 } from "node:fs";
 import { setTimeout as pause } from "node:timers/promises";
 import { parse } from "yaml";
-import { collectSources, classify } from "../src/lib/source-review.ts";
+import { collectSources } from "../src/lib/source-review.ts";
+import {
+  type CitationCheck as Check,
+  articleLinks,
+  canReuseCheck,
+  conditionalHeaders,
+  reviewState,
+  retryAfter,
+} from "../src/lib/citation-review.ts";
 
 const root = new URL("../../../", import.meta.url);
 const folder = new URL(".tmp/", root);
 mkdirSync(folder, { recursive: true });
 const prior = new URL("sources.json", folder);
 const partial = new URL("sources.partial.json", folder);
+const started = Date.now();
 const entries = [];
-for (const collection of ["products", "features", "specifications"]) {
+let additional = 0;
+for (const collection of [
+  "products",
+  "features",
+  "specifications",
+  "harnesses",
+  "pages",
+  "categories",
+  "reports",
+  "news",
+]) {
   const dir = new URL(`content/${collection}/en/`, root);
   for (const file of readdirSync(dir)
     .sort()
     .filter((name) => name.endsWith(".md"))) {
-    const data = parse(
-      readFileSync(new URL(file, dir), "utf8").split(/^---\s*$/m)[1] ?? ""
+    const [, front, ...body] = readFileSync(new URL(file, dir), "utf8").split(
+      /^---\s*$/m
     );
+    const data = parse(front ?? "");
     if (data.status !== "published") continue;
+    const sources: { href: string; reviewedAt?: string }[] = [
+      ...(data.sources ?? data.resources ?? []),
+      ...(data.review?.sources ?? []).map((href: string) => ({
+        href,
+        reviewedAt: data.review.reviewedAt,
+      })),
+    ];
+    const links = articleLinks(body.join("\n---\n"), sources);
+    additional += links.length;
     entries.push({
       path: `${collection}/${data.slug}`,
-      sources: data.sources ?? data.resources ?? [],
+      sources: [...sources, ...links.map((href) => ({ href }))],
     });
   }
 }
 const rows = collectSources(entries);
 type Row = (typeof rows)[number];
-interface Check extends Row {
-  status: number;
-  state: string;
-  checkedAt: string;
-  signature?: string;
-  location?: string;
-}
+
 const before = new Map<string, Check>();
 if (existsSync(prior))
   for (const check of JSON.parse(readFileSync(prior, "utf8")).items)
     before.set(check.url, check);
 const checks: Check[] = [];
 const queues = new Map<string, Row[]>();
+const incremental = process.argv.includes("--incremental");
+const paused = new Map<string, string>();
+for (const row of before.values())
+  if (row.status === 429 && row.retryAt && Date.parse(row.retryAt) > started)
+    paused.set(new URL(row.url).hostname, row.retryAt);
 for (const row of rows) {
   const old = before.get(row.url);
-  if (
-    old &&
-    process.argv.includes("--incremental") &&
-    Date.now() - Date.parse(old.checkedAt) < 86400000 &&
-    old.state === "reachable"
-  ) {
+  if (old && canReuseCheck(old, started, incremental)) {
     checks.push({ ...old, ...row });
     continue;
   }
@@ -64,7 +87,8 @@ for (const row of rows) {
   queue.push(row);
   queues.set(host, queue);
 }
-const started = Date.now();
+const reused = checks.length;
+let requests = 0;
 function save() {
   const counts = Object.fromEntries(
     Object.entries(Object.groupBy(checks, (item) => item.state)).map(
@@ -73,6 +97,10 @@ function save() {
   );
   const meta = {
     total: rows.length,
+    reused,
+    requests,
+    extraArticleReferences: additional,
+    pendingChanges: checks.filter((r) => r.changedSince).length,
     processed: checks.length,
     references: rows.reduce((sum, item) => sum + item.references.length, 0),
     elapsedSeconds: Math.round((Date.now() - started) / 1000),
@@ -90,11 +118,14 @@ function save() {
 async function check(row: Row): Promise<Check> {
   const checkedAt = new Date().toISOString();
   let status = 0;
+  const old = before.get(row.url);
+  requests++;
   try {
     const response = await fetch(row.url, {
       redirect: "manual",
       signal: AbortSignal.timeout(14000),
       headers: {
+        ...conditionalHeaders(old),
         "User-Agent":
           "CanMyAgentUse/1.0 (documentation link review; +https://canmyagentuse.com/about)",
         Accept: "text/html,text/markdown,text/plain,*/*;q=0.1",
@@ -132,45 +163,51 @@ async function check(row: Row): Promise<Check> {
       if (visible)
         signature = createHash("sha256").update(visible).digest("hex");
     } else await response.body?.cancel();
-    return {
-      ...row,
+    return reviewState(row, old, {
       checkedAt,
       status,
       location,
       signature,
-      state: classify(
-        status,
-        !!location,
-        before.get(row.url)?.signature,
-        signature
-      ),
-    };
+      etag: response.headers.get("etag") ?? undefined,
+      lastModified: response.headers.get("last-modified") ?? undefined,
+      retryAt:
+        status === 429 || status === 503
+          ? (retryAfter(response.headers.get("retry-after"), Date.now()) ??
+            (status === 429
+              ? new Date(Date.now() + 3600000).toISOString()
+              : undefined))
+          : undefined,
+    });
   } catch {
-    return { ...row, checkedAt, status, state: "unavailable" };
+    return reviewState(row, old, { checkedAt, status, failed: true });
   }
 }
 const queue = [...queues.values()].sort((a, b) => b.length - a.length);
 console.log(
-  `${rows.length} unique citation URLs, ${queues.size} hosts to check`
+  `${rows.length} unique citation URLs, ${reused} reused, ${queues.size} hosts to check`
 );
 async function worker() {
   for (let group = queue.shift(); group; group = queue.shift()) {
-    let limited = false;
+    let limited = group[0]
+      ? paused.get(new URL(group[0].url).hostname)
+      : undefined;
     for (const row of group) {
       if (limited)
-        checks.push({
-          ...row,
-          status: 0,
-          checkedAt: new Date().toISOString(),
-          state: "skipped-after-limit",
-        });
+        checks.push(
+          reviewState(row, before.get(row.url), {
+            status: 0,
+            skipped: true,
+            retryAt: limited,
+            checkedAt: new Date().toISOString(),
+          })
+        );
       else {
         const result = await check(row);
         checks.push(result);
-        if (result.status === 429) limited = true;
+        if (result.status === 429) limited = result.retryAt;
       }
       if (checks.length % 100 === 0) save();
-      if (!limited) await pause(750);
+      if (!limited && row !== group.at(-1)) await pause(750);
     }
   }
 }
