@@ -20,6 +20,10 @@ aliases: [cost meter, token usage, spend dashboard, usage dashboard]
 parent: usage-and-reliability
 related: [prompt-cache-telemetry, context-usage-visibility, rate-limit-disclosure]
 notes:
+  - id: 88
+    text: "Devin CLI · Reviewed 2027-01-02. Local agent analytics include model usage and credits. Each delegated session can add its own usage."
+  - id: 87
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Team analytics include model use, message counts and credit consumption for Devin Local."
   - id: 86
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Use /usage in a cloud session to inspect usage. Sandbox compute has a separate allowance from model credits."
   - id: 85
@@ -49,6 +53,22 @@ notes:
   - id: 53
     text: "Evidence checked 2026-08-29: Devin reports per-session and account consumption through actions, VM time, bandwidth, ACUs, quota, remaining credits, and enterprise organization totals."
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
+  - id: review-dlguard-2027-01
+    title: "Cognition — Devin enterprise controls"
+    href: "https://docs.devin.ai/cli/enterprise/controls"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Conversation sharing and usage reporting"
   - id: review-gccsand-2027-01
     title: "GitHub — Copilot in the cloud and cloud sandbox policy"
     href: "https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud"
@@ -189,6 +209,43 @@ resources:
     reviewedAt: 2026-08-29
     locator: "About Deep Research models & limits"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Devin enterprise controls"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Team reporting and a live per-command cost display are separate capabilities."
+        evidence:
+          - resourceId: review-dlguard-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: partial
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Devin enterprise controls"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "This is organization reporting. Per-action metering inside a chat is unconfirmed."
+        evidence:
+          - resourceId: review-dlguard-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current

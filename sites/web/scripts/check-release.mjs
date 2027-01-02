@@ -73,6 +73,8 @@ assert.ok(
 const profiles = [
   "cursor",
   "grok-build-tui",
+  "windsurf",
+  "devin-cli",
   "codex-cli",
   "claude-cli",
   "gemini-web",

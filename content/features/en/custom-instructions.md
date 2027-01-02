@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - interfaces
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: Persist instructions at user or project scope.
@@ -20,6 +20,10 @@ specLabel: Common product term
 parent: instructions
 highlight: false
 notes:
+  - id: 87
+    text: "Devin CLI · Reviewed 2027-01-02. Personal and project rules can provide persistent coding instructions."
+  - id: 86
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Personal and project rules can provide persistent coding instructions."
   - id: 85
     text: "Grok Build desktop · Reviewed 2027-01-01. User rules provide personal instructions across desktop projects."
   - id: 84
@@ -54,6 +58,22 @@ notes:
     text: "Evidence checked 2026-08-29: Each Grok Automation persists a named instruction message and reuses it for fresh scheduled or triggered runs, but this does not establish account-wide instructions for every ordinary Grok chat."
 issues: []
 resources:
+  - id: review-dlclir-2027-01
+    title: "Cognition — Devin CLI rules and AGENTS.md"
+    href: "https://docs.devin.ai/cli/extensibility/rules"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Project and user rules, nested discovery"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: grok-build-d-rule
     title: "Grok Build — Project instructions"
     href: https://docs.grok.com/build/agents-window/rules
@@ -282,6 +302,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Availability notes; Provide specific guidelines for Copilot"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI rules and AGENTS.md"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Keep shared conventions in the project. Put private preferences in user configuration."
+        evidence:
+          - resourceId: review-dlclir-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: le-chat
     versions:
       - track: current
@@ -489,6 +526,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Keep shared conventions in the project. Put private preferences in user configuration."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [5]
         target:

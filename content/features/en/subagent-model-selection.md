@@ -11,7 +11,7 @@ audience: Engineers balancing subagent cost, speed, specialization, and quality.
 contentKind: feature
 status: published
 tags: [runtime, subagents, models, routing]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Choose or constrain each child agent's model independently of the parent.
@@ -20,6 +20,10 @@ aliases: [child model choice, subagent model, delegated model routing]
 parent: subagents
 related: [model-selection, reasoning-effort-controls, subagent-delegation]
 notes:
+  - id: 92
+    text: "Devin CLI · Reviewed 2027-01-02. A custom subagent profile can specify a model. General subagents normally use the parent model."
+  - id: 91
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A custom subagent profile can specify a model. General subagents normally use the parent model."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. A custom child can inherit the parent model or request its own model ID."
   - id: 88
@@ -46,6 +50,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
+  - id: review-dlmain-2027-01
+    title: "Cognition — Devin Local overview"
+    href: "https://docs.devin.ai/desktop/devin-local/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local tools, subagents, Quick Review, restricted mode and agent availability"
   - id: grok-build-d-child
     title: "Grok Build — Agents Window subagents"
     href: https://docs.grok.com/build/agents-window/subagents
@@ -166,6 +186,43 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Specialist Subagents; model assignment"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI subagents"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The selected model must be permitted by the organization."
+        evidence:
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The selected model must be permitted by the organization."
+        evidence:
+          - resourceId: review-dlmain-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-bot-desktop
     versions:
       - track: current

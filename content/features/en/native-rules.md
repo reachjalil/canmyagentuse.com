@@ -21,6 +21,10 @@ parent: instructions
 related: []
 highlight: false
 notes:
+  - id: 82
+    text: "Devin CLI · Reviewed 2027-01-02. Native rule files let a project select guidance for all work or only for matching files."
+  - id: 81
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Native rule files let a project select guidance for all work or only for matching files."
   - id: 80
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Use .github/copilot-instructions.md for repository guidance or .github/instructions/**/*.instructions.md for rules that apply to specific paths."
   - id: 79
@@ -59,6 +63,22 @@ notes:
     text: "Evidence checked 2026-08-29: Hosted Devin Review discovers path-scoped REVIEW.md instructions and administrator-configured review globs, but this native-rules behavior is not established for ordinary Agent sessions."
 issues: []
 resources:
+  - id: review-dlclir-2027-01
+    title: "Cognition — Devin CLI rules and AGENTS.md"
+    href: "https://docs.devin.ai/cli/extensibility/rules"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Project and user rules, nested discovery"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-gccrules-2027-01
     title: "GitHub — Custom instruction support across Copilot clients"
     href: "https://docs.github.com/en/copilot/reference/custom-instructions-support"
@@ -207,6 +227,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Availability notes; Provide specific guidelines for Copilot"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [82]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI rules and AGENTS.md"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Use .devin/rules/*.md and choose a trigger in the file metadata."
+        evidence:
+          - resourceId: review-dlclir-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -503,6 +540,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [81]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Use .devin/rules/*.md and choose a trigger in the file metadata."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [8]
         target:

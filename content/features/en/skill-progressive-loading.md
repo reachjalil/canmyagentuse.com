@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: "Load skill metadata first and defer full instructions or resources until relevant."
@@ -28,6 +28,8 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 92
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. The session sees a skill’s name and description first. Its instructions and supporting files load on invocation."
   - id: 91
     text: "Gemini web · Reviewed 2027-01-01. Gemini checks a skill’s name and description for relevance, then reads instructions and opens files as needed."
   - id: 90
@@ -70,6 +72,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-gmskill-2027-01
     title: "Google — Create and manage skills for Gemini Apps"
     href: "https://support.google.com/gemini/answer/17094296?hl=en"
@@ -559,6 +569,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Applies to a recognized SKILL.md skill. Always-on rules are handled separately."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

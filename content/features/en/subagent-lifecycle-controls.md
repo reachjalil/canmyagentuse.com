@@ -11,7 +11,7 @@ audience: Operators supervising multi-agent runs.
 contentKind: feature
 status: published
 tags: [runtime, subagents, supervision, cancellation]
-updated: 2026-08-29
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: List, inspect, and control child-agent tasks.
@@ -20,6 +20,8 @@ aliases: [subagent cancellation, child task control, agent supervision]
 parent: subagents
 related: [subagent-concurrency, background-agents]
 notes:
+  - id: 90
+    text: "Devin CLI · Reviewed 2027-01-02. The subagent panel can cancel a running worker or move it to the foreground. A completed, failed or cancelled subagent can resume with another prompt."
   - id: 89
     text: "Evidence checked 2026-09-02: Copilot CLI supports cancelling active and background child agents, commands, and delegated turns with a double Esc keypress or Ctrl+C; single Esc dismisses permission dialogs or removes queued prompts."
   - id: 88
@@ -42,6 +44,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
   - id: xai-grok-bot-group-chat
     title: "xAI — Grok Bot Chat and Collaboration"
     href: https://docs.grok.com/grok-bot/chat-and-collaboration
@@ -165,6 +175,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI subagents"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Interrupting a parent turn does not necessarily cancel its running children."
+        evidence:
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: openwork-desktop
     versions:
       - track: current

@@ -11,7 +11,7 @@ audience: Teams preserving, auditing, migrating, or analyzing agent work.
 contentKind: feature
 status: published
 tags: [collaboration, portability, export, provenance]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: collaboration
 summary: Export conversation history in a documented format.
@@ -20,6 +20,8 @@ aliases: [chat export, run export, conversation backup, data portability]
 parent: collaboration-and-portability
 related: [artifact-export, audit-logs, data-retention-controls]
 notes:
+  - id: 91
+    text: "Devin CLI · Reviewed 2027-01-02. The --export option can save the conversation as an ATIF file after each turn."
   - id: 90
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The CLI can export a session transcript as a Markdown document."
   - id: 87
@@ -63,6 +65,14 @@ notes:
   - id: 61
     text: "Evidence checked 2026-08-29: Grok.com Data Controls lets users download their data, but the current Consumer FAQ does not document the export format, included conversation fields, attachments, or restore support."
 resources:
+  - id: review-dlflags-2027-01
+    title: "Cognition — Devin CLI command reference"
+    href: "https://docs.devin.ai/cli/reference/commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Export, server management and interactive commands"
   - id: grok-build-t-cli
     title: "Grok Build — CLI reference"
     href: https://docs.grok.com/build/cli/reference
@@ -259,6 +269,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "/export and /share commands; events.jsonl session-state"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI command reference"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Choose a path if you need a particular file location. Sharing a link is a separate operation."
+        evidence:
+          - resourceId: review-dlflags-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current
@@ -350,7 +377,7 @@ support:
             observedAt: 2026-09-02
   - harness: windsurf
     versions:
-      - track: current
+      - track: windsurf-2026
         status: partial
         noteIds: [83]
         target:

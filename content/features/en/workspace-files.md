@@ -20,6 +20,10 @@ summary: Read or edit files inside a user-selected project.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 89
+    text: "Devin CLI · Reviewed 2027-01-02. Start the CLI in a project and use @ to add a file or directory as context."
+  - id: 88
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Devin Local operates on local project files. Code mode can edit files in the workspace."
   - id: 87
     text: "Perplexity web · Reviewed 2027-01-02. Perplexity Projects can hold persistent files, folders and connected imports. Computer can create and update project files with appropriate access."
   - id: 86
@@ -82,6 +86,38 @@ notes:
     text: "Evidence checked 2026-08-28: Replit Agent writes code and sets up a hosted project in the Project Editor, including projects imported from GitHub or uploaded files; the workspace is Replit-hosted rather than an arbitrary local directory."
 issues: []
 resources:
+  - id: review-dlcli-2027-01
+    title: "Cognition — Devin CLI quickstart"
+    href: "https://docs.devin.ai/cli/index"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Start a local coding session"
+  - id: review-dlcmd-2027-01
+    title: "Cognition — Devin CLI essential commands"
+    href: "https://docs.devin.ai/cli/essential-commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session management, shell commands, modes and actions"
+  - id: review-dlmodes-2027-01
+    title: "Cognition — Devin Local modes"
+    href: "https://docs.devin.ai/desktop/devin-local/modes"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Code, Ask, Plan and Smart behavior"
+  - id: review-dlmain-2027-01
+    title: "Cognition — Devin Local overview"
+    href: "https://docs.devin.ai/desktop/devin-local/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local tools, subagents, Quick Review, restricted mode and agent availability"
   - id: review-phfiles-2027-01
     title: "Perplexity — File connectors on Perplexity Pro"
     href: "https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers"
@@ -370,6 +406,26 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Create a task; Check files Gemini read or updated; What Workspace actions can Gemini Spark perform?"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI essential commands"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use /workspace to list the working directories. Permissions and the selected mode still apply."
+        evidence:
+          - resourceId: review-dlcmd-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlcli-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: perplexity-web
     versions:
       - track: current
@@ -452,6 +508,24 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Agents are disabled for a workspace opened in Restricted Mode."
+        evidence:
+          - resourceId: review-dlmain-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlmodes-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [82]
         target:

@@ -11,7 +11,7 @@ audience: Teams sharing agent findings and work history.
 contentKind: feature
 status: published
 tags: [collaboration, sharing, permissions]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: collaboration
 summary: Share a conversation through a documented link or invitation.
@@ -20,6 +20,10 @@ aliases: [share chat, conversation link, run sharing]
 parent: collaboration-and-portability
 related: [role-based-access, conversation-export, shared-projects]
 notes:
+  - id: 81
+    text: "Devin CLI · Reviewed 2027-01-02. A shared link can provide the team with a processed copy of a conversation. A Devin sign-in and organization permission are required."
+  - id: 80
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A shared link can provide the team with a processed copy of a conversation. A Devin sign-in and organization permission are required."
   - id: 79
     text: "Grok Build desktop · Reviewed 2027-01-01. Desktop chats can be published as read-only snapshots with a team or public link."
   - id: 78
@@ -47,6 +51,14 @@ notes:
   - id: 61
     text: "Evidence checked 2026-08-29: Grok.com generates public conversation share links and provides a dedicated page where signed-in users can revoke individual or all shared links."
 resources:
+  - id: review-dlguard-2027-01
+    title: "Cognition — Devin enterprise controls"
+    href: "https://docs.devin.ai/cli/enterprise/controls"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Conversation sharing and usage reporting"
   - id: grok-build-d-chat
     title: "Grok Build — Shared transcripts"
     href: https://docs.grok.com/build/agents-window/help/ai-features/shared-transcripts
@@ -168,6 +180,40 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Can I share my Grok conversations?; revoke shared links"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [81]
+        target:
+          kind: dated-documentation
+          revision: "Devin enterprise controls"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "The /share command uploads a processed transcript and creates a team link. Check sharing policy before using it."
+        evidence:
+          - resourceId: review-dlguard-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: yes
+        noteIds: [80]
+        target:
+          kind: dated-documentation
+          revision: "Devin enterprise controls"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Select Share conversation from the menu for a completed turn. Check team sharing settings before using the link."
+        evidence:
+          - resourceId: review-dlguard-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-desktop
     versions:
       - track: current

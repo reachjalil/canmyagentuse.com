@@ -19,6 +19,8 @@ summary: Keep a run going after the operator leaves the session.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 88
+    text: "Devin CLI · Reviewed 2027-01-02. A cloud session started with devin --cloud keeps running on the hosted machine when the terminal closes."
   - id: 87
     text: "ChatGPT web · Reviewed 2027-01-02. A cloud browser task started on the web can continue after you close the computer or leave the conversation."
   - id: 86
@@ -69,6 +71,14 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations run on their own after setup, including before the user is awake or when matching email arrives, then save and report results."
 issues: []
 resources:
+  - id: review-dlcloud-2027-01
+    title: "Cognition — Devin Cloud in the CLI"
+    href: "https://docs.devin.ai/cli/cloud"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Remote sessions with devin --cloud"
   - id: review-ohcloud-2027-01
     title: "OpenAI — Use the cloud browser in ChatGPT"
     href: "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt"
@@ -288,6 +298,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Automations introduction; schedules and triggers; reporting"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Devin Cloud in the CLI"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "This applies to cloud execution. A local CLI process has no equivalent guarantee."
+        evidence:
+          - resourceId: review-dlcloud-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: chatgpt-web
     versions:
       - track: current
@@ -364,7 +391,7 @@ support:
             observedAt: 2026-08-31
   - harness: windsurf
     versions:
-      - track: current
+      - track: windsurf-2026
         status: partial
         noteIds: [81]
         target:

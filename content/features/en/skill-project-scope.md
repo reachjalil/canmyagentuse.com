@@ -28,6 +28,10 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 96
+    text: "Devin CLI · Reviewed 2027-01-02. A project can store a skill beside its code and share it through version control."
+  - id: 95
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A project can store a skill beside its code and share it through version control."
   - id: 94
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. A skill under .github/skills in the repository can be reused by the cloud agent on GitHub.com."
   - id: 93
@@ -68,6 +72,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-dlclia-2027-01
+    title: "Cognition — Creating Devin skills"
+    href: "https://docs.devin.ai/cli/extensibility/skills/creating-skills"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "SKILL.md, file locations and subagent permissions"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-gccskills-2027-01
     title: "GitHub — GitHub Copilot agent skills"
     href: "https://docs.github.com/en/copilot/concepts/customizations/agent-skills"
@@ -256,6 +276,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Creating Devin skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use .devin/skills/<name>/SKILL.md in the project. Check the active working directory."
+        evidence:
+          - resourceId: review-dlclia-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -561,6 +598,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Place the file at .devin/skills/<name>/SKILL.md. Legacy .windsurf/skills folders are also read."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

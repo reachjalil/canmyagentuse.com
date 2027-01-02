@@ -521,7 +521,8 @@ const PRODUCT_MARK_ALIASES: Readonly<Record<string, string>> = {
   "replit-agent": "replit",
   "vscode-copilot": "github-copilot",
   warp: "warp",
-  windsurf: "windsurf",
+  windsurf: "devin",
+  "devin-cli": "devin",
   "zed-agent": "zed",
 };
 

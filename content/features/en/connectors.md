@@ -19,6 +19,10 @@ summary: "A connector lets an agent use another service through an authorized ac
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 94
+    text: "Devin CLI · Reviewed 2027-01-02. A project can share MCP configuration while a local override keeps individual settings on the computer."
+  - id: 93
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A project can share MCP configuration while a local override keeps individual settings on the computer."
   - id: 92
     text: "Replit Agent · Reviewed 2027-01-02. Replit lets users sign in to a listed MCP server or add a custom server. Review the requested access when adding the service."
   - id: 91
@@ -63,6 +67,22 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can use user-authorized email or cloud-storage connectors and lets users link or unlink them, but the reviewed page does not enumerate a stable complete connector catalog."
 issues: []
 resources:
+  - id: review-dlclic-2027-01
+    title: "Cognition — Devin CLI MCP configuration"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/configuration"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transport selection, scope and OAuth"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-rhmcp-2027-01
     title: "Replit — Connect Replit to MCP servers"
     href: "https://docs.replit.com/build/connect-via-mcp"
@@ -332,6 +352,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Tasks works; What data Tasks uses — Connectors"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP configuration"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "New servers default to .devin/mcp_config.local.json. Project scope writes .devin/mcp_config.json."
+        evidence:
+          - resourceId: review-dlclic-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: replit-agent
     versions:
       - track: current
@@ -557,6 +594,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "In the Agents window, open Customize and MCPs. Select a scope, install a server, then check This computer."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [8]
         target:

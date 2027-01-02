@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 105
+    text: "Devin CLI · Reviewed 2027-01-02. Devin connects to MCP servers and discovers their tools."
+  - id: 104
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Devin connects to MCP servers and discovers their tools."
   - id: 103
     text: "Replit Agent · Reviewed 2027-01-02. Replit Agent acts as an MCP client for an available service. For a custom server, enter the base URL and choose the account and access settings."
   - id: 102
@@ -88,6 +92,22 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 instantiates the official MCP SDK Client and connects configured local or remote servers for tools, prompts, resources, and server metadata."
 issues: []
 resources:
+  - id: review-dlclim-2027-01
+    title: "Cognition — Devin CLI MCP overview"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool discovery, permissions and slash command prompts"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-rhmcp-2027-01
     title: "Replit — Connect Replit to MCP servers"
     href: "https://docs.replit.com/build/connect-via-mcp"
@@ -396,6 +416,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP SDK Client and transport imports; createClient; connectTransport"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [105]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "The session is the client. A configured server must be available to that session."
+        evidence:
+          - resourceId: review-dlclim-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: replit-agent
     versions:
       - track: current
@@ -902,6 +939,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [104]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "The session is the client. A configured server must be available to that session."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

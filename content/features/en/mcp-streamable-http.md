@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 97
+    text: "Devin CLI · Reviewed 2027-01-02. A remote server URL can use Streamable HTTP."
+  - id: 96
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A remote server URL can use Streamable HTTP."
   - id: 95
     text: "Devin web · Reviewed 2027-01-02. The HTTP option in Devin’s custom server setup uses Streamable HTTP. Add the server URL, save and use Test tools."
   - id: 94
@@ -74,6 +78,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to MCP servers over Streamable HTTP with optional custom headers."
 issues: []
 resources:
+  - id: review-dlclic-2027-01
+    title: "Cognition — Devin CLI MCP configuration"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/configuration"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transport selection, scope and OAuth"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-dhmcp-2027-01
     title: "Cognition — Devin MCP servers and plugin marketplace"
     href: "https://docs.devin.ai/work-with-devin/mcp"
@@ -326,6 +346,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; Streamable HTTP configuration examples"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [97]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP configuration"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The CLI defaults to Streamable HTTP for a URL. It can retry legacy SSE on compatible non-authentication errors."
+        evidence:
+          - resourceId: review-dlclic-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: devin-web
     versions:
       - track: current
@@ -689,6 +726,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Install the server at the appropriate project or user scope."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

@@ -536,7 +536,7 @@ support:
             observedAt: 2026-08-28
   - harness: windsurf
     versions:
-      - track: current
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

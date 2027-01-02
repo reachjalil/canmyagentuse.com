@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Edit multiple files during one task.
@@ -221,7 +221,7 @@ resources:
 support:
   - harness: windsurf
     versions:
-      - track: current
+      - track: windsurf-2026
         status: yes
         noteIds: [903]
         target:

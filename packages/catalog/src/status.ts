@@ -103,6 +103,7 @@ export const TRACK_LABELS: Record<string, string> = {
   current: "Current",
   preview: "Preview",
   "cursor-2026": "Cursor 2026",
+  "windsurf-2026": "Devin Desktop 2026",
   "vscode-2026": "VS Code 2026",
   "gemini-2026": "Gemini 2026",
 };

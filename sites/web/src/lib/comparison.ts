@@ -9,7 +9,7 @@ export function clientLabel(
     cursor: "Grok Build IDE",
     "grok-build-tui": "Grok Build TUI",
     "vscode-copilot": "VS Code Copilot",
-    windsurf: "Devin desktop",
+    windsurf: "Devin Local (desktop)",
     "le-chat": "Vibe web",
     "devin-web": "Devin web",
   };

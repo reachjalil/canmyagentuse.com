@@ -19,6 +19,10 @@ summary: Pause before a tool action or file change until a person confirms.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 95
+    text: "Devin CLI · Reviewed 2027-01-02. Normal permission mode can ask before writes or command execution. Agent mode and permission mode are separate settings."
+  - id: 94
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Plan asks for approval of a plan. Code can apply workspace edits without an individual prompt."
   - id: 93
     text: "Claude desktop · Reviewed 2027-01-02. Cowork offers manual approval for actions. A managed connector can also require a confirmation through the Always ask permission, even in an automatic mode."
   - id: 92
@@ -83,6 +87,30 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks requires approval or user takeover for payments, personal-data submission, communications, account changes, and other sensitive actions."
 issues: []
 resources:
+  - id: review-dlcmd-2027-01
+    title: "Cognition — Devin CLI essential commands"
+    href: "https://docs.devin.ai/cli/essential-commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session management, shell commands, modes and actions"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
+  - id: review-dlmodes-2027-01
+    title: "Cognition — Devin Local modes"
+    href: "https://docs.devin.ai/desktop/devin-local/modes"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Code, Ask, Plan and Smart behavior"
   - id: review-ahaccount-2027-01
     title: "Anthropic — Use and manage Claude connectors"
     href: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
@@ -355,6 +383,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Spark helps you keep you & your info safe; Supervise important & sensitive tasks; What Workspace actions can Gemini Spark perform?"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI essential commands"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Choosing Ask or Plan sets the task mode. Check tool permissions separately."
+        evidence:
+          - resourceId: review-dlcmd-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-desktop
     versions:
       - track: current
@@ -460,6 +505,24 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local modes"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "MCP calls normally require approval unless an applicable rule or administrator permits them."
+        evidence:
+          - resourceId: review-dlmodes-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [83]
         target:

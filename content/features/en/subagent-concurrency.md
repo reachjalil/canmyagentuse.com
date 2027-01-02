@@ -11,7 +11,7 @@ audience: Engineers comparing multi-agent throughput and coordination.
 contentKind: feature
 status: published
 tags: [runtime, subagents, concurrency, delegation]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Run multiple child-agent tasks concurrently with explicit queue and fan-out limits.
@@ -20,6 +20,10 @@ aliases: [parallel subagents, agent fan-out, concurrent child agents]
 parent: subagents
 related: [subagent-delegation, nested-subagents, subagent-context-isolation]
 notes:
+  - id: 904
+    text: "Devin CLI · Reviewed 2027-01-02. The parent can continue working while a background subagent handles a separate task."
+  - id: 903
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. The parent can continue working while a background subagent handles a separate task."
   - id: 902
     text: "Grok Build desktop · Reviewed 2027-01-01. Multiple child agents can work concurrently, including background tasks that return control immediately."
   - id: 88
@@ -50,6 +54,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
+  - id: review-dlmain-2027-01
+    title: "Cognition — Devin Local overview"
+    href: "https://docs.devin.ai/desktop/devin-local/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local tools, subagents, Quick Review, restricted mode and agent availability"
   - id: grok-build-d-child
     title: "Grok Build — Agents Window subagents"
     href: https://docs.grok.com/build/agents-window/subagents
@@ -211,6 +231,43 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [904]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI subagents"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Background operation does not establish a fixed concurrency ceiling."
+        evidence:
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: partial
+        noteIds: [903]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Background operation does not establish a fixed concurrency ceiling."
+        evidence:
+          - resourceId: review-dlmain-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: claude-desktop
     versions:
       - track: current

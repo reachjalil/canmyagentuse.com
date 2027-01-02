@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, instructions]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Apply nested AGENTS.md files with directory-sensitive precedence."
@@ -28,6 +28,10 @@ parent: instructions
 related: []
 highlight: false
 notes:
+  - id: 10
+    text: "Devin CLI · Reviewed 2027-01-02. Directory-specific instructions can supplement project-level guidance."
+  - id: 9
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Directory-specific instructions can supplement project-level guidance."
   - id: 8
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. The CLI reads rules along the directory chain from the repository root to the working directory."
   - id: 7
@@ -46,6 +50,22 @@ notes:
     text: "Evidence checked 2026-08-28: Windsurf converts subdirectory AGENTS.md files into directory-scoped automatic rules, but the reviewed page does not define conflict precedence between nested files."
 issues: []
 resources:
+  - id: review-dlclir-2027-01
+    title: "Cognition — Devin CLI rules and AGENTS.md"
+    href: "https://docs.devin.ai/cli/extensibility/rules"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Project and user rules, nested discovery"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: grok-build-t-rule
     title: "Grok Build — Terminal project rules"
     href: https://docs.grok.com/build/features/project-rules
@@ -114,6 +134,23 @@ resources:
     reviewedAt: 2026-08-28
     locator: Rules scope table
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [10]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI rules and AGENTS.md"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Devin reads instructions from the workspace root through the current working directory."
+        evidence:
+          - resourceId: review-dlclir-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current
@@ -235,6 +272,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [9]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Devin reads instructions from the workspace root through the current working directory."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: partial
         noteIds: [6]
         target:

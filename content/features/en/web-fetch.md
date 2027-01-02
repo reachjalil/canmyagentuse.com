@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2026-09-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Retrieve live web pages or APIs during a run.
@@ -393,7 +393,7 @@ support:
             observedAt: 2026-08-31
   - harness: windsurf
     versions:
-      - track: current
+      - track: windsurf-2026
         status: yes
         noteIds: [904]
         target:

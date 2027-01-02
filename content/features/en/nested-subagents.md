@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, subagents]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: "Allow a child agent to delegate further work to another child agent."
@@ -21,6 +21,8 @@ parent: subagents
 related: []
 highlight: false
 notes:
+  - id: 91
+    text: "Devin CLI · Reviewed 2027-01-02. Ordinary subagents cannot launch children by default. Custom profiles can specify max-nesting to allow a bounded tree of tasks."
   - id: 90
     text: "Grok Build desktop · Reviewed 2027-01-01. An immediate child can delegate one further level. The grandchild cannot create another child."
   - id: 89
@@ -39,6 +41,14 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
   - id: grok-build-d-child
     title: "Grok Build — Agents Window subagents"
     href: https://docs.grok.com/build/agents-window/subagents
@@ -129,6 +139,23 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Group chat; Bot collaboration; flat delegation model"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI subagents"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Custom profiles are experimental. Each child adds its own usage."
+        evidence:
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: cursor
     versions:
       - track: current

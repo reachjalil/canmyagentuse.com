@@ -13,13 +13,17 @@ status: published
 tags:
   - workspace
   - terminal
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Propose or execute shell commands in a project environment.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 905
+    text: "Devin CLI · Reviewed 2027-01-02. The local CLI can run shell commands and move a longer-running command to the background."
+  - id: 904
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. The agent can run commands in an integrated terminal and discuss selected terminal output."
   - id: 903
     text: "Grok Build desktop · Reviewed 2027-01-01. The Agents Window can run shell commands in a terminal."
   - id: 902
@@ -66,6 +70,22 @@ notes:
     text: "Evidence checked 2026-08-28: Aider includes a user-invoked `/run` command for executing shell commands and optionally adding output to chat, but the cited reference does not establish an autonomous model tool for proposing and running commands."
 issues: []
 resources:
+  - id: review-dlcmd-2027-01
+    title: "Cognition — Devin CLI essential commands"
+    href: "https://docs.devin.ai/cli/essential-commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session management, shell commands, modes and actions"
+  - id: review-dlterm-2027-01
+    title: "Cognition — Devin Desktop terminal"
+    href: "https://docs.devin.ai/desktop/terminal"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Commands, context and agent terminal"
   - id: grok-build-d-term
     title: "Grok Build — Desktop terminal"
     href: https://docs.grok.com/build/agents-window/agent/tools/terminal
@@ -251,9 +271,41 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [905]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI essential commands"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Command permission depends on the active mode."
+        evidence:
+          - resourceId: review-dlcmd-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [904]
+        target:
+          kind: dated-documentation
+          revision: "Devin Desktop terminal"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Mode and permission rules determine whether to run a command or request approval."
+        evidence:
+          - resourceId: review-dlterm-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [902]
         target:

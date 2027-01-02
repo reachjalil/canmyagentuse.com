@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 98
+    text: "Devin CLI · Reviewed 2027-01-02. A command can start a local MCP server over standard input and output."
+  - id: 97
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A command can start a local MCP server over standard input and output."
   - id: 96
     text: "Devin web · Reviewed 2027-01-02. Devin supports command-based MCP servers running inside a session. Configure the command and arguments, then start a session with Use MCP."
   - id: 95
@@ -76,6 +80,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp launches local command-based MCP servers over stdio, including documented npx and Docker configurations."
 issues: []
 resources:
+  - id: review-dlclic-2027-01
+    title: "Cognition — Devin CLI MCP configuration"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/configuration"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transport selection, scope and OAuth"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-dhmcp-2027-01
     title: "Cognition — Devin MCP servers and plugin marketplace"
     href: "https://docs.devin.ai/work-with-devin/mcp"
@@ -312,6 +332,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; command-based examples selecting stdio"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [98]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP configuration"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A command after the argument separator selects stdio. The CLI starts the program on its host."
+        evidence:
+          - resourceId: review-dlclic-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: devin-web
     versions:
       - track: current
@@ -687,6 +724,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [97]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The server command must run on the computer hosting Devin Local."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

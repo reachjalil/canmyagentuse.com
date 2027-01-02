@@ -30,6 +30,10 @@ parent: mcp
 related: [mcp-resources, mcp-prompts, mcp-apps]
 highlight: true
 notes:
+  - id: 100
+    text: "Devin CLI · Reviewed 2027-01-02. Devin discovers server tools and can call them through its normal permission system."
+  - id: 99
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Devin discovers server tools and can call them through its normal permission system."
   - id: 98
     text: "Replit Agent · Reviewed 2027-01-02. Replit retrieves tools from a connected MCP server. Mention the service and task in chat to use them in a project."
   - id: 97
@@ -102,6 +106,22 @@ notes:
     text: "Evidence checked 2026-08-28: current Devin Desktop documentation preserves MCP tool consumption for the legacy Cascade agent, while new tabs default to Devin Local and use a separate configuration path."
 issues: []
 resources:
+  - id: review-dlclim-2027-01
+    title: "Cognition — Devin CLI MCP overview"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool discovery, permissions and slash command prompts"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-rhcatalog-2027-01
     title: "Replit — Replit MCP server catalog"
     href: "https://docs.replit.com/features/mcp/overview"
@@ -459,6 +479,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding a new MCP; Configuring MCP tools; General Information"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [100]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Devin CLI names tools mcp__<server>__<tool>. Interactive permission rules still apply."
+        evidence:
+          - resourceId: review-dlclim-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: replit-agent
     versions:
       - track: current
@@ -1058,6 +1095,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [99]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "By default, Devin Local asks before calling an MCP tool. An administrator or a saved permission can change that."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [28]
         target:

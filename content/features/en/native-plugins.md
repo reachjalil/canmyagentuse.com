@@ -21,6 +21,10 @@ parent: plugins
 related: [agent-plugin-core]
 highlight: false
 notes:
+  - id: 92
+    text: "Devin CLI · Reviewed 2027-01-02. Devin plugins can bundle skills, hooks, rules, MCP servers and subagents."
+  - id: 91
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Devin plugins can bundle skills, hooks, rules, MCP servers and subagents."
   - id: 90
     text: "Devin web · Reviewed 2027-01-02. A Devin marketplace plugin can package a server with skills that describe how to use its tools."
   - id: 89
@@ -51,6 +55,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native or portable plugin loader, marketplace, failure-isolation contract, or vendor-extension format."
 issues: []
 resources:
+  - id: review-dlplug-2027-01
+    title: "Cognition — Devin CLI plugins"
+    href: "https://docs.devin.ai/cli/extensibility/plugins/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Native plugins, Claude and Agent Plugins 1.0.0 layout precedence"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-dhmcp-2027-01
     title: "Cognition — Devin MCP servers and plugin marketplace"
     href: "https://docs.devin.ai/work-with-devin/mcp"
@@ -187,6 +207,43 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI plugins"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "A native manifest in .devin-plugin/plugin.json takes precedence over the other supported layouts."
+        evidence:
+          - resourceId: review-dlplug-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "Agent plugins extend Devin Local. Editor extensions and IDE integrations are different installation targets."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlplug-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: devin-web
     versions:
       - track: current
