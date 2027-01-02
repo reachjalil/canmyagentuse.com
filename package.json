@@ -33,6 +33,7 @@
     "conversations:new": "node ops/conversations/manage.mjs new-task",
     "conversations:check": "node ops/conversations/manage.mjs check",
     "conversations:index": "node ops/conversations/manage.mjs index",
+    "search:review": "node --experimental-strip-types sites/web/scripts/review-search.ts",
     "sources:review": "node --experimental-strip-types sites/web/scripts/review-sources.ts",
     "sources:audit": "node --experimental-strip-types sites/web/scripts/audit-sources.ts",
     "sources:discover": "node --experimental-strip-types sites/web/scripts/discover-registry.ts",

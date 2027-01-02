@@ -68,6 +68,24 @@ current Astro 7 / `@astrojs/cloudflare` 14 / Wrangler 4 docs:
 - **No synthetic score.** Coverage counts reviewed cells only. The catalog does
   not invent usage share, market share, quality rankings, or parent conformance.
 
+## Measuring search interest
+
+Review the [Search Console performance report](https://support.google.com/webmasters/answer/7576553) using completed, equal windows. A useful starting point is the last 28 days compared with the previous 28 days. Keep the search type, country and other filters the same. Select clicks, impressions and, for web, position. Download the English CSV export and keep the ZIP private. Review [generative AI performance](https://support.google.com/webmasters/answer/16984139) separately.
+
+```sh
+pnpm search:review /path/to/web.zip --limit 12
+pnpm search:review /path/to/ai.zip --report ai
+pnpm --silent search:review /path/to/Pages.csv --json
+```
+
+The command reads one ZIP or a single table offline. It handles single periods, the previous-period comparison and equal, non-overlapping ISO date ranges. It omits URL parameters, fragments and raw queries by default. Use `--show-queries` only in a private terminal. The optional JSON output contains all rows and CTR as a fraction. Do not commit exports or derived reports.
+
+- Start with clicks to pages that solve a task, then inspect impressions for the same intent. The suggested query groups need manual review. Check individual terms before describing any traffic as relevant.
+- Compare a specific query and page within a similar device and position range. Apply those filters in Search Console before exporting. A page table and a query table cannot establish which query led to each page.
+- Totals come from daily rows or the device breakdown. Page impressions can overlap. Positions are impression-weighted estimates from rounded rows. Zero impressions give no measurable CTR.
+- Google can [omit rare queries](https://support.google.com/webmasters/answer/17010575) and [limit exported rows](https://support.google.com/webmasters/answer/12919797). No visible terms means relevance is unknown. AI reporting covers Google's own supported features.
+- If a useful page gets few impressions, inspect indexing, the canonical URL and links from related guides. Where impressions repeat without clicks, read the result and opening answer together. Document the change date and compare a later complete window. Small samples cannot establish a causal lift.
+
 ## Commands
 
 ```sh
