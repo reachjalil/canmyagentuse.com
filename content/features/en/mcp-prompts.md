@@ -57,12 +57,12 @@ notes:
     text: "Evidence checked 2026-08-28: Cline's pinned desktop client requests `prompts/list` and displays prompt metadata and arguments, but the reviewed surface does not retrieve prompt messages with `prompts/get`."
   - id: 6
     text: "Evidence checked 2026-08-28: Continue's pinned desktop client lists MCP prompts, exposes them as slash commands, and retrieves selected prompt messages with `prompts/get`."
-  - id: 7
-    text: "Evidence checked 2026-08-28: Zed explicitly lists MCP Prompts among the server features supported by Zed Agent."
   - id: 10
     text: "Evidence checked 2026-08-29: goose CLI v1.48.0 implements paginated `prompts/list` and `prompts/get`, lists extension prompts, and invokes selected templates with arguments."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 pages through prompt templates from connected MCP servers and retrieves a selected prompt with optional arguments."
+  - id: 89
+    text: "Zed documents MCP prompts alongside MCP tools for context servers."
 issues: []
 resources:
   - id: review-dlclim-2027-01
@@ -193,14 +193,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: stringifyMcpPrompt
-  - id: zed-mcp-docs
-    title: Zed — Model Context Protocol
-    href: https://zed.dev/docs/ai/mcp
-    kind: docs
-    publisher: Zed Industries
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported Features
   - id: amp-mcp-unsupported-primitives
     title: Amp — MCP in Orbs
     href: https://ampcode.com/news/mcp-in-orbs
@@ -241,6 +233,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "MCP.prompts; MCP.getPrompt"
+  - id: review-zedmcp-2027-01
+    title: "MCP servers in Zed"
+    href: "https://zed.dev/docs/ai/mcp"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported features, custom servers and the active indicator"
 support:
   - harness: devin-cli
     versions:
@@ -542,19 +542,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [7]
+        noteIds: [89]
         target:
           kind: dated-documentation
-          revision: current Zed MCP documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "MCP servers in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: status is scoped to Zed Agent's direct use of Zed-configured MCP servers
+          - type: runtime
+            value: "Prompt support on the built-in agent does not establish support in each external agent."
         evidence:
-          - resourceId: zed-mcp-docs
+          - resourceId: review-zedmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
 ---
 
 Invoke reusable MCP prompt templates.

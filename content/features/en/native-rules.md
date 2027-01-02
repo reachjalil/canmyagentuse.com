@@ -47,20 +47,20 @@ notes:
     text: "Evidence checked 2026-08-28: VS Code supports workspace-wide copilot-instructions.md plus path- or task-scoped .instructions.md files."
   - id: 5
     text: "Evidence checked 2026-08-28: Copilot CLI supports repository-wide copilot-instructions.md and path-specific .instructions.md files."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Cline's primary workspace rule format is Markdown or text under .clinerules, with optional paths conditions."
-  - id: 7
-    text: "Evidence checked 2026-08-28: Continue loads persistent workspace rules from .continue/rules and supports glob-scoped rule frontmatter."
   - id: 8
     text: "Evidence checked 2026-08-28: Windsurf loads workspace Markdown rules from .windsurf/rules with always-on, glob, model-decision, or manual activation."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 loads project Markdown rules from .aiassistant/rules and supports always, manual, model-decision, file-pattern, and disabled modes."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 loads persistent local files, glob patterns, and remote instruction URLs through the product-native opencode.json instructions field."
   - id: 52
     text: "Evidence checked 2026-08-29: Warp provides persistent Global Rules and repository-scoped Project Rules with documented automatic injection and current-directory, root, and global precedence."
   - id: 53
     text: "Evidence checked 2026-08-29: Hosted Devin Review discovers path-scoped REVIEW.md instructions and administrator-configured review globs, but this native-rules behavior is not established for ordinary Agent sessions."
+  - id: 83
+    text: "Cline reads persistent project instructions in the root-level .clinerules/ and .cline/rules/ directories."
+  - id: 84
+    text: "Workspace rules live in .continue/rules under the project root. A rule can use matching conditions or apply throughout the project."
+  - id: 85
+    text: "Set up Markdown chat rules under .aiassistant/rules in the project root or use Settings → Tools → AI Assistant → Rules."
 issues: []
 resources:
   - id: review-dlclir-2027-01
@@ -162,22 +162,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Supported instruction locations
-  - id: cline-primary-rules
-    title: Cline — Rules
-    href: https://docs.cline.bot/customization/cline-rules
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported rule types and paths conditional
-  - id: continue-project-rules
-    title: Continue — Create and manage rules
-    href: https://docs.continue.dev/customize/deep-dives/rules
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Project-specific rules and rule file frontmatter
   - id: windsurf-workspace-rules
     title: Windsurf — Memories and Rules
     href: https://docs.windsurf.com/windsurf/cascade/memories
@@ -186,14 +170,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Rules scope table
-  - id: jetbrains-ai-project-rules
-    title: JetBrains AI Assistant — Configure project rules
-    href: https://www.jetbrains.com/help/ai-assistant/configure-project-rules.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Create a new project rule; configure when rules are applied
   - id: opencode-v1-18-25-rules
     title: "OpenCode v1.18.25 — Rules"
     href: https://github.com/anomalyco/opencode/blob/cb7d8b2f5e44876ef98b661dc10590c915af3a9f/packages/web/src/content/docs/rules.mdx#L107-L147
@@ -226,6 +202,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Availability notes; Provide specific guidelines for Copilot"
+  - id: review-clinerules-2027-01
+    title: "Cline rules and shared instructions"
+    href: "https://docs.cline.bot/customization/cline-rules"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Workspace rule directories and cross-tool AGENTS.md locations"
+  - id: review-contrules-2027-01
+    title: "Workspace rules for Continue"
+    href: "https://docs.continue.dev/customize/deep-dives/rules"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Rule directory, file matching and alwaysApply"
+  - id: review-jetrules-2027-01
+    title: "Configure project rules in JetBrains AI Assistant"
+    href: "https://www.jetbrains.com/help/ai-assistant/configure-project-rules.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Chat rules and the project directory"
 support:
   - harness: devin-cli
     versions:
@@ -402,19 +402,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [50]
+        noteIds: [85]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Configure project rules in JetBrains AI Assistant"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: format
-            value: project Markdown files under .aiassistant/rules with selectable activation modes
+          - type: runtime
+            value: "A file-pattern rule applies when the referenced file matches. Check the selected rule type and whether it is active."
         evidence:
-          - resourceId: jetbrains-ai-project-rules
+          - resourceId: review-jetrules-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: claude-cli
     versions:
       - track: current
@@ -511,32 +511,36 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [6]
+        noteIds: [83]
         target:
           kind: dated-documentation
-          revision: current Cline Rules documentation
-          observedAt: 2026-08-28
+          revision: "Cline rules and shared instructions"
+          observedAt: 2027-01-02
         environmentProfile: local-default
-        qualifiers: []
+        qualifiers:
+          - type: runtime
+            value: "In the editor extension, check which workspace is open before editing a rule file."
         evidence:
-          - resourceId: cline-primary-rules
+          - resourceId: review-clinerules-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
         status: yes
-        noteIds: [7]
+        noteIds: [84]
         target:
           kind: dated-documentation
-          revision: current Continue Rules documentation
-          observedAt: 2026-08-28
+          revision: "Workspace rules for Continue"
+          observedAt: 2027-01-02
         environmentProfile: local-default
-        qualifiers: []
+        qualifiers:
+          - type: runtime
+            value: "Check the rule description and alwaysApply setting when the expected guidance is missing."
         evidence:
-          - resourceId: continue-project-rules
+          - resourceId: review-contrules-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: windsurf
     versions:
       - track: current

@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: "Resolve and execute optional scripts included with an Agent Skill under explicit runtime policy."
@@ -58,6 +58,10 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT desktop standalone skills may include executable scripts whose behavior depends on the active environment and permissions."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
+  - id: 90
+    text: "A Cline skill can include executable helpers in scripts/ for repeatable work such as validating a configuration file."
+  - id: 91
+    text: "A Zed skill can include executable helpers under scripts/. The agent profile determines whether the tools needed to run the helper are available."
 issues: []
 resources:
   - id: review-gmskill-2027-01
@@ -207,6 +211,38 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Upload a file; Upload requirements — Supported file types; Security restrictions"
+  - id: review-clineskill-2027-01
+    title: "Installing and invoking Cline skills"
+    href: "https://docs.cline.bot/customization/skills"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Slash commands, discovery, precedence and bundled files"
+  - id: review-clineperm-2027-01
+    title: "Approvals for Cline tools"
+    href: "https://docs.cline.bot/features/auto-approve"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Per-call permissions and workspace boundaries"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-zedtools-2027-01
+    title: "Tools for Zed Agent"
+    href: "https://zed.dev/docs/ai/tools"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Built-in file, search and terminal tools"
 support:
   - harness: codex-cli
     versions:
@@ -490,6 +526,46 @@ support:
           - resourceId: aider-v0860-dependencies
             type: documented
             observedAt: 2026-08-29
+  - harness: cline
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Installing and invoking Cline skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Check the command approval settings and the required local runtime before invoking the script."
+        evidence:
+          - resourceId: review-clineskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-clineperm-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: zed-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Skills in Zed"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Execution remains subject to tool permissions, the local environment and any active sandbox restrictions."
+        evidence:
+          - resourceId: review-zedskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-zedtools-2027-01
+            type: documented
+            observedAt: 2027-01-02
 ---
 
 Resolve and execute optional scripts included with an Agent Skill under explicit runtime policy.

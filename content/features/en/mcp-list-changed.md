@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Claude Code can refresh the tools a server announces during a session. Interactive terminals can also refresh prompts and resources. A failed refresh can leave the old list visible."
@@ -32,8 +32,6 @@ notes:
     text: "Claude Code · Reviewed 2027-01-01. An interactive Claude Code terminal refreshes tools, prompts and resources after the server announces changes."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 does not implement MCP tool, resource, or prompt list_changed notifications."
-  - id: 76
-    text: "Evidence checked 2026-08-29: Zed v1.17.2 subscribes to notifications/tools/list_changed and reloads tools, while its native registry defines no corresponding prompt- or resource-list subscription."
   - id: 74
     text: "Evidence checked 2026-08-29: Cline v4.1.16 registers MCP list-changed handlers for tools, resources, and prompts and schedules refreshed list retrieval when each notification arrives."
   - id: 72
@@ -44,6 +42,8 @@ notes:
     text: "Evidence checked 2026-08-29: goose v1.48.0 refreshes tools after `tools/list_changed`, but its exhaustive handler does not implement corresponding prompt- or resource-list refresh."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 refreshes cached tools after tools/list_changed, but equivalent prompt- and resource-list refresh handling is not established."
+  - id: 85
+    text: "Zed can refresh an MCP server’s tool list when the server sends notifications/tools/list_changed. No server restart is required for that notification."
 issues: []
 resources:
   - id: review-clv-2027-01
@@ -86,22 +86,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
-  - id: zed-v1-17-2-mcp-docs
-    title: "Zed v1.17.2 — Model Context Protocol"
-    href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/mcp.md#L12-L18"
-    kind: docs
-    publisher: "Zed Industries"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Supported Features, lines 12–18"
-  - id: zed-v1-17-2-mcp-registry-source
-    title: "Zed v1.17.2 — native Agent MCP registry"
-    href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/crates/agent/src/tools/context_server_registry.rs#L124-L168"
-    kind: docs
-    publisher: "Zed Industries"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Sole notification subscription and tools/list_changed reload, lines 124–168"
   - id: cline-v4-1-16-mcp-list-changed
     title: "Cline v4.1.16 — MCP list-change handlers"
     href: "https://github.com/cline/cline/blob/ebee8ca912a3fd6a4aa97ae615b88f60f8d8ef20/apps/vscode/src/services/mcp/McpHub.ts#L765-L775"
@@ -145,6 +129,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "watch; ToolListChangedNotificationSchema handler"
+  - id: review-zedmcp-2027-01
+    title: "MCP servers in Zed"
+    href: "https://zed.dev/docs/ai/mcp"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported features, custom servers and the active indicator"
 support:
   - harness: claude-cli
     versions:
@@ -195,24 +187,19 @@ support:
     versions:
       - track: current
         status: partial
-        noteIds: [76]
+        noteIds: [85]
         target:
-          kind: release
-          revision: "Zed v1.17.2, tag commit c8e44cfa7bda9b2e22c8d6934d78969352e7f61a"
-          observedAt: 2026-08-29
+          kind: dated-documentation
+          revision: "MCP servers in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: format
-            value: "dynamic refresh is implemented only for tools/list_changed"
-          - type: protocol-revision
-            value: "prompts/list_changed and resources/list_changed are not registered by the native Agent registry"
+          - type: runtime
+            value: "This evidence covers tool-list updates only. Prompt and resource notifications are separate capabilities."
         evidence:
-          - resourceId: zed-v1-17-2-mcp-docs
+          - resourceId: review-zedmcp-2027-01
             type: documented
-            observedAt: 2026-08-29
-          - resourceId: zed-v1-17-2-mcp-registry-source
-            type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: cline
     versions:
       - track: current

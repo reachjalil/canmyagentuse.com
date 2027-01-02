@@ -189,3 +189,73 @@ it("gives first-party steps and a next action for client and feature guides", ()
     }
   }
 });
+
+describe("editor tool and skill availability", () => {
+  it("shows both scopes, manual invocation and on-demand loading for Cline and Zed", () => {
+    for (const client of ["cline", "zed-agent"])
+      for (const part of [
+        "user-scope",
+        "project-scope",
+        "manual-invocation",
+        "progressive-loading",
+        "references-assets",
+      ]) {
+        const record = status(`skill-${part}`, client);
+        expect(record?.status, `${client} ${part}`).toBe("yes");
+        expect(record?.evidence?.[0]?.type).toBe("documented");
+      }
+    expect(status("skill-user-scope", "cline")?.qualifiers[0]?.value).toMatch(
+      /global skill/i
+    );
+    expect(
+      status("skill-manual-invocation", "zed-agent")?.qualifiers[0]?.value
+    ).toContain("@skill");
+    expect(status("skill-project-scope", "jetbrains-ai")?.status).toBe(
+      "partial"
+    );
+  });
+  it("distinguishes the editor, selected agent and work mode", () => {
+    expect(status("mcp-tools", "continue")?.qualifiers[0]?.value).toMatch(
+      /Agent mode/
+    );
+    expect(status("human-approval", "continue")?.qualifiers[0]?.value).toMatch(
+      /Automatic/
+    );
+    expect(status("human-approval", "cline")?.qualifiers[0]?.value).toMatch(
+      /Plan/
+    );
+    expect(status("mcp-tools", "jetbrains-ai")?.qualifiers[0]?.value).toMatch(
+      /Status/
+    );
+    expect(
+      status("context-compaction-controls", "zed-agent")?.qualifiers[0]?.value
+    ).toMatch(/90%/);
+    expect(status("agents-md", "zed-agent")?.qualifiers[0]?.value).toContain(
+      ".rules"
+    );
+  });
+  it("gives setup questions with sources and links to the relevant comparison", () => {
+    for (const slug of [
+      "zed-agent",
+      "cline",
+      "jetbrains-ai",
+      "continue",
+      "skill-manual-invocation",
+      "skill-progressive-loading",
+      "human-approval",
+    ]) {
+      const { body } = read(
+        slug.startsWith("skill-") || slug === "human-approval"
+          ? "features"
+          : "harnesses",
+        slug
+      );
+      expect(
+        body.match(/^#{2,3} .+\?$/gm)?.length ?? 0,
+        slug
+      ).toBeGreaterThanOrEqual(2);
+      expect(body, slug).toMatch(/\]\(https:\/\//);
+      expect(body, slug).toContain("](/features/");
+    }
+  });
+});

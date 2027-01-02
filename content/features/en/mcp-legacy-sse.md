@@ -58,22 +58,22 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini CLI documents SSE endpoints as one of its three supported MCP transport types."
   - id: 4
     text: "Evidence checked 2026-08-28: Cursor documents SSE as a supported local or remote MCP transport and distinguishes it from Streamable HTTP."
-  - id: 5
-    text: "Evidence checked 2026-08-28: Cline documents an explicit `sse` transport for legacy remote servers and retains SSE as the default when a remote transport type is omitted."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Continue documents an explicit `sse` remote transport and its pinned desktop client constructs the MCP SDK SSE client transport."
   - id: 7
     text: "Evidence checked 2026-08-28: Zed's pinned transport module exposes only stdio and a single-endpoint POST-based HTTP transport; it does not implement the superseded HTTP-plus-SSE client transport."
   - id: 8
     text: "Evidence checked 2026-08-29: goose v1.48.0 explicitly states that deprecated HTTP-plus-SSE transport is unsupported; its retained configuration variant exists only for file compatibility."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 continues to support legacy remote MCP servers using Server-Sent Events."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 retains the legacy MCP SSE client transport as the fallback after Streamable HTTP for configured remote servers."
   - id: 97
     text: "Copilot CLI still offers SSE for older servers that use HTTP with Server-Sent Events. GitHub marks this transport deprecated."
   - id: 98
     text: "Warp accepts a server URL for an MCP server that supports Server-Sent Events."
+  - id: 99
+    text: "The extension offers SSE for legacy remote servers. Cline recommends Streamable HTTP when the server supports it."
+  - id: 100
+    text: "A server providing the older Server-Sent Events transport can be configured in Continue by URL."
+  - id: 101
+    text: "JetBrains documents support for older MCP servers using Server-Sent Events."
 issues: []
 resources:
   - id: review-dlclic-2027-01
@@ -223,30 +223,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Transport table — SSE
-  - id: cline-mcp-docs
-    title: Cline — Model Context Protocol
-    href: https://docs.cline.bot/mcp/mcp-overview
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: SSE (Legacy); remote transport default
-  - id: continue-mcp-docs
-    title: Continue — Model Context Protocol
-    href: https://docs.continue.dev/customize/deep-dives/mcp
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: How to use Server-Sent Events transport
-  - id: continue-mcp-client-source
-    title: Continue source — MCP desktop client at 5522c6f
-    href: https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/context/mcp/MCPConnection.ts
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: SSEClientTransport
   - id: zed-mcp-transport-source
     title: Zed source — MCP transport module at e3adf43
     href: https://github.com/zed-industries/zed/blob/e3adf43f37d7a2a9c165a78b255d293b0848d2d0/crates/context_server/src/transport.rs
@@ -271,14 +247,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "SSE explicitly unsupported, lines 159-196 and 440-466"
-  - id: jetbrains-ai-mcp-2026-2
-    title: JetBrains AI Assistant — Model Context Protocol
-    href: https://www.jetbrains.com/help/ai-assistant/mcp.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Supported transports; SSE server configuration
   - id: opencode-v1-18-25-mcp-sse
     title: "OpenCode v1.18.25 — MCP client implementation"
     href: https://github.com/anomalyco/opencode/blob/cb7d8b2f5e44876ef98b661dc10590c915af3a9f/packages/opencode/src/mcp/index.ts#L269-L290
@@ -303,6 +271,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Managing project servers, authentication and configuration examples"
+  - id: review-clinemcp-2027-01
+    title: "Adding MCP servers in Cline"
+    href: "https://docs.cline.bot/mcp/mcp-overview"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "IDE configuration and local and remote server examples"
+  - id: review-contmcp-2027-01
+    title: "MCP servers in Continue"
+    href: "https://docs.continue.dev/customize/deep-dives/mcp"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Agent mode, workspace YAML and transport options"
+  - id: review-jetmcp-2027-01
+    title: "Connect JetBrains AI Assistant to an MCP server"
+    href: "https://www.jetbrains.com/help/ai-assistant/mcp.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transports, server levels, command selection and status"
 support:
   - harness: devin-cli
     versions:
@@ -474,19 +466,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [50]
+        noteIds: [101]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Connect JetBrains AI Assistant to an MCP server"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: legacy HTTP endpoint using Server-Sent Events
+            value: "Use the SSE option for a legacy service. Check whether a new server provides Streamable HTTP."
         evidence:
-          - resourceId: jetbrains-ai-mcp-2026-2
+          - resourceId: review-jetmcp-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: goose
     versions:
       - track: current
@@ -576,39 +568,36 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [5]
+        noteIds: [99]
         target:
           kind: dated-documentation
-          revision: current Cline MCP documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "Adding MCP servers in Cline"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: SSE is retained for legacy compatibility; Cline recommends explicit Streamable HTTP for current remote servers
+            value: "Cline documents sse as the default when type is omitted in its remote JSON configuration."
         evidence:
-          - resourceId: cline-mcp-docs
+          - resourceId: review-clinemcp-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
         status: yes
-        noteIds: [6]
+        noteIds: [100]
         target:
           kind: dated-documentation
-          revision: Continue source commit 5522c6f44ca0 and current documentation observed 2026-08-28
-          observedAt: 2026-08-28
+          revision: "MCP servers in Continue"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: transport
-            value: SSE is an explicit legacy remote transport and remains separate from Continue's Streamable HTTP path
+            value: "Use type sse in the YAML server entry for this transport."
         evidence:
-          - resourceId: continue-mcp-docs
+          - resourceId: review-contmcp-2027-01
             type: documented
-            observedAt: 2026-08-28
-          - resourceId: continue-mcp-client-source
-            type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: zed-agent
     versions:
       - track: current

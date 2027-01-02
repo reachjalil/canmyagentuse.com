@@ -339,6 +339,6 @@ The Management API is `https://console.neon.tech/api/v2`. A first read is `GET /
 
 Neon documents Free, Launch, and Scale. Free is $0 with per-project allowances (including 0.5 GB storage in the reviewed plans table). Launch and Scale are usage-based with no monthly minimum in the reviewed plans page. Claimable Neon needs no payment details. No reviewed page establishes that an external agent can complete an upgrade. [Neon plans](https://neon.com/docs/introduction/plans).
 
-## Sources
+## Source review notes
 
 The Claimable Neon reference and product page were re-read on 2026-09-11, adding detail about claim windows and credential revocation. Other sources retain their 2026-09-06 review dates. These are editorial review dates, not publication dates. No Neon account was created and no claimable project, MCP, SQL, or billing operation was performed.

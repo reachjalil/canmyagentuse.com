@@ -12,7 +12,7 @@ contentKind: feature
 status: published
 tags:
   - runtime
-updated: 2026-09-03
+updated: 2027-01-02
 published: 2026-08-28
 category: models-context
 summary: Run against a model hosted on the operator's machine.
@@ -24,22 +24,22 @@ highlight: false
 notes:
   - id: 88
     text: "Evidence checked 2026-09-03: Goose CLI supports locally hosted models through its Ollama provider, which defaults to http://localhost:11434 when no host is supplied."
-  - id: 89
-    text: "Evidence checked 2026-09-03: Zed Agent supports local model inference through Ollama, automatically discovers pulled models, and documents http://localhost:11434 as the configurable local API URL."
   - id: 1
     text: Product cells without reviewed public evidence remain unknown; a configurable remote API endpoint alone is not treated as proof of on-device inference.
   - id: 2
     text: "Evidence checked 2026-08-28: VS Code documents BYOK support for fully offline local models such as Ollama and an experimental setting that enables BYOK models in Agent Host sessions."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Continue documents local Ollama configuration, automatic discovery of installed models, offline operation, and model-role limitations."
   - id: 4
     text: "Evidence checked 2026-08-28: aider documents connecting directly to a local Ollama endpoint and selecting local models from the CLI."
-  - id: 5
-    text: "Evidence checked 2026-08-28: Cline documents fully offline local-model operation with either Ollama or LM Studio and calls out hardware and tool-use constraints."
   - id: 6
     text: "Evidence checked 2026-08-28: OpenCode documents local Ollama discovery and explicit configuration for Ollama, vLLM, and other locally hosted OpenAI-compatible servers."
   - id: 50
     text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 connects to local models through Ollama, LM Studio, and OpenAI-compatible endpoints and permits assigning them to supported AI features."
+  - id: 90
+    text: "The built-in Zed Agent can use local models provided by Ollama or LM Studio."
+  - id: 91
+    text: "Cline’s VS Code extension can use a local runtime such as Ollama or LM Studio. It can recommend a model based on hardware."
+  - id: 92
+    text: "A local Ollama server can supply models for the Continue extension."
 issues: []
 resources:
   - title: Methodology
@@ -58,14 +58,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Bring your own language model key and local Ollama models
-  - id: continue-local-ollama-models
-    title: Continue — Using Ollama with Continue
-    href: https://docs.continue.dev/guides/ollama-guide
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Configure Ollama with Continue and model capabilities
   - id: aider-local-ollama-models
     title: aider — Ollama
     href: https://aider.chat/docs/llms/ollama.html
@@ -74,14 +66,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Local Ollama endpoint and model selection
-  - id: cline-local-models
-    title: Cline — Local models overview
-    href: https://docs.cline.bot/running-models-locally/overview
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Running models locally with Cline
   - id: opencode-local-models
     title: OpenCode — Models
     href: https://opencode.ai/v2/docs/models
@@ -106,14 +90,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-03
     locator: "Ollama (Local open source models); endpoint defaults to localhost:11434"
-  - id: zed-ollama-docs
-    title: "Zed Docs — Use a Local Model"
+  - id: review-zedlocal-2027-01
+    title: "Local models in Zed"
     href: "https://zed.dev/docs/ai/use-a-local-model"
     kind: docs
-    publisher: "Zed Industries"
+    publisher: "Zed"
     evidenceType: documented
-    reviewedAt: 2026-09-03
-    locator: "Ollama; Zed Agent; local API URL; model autodiscovery"
+    reviewedAt: 2027-01-02
+    locator: "Ollama, LM Studio and separate agent configuration"
+  - id: review-clinelocal-2027-01
+    title: "Using a local model in Cline"
+    href: "https://docs.cline.bot/running-models-locally/overview"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local model settings in VS Code"
+  - id: review-contlocal-2027-01
+    title: "Use Ollama with Continue"
+    href: "https://docs.continue.dev/guides/ollama-guide"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local model selection and configuration"
 support:
   - harness: goose
     versions:
@@ -137,20 +137,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [89]
+        noteIds: [90]
         target:
           kind: dated-documentation
-          revision: "2026-09-03 Zed local-model documentation observation"
-          observedAt: 2026-09-03
-          url: "https://zed.dev/docs/ai/use-a-local-model"
+          revision: "Local models in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: "Ollama models are available to Zed Agent; the documented local API URL is http://localhost:11434"
+            value: "External agents need their own configuration. Verify that the selected model supports the tools your task uses."
         evidence:
-          - resourceId: zed-ollama-docs
+          - resourceId: review-zedlocal-2027-01
             type: documented
-            observedAt: 2026-09-03
+            observedAt: 2027-01-02
   - harness: jetbrains-ai
     versions:
       - track: current
@@ -192,19 +191,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [3]
+        noteIds: [92]
         target:
           kind: dated-documentation
-          revision: current Continue Ollama guide
-          observedAt: 2026-08-28
+          revision: "Use Ollama with Continue"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: local model quality and advertised tool calling determine whether Agent mode, edit, apply, embeddings, and other roles work reliably
+            value: "The available model and its capabilities depend on the local installation. Check tool support separately when using Agent mode."
         evidence:
-          - resourceId: continue-local-ollama-models
+          - resourceId: review-contlocal-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current
@@ -226,19 +225,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [5]
+        noteIds: [91]
         target:
           kind: dated-documentation
-          revision: current Cline local-model guide
-          observedAt: 2026-08-28
+          revision: "Using a local model in Cline"
+          observedAt: 2027-01-02
         environmentProfile: air-gapped
         qualifiers:
           - type: runtime
-            value: requires a locally running Ollama or LM Studio endpoint and sufficient hardware; feature completeness depends on the model's tool-use behavior and context capacity
+            value: "In the VS Code extension, open Settings → Local Models. Local availability depends on the installed runtime and hardware."
         evidence:
-          - resourceId: cline-local-models
+          - resourceId: review-clinelocal-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current

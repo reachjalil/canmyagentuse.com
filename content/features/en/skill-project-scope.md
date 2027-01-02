@@ -64,12 +64,16 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode CLI walks from the working directory to the Git worktree root and discovers project skills in OpenCode, Claude-compatible, and portable paths."
   - id: 7
     text: "Evidence checked 2026-08-29: Goose CLI discovers project-level skills under `.agents/skills/` and documented legacy compatibility paths."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 discovers project-scoped Agent Skills under the current project's .agents/skills directory for supported integrated agents."
   - id: 84
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
   - id: 97
     text: "Put SKILL.md in its own directory under .github/skills, .claude/skills or .agents/skills at the repository level."
+  - id: 98
+    text: "A project skill belongs in .agents/skills/ under the project root. The corresponding Project tab lists those skills."
+  - id: 99
+    text: "Use .cline/skills/ at the workspace root to share skills with the team. Cline also recognizes .clinerules/skills/ and .claude/skills/."
+  - id: 100
+    text: "The Project installation level makes a skill available to supported agents in the current project. JetBrains also offers agent-specific project locations."
 issues: []
 resources:
   - id: review-dlclia-2027-01
@@ -227,14 +231,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: Skill Locations
-  - id: jetbrains-ai-agent-skills
-    title: JetBrains AI Assistant — Agent Skills
-    href: https://www.jetbrains.com/help/ai-assistant/agent-skills.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Skill locations; Project directory
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -275,6 +271,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Personal and repository skill directories"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-clineskill-2027-01
+    title: "Installing and invoking Cline skills"
+    href: "https://docs.cline.bot/customization/skills"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Slash commands, discovery, precedence and bundled files"
+  - id: review-jetskill-2027-01
+    title: "Agent skills in JetBrains AI Assistant"
+    href: "https://www.jetbrains.com/help/ai-assistant/agent-skills.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported agents, project installs and global directories"
 support:
   - harness: devin-cli
     versions:
@@ -457,21 +477,19 @@ support:
     versions:
       - track: current
         status: partial
-        noteIds: [50]
+        noteIds: [100]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Agent skills in JetBrains AI Assistant"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: project skill discovery is documented for integrated Claude Agent and Codex
-          - type: format
-            value: project .agents/skills directory
+          - type: runtime
+            value: "Project installs use .agents/skills/. Selecting a Codex or Claude Agent project target restricts the installation to that agent."
         evidence:
-          - resourceId: jetbrains-ai-agent-skills
+          - resourceId: review-jetskill-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: cursor
     versions:
       - track: current
@@ -644,6 +662,40 @@ support:
           - resourceId: mistral-vibe-work-skills-workspace
             type: documented
             observedAt: 2026-09-02
+  - harness: zed-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [98]
+        target:
+          kind: dated-documentation
+          revision: "Skills in Zed"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Use a folder containing SKILL.md. In settings, confirm which project is selected before saving."
+        evidence:
+          - resourceId: review-zedskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: cline
+    versions:
+      - track: current
+        status: yes
+        noteIds: [99]
+        target:
+          kind: dated-documentation
+          revision: "Installing and invoking Cline skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A global skill wins if the name collides with a project skill."
+        evidence:
+          - resourceId: review-clineskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
 ---
 
 ### A project skill your team can find
@@ -654,6 +706,8 @@ For a skill called `review`, choose a path the team’s client reads and commit 
 - [Codex](https://learn.chatgpt.com/docs/build-skills) reads `.agents/skills/review/SKILL.md`. It looks from the working directory up to the repository root.
 - [Gemini CLI](https://geminicli.com/docs/cli/skills/) recognizes `.gemini/skills/` and `.agents/skills/` in a trusted workspace.
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) recognizes `.github/skills/`, `.claude/skills/` and `.agents/skills/`.
+- [Zed Agent](https://zed.dev/docs/ai/skills) and the [JetBrains Project level](https://www.jetbrains.com/help/ai-assistant/agent-skills.html) use `.agents/skills/`. In JetBrains, check the selected agent and installation level.
+- [Cline](https://docs.cline.bot/customization/skills) recommends `.cline/skills/` and also checks `.claude/skills/` and `.clinerules/skills/`. A global skill wins a name conflict.
 
 ### Choosing a shared location
 

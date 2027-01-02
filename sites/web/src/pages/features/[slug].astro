@@ -13,6 +13,7 @@ import { render } from "astro:content";
 import NotesPanel from "../../components/NotesPanel.astro";
 import AssertionLedger from "../../components/AssertionLedger.astro";
 import ProviderMark from "../../components/ProviderMark.astro";
+import GuideQuestions from "../../components/GuideQuestions.astro";
 import SiteChrome from "../../components/SiteChrome.astro";
 import UploadChecker from "../../components/UploadChecker.astro";
 import VersionMatrix from "../../components/VersionMatrix.astro";
@@ -37,7 +38,7 @@ if (!feature) {
   return Astro.redirect("/404");
 }
 
-const { Content } = await render(feature);
+const { Content, headings } = await render(feature);
 const metadata = resolveMetadata(feature.data);
 const harnessData = harnesses.map((entry) => entry.data);
 const graph = capabilityNode(feature.data.slug, features.map((entry) => entry.data));
@@ -71,21 +72,24 @@ const familyProgress = feature.data.capabilityKind === "family"
   <SiteChrome showSearch={false}>
     <main id="main" class="shell feature-page cp-page">
       <header class="cp-intro">
-        <nav aria-label="Breadcrumb" class="cp-trail">
-          <a href="/features">Capabilities</a>
-          {graph?.parent && <><span aria-hidden="true">/</span><a href={featurePath(graph.parent.slug)}>{graph.parent.title}</a></>}
-          {feature.data.specification && <><span aria-hidden="true">/</span><a href={`/specs/${feature.data.specification.id}`}>{feature.data.specLabel}</a></>}
-        </nav>
-        <h1>{feature.data.title}</h1>
-        <p>{feature.data.summary}</p>
-        <nav class="cp-jumps" aria-label="On this page">
-          {feature.data.uploadLimits && <a href="#support-summary-title">All clients</a>}
-          <a href="#feature-explainer-title">How it works</a>
-          {feature.data.capabilityKind === "atomic" && <a href="#feature-resources">Sources ({feature.data.resources.length})</a>}
-          {feature.data.issues.length > 0 && <a href="#known-issues">Known issues ({feature.data.issues.length})</a>}
-          {!feature.data.uploadLimits && graph?.siblings.length ? <a href="#more-capabilities">Related checks</a> : null}
-          <a href="#capability-data">Data</a>
-        </nav>
+        <div>
+          <nav aria-label="Breadcrumb" class="cp-trail">
+            <a href="/features">Capabilities</a>
+            {graph?.parent && <><span aria-hidden="true">/</span><a href={featurePath(graph.parent.slug)}>{graph.parent.title}</a></>}
+            {feature.data.specification && <><span aria-hidden="true">/</span><a href={`/specs/${feature.data.specification.id}`}>{feature.data.specLabel}</a></>}
+          </nav>
+          <h1>{feature.data.title}</h1>
+          <p>{feature.data.summary}</p>
+          <nav class="cp-jumps" aria-label="On this page">
+            {feature.data.uploadLimits && <a href="#support-summary-title">All clients</a>}
+            <a href="#feature-explainer-title">How it works</a>
+            {feature.data.capabilityKind === "atomic" && <a href="#feature-resources">Sources ({feature.data.resources.length})</a>}
+            {feature.data.issues.length > 0 && <a href="#known-issues">Known issues ({feature.data.issues.length})</a>}
+            {!feature.data.uploadLimits && graph?.siblings.length ? <a href="#more-capabilities">Related checks</a> : null}
+            <a href="#capability-data">Data</a>
+          </nav>
+        </div>
+        {!feature.data.uploadLimits && <GuideQuestions headings={headings} />}
       </header>
       {feature.data.uploadLimits && <UploadChecker feature={feature.data} harnesses={harnessData} />}
       {(feature.data.capabilityKind === "atomic" || feature.data.support.length > 0) ? <VersionMatrix feature={feature.data} harnesses={harnessData} /> : null}

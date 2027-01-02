@@ -50,20 +50,20 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini CLI can load AGENTS.md through its configurable context.fileName setting; AGENTS.md is not the default filename."
   - id: 5
     text: "Evidence checked 2026-08-28: GitHub documents AGENTS.md discovery by Copilot CLI at the repository root and other standard locations."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Cline documents AGENTS.md as a detected cross-tool rule format at the workspace root."
   - id: 7
     text: "Evidence checked 2026-08-28: Windsurf documents root AGENTS.md files as always-on workspace rules."
-  - id: 8
-    text: "Evidence checked 2026-08-28: Zed documents project AGENTS.md as an automatically loaded project instruction file."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant 2026.2 documents AGENTS.md project instructions for integrated Junie, Codex, and GitHub Copilot agents, but not for every AI Chat mode."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 loads repository-root AGENTS.md instructions, discovers them upward from the current directory, and includes them in model context."
   - id: 52
     text: "Evidence checked 2026-08-29: Warp automatically applies uppercase AGENTS.md rules from the project root and current directory, with best-effort rules from edited subdirectories."
   - id: 53
     text: "Evidence checked 2026-08-29: Hosted Devin discovers AGENTS.md in the project root or other project locations and reads the file before it starts coding."
+  - id: 59
+    text: "Zed supports personal and project AGENTS.md files. In a conflict, project guidance takes priority."
+  - id: 60
+    text: "Cline can read AGENTS.md as shared instructions for a workspace. It also supports a cross-tool file in the user’s home directory."
+  - id: 61
+    text: "JetBrains lists AGENTS.md for Junie, Codex and GitHub Copilot in the IDE. The Claude Agent row lists CLAUDE.md."
 issues: []
 resources:
   - id: review-dlclir-2027-01
@@ -149,14 +149,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Supported instruction locations
-  - id: cline-rules-agents-md
-    title: Cline — Rules
-    href: https://docs.cline.bot/customization/cline-rules
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported rule types and where rules live
   - id: windsurf-rules-agents-md
     title: Windsurf — Memories and Rules
     href: https://docs.windsurf.com/windsurf/cascade/memories
@@ -165,14 +157,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Rules scope table
-  - id: zed-agent-instructions
-    title: Zed — Agent instructions
-    href: https://zed.dev/docs/ai/instructions
-    kind: docs
-    publisher: Zed Industries
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Project Instructions and Instruction File Support
   - id: amp-agents-md
     title: Amp — AGENTS.md
     href: https://ampcode.com/docs/customize/agents-md
@@ -181,14 +165,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Automatic inclusion; personal and system locations; Granular Guidance"
-  - id: jetbrains-ai-agents
-    title: JetBrains AI Assistant — AI agents
-    href: https://www.jetbrains.com/help/ai-assistant/agents.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Supported features comparison; project instructions
   - id: opencode-v1-18-25-rules
     title: "OpenCode v1.18.25 — Rules"
     href: https://github.com/anomalyco/opencode/blob/cb7d8b2f5e44876ef98b661dc10590c915af3a9f/packages/web/src/content/docs/rules.mdx#L6-L18
@@ -213,6 +189,30 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "AGENTS.md; Creating an AGENTS.md File"
+  - id: review-zedrules-2027-01
+    title: "Agent instructions in Zed"
+    href: "https://zed.dev/docs/ai/instructions"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "First match in the project and conflict with personal guidance"
+  - id: review-clinerules-2027-01
+    title: "Cline rules and shared instructions"
+    href: "https://docs.cline.bot/customization/cline-rules"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Workspace rule directories and cross-tool AGENTS.md locations"
+  - id: review-jetagent-2027-01
+    title: "Coding agents in JetBrains AI Assistant"
+    href: "https://www.jetbrains.com/help/ai-assistant/agents.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Agent-specific permissions and instruction files"
 support:
   - harness: devin-cli
     versions:
@@ -320,19 +320,19 @@ support:
     versions:
       - track: current
         status: partial
-        noteIds: [50]
+        noteIds: [61]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Coding agents in JetBrains AI Assistant"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: AGENTS.md is documented for integrated Junie, Codex, and GitHub Copilot agents, not every AI Chat mode
+          - type: runtime
+            value: "The selected agent determines the instruction file. Check AI Assistant project rules separately."
         evidence:
-          - resourceId: jetbrains-ai-agents
+          - resourceId: review-jetagent-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: amp-cli
     versions:
       - track: current
@@ -452,19 +452,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [6]
+        noteIds: [60]
         target:
           kind: dated-documentation
-          revision: current Cline Rules documentation
-          observedAt: 2026-08-28
+          revision: "Cline rules and shared instructions"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: claim is scoped to the Cline editor agent and workspace-root AGENTS.md discovery
+          - type: runtime
+            value: "Use AGENTS.md in the project or ~/.agents/AGENTS.md for personal guidance."
         evidence:
-          - resourceId: cline-rules-agents-md
+          - resourceId: review-clinerules-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: windsurf
     versions:
       - track: current
@@ -499,21 +499,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [8]
+        noteIds: [59]
         target:
           kind: dated-documentation
-          revision: current Zed Agent instructions documentation
-          observedAt: 2026-08-28
+          revision: "Agent instructions in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: claim is scoped to Zed Agent rather than external agents or terminal threads
           - type: runtime
-            value: Zed uses the first matching project instruction filename in its documented priority list, so a higher-priority compatible rules file can supersede AGENTS.md
+            value: "Zed reads the first matching project instruction file. A .rules file or .github/copilot-instructions.md can take priority over AGENTS.md."
         evidence:
-          - resourceId: zed-agent-instructions
+          - resourceId: review-zedrules-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
 ---
 
 Discover and apply the cross-agent AGENTS.md convention at repository scope.

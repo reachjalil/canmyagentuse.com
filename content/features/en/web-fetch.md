@@ -49,8 +49,6 @@ notes:
     text: "Evidence checked 2026-08-29: Cline v4.1.16 can fetch a supplied web URL, issue HTTP requests, and convert returned HTML into Markdown for the agent."
   - id: 73
     text: "Evidence checked 2026-08-29: Amp documents built-in web search and web page retrieval, including read_web_page and web_search in the CLI tool inventory."
-  - id: 72
-    text: "Evidence checked 2026-08-29: Continue v2.0.0 Agent mode includes built-in fetch_url_content and search_web tools, with the fetch tool retrieving a user-specified live URL."
   - id: 70
     text: "Evidence checked 2026-08-29: Perplexity Computer performs wide research and parallel web searches, retrieves real-time information, and synthesizes cited web information during a task."
   - id: 8
@@ -71,6 +69,8 @@ notes:
     text: "Evidence checked 2026-08-28: Microsoft documents VS Code's built-in `#web/fetch` agent tool as fetching content from a given web page, subject to URL request and response approvals."
   - id: 51
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 includes a built-in webfetch tool for retrieving content from a specified URL, separately from web search."
+  - id: 909
+    text: "Continue’s read-only tools include fetch_url_content for retrieving a URL."
 issues: []
 resources:
   - id: mistral-vibe-work-web-search-open-url
@@ -193,22 +193,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Init tool inventory"
-  - id: continue-v2-agent-tools
-    title: "Continue v2.0.0 — Agent built-in tools"
-    href: https://github.com/continuedev/continue/blob/03b05ef60c378ff06f9e39ada2e22c95fe9ef6ad/docs/ide-extensions/agent/how-it-works.mdx#L19-L43
-    kind: docs
-    publisher: "Continue"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Agent built-in fetch and search tools"
-  - id: continue-v2-fetch-definition
-    title: "Continue v2.0.0 — URL-fetch tool definition"
-    href: https://github.com/continuedev/continue/blob/03b05ef60c378ff06f9e39ada2e22c95fe9ef6ad/core/tools/definitions/fetchUrlContent.ts
-    kind: docs
-    publisher: "Continue"
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Tool description and required URL, lines 9–29"
   - id: perplexity-computer
     title: "Perplexity — What is Computer?"
     href: https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer
@@ -332,6 +316,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Overview; Start a Deep Research report"
+  - id: review-conttools-2027-01
+    title: "How Continue calls tools"
+    href: "https://docs.continue.dev/ide-extensions/agent/how-it-works"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Mode-specific tools and per-tool approval"
 support:
   - harness: le-chat
     versions:
@@ -645,24 +637,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [72]
+        noteIds: [909]
         target:
-          kind: release
-          revision: "Continue VS Code v2.0.0, tag commit 03b05ef60c378ff06f9e39ada2e22c95fe9ef6ad"
-          observedAt: 2026-08-29
+          kind: dated-documentation
+          revision: "How Continue calls tools"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: runtime
-            value: "network reachability and the configured environment determine whether a URL can be fetched"
-          - type: policy
-            value: "tool inclusion and execution remain subject to Agent-mode policy"
+            value: "Available in Plan and Agent modes. Chat does not receive the tool."
         evidence:
-          - resourceId: continue-v2-agent-tools
+          - resourceId: review-conttools-2027-01
             type: documented
-            observedAt: 2026-08-29
-          - resourceId: continue-v2-fetch-definition
-            type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: perplexity-web
     versions:
       - track: current

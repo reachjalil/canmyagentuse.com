@@ -410,6 +410,6 @@ Authenticate with an OAuth app, a personal access token from Settings, Security,
 
 Figma documents an official Code Connect CLI, `npm install --global @figma/code-connect@latest`, with Node.js 18 or later. It publishes component mappings with `figma connect publish`. That is not a general Figma file CLI. [Getting started with Code Connect CLI](https://developers.figma.com/docs/code-connect/quickstart-guide/).
 
-## Sources
+## Source review notes
 
 Every source in the structured record was opened or read on 2026-09-06. The dates below are editorial review dates; they are not claims that every page was published on that date. No Figma account was created and no file or MCP operation was performed.

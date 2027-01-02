@@ -56,8 +56,6 @@ notes:
     text: "Evidence checked 2026-08-28: GitHub Copilot CLI can run shell tools in the current repository or directory, with potentially destructive commands gated by its permission system."
   - id: 9
     text: "Evidence checked 2026-08-28: Cline's built-in Bash tool runs commands in a persistent shell session and can be approval-gated by settings or policy."
-  - id: 10
-    text: "Evidence checked 2026-08-28: Continue Agent mode exposes `run_terminal_command`, which runs commands from the workspace root after the tool-permission step unless configured Automatic."
   - id: 11
     text: "Evidence checked 2026-08-28: OpenCode's built-in Bash tool lets the model execute shell commands in the project environment, subject to configurable allow, ask, or deny permissions."
   - id: 12
@@ -68,6 +66,8 @@ notes:
     text: "Evidence checked 2026-08-28: Devin executes shell commands in its hosted development environment and exposes the complete command history and outputs in the session UI."
   - id: 15
     text: "Evidence checked 2026-08-28: Aider includes a user-invoked `/run` command for executing shell commands and optionally adding output to chat, but the cited reference does not establish an autonomous model tool for proposing and running commands."
+  - id: 906
+    text: "Continue’s run_terminal_command tool starts commands at the workspace root in Agent mode."
 issues: []
 resources:
   - id: review-dlcmd-2027-01
@@ -182,14 +182,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: bash
-  - id: continue-agent-terminal
-    title: Continue — How Agent mode works
-    href: https://docs.continue.dev/features/agent/how-it-works
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: What Tools Are Available in Agent Mode
   - id: opencode-tools-terminal
     title: OpenCode — Tools
     href: https://opencode.ai/docs/tools/
@@ -270,6 +262,14 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
+  - id: review-conttools-2027-01
+    title: "How Continue calls tools"
+    href: "https://docs.continue.dev/ide-extensions/agent/how-it-works"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Mode-specific tools and per-tool approval"
 support:
   - harness: devin-cli
     versions:
@@ -557,19 +557,19 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [10]
+        noteIds: [906]
         target:
           kind: dated-documentation
-          revision: current Continue documentation
-          observedAt: 2026-08-28
+          revision: "How Continue calls tools"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: policy
-            value: terminal execution is available in Agent mode, not read-only Plan mode, and depends on model tool-use support and tool policy
+          - type: runtime
+            value: "Plan and Chat modes exclude the terminal tool. The permission policy still applies in Agent mode."
         evidence:
-          - resourceId: continue-agent-terminal
+          - resourceId: review-conttools-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current

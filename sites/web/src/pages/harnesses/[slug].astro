@@ -14,6 +14,7 @@ import { render } from "astro:content";
 import ProviderMark from "../../components/ProviderMark.astro";
 import { supportTerms } from "../../lib/support";
 import "../../styles/capability.css";
+import GuideQuestions from "../../components/GuideQuestions.astro";
 import SiteChrome from "../../components/SiteChrome.astro";
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -43,7 +44,7 @@ if (!harness) {
   return Astro.redirect("/404");
 }
 
-const { Content } = await render(harness);
+const { Content, headings } = await render(harness);
 const metadata = resolveMetadata(harness.data);
 const harnessData = harnesses.map((entry) => entry.data);
 const rows = harnessCapabilitySupport(
@@ -104,24 +105,27 @@ const activeCategories=[...categoryTitles].filter(([slug])=>rows.some(r=>r.featu
   <SiteChrome showSearch={false}>
     <main id="main" class="shell feature-page cp-page cp-profile">
       <header class="cp-intro">
-        <nav class="cp-trail" aria-label="Breadcrumb">
-          <a href="/harnesses">All clients</a>
-          <span aria-hidden="true">/</span>
-          <span>{client.vendor}</span>
-          <span aria-hidden="true">/</span>
-          <span>{surface}</span>
-        </nav>
-        <div class="cp-title">
-          <ProviderMark provider={client.vendor} productSlug={client.slug} />
-          <h1>{client.title}</h1>
+        <div>
+          <nav class="cp-trail" aria-label="Breadcrumb">
+            <a href="/harnesses">All clients</a>
+            <span aria-hidden="true">/</span>
+            <span>{client.vendor}</span>
+            <span aria-hidden="true">/</span>
+            <span>{surface}</span>
+          </nav>
+          <div class="cp-title">
+            <ProviderMark provider={client.vendor} productSlug={client.slug} />
+            <h1>{client.title}</h1>
+          </div>
+          <p>{client.summary}</p>
+          <nav class="cp-jumps" aria-label="Client actions">
+            <a href={`/compare?a=${client.slug}`}>Compare</a>
+            <a href="#about-harness-title">About this client</a>
+            {publicReferences.length>0 && <a href="#references-heading">Sources ({publicReferences.length})</a>}
+            {client.homepage && <a href={client.homepage}>Website ↗</a>}
+          </nav>
         </div>
-        <p>{client.summary}</p>
-        <nav class="cp-jumps" aria-label="Client actions">
-          <a href={`/compare?a=${client.slug}`}>Compare</a>
-          <a href="#about-harness-title">About this client</a>
-          {publicReferences.length>0 && <a href="#references-heading">Sources ({publicReferences.length})</a>}
-          {client.homepage && <a href={client.homepage}>Website ↗</a>}
-        </nav>
+        <GuideQuestions headings={headings} />
       </header>
       <section id="capability-support" class="cp-support" data-profile data-initial-rows={initialRows} aria-labelledby="capabilities-title">
         <header class="cp-heading">

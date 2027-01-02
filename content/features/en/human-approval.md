@@ -1,12 +1,12 @@
 ---
 title: Human approval
-description: Pause before a tool action or file change until a person confirms.
+description: "Compare Cline Auto Approve, Continue tool policies, Zed permissions and Warp profiles before allowing an agent to change files or run commands."
 slug: human-approval
 locale: en
-seoTitle: "Human approval — Can My Agent Use"
-socialTitle: Human approval
-socialDescription: Compare approval prompts, remembered decisions, and policy boundaries.
-llmSummary: Human approval pauses an action until a person confirms or denies it. Action scope, remembered decisions, and policy behavior are qualifiers.
+seoTitle: "Which agent actions need your approval?"
+socialTitle: "Which agent actions need your approval?"
+socialDescription: "Compare Cline Auto Approve, Continue tool policies, Zed permissions and Warp profiles before allowing an agent to change files or run commands."
+llmSummary: "An agent may read a file automatically and still ask before an edit, command or MCP call. Check the mode, active profile and tool policy."
 audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
@@ -15,7 +15,7 @@ tags:
 updated: 2027-01-02
 published: 2026-08-28
 category: runtime
-summary: Pause before a tool action or file change until a person confirms.
+summary: "An agent may read a file automatically and still ask before an edit, command or MCP call. Check the mode, active profile and tool policy."
 specLabel: Common product term
 highlight: false
 notes:
@@ -65,18 +65,10 @@ notes:
     text: "Evidence checked 2026-08-28: Gemini CLI requires manual confirmation for file-modifying tools and shell commands and shows the proposed diff or exact command before execution."
   - id: 6
     text: "Evidence checked 2026-08-28: VS Code can show a confirmation dialog for tool calls, with approval scopes ranging from one use through future invocations and managed rules that can continue to require approval."
-  - id: 8
-    text: "Evidence checked 2026-08-28: Cline documents approval or auto-approval policies, including requiring approval for risky Bash and write/edit operations."
-  - id: 9
-    text: "Evidence checked 2026-08-28: Continue Agent mode asks the user for permission between a model tool call and tool execution unless that tool's policy is set to Automatic."
   - id: 10
     text: "Evidence checked 2026-08-28: OpenCode permission rules can resolve a tool call to ask, and an ask prompt offers once, session-scoped always, or reject outcomes."
-  - id: 11
-    text: "Evidence checked 2026-08-28: Zed Agent tool permissions support confirm, always-allow, and always-deny rules for terminal, edit, write, delete, fetch, MCP, and other tools."
   - id: 13
     text: "Evidence checked 2026-08-28: Replit Plan mode waits for plan approval before Agent changes project files, but this is an opt-in plan-level gate rather than a documented per-tool approval system."
-  - id: 50
-    text: "Evidence checked 2026-08-29: JetBrains AI Assistant hosts integrated agents with approve, deny, and automatic authorization flows, while exact prompts and eligible actions vary by selected agent and mode."
   - id: 53
     text: "Evidence checked 2026-08-29: Hosted Devin sessions pause for operator approval before requested blocked-network access and optional testing actions."
   - id: 60
@@ -85,6 +77,14 @@ notes:
     text: "In manual mode, the CLI asks before using tools that lack permission. Read-only operations can run automatically under the applicable policy."
   - id: 97
     text: "Agent profiles control approval for commands and MCP servers separately. A command on the denylist still prompts if an allow rule also matches."
+  - id: 98
+    text: "Zed can prompt for individual tools or installed skills. Specific rules can change what the agent must confirm."
+  - id: 99
+    text: "Cline checks approval settings on each call. Reading, editing, using the browser and running commands have separate controls."
+  - id: 100
+    text: "Continue asks permission during the tool call unless the tool policy allows it to proceed on its own."
+  - id: 101
+    text: "Agent controls vary across integrations in AI Assistant. Codex offers a read-only mode and Claude Agent has its own edit and approval modes."
 issues: []
 resources:
   - id: review-dlcmd-2027-01
@@ -288,22 +288,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Tool approval
-  - id: cline-tool-approval-controls
-    title: Cline — Tools and approval controls
-    href: https://docs.cline.bot/tools-reference/all-cline-tools
-    kind: docs
-    publisher: Cline
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Approval and Policy Controls
-  - id: continue-agent-tool-handshake
-    title: Continue — How Agent mode works
-    href: https://docs.continue.dev/features/agent/how-it-works
-    kind: docs
-    publisher: Continue
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: How the Tool Handshake Works
   - id: opencode-permissions
     title: OpenCode — Permissions
     href: https://opencode.ai/docs/permissions/
@@ -312,13 +296,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: What Ask Does
-  - id: zed-tool-permissions
-    title: Zed — Tool permissions
-    href: https://zed.dev/docs/ai/tool-permissions
-    kind: docs
-    publisher: Zed Industries
-    evidenceType: documented
-    reviewedAt: 2026-08-28
   - id: replit-agent-plan-mode
     title: Replit — Build with Agent
     href: https://docs.replit.com/learn/build-with-agent
@@ -335,14 +312,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "allowed_to_edit creation and outside-chat confirmations; handle_shell_commands command confirmation"
-  - id: jetbrains-ai-agents
-    title: JetBrains AI Assistant — AI agents
-    href: https://www.jetbrains.com/help/ai-assistant/agents.html
-    kind: docs
-    publisher: JetBrains
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Authorize agent actions
   - id: cognition-devin-release-notes-approvals
     title: "Cognition — Recent Updates"
     href: https://docs.devin.ai/release-notes/overview
@@ -383,6 +352,54 @@ resources:
     evidenceType: documented
     reviewedAt: 2027-01-02
     locator: "Settings for commands and MCP server access"
+  - id: review-zedperm-2027-01
+    title: "Tool permissions in Zed"
+    href: "https://zed.dev/docs/ai/tool-permissions"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Default policy and per-tool confirmation from v0.224.0"
+  - id: review-zedskill-2027-01
+    title: "Skills in Zed"
+    href: "https://zed.dev/docs/ai/skills"
+    kind: docs
+    publisher: "Zed"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Installation, permission prompts, manual invocation and package structure"
+  - id: review-clineperm-2027-01
+    title: "Approvals for Cline tools"
+    href: "https://docs.cline.bot/features/auto-approve"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Per-call permissions and workspace boundaries"
+  - id: review-clineplan-2027-01
+    title: "Cline Plan and Act modes"
+    href: "https://docs.cline.bot/core-workflows/plan-and-act"
+    kind: docs
+    publisher: "Cline"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Which actions each mode permits"
+  - id: review-conttools-2027-01
+    title: "How Continue calls tools"
+    href: "https://docs.continue.dev/ide-extensions/agent/how-it-works"
+    kind: docs
+    publisher: "Continue"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Mode-specific tools and per-tool approval"
+  - id: review-jetagent-2027-01
+    title: "Coding agents in JetBrains AI Assistant"
+    href: "https://www.jetbrains.com/help/ai-assistant/agents.html"
+    kind: docs
+    publisher: "JetBrains"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Agent-specific permissions and instruction files"
 support:
   - harness: devin-cli
     versions:
@@ -703,19 +720,19 @@ support:
     versions:
       - track: current
         status: partial
-        noteIds: [50]
+        noteIds: [101]
         target:
           kind: dated-documentation
-          revision: JetBrains AI Assistant 2026.2 Help observed 2026-08-29
-          observedAt: 2026-08-29
+          revision: "Coding agents in JetBrains AI Assistant"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
-          - type: host-role
-            value: approve, deny, and automatic authorization are host flows whose exact scope varies by integrated agent and mode
+          - type: policy
+            value: "Check the active agent and its mode. The same IDE can provide distinct approval behavior for different agents."
         evidence:
-          - resourceId: jetbrains-ai-agents
+          - resourceId: review-jetagent-2027-01
             type: documented
-            observedAt: 2026-08-29
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current
@@ -837,36 +854,39 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [8]
+        noteIds: [99]
         target:
           kind: dated-documentation
-          revision: current Cline documentation
-          observedAt: 2026-08-28
+          revision: "Approvals for Cline tools"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: policy
-            value: settings and policy can require approval, auto-approve, or disable specific tools
+            value: "Plan mode excludes file edits and commands. In Act, review Auto Approve categories and their workspace limits."
         evidence:
-          - resourceId: cline-tool-approval-controls
+          - resourceId: review-clineperm-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-clineplan-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: continue
     versions:
       - track: current
         status: yes
-        noteIds: [9]
+        noteIds: [100]
         target:
           kind: dated-documentation
-          revision: current Continue documentation
-          observedAt: 2026-08-28
+          revision: "How Continue calls tools"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: policy
-            value: a tool whose policy is Automatic skips the human permission step
+            value: "A tool set to Automatic skips its permission prompt. The mode still determines which tools are available."
         evidence:
-          - resourceId: continue-agent-tool-handshake
+          - resourceId: review-conttools-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
   - harness: opencode
     versions:
       - track: current
@@ -888,19 +908,22 @@ support:
     versions:
       - track: current
         status: yes
-        noteIds: [11]
+        noteIds: [98]
         target:
           kind: dated-documentation
-          revision: current Zed documentation
-          observedAt: 2026-08-28
+          revision: "Tool permissions in Zed"
+          observedAt: 2027-01-02
         environmentProfile: local-default
         qualifiers:
           - type: policy
-            value: per-tool defaults and matching allow, deny, and confirm patterns determine prompts
+            value: "From Zed 0.224.0, check agent.tool_permissions.default and tool-specific settings. Earlier releases use a different setting."
         evidence:
-          - resourceId: zed-tool-permissions
+          - resourceId: review-zedperm-2027-01
             type: documented
-            observedAt: 2026-08-28
+            observedAt: 2027-01-02
+          - resourceId: review-zedskill-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: warp
     versions:
       - track: current
@@ -992,8 +1015,14 @@ support:
             observedAt: 2026-09-02
 ---
 
-Pause before a tool action or file change until a person confirms.
+## Can I allow reading and still review changes?
 
-The matrix below lists published **web**, **desktop**, and **CLI** surfaces. Unreviewed cells remain **unknown** until a dated note and public source support a more specific status.
+Start with “Find where this project calculates tax and show the tests.” [Cline Plan](https://docs.cline.bot/core-workflows/plan-and-act) can inspect the workspace without editing files or running commands. In Act mode, [Auto Approve](https://docs.cline.bot/features/auto-approve) separates project reads from edits and command execution.
 
-Use the Markdown and JSON twins if you are an agent reading this site.
+[Continue Plan](https://docs.continue.dev/ide-extensions/agent/how-it-works) also offers read-only tools. In Agent mode, a tool set to Automatic skips the usual confirmation. Check that setting before asking the agent to apply a patch.
+
+## Why does one tool still ask every time?
+
+Check the individual rule. [Zed](https://zed.dev/docs/ai/tool-permissions) supports per-tool permissions alongside the default. [Warp](https://docs.warp.dev/agents/capabilities/agent-profiles-permissions/) can require confirmation for a command on its denylist even when an allow rule matches.
+
+If an external service still asks you to sign in, check [MCP authentication](/features/mcp-oauth). Signing in grants a connection. A later tool call can still require your approval.

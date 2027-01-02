@@ -351,6 +351,6 @@ The reviewed sources do not establish MCP Apps for arbitrary hosts.
 
 `npm install -g @microsoft/m365agentstoolkit-cli` installs the official CLI. The command is `atk`. It scaffolds, validates, packages, and deploys Microsoft 365 and Teams apps. It is not a chat search CLI. Microsoft also notes that the older TeamsFx SDK is in deprecation. [Agents Toolkit CLI](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/teams-toolkit-cli).
 
-## Sources
+## Source review notes
 
 The Copilot Studio guidance was checked on January 1, 2027. Each source carries its own review date. No tenant was created and no live chat, billing or permission changes were made.
