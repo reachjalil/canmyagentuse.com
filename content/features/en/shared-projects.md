@@ -20,6 +20,8 @@ aliases: [team workspace, shared workspace, project context]
 parent: collaboration-and-portability
 related: [role-based-access, long-term-memory, instructions]
 notes:
+  - id: 88
+    text: "Perplexity web · Reviewed 2027-01-02. A Project keeps files, context, searches and Computer tasks in a workspace that can be shared with invited members."
   - id: 87
     text: "Microsoft Copilot (work) · Reviewed 2027-01-02. Work users can invite people to a Copilot Notebook. It can contain files and shared references used to answer questions."
   - id: 86
@@ -38,11 +40,17 @@ notes:
     text: "Evidence checked 2026-08-29: an Amp project associates a repository, settings, secrets, and related threads and can belong to a user or workspace for shared work."
   - id: 1
     text: "Evidence checked 2026-08-28: Claude projects are self-contained workspaces with chat history, a knowledge base, and project instructions. Team and Enterprise users can share a project with individual members or the organization, assign view or edit access, manage membership, and collaboratively add documents and chats."
-  - id: 3
-    text: "Evidence checked 2026-08-28: Perplexity Projects are persistent shared workspaces containing Search conversations, Computer tasks, files, instructions, connected tools, skills, credentials, and project memory. Owners can assign view or edit roles and restricted, organization-wide, or public-link scopes, with Enterprise controls for external and public sharing."
   - id: 4
     text: "Evidence checked 2026-08-28: Replit projects can be shared with teammates who run separate Agent threads against the same project, see a shared task board, review completed work, and apply it to the main version. Team Workspaces extend access across projects, and owners can revoke project or workspace membership."
 resources:
+  - id: review-phproject-2027-01
+    title: "Perplexity — Projects and file permissions"
+    href: "https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Share a Project, contributor limits and Project files"
   - id: review-mspshare-2027-01
     title: "Microsoft — Share a Copilot Notebook"
     href: "https://support.microsoft.com/en-us/microsoft-365-copilot/share-a-microsoft-365-copilot-notebook"
@@ -125,14 +133,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Project knowledge; collaboration and sharing
-  - id: perplexity-projects
-    title: Perplexity Help Center — What are Projects?
-    href: https://www.perplexity.ai/help-center/en/articles/10352961-what-are-spaces
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Collaboration and sharing; Project files; settings
   - id: replit-project-collaboration
     title: Replit Docs — Invite teammates
     href: https://docs.replit.com/build/invite-teammates
@@ -158,6 +158,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Share a Gem; Share access to files uploaded to the shared Gem; Transfer ownership; Gem access levels; Work or school users"
 support:
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Projects and file permissions"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "An individual invite starts with editing access. Select view-only access in the member list if collaborators should only read files. Organization settings and contributor limits apply."
+        evidence:
+          - resourceId: review-phproject-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: microsoft-365-copilot
     versions:
       - track: current
@@ -344,27 +361,6 @@ support:
             value: shared projects support view and edit roles, individual or bulk invitations, organization-wide visibility, membership removal, and an owner control that can disable organization-wide projects
         evidence:
           - resourceId: anthropic-claude-projects
-            type: documented
-            observedAt: 2026-08-28
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [3]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Perplexity Projects documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: a Project persists Search conversations, Computer tasks, files, custom instructions, connected tools, skills, project credentials, and project-level memory
-          - type: policy
-            value: roles are Owner, Can edit, and Can view; access can be restricted, organization-wide, or anyone-with-link where policy permits
-          - type: plan
-            value: non-Enterprise projects support up to five contributors; Enterprise-owned projects support up to 9,999 and add organization edit plus public and external-sharing controls
-        evidence:
-          - resourceId: perplexity-projects
             type: documented
             observedAt: 2026-08-28
   - harness: replit-agent

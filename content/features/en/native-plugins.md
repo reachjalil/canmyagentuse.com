@@ -11,7 +11,7 @@ audience: Engineers comparing agent extension systems.
 contentKind: feature
 status: published
 tags: [interfaces, plugins, native-extensions]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: Install and load a product-specific extension package.
@@ -21,6 +21,14 @@ parent: plugins
 related: [agent-plugin-core]
 highlight: false
 notes:
+  - id: 90
+    text: "Devin web · Reviewed 2027-01-02. A Devin marketplace plugin can package a server with skills that describe how to use its tools."
+  - id: 89
+    text: "Perplexity web · Reviewed 2027-01-02. On the web, Add as plugin packages a custom remote connector as an installed plugin in Perplexity."
+  - id: 88
+    text: "ChatGPT desktop · Reviewed 2027-01-02. The ChatGPT desktop app supports the plugin directory, including entries marked for desktop use."
+  - id: 87
+    text: "ChatGPT web · Reviewed 2027-01-02. A plugin can add a reusable skill or tools from connected services to ChatGPT on the web."
   - id: 86
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. Plugins in configured directories can add skills, agents, hooks and MCP or language servers."
   - id: 85
@@ -43,6 +51,38 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native or portable plugin loader, marketplace, failure-isolation contract, or vendor-extension format."
 issues: []
 resources:
+  - id: review-dhmcp-2027-01
+    title: "Cognition — Devin MCP servers and plugin marketplace"
+    href: "https://docs.devin.ai/work-with-devin/mcp"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Customize, OAuth and supported transports"
+  - id: review-phremote-2027-01
+    title: "Perplexity — Custom remote connectors"
+    href: "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Account and organization setup, authorization and adding a plugin"
+  - id: review-ohdir-2027-01
+    title: "OpenAI — Find and connect ChatGPT plugins"
+    href: "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Directory, workspace permissions and connected apps"
+  - id: review-ohplugins-2027-01
+    title: "OpenAI — Plugins in ChatGPT and Codex"
+    href: "https://learn.chatgpt.com/docs/plugins"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported surfaces, plugin components and MCP tools"
   - id: grok-build-t-skill
     title: "Grok Build — Terminal skills and plugins"
     href: https://docs.grok.com/build/features/skills-plugins-marketplaces
@@ -147,6 +187,80 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: devin-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Devin MCP servers and plugin marketplace"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Check the plugin’s included capabilities. Installing the plugin can be separate from connecting the service."
+        evidence:
+          - resourceId: review-dhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Custom remote connectors"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "Some configurations show Add instead. Check whether the connector also needs to be enabled or authenticated."
+        evidence:
+          - resourceId: review-phremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Plugins in ChatGPT and Codex"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Check which capabilities are included. Skills can work without a connected app, while tools may need an external account."
+        evidence:
+          - resourceId: review-ohplugins-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ohdir-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Plugins in ChatGPT and Codex"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "An installation can require account setup. Desktop-only plugins require the desktop app."
+        evidence:
+          - resourceId: review-ohplugins-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ohdir-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current
@@ -164,46 +278,6 @@ support:
           - resourceId: grok-build-t-skill
             type: documented
             observedAt: 2027-01-01
-  - harness: chatgpt-web
-    versions:
-      - track: current
-        status: yes
-        stage: stable
-        noteIds: [2]
-        target:
-          kind: dated-documentation
-          revision: current OpenAI plugin documentation
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: OpenAI-native plugins can bundle skills, connectors, and MCP-backed tools; this is not an Agent Plugins 1.0 conformance claim
-          - type: policy
-            value: account and workspace controls can affect which plugins are available
-        evidence:
-          - resourceId: openai-chatgpt-codex-plugins
-            type: documented
-            observedAt: 2026-08-29
-  - harness: chatgpt-desktop
-    versions:
-      - track: current
-        status: yes
-        stage: stable
-        noteIds: [2]
-        target:
-          kind: dated-documentation
-          revision: current OpenAI plugin documentation
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: the ChatGPT desktop app exposes the same product-native public plugin directory as ChatGPT web
-          - type: policy
-            value: account and workspace controls can affect which plugins are available
-        evidence:
-          - resourceId: openai-chatgpt-codex-plugins
-            type: documented
-            observedAt: 2026-08-29
   - harness: codex-cli
     versions:
       - track: current

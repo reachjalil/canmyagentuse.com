@@ -11,7 +11,7 @@ audience: Engineers sizing document and multimodal workloads.
 contentKind: feature
 status: published
 tags: [perception, uploads, limits, quota]
-updated: 2026-08-29
+updated: 2027-01-02
 published: 2026-08-28
 category: perception
 summary: Record numeric attachment size, count, page, duration, storage, and rolling quotas.
@@ -20,6 +20,8 @@ aliases: [attachment limit, max file size, upload quota, file count limit]
 parent: file-inputs
 related: [context-window, usage-metering, rate-limit-disclosure]
 notes:
+  - id: 80
+    text: "Perplexity web · Reviewed 2027-01-02. Regular uploads allow 25 MB per file on Free or 50 MB on Pro and Max. Computer accepts up to 200 MB on Pro and Max. Project files have a separate 100 MB limit."
   - id: 79
     text: "Evidence checked 2026-08-29: files supplied to ChatGPT Desktop Work use ChatGPT's documented per-file, token, image, spreadsheet, storage, and rolling upload caps."
   - id: 77
@@ -32,8 +34,6 @@ notes:
     text: "Evidence checked 2026-08-28: Claude chats accept up to 20 files with a 500 MB per-file limit, images must be no larger than 8,000 by 8,000 pixels, and project files have a separate 30 MB limit. The reviewed documentation does not expose a complete rolling upload or storage quota."
   - id: 4
     text: "Evidence checked 2026-08-28: Gemini Apps accept up to 10 files in one prompt; videos can be up to 2 GB and other supported files up to 100 MB. Total video and audio duration varies by plan, and code folders or repositories have separate file-count and size limits."
-  - id: 6
-    text: "Evidence checked 2026-08-28: Perplexity's general web file-upload page documents a 40 MB per-file limit. Enterprise session, repository, and project documentation instead lists 50 MB per file, with plan-specific file-count, weekly-upload, and total persistent-file quotas."
   - id: 7
     text: "Evidence checked 2026-08-28: Microsoft Copilot web allows up to 20 files in one conversation and limits each uploaded file to 50 MB."
   - id: 8
@@ -48,6 +48,30 @@ notes:
     text: "Evidence checked 2026-08-29: Cognition's 2026-04-08 hosted-product release notes document a 75 MB maximum per session attachment."
 issues: []
 resources:
+  - id: review-phproject-2027-01
+    title: "Perplexity — Projects and file permissions"
+    href: "https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Share a Project, contributor limits and Project files"
+  - id: review-phbusiness-2027-01
+    title: "Perplexity — Enterprise and Project file limits"
+    href: "https://www.perplexity.ai/help-center/en/articles/12009761-enterprise-file-limits"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Ask, Computer and Project storage"
+  - id: review-phuploads-2027-01
+    title: "Perplexity — File upload limits and types"
+    href: "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Maximum file size by plan and mode"
   - id: openai-chatgpt-desktop-work-upload-context
     title: "OpenAI — ChatGPT Work and Codex"
     href: https://help.openai.com/en/articles/20001275
@@ -107,22 +131,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: File upload limits
-  - id: perplexity-file-uploads
-    title: Perplexity Help Center — File uploads
-    href: https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: File size
-  - id: perplexity-enterprise-file-limits
-    title: Perplexity Help Center — Enterprise file limits
-    href: https://www.perplexity.ai/help-center/en/articles/12009761-enterprise-file-limits
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Enterprise file limits by session, repository, project, and plan
   - id: microsoft-copilot-file-upload
     title: Microsoft Support — File upload in Microsoft Copilot
     href: https://support.microsoft.com/en-US/microsoft-copilot/file-upload-in-microsoft-copilot
@@ -180,6 +188,29 @@ resources:
     reviewedAt: 2026-08-29
     locator: "2026-04-08 Larger Attachment Uploads"
 support:
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [80]
+        target:
+          kind: dated-documentation
+          revision: "File upload limits and types"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Each Project can hold 10,000 files and 5 GB total. Enterprise Ask accepts up to 30 files of 50 MB each per upload, with plan-specific weekly limits."
+        evidence:
+          - resourceId: review-phuploads-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-phbusiness-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-phproject-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: chatgpt-desktop
     versions:
       - track: current
@@ -367,30 +398,6 @@ support:
             value: rolling account quota, project storage, and remaining-quota visibility are not fully documented on the reviewed page
         evidence:
           - resourceId: google-gemini-upload-files
-            type: documented
-            observedAt: 2026-08-28
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [6]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Perplexity web documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: general file uploads are limited to 40 MB per file; Enterprise documentation lists 50 MB per file and up to 30 files in a session
-          - type: plan
-            value: Enterprise Pro and Max publish separate weekly, repository, project, personal-repository, and total persistent-file quotas
-          - type: policy
-            value: the generic and Enterprise pages publish different per-file limits, so deployments should apply the exact account and surface limit rather than assuming one universal maximum
-        evidence:
-          - resourceId: perplexity-file-uploads
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: perplexity-enterprise-file-limits
             type: documented
             observedAt: 2026-08-28
   - harness: copilot-web

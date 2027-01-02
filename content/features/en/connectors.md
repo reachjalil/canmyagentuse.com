@@ -19,6 +19,14 @@ summary: "A connector lets an agent use another service through an authorized ac
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 92
+    text: "Replit Agent · Reviewed 2027-01-02. Replit lets users sign in to a listed MCP server or add a custom server. Review the requested access when adding the service."
+  - id: 91
+    text: "Devin web · Reviewed 2027-01-02. Devin’s Customize page supports service plugins and custom MCP connections. A personal sign-in and an organization connection can use different identities."
+  - id: 90
+    text: "Perplexity web · Reviewed 2027-01-02. Perplexity supports selected file attachments from connected services and remote tools added through Plugins. Choose the workflow that matches the task."
+  - id: 89
+    text: "ChatGPT desktop · Reviewed 2027-01-02. A plugin in ChatGPT desktop can connect one or more apps. Choose the correct service account before asking for a document or action."
   - id: 88
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub-verified service connectors can supply context to a session running in a cloud sandbox."
   - id: 87
@@ -35,8 +43,6 @@ notes:
     text: "Evidence checked 2026-09-01: Vibe Work can connect to Mistral's featured and custom third-party MCP services. An administrator adds the connector, while each user can choose per-function approval or pre-authorization; Mistral warns that it does not control third-party MCP servers."
   - id: 81
     text: "Evidence checked 2026-08-29: OpenWork Desktop connects authorized external services through local or organization-provided MCP connections and bundles a Google Workspace connector for Gmail, Calendar, Drive, and Chat actions."
-  - id: 70
-    text: "Evidence checked 2026-08-29: Perplexity web connects authorized services and exposes connector tools for searching, reading, updating, sharing, and other actions under per-tool user and organization controls."
   - id: 8
     text: "Evidence checked 2026-08-29: the current desktop product connects to authorized external APIs, databases, issue trackers, and services through local or remote MCP servers with documented authentication and organization controls."
   - id: 7
@@ -57,6 +63,46 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks can use user-authorized email or cloud-storage connectors and lets users link or unlink them, but the reviewed page does not enumerate a stable complete connector catalog."
 issues: []
 resources:
+  - id: review-rhmcp-2027-01
+    title: "Replit — Connect Replit to MCP servers"
+    href: "https://docs.replit.com/build/connect-via-mcp"
+    kind: docs
+    publisher: "Replit"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Listed services, authorization and custom servers"
+  - id: review-dhmcp-2027-01
+    title: "Cognition — Devin MCP servers and plugin marketplace"
+    href: "https://docs.devin.ai/work-with-devin/mcp"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Customize, OAuth and supported transports"
+  - id: review-phremote-2027-01
+    title: "Perplexity — Custom remote connectors"
+    href: "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Account and organization setup, authorization and adding a plugin"
+  - id: review-phfiles-2027-01
+    title: "Perplexity — File connectors on Perplexity Pro"
+    href: "https://www.perplexity.ai/help-center/en/articles/11185411-faq-file-app-connectors-for-pro-subscribers"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Selecting files and refreshing attachments"
+  - id: review-ohdir-2027-01
+    title: "OpenAI — Find and connect ChatGPT plugins"
+    href: "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Directory, workspace permissions and connected apps"
   - id: review-gccsession-2027-01
     title: "GitHub — Use Copilot in the cloud on GitHub.com"
     href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
@@ -153,14 +199,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "OAuth scopes and optional features at lines 11–46; Calendar, Gmail, Drive, and Chat actions begin at lines 54–240"
-  - id: perplexity-microsoft-365-connector
-    title: "Perplexity — Microsoft 365 connector"
-    href: https://www.perplexity.ai/help-center/en/articles/12569435-microsoft-365-connector-sharepoint-and-onedrive
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Overview; Managing tool permissions; Trying it out"
   - id: xai-grok-connectors
     title: xAI — Grok connectors
     href: https://docs.x.ai/grok/connectors
@@ -176,14 +214,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Connect an app
-  - id: openai-chatgpt-plugins-connectors
-    title: OpenAI — Plugins
-    href: https://learn.chatgpt.com/docs/plugins
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Supported surfaces; connectors and MCP servers
   - id: openai-codex-mcp
     title: OpenAI — Model Context Protocol
     href: https://learn.chatgpt.com/docs/extend/mcp
@@ -269,20 +299,6 @@ resources:
     publisher: Warp
     evidenceType: documented
     reviewedAt: 2026-08-28
-  - id: cognition-devin-mcp
-    title: Cognition — MCP Marketplace
-    href: https://docs.devin.ai/work-with-devin/mcp
-    kind: docs
-    publisher: Cognition
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-  - id: replit-agent-mcp
-    title: Replit — Connect Agent via MCP
-    href: https://docs.replit.com/build/connect-via-mcp
-    kind: docs
-    publisher: Replit
-    evidenceType: documented
-    reviewedAt: 2026-08-28
   - id: amp-mcp-connections
     title: Amp — MCP in Orbs
     href: https://ampcode.com/news/mcp-in-orbs
@@ -316,6 +332,77 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Tasks works; What data Tasks uses — Connectors"
 support:
+  - harness: replit-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Connect Replit to MCP servers"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Workspace configuration and permissions determine whether custom or personal servers appear."
+        evidence:
+          - resourceId: review-rhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: devin-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Devin MCP servers and plugin marketplace"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Check the access scope before authorizing a service. Organization connections can be used across members’ sessions."
+        evidence:
+          - resourceId: review-dhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "File connectors on Perplexity Pro"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Perplexity Pro users must upload a file again after editing the original. A remote connector follows its own authorization rules."
+        evidence:
+          - resourceId: review-phfiles-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-phremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [89]
+        target:
+          kind: dated-documentation
+          revision: "Find and connect ChatGPT plugins"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "An installed plugin and an authorized account are distinct. The workspace and provider both control access."
+        evidence:
+          - resourceId: review-ohdir-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -433,27 +520,6 @@ support:
           - resourceId: openwork-v01839-google-workspace
             type: documented
             observedAt: 2026-08-29
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [70]
-        target:
-          kind: hosted-observation
-          revision: "2026-08-29 Perplexity web documentation observation"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: "the reviewed connector is documented for the Perplexity web app in desktop browsers, not the desktop or mobile apps"
-          - type: policy
-            value: "tools can be Allow, Always ask, or Disable; Enterprise administrators can disable the connector or lock defaults"
-          - type: auth
-            value: "access uses the user's Microsoft authorization and existing source permissions"
-        evidence:
-          - resourceId: perplexity-microsoft-365-connector
-            type: documented
-            observedAt: 2026-08-29
   - harness: copilot-web
     versions:
       - track: current
@@ -539,28 +605,6 @@ support:
           - resourceId: amp-mcp-connections
             type: documented
             observedAt: 2026-08-29
-  - harness: chatgpt-desktop
-    versions:
-      - track: current
-        status: yes
-        noteIds: [3]
-        target:
-          kind: dated-documentation
-          revision: current ChatGPT desktop plugin and MCP documentation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: the desktop app supports hosted plugin connectors and direct STDIO or Streamable HTTP MCP servers for its Codex host
-          - type: auth
-            value: remote servers can use bearer tokens or OAuth; plugin services can prompt for external authentication
-        evidence:
-          - resourceId: openai-chatgpt-plugins-connectors
-            type: documented
-            observedAt: 2026-08-28
-          - resourceId: openai-codex-mcp
-            type: documented
-            observedAt: 2026-08-28
   - harness: claude-cli
     versions:
       - track: current
@@ -802,44 +846,6 @@ support:
             value: Oz agent runs accept account-shared MCP UUIDs, inline JSON, or configuration file paths for local and cloud agents
         evidence:
           - resourceId: warp-mcp
-            type: documented
-            observedAt: 2026-08-28
-  - harness: devin-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [6]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Devin MCP Marketplace documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: the hosted marketplace and custom-server path support STDIO, SSE, and Streamable HTTP
-          - type: auth
-            value: OAuth, authentication headers, and service-account guidance are documented; connected access can be shared within an organization
-        evidence:
-          - resourceId: cognition-devin-mcp
-            type: documented
-            observedAt: 2026-08-28
-  - harness: replit-agent
-    versions:
-      - track: current
-        status: yes
-        noteIds: [6]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Replit Agent MCP documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: Replit Agent supports a curated hosted MCP catalog and custom HTTPS MCP server URLs
-          - type: auth
-            value: catalog and custom servers can use OAuth or configured headers; connected tools become available across projects
-        evidence:
-          - resourceId: replit-agent-mcp
             type: documented
             observedAt: 2026-08-28
   - harness: grok-web

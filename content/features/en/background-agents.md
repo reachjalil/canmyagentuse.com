@@ -19,6 +19,8 @@ summary: Keep a run going after the operator leaves the session.
 specLabel: Common product term
 highlight: true
 notes:
+  - id: 87
+    text: "ChatGPT web · Reviewed 2027-01-02. A cloud browser task started on the web can continue after you close the computer or leave the conversation."
   - id: 86
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Hand off a repository task and close the browser. The cloud session can keep working and take follow-up instructions when you return."
   - id: 85
@@ -37,8 +39,6 @@ notes:
     text: "Evidence checked 2026-08-29: ChatGPT Desktop can participate in cloud Work and scheduled-task workflows, but the reviewed docs only establish background continuation for remote cloud-browser tasks started on web or mobile."
   - id: 78
     text: "Evidence checked 2026-08-29: remote Cowork scheduled sessions can execute after Claude Desktop closes or the computer sleeps, while tasks that need local files or native apps require the desktop environment to remain available."
-  - id: 77
-    text: "Evidence checked 2026-08-29: ChatGPT Work cloud-browser tasks started on web can continue remotely after the user leaves the conversation or closes the computer, pausing for required input, sign-in, or confirmation."
   - id: 76
     text: "Evidence checked 2026-08-29: Zed v1.17.2 says a prompted Agent can finish while Zed is in the background and notify the operator, but it does not document continuation after the desktop process exits."
   - id: 74
@@ -69,6 +69,14 @@ notes:
     text: "Evidence checked 2026-08-29: Grok Automations run on their own after setup, including before the user is awake or when matching email arrives, then save and report results."
 issues: []
 resources:
+  - id: review-ohcloud-2027-01
+    title: "OpenAI — Use the cloud browser in ChatGPT"
+    href: "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Eligible plans, sign-in requests and confirmations"
   - id: review-gccsession-2027-01
     title: "GitHub — Use Copilot in the cloud on GitHub.com"
     href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
@@ -165,14 +173,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "How scheduled tasks work — remote execution and local-resource exception"
-  - id: openai-chatgpt-web-cloud-browser-background
-    title: "OpenAI — Using cloud browser in ChatGPT"
-    href: https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt
-    kind: docs
-    publisher: OpenAI
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "opening continuation statement; FAQ — Can a task keep running after I leave?"
   - id: zed-v1-17-2-agent-panel
     title: "Zed v1.17.2 — Agent Panel"
     href: "https://github.com/zed-industries/zed/blob/c8e44cfa7bda9b2e22c8d6934d78969352e7f61a/docs/src/ai/agent-panel.md#L105-L112"
@@ -288,6 +288,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Automations introduction; schedules and triggers; reporting"
 support:
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Use the cloud browser in ChatGPT"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "This covers supported cloud tasks. Prompts for confirmation, input or account sign-in pause progress until you return."
+        evidence:
+          - resourceId: review-ohcloud-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -430,27 +447,6 @@ support:
             value: "this persistence applies to scheduled remote execution, not every ordinary Cowork conversation"
         evidence:
           - resourceId: anthropic-claude-desktop-cowork-background
-            type: documented
-            observedAt: 2026-08-29
-  - harness: chatgpt-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [77]
-        target:
-          kind: hosted-observation
-          revision: "ChatGPT web documentation observed 2026-08-29"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: plan
-            value: "ChatGPT Work cloud-browser tasks on eligible paid plans, excluding Free and Go, subject to region, rollout, and workspace permissions"
-          - type: runtime
-            value: "remote cloud-browser execution can outlive the web conversation and the user's computer session"
-          - type: policy
-            value: "execution pauses when ChatGPT needs information, website sign-in, or confirmation"
-        evidence:
-          - resourceId: openai-chatgpt-web-cloud-browser-background
             type: documented
             observedAt: 2026-08-29
   - harness: zed-agent

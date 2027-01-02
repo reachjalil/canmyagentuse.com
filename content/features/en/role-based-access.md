@@ -20,6 +20,8 @@ aliases: [RBAC, team roles, collaborator permissions]
 parent: collaboration-and-portability
 related: [admin-policy-controls, audit-logs, conversation-sharing]
 notes:
+  - id: 91
+    text: "Perplexity web · Reviewed 2027-01-02. An administrator can create an organization connector. A custom role that can toggle connectors is more limited and cannot create one."
   - id: 90
     text: "Microsoft Copilot (work) · Reviewed 2027-01-02. An administrator needs a role appropriate to the Copilot setting, such as AI Administrator. Users can access organizational material within their own permissions."
   - id: 86
@@ -36,8 +38,6 @@ notes:
     text: "Evidence checked 2026-08-28: Claude Enterprise custom roles can grant product capabilities, connector and model access, and delegated administration through group assignments. Organization settings are the upper gate, permissions are additive across roles, and only members whose organization role is Custom are governed by custom roles."
   - id: 3
     text: "Evidence checked 2026-08-28: Cursor documents team Member, Admin, and Unpaid Admin roles plus Enterprise organization groups that can map cohorts into teams with Member or Admin roles and apply model and agent controls. The role vocabulary is fixed rather than an arbitrary custom-role builder."
-  - id: 4
-    text: "Evidence checked 2026-08-28: Perplexity Enterprise supports base and custom roles assigned directly or through managed or SCIM groups. Roles grant product, sharing, file, API, security, and administrative permissions, while organization-level master switches remain separate."
   - id: 5
     text: "Evidence checked 2026-08-28: Replit provides Admin, Member, Guest, and Viewer roles plus Enterprise custom groups and app-specific Owner, Publisher, Editor, Viewer, and None access levels. Groups can receive access to selected apps; permissions differ between organization and app scope."
   - id: 6
@@ -49,6 +49,14 @@ notes:
   - id: 53
     text: "Evidence checked 2026-08-29: Devin Enterprise implements organization- and account-level RBAC with custom roles assembled from named permissions and assigned to users or identity-provider groups."
 resources:
+  - id: review-phremote-2027-01
+    title: "Perplexity — Custom remote connectors"
+    href: "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Account and organization setup, authorization and adding a plugin"
   - id: review-mspwork-2027-01
     title: "Microsoft — Microsoft Copilot overview and licensing"
     href: "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
@@ -142,14 +150,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Set team roles from mappings; group settings
-  - id: perplexity-enterprise-rbac
-    title: Perplexity Help Center — Enterprise roles and permissions
-    href: https://www.perplexity.ai/help-center/en/articles/11187754-enterprise-roles-and-permissions
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Roles and groups; access evaluation; permissions reference
   - id: replit-roles-groups-access
     title: Replit Docs — Roles, groups, and access
     href: https://docs.replit.com/teams/identity-and-access-management/groups-and-permissions
@@ -223,6 +223,23 @@ resources:
     reviewedAt: 2026-09-01
     locator: "Understanding Organizations; Map groups to roles; Configure roles with teams, permissions, and licenses; Managing roles after activation"
 support:
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Custom remote connectors"
+          observedAt: 2027-01-02
+        environmentProfile: enterprise-managed
+        qualifiers:
+          - type: policy
+            value: "An organization can also decide whether members can add custom connectors to their own accounts."
+        evidence:
+          - resourceId: review-phremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: microsoft-365-copilot
     versions:
       - track: current
@@ -446,27 +463,6 @@ support:
             type: documented
             observedAt: 2026-08-28
           - resourceId: cursor-organization-groups
-            type: documented
-            observedAt: 2026-08-28
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [4]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Perplexity Enterprise RBAC documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: enterprise-managed
-        qualifiers:
-          - type: plan
-            value: Enterprise administrators can manage base and custom roles and assign them directly or through Perplexity-managed or SCIM-synced groups
-          - type: policy
-            value: roles grant file, sharing, API, security, product, and administrative permissions; grants are additive across roles
-          - type: runtime
-            value: organization-level feature and public-sharing controls remain master switches that roles cannot override
-        evidence:
-          - resourceId: perplexity-enterprise-rbac
             type: documented
             observedAt: 2026-08-28
   - harness: replit-agent

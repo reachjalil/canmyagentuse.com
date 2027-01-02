@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Codex CLI, Claude Code, VS Code Copilot and Grok Build desktop support Streamable HTTP. Use the publisher’s MCP endpoint and check authorization separately."
@@ -28,6 +28,8 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 95
+    text: "Devin web · Reviewed 2027-01-02. The HTTP option in Devin’s custom server setup uses Streamable HTTP. Add the server URL, save and use Test tools."
   - id: 94
     text: "Gemini web · Reviewed 2027-01-01. Google’s Connected Apps Platform requires a publicly reachable HTTPS server using Streamable HTTP."
   - id: 93
@@ -72,6 +74,14 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to MCP servers over Streamable HTTP with optional custom headers."
 issues: []
 resources:
+  - id: review-dhmcp-2027-01
+    title: "Cognition — Devin MCP servers and plugin marketplace"
+    href: "https://docs.devin.ai/work-with-devin/mcp"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Customize, OAuth and supported transports"
   - id: review-gmc-2027-01
     title: "Google — Custom connected apps in Gemini"
     href: "https://support.google.com/gemini/answer/17209137?hl=en"
@@ -316,6 +326,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Adding an MCP Server; Streamable HTTP configuration examples"
 support:
+  - harness: devin-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Devin MCP servers and plugin marketplace"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: transport
+            value: "Use the configured remote endpoint and any required authorization. Select SSE only for a server using the older transport."
+        evidence:
+          - resourceId: review-dhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: gemini-web
     versions:
       - track: current

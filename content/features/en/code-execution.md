@@ -19,6 +19,10 @@ summary: Run generated code in a documented execution environment.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 93
+    text: "Replit Agent · Reviewed 2027-01-02. A Replit build can set up infrastructure, write project code and run tests. Inspect the result before choosing to publish it."
+  - id: 92
+    text: "Devin web · Reviewed 2027-01-02. The hosted agent can write code and run tests. Inspect the command and resulting output in the session shell."
   - id: 91
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. A cloud session can change a repository, run tests and execute linters in its development environment."
   - id: 90
@@ -41,8 +45,6 @@ notes:
     text: "Evidence checked 2026-08-29: Aider v0.86.0 documents /run for local code or shell-command execution and optional output ingestion; /test and configured auto-test commands can run code after edits and feed failures back for repair."
   - id: 73
     text: "Evidence checked 2026-08-29: Amp runs shell commands and tests on the operator's behalf; CLI-launched orbs provide a complete machine where the agent can install dependencies, run apps, and test changes."
-  - id: 6
-    text: "Evidence checked 2026-08-29: Replit General Agent executes code as part of its reasoning in the hosted project environment, with documented compatibility limits in Replit's Nix environment."
   - id: 5
     text: "Evidence checked 2026-08-29: Goose CLI v1.48.0 can run model-generated JavaScript in a custom Deno-based runtime through its opt-in built-in Code Mode extension."
   - id: 4
@@ -55,6 +57,30 @@ notes:
     text: "Evidence checked 2026-08-28: Devin documents commands executed in its hosted development environment, and Grok Bot documents a persistent account-scoped cloud VM with a terminal."
 issues: []
 resources:
+  - id: review-rhagent-2027-01
+    title: "Replit — Building with Replit Agent"
+    href: "https://docs.replit.com/features/agent/overview"
+    kind: docs
+    publisher: "Replit"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Starting a project, testing and publishing"
+  - id: review-dhsession-2027-01
+    title: "Cognition — Devin session tools"
+    href: "https://docs.devin.ai/work-with-devin/devin-session-tools"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Inspect and guide a session in the browser, IDE and shell"
+  - id: review-dhintro-2027-01
+    title: "Cognition — Introduction to Devin"
+    href: "https://docs.devin.ai/get-started/devin-intro"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Writing, running and testing changes in a Devin session"
   - id: review-gccenv-2027-01
     title: "GitHub — Development environment for Copilot cloud agent"
     href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
@@ -241,14 +267,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-28
     locator: Local agents
-  - id: cognition-devin-code-execution
-    title: Cognition — Devin session tools
-    href: https://docs.devin.ai/work-with-devin/devin-session-tools
-    kind: docs
-    publisher: Cognition
-    evidenceType: documented
-    reviewedAt: 2026-08-28
-    locator: Shell and Terminal
   - id: xai-grok-bot-code-execution
     title: xAI — Grok Bot overview
     href: https://docs.x.ai/grok-bot/overview
@@ -281,14 +299,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Tool discovery, composition, execution, and result limits"
-  - id: replit-general-agent-runtime
-    title: Replit — General Agent
-    href: https://docs.replit.com/features/agent/general-agent
-    kind: docs
-    publisher: Replit
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "What to expect"
   - id: microsoft-copilot-individual-transparency-2026-08
     title: "Transparency Note for Microsoft Copilot (for individuals)"
     href: "https://support.microsoft.com/en-us/privacy/microsoft-copilot/transparency-note"
@@ -322,6 +332,43 @@ resources:
     reviewedAt: 2026-09-03
     locator: "Improvements to data analysis"
 support:
+  - harness: replit-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Building with Replit Agent"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "The build runs in Replit’s project environment. Available modes and resources depend on the workspace."
+        evidence:
+          - resourceId: review-rhagent-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: devin-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Introduction to Devin"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "This covers the hosted development session, with dependencies and permissions available there."
+        evidence:
+          - resourceId: review-dhintro-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dhsession-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -541,25 +588,6 @@ support:
             type: documented
             observedAt: 2026-08-29
           - resourceId: amp-2026-08-orb-execution
-            type: documented
-            observedAt: 2026-08-29
-  - harness: replit-agent
-    versions:
-      - track: current
-        status: yes
-        noteIds: [6]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-29 Replit Agent web documentation observation
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: "execution occurs in the Replit-hosted environment that General Agent sets up for the project"
-          - type: runtime
-            value: "some technologies may not be fully supported in Replit's Nix environment"
-        evidence:
-          - resourceId: replit-general-agent-runtime
             type: documented
             observedAt: 2026-08-29
   - harness: goose
@@ -829,23 +857,6 @@ support:
             value: the operator can review and approve actions before execution
         evidence:
           - resourceId: warp-code-execution
-            type: documented
-            observedAt: 2026-08-28
-  - harness: devin-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [3]
-        target:
-          kind: hosted-observation
-          revision: 2026-08-28 Devin web documentation observation
-          observedAt: 2026-08-28
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: runtime
-            value: Devin executes commands inside its hosted development environment and exposes command history and output in the web session
-        evidence:
-          - resourceId: cognition-devin-code-execution
             type: documented
             observedAt: 2026-08-28
   - harness: grok-bot-desktop

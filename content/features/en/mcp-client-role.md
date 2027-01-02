@@ -28,6 +28,20 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 103
+    text: "Replit Agent · Reviewed 2027-01-02. Replit Agent acts as an MCP client for an available service. For a custom server, enter the base URL and choose the account and access settings."
+  - id: 102
+    text: "Devin web · Reviewed 2027-01-02. Devin can connect to a configured MCP server as a client. Install a plugin or add a server under Customize."
+  - id: 101
+    text: "Perplexity web · Reviewed 2027-01-02. The web client can add a remote MCP connector for a personal account or for an organization."
+  - id: 100
+    text: "Claude desktop · Reviewed 2027-01-02. Claude Desktop can reach a hosted MCP server with a remote connector or use an extension that runs locally."
+  - id: 99
+    text: "Claude web · Reviewed 2027-01-02. Claude web connects to remote MCP servers. A tool that launches a local process needs a different connection path."
+  - id: 98
+    text: "ChatGPT desktop · Reviewed 2027-01-02. Installed plugins can bring MCP tools into new conversations in the ChatGPT desktop app."
+  - id: 97
+    text: "ChatGPT web · Reviewed 2027-01-02. ChatGPT can use a remote server as an MCP client through a connected plugin or an eligible workspace’s custom connection."
   - id: 96
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. On GitHub.com, a repository can configure MCP servers for the cloud agent. The agent acts as the client of the enabled servers."
   - id: 95
@@ -46,18 +60,12 @@ notes:
     text: "Evidence checked 2026-09-02: GitHub Copilot CLI operates as an MCP client, connecting to local and remote MCP servers configured via ~/.copilot/mcp-config.json or /mcp add to discover and invoke tools."
   - id: 86
     text: "Evidence checked 2026-09-02: Devin Desktop Cascade acts as an MCP client, connecting to configured MCP servers to request and execute tools, access resources, and consume prompts."
-  - id: 84
-    text: "Evidence checked 2026-08-29: Claude Desktop acts as an MCP host and client for local desktop-extension servers and for authorized remote MCP connectors brokered through Claude's hosted service."
   - id: 83
     text: "Evidence checked 2026-08-29: exhaustive stable-source review establishes that Aider v0.86.0 has no native MCP client implementation or MCP server-configuration surface."
   - id: 81
     text: "Evidence checked 2026-08-29: OpenWork Desktop acts as an MCP client for configured remote servers, negotiating Streamable HTTP, listing and calling tools, and listing or reading resources through its adopted first-party client runtime."
-  - id: 75
-    text: "Evidence checked 2026-08-29: Replit Agent operates as an MCP client by connecting to pre-listed or custom servers, retrieving their tool lists, and selecting server tools for user requests."
   - id: 73
     text: "Evidence checked 2026-08-29: Amp CLI connects to local or remote MCP servers, discovers their tools, and invokes those tools from agent threads."
-  - id: 70
-    text: "Evidence checked 2026-08-29: Perplexity web acts as a client of the managed Guidepoint MCP integration, authorizing queries and consuming transcript search results and citations; arbitrary remote MCP client support remains unestablished."
   - id: 1
     text: "Evidence checked 2026-08-28: xAI documents Grok Bot connecting to tools through MCP servers and following Cursor team MCP policy; the Agent Plugins compatible-client registry independently lists Grok Bot's supported MCP transports."
   - id: 2
@@ -80,6 +88,70 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 instantiates the official MCP SDK Client and connects configured local or remote servers for tools, prompts, resources, and server metadata."
 issues: []
 resources:
+  - id: review-rhmcp-2027-01
+    title: "Replit — Connect Replit to MCP servers"
+    href: "https://docs.replit.com/build/connect-via-mcp"
+    kind: docs
+    publisher: "Replit"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Listed services, authorization and custom servers"
+  - id: review-rhclient-2027-01
+    title: "Replit — Model Context Protocol in Replit"
+    href: "https://docs.replit.com/learn/model-context-protocol"
+    kind: docs
+    publisher: "Replit"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Examples of MCP clients"
+  - id: review-dhmcp-2027-01
+    title: "Cognition — Devin MCP servers and plugin marketplace"
+    href: "https://docs.devin.ai/work-with-devin/mcp"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Customize, OAuth and supported transports"
+  - id: review-phremote-2027-01
+    title: "Perplexity — Custom remote connectors"
+    href: "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors"
+    kind: docs
+    publisher: "Perplexity"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Account and organization setup, authorization and adding a plugin"
+  - id: review-ahdesk-2027-01
+    title: "Anthropic — Choosing a desktop extension or a web connector"
+    href: "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Connecting to a local tool and using plugins"
+  - id: review-ahremote-2027-01
+    title: "Anthropic — Custom connectors using remote MCP"
+    href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Availability, plan limits and remote connections"
+  - id: review-ohplugins-2027-01
+    title: "OpenAI — Plugins in ChatGPT and Codex"
+    href: "https://learn.chatgpt.com/docs/plugins"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Supported surfaces, plugin components and MCP tools"
+  - id: review-ohmcp-2027-01
+    title: "OpenAI — Connect a custom MCP server in ChatGPT"
+    href: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+    kind: docs
+    publisher: "OpenAI"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Web availability and workspace permissions"
   - id: review-gccconfig-2027-01
     title: "GitHub — Configure MCP servers for Copilot cloud agent"
     href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
@@ -176,22 +248,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-09-02
     locator: "Model Context Protocol (MCP) overview; General Information"
-  - id: anthropic-claude-desktop-remote-mcp
-    title: Anthropic — Get started with custom connectors using remote MCP
-    href: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Availability; remote network connection; local MCP distinction
-  - id: anthropic-claude-desktop-local-mcp
-    title: Anthropic — Deploy enterprise-grade MCP servers with desktop extensions
-    href: https://support.claude.com/en/articles/12702546-deploying-enterprise-grade-mcp-servers-with-desktop-extensions
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Desktop extensions package and run local MCP servers
   - id: aider-v0860-production-tree
     title: "Aider v0.86.0 — complete production package"
     href: "https://github.com/Aider-AI/aider/tree/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider"
@@ -240,14 +296,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Streamable HTTP connection and Client negotiation at lines 287–336; tools and resources methods at lines 617–725"
-  - id: replit-agent-mcp-current
-    title: "Replit — Connect via MCP"
-    href: "https://docs.replit.com/build/connect-via-mcp"
-    kind: docs
-    publisher: Replit
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Connect a pre-listed MCP server; Add a custom MCP server; Use MCP tools in Agent"
   - id: amp-2026-08-mcp-client
     title: "Amp — MCP"
     href: https://ampcode.com/docs/customize/mcp
@@ -256,14 +304,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-29
     locator: "Add local and remote servers; loading order"
-  - id: perplexity-guidepoint-mcp
-    title: "Perplexity — Connecting Perplexity with Guidepoint"
-    href: https://www.perplexity.ai/help-center/en/articles/14818160-connecting-perplexity-with-guidepoint
-    kind: docs
-    publisher: Perplexity
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "What you need; activate and authorize; try the integration"
   - title: Model Context Protocol specification
     href: https://modelcontextprotocol.io/specification/2026-07-28
     kind: spec
@@ -356,6 +396,137 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP SDK Client and transport imports; createClient; connectTransport"
 support:
+  - harness: replit-agent
+    versions:
+      - track: current
+        status: yes
+        noteIds: [103]
+        target:
+          kind: dated-documentation
+          revision: "Model Context Protocol in Replit"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Managing a workspace server requires permission. Personal options vary by account."
+        evidence:
+          - resourceId: review-rhclient-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-rhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: devin-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [102]
+        target:
+          kind: dated-documentation
+          revision: "Devin MCP servers and plugin marketplace"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: runtime
+            value: "This profile covers hosted Devin sessions. The terminal client and Devin Bot have their own settings."
+        evidence:
+          - resourceId: review-dhmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: perplexity-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [101]
+        target:
+          kind: dated-documentation
+          revision: "Custom remote connectors"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Use a reachable HTTPS server. A member of an organization needs permission to add a personal connector. Only an administrator can add the organization’s connector."
+        evidence:
+          - resourceId: review-phremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: claude-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [100]
+        target:
+          kind: dated-documentation
+          revision: "Choosing a desktop extension or a web connector"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Choose the connection according to where the tool runs. A plugin with a local server can require Cowork or Claude Code."
+        evidence:
+          - resourceId: review-ahdesk-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ahremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: claude-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [99]
+        target:
+          kind: dated-documentation
+          revision: "Custom connectors using remote MCP"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "Free accounts have one custom connector. On a managed account, the organization must allow the connection."
+        evidence:
+          - resourceId: review-ahremote-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ahdesk-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [98]
+        target:
+          kind: dated-documentation
+          revision: "Plugins in ChatGPT and Codex"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: host-role
+            value: "This result covers use through an installed plugin. A custom server connection has separate creation and workspace requirements."
+        evidence:
+          - resourceId: review-ohplugins-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: chatgpt-web
+    versions:
+      - track: current
+        status: partial
+        noteIds: [97]
+        target:
+          kind: dated-documentation
+          revision: "Connect a custom MCP server in ChatGPT"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: plan
+            value: "For the documented custom-server workflow use ChatGPT web. Creation, testing and publication rights vary by workspace and role."
+        evidence:
+          - resourceId: review-ohmcp-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ohplugins-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -467,34 +638,6 @@ support:
           - resourceId: grok-build-t-mcp
             type: documented
             observedAt: 2027-01-01
-  - harness: claude-desktop
-    versions:
-      - track: current
-        status: yes
-        noteIds: [84]
-        target:
-          kind: dated-documentation
-          revision: current official Claude Desktop MCP documentation reviewed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: host-role
-            value: Claude Desktop consumes tools and capabilities exposed by configured MCP servers
-          - type: transport
-            value: local desktop-extension servers and cloud-brokered remote connectors are documented
-          - type: auth
-            value: remote connectors require authorization and can be disconnected or revoked
-        evidence:
-          - resourceId: anthropic-claude-desktop-remote-mcp
-            type: documented
-            observedAt: 2026-08-29
-          - resourceId: anthropic-claude-desktop-local-mcp
-            type: documented
-            observedAt: 2026-08-29
-        assessmentBasis: official-documentation
-        confidence: high
-        assessedAt: 2026-08-29
-        humanVerificationDesired: false
   - harness: aider
     versions:
       - track: current
@@ -545,27 +688,6 @@ support:
           - resourceId: openwork-v01839-enterprise-mcp-client
             type: documented
             observedAt: 2026-08-29
-  - harness: replit-agent
-    versions:
-      - track: current
-        status: yes
-        noteIds: [75]
-        target:
-          kind: hosted-observation
-          revision: "2026-08-29 Replit Agent MCP documentation observation"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: transport
-            value: "custom server configuration accepts an HTTPS endpoint; the page does not name the underlying MCP HTTP transport revision"
-          - type: auth
-            value: "connections may use OAuth or custom headers such as X-API-Key"
-          - type: policy
-            value: "users are warned to connect only trusted servers; individual tools can require confirmation"
-        evidence:
-          - resourceId: replit-agent-mcp-current
-            type: documented
-            observedAt: 2026-08-29
   - harness: amp-cli
     versions:
       - track: current
@@ -583,27 +705,6 @@ support:
             value: "configuration can come from CLI flags, workspace settings, user settings, or Skills"
         evidence:
           - resourceId: amp-2026-08-mcp-client
-            type: documented
-            observedAt: 2026-08-29
-  - harness: perplexity-web
-    versions:
-      - track: current
-        status: partial
-        noteIds: [70]
-        target:
-          kind: hosted-observation
-          revision: "2026-08-29 Perplexity web documentation observation"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: host-role
-            value: "Perplexity consumes capabilities exposed by one managed Guidepoint MCP integration"
-          - type: auth
-            value: "requires Guidepoint Library, a Guidepoint360 account, entitlement, sign-in, and authorization"
-          - type: runtime
-            value: "does not establish arbitrary remote server configuration or optional MCP primitives"
-        evidence:
-          - resourceId: perplexity-guidepoint-mcp
             type: documented
             observedAt: 2026-08-29
   - harness: opencode

@@ -20,6 +20,28 @@ function status(slug: string, agent: string, track = "current") {
 const personal = "copilot-web",
   work = "microsoft-365-copilot",
   github = "github-copilot-cloud";
+it("records browser environments, connector transports and file limits against the exact hosted client", () => {
+  expect(
+    status("browser-automation", "chatgpt-desktop")?.qualifiers?.[0]?.value
+  ).toMatch(/own session/);
+  expect(
+    status("browser-automation", "chatgpt-web")?.qualifiers?.[0]?.value
+  ).toMatch(/Free and Go/);
+  expect(status("connectors", "chatgpt-desktop")?.status).toBe("yes");
+  expect(status("mcp-oauth", "claude-web")?.status).toBe("yes");
+  expect(status("mcp-stdio", "devin-web")?.qualifiers?.[0]?.value).toMatch(
+    /Test tools/
+  );
+  expect(status("mcp-streamable-http", "devin-web")?.status).toBe("yes");
+  expect(status("mcp-oauth", "perplexity-web")?.status).toBe("yes");
+  expect(
+    status("upload-limits", "perplexity-web")?.qualifiers?.[0]?.value
+  ).toMatch(/10,000 files and 5 GB/);
+  expect(
+    status("mcp-tools", "replit-agent")?.evidence.length
+  ).toBeGreaterThanOrEqual(2);
+});
+
 describe("scoping Copilot evidence", () => {
   it("assigns organizational controls only to the work profile", () => {
     for (const slug of ["audit-logs", "data-residency", "role-based-access"]) {

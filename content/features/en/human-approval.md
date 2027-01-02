@@ -19,6 +19,10 @@ summary: Pause before a tool action or file change until a person confirms.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 93
+    text: "Claude desktop · Reviewed 2027-01-02. Cowork offers manual approval for actions. A managed connector can also require a confirmation through the Always ask permission, even in an automatic mode."
+  - id: 92
+    text: "Claude web · Reviewed 2027-01-02. Cowork offers manual approval for actions. A managed connector can also require a confirmation through the Always ask permission, even in an automatic mode."
   - id: 91
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. GitHub.com sessions offer an Always ask setting for tool requests. GitHub separately documents autonomous tool use for MCP servers configured for the cloud agent."
   - id: 90
@@ -33,12 +37,8 @@ notes:
     text: "Evidence checked 2026-08-31: declarative WebMCP forms can preserve a manual Submit confirmation and sites can request confirmation for sensitive actions, but auto-submit and imperative tools mean the API has no universal per-call human gate."
   - id: 83
     text: "Evidence checked 2026-08-31: Devin Local applies allow, ask, or deny decisions to file, command, HTTP, and MCP operations and surfaces approval cards when a requested action needs a person."
-  - id: 82
-    text: "Evidence checked 2026-08-29: Claude Desktop Cowork supports manual, automatic, and skip-all approval modes, while permanent file deletion still requires explicit confirmation."
   - id: 81
     text: "Evidence checked 2026-08-29: Gemini Spark is designed to request review and confirmation before covered external actions such as sending communications, modifying data, making purchases, submitting forms, or editing shared Workspace files, and can require browser takeover for passwords or payment details."
-  - id: 80
-    text: "Evidence checked 2026-08-29: Claude web Cowork surfaces approval controls, requires explicit permission before permanent file deletion, and lets users steer or redirect active work."
   - id: 79
     text: "Evidence checked 2026-08-29: ChatGPT Desktop Work lets users review progress, answer questions, change direction, and approve important actions, with permissions inherited from the selected experience and workspace."
   - id: 77
@@ -83,6 +83,22 @@ notes:
     text: "Evidence checked 2026-08-29: Preview Copilot Tasks requires approval or user takeover for payments, personal-data submission, communications, account changes, and other sensitive actions."
 issues: []
 resources:
+  - id: review-ahaccount-2027-01
+    title: "Anthropic — Use and manage Claude connectors"
+    href: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Configure tool permissions for individual actions"
+  - id: review-ahperm-2027-01
+    title: "Anthropic — Getting started with Claude Cowork"
+    href: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
+    kind: docs
+    publisher: "Anthropic"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Permission modes and deletion protection"
   - id: review-gccconfig-2027-01
     title: "GitHub — Configure MCP servers for Copilot cloud agent"
     href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
@@ -155,22 +171,6 @@ resources:
     evidenceType: documented
     reviewedAt: 2026-08-31
     locator: "Differences — Permissions model; Responding to permission requests"
-  - id: anthropic-claude-desktop-cowork-approvals
-    title: Anthropic — Use Claude Cowork safely
-    href: https://support.claude.com/en/articles/13364135-use-claude-cowork-safely
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: Approval modes; permanent file-deletion confirmation
-  - id: anthropic-claude-web-cowork-approvals
-    title: "Anthropic — Get started with Claude Cowork"
-    href: https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
-    kind: docs
-    publisher: Anthropic
-    evidenceType: documented
-    reviewedAt: 2026-08-29
-    locator: "Start a Cowork session; What to expect during a task; deletion protection; Choose how Claude checks with you"
   - id: openai-chatgpt-desktop-work-approvals
     title: "OpenAI — ChatGPT Work and Codex"
     href: https://help.openai.com/en/articles/20001275
@@ -355,6 +355,46 @@ resources:
     reviewedAt: 2026-08-29
     locator: "How Spark helps you keep you & your info safe; Supervise important & sensitive tasks; What Workspace actions can Gemini Spark perform?"
 support:
+  - harness: claude-desktop
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Getting started with Claude Cowork"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Check the action type and the active mode. Default deletion protection covers permanent deletion in connected computer folders. It excludes a task’s own working files."
+        evidence:
+          - resourceId: review-ahperm-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ahaccount-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: claude-web
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Getting started with Claude Cowork"
+          observedAt: 2027-01-02
+        environmentProfile: hosted-default
+        qualifiers:
+          - type: policy
+            value: "Check the action type and the active mode. Default deletion protection covers permanent deletion in connected computer folders. It excludes a task’s own working files."
+        evidence:
+          - resourceId: review-ahperm-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-ahaccount-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -434,29 +474,6 @@ support:
           - resourceId: cognition-devin-local-permissions
             type: documented
             observedAt: 2026-08-31
-  - harness: claude-desktop
-    versions:
-      - track: current
-        status: yes
-        noteIds: [82]
-        target:
-          kind: dated-documentation
-          revision: current official Claude Cowork safety documentation reviewed 2026-08-29
-          observedAt: 2026-08-29
-        environmentProfile: local-default
-        qualifiers:
-          - type: runtime
-            value: approval controls apply to Cowork tasks in Claude Desktop
-          - type: policy
-            value: manual, automatic, and skip-all modes change the approval boundary; permanent deletion always requires confirmation
-        evidence:
-          - resourceId: anthropic-claude-desktop-cowork-approvals
-            type: documented
-            observedAt: 2026-08-29
-        assessmentBasis: official-documentation
-        confidence: high
-        assessedAt: 2026-08-29
-        humanVerificationDesired: false
   - harness: gemini-web
     versions:
       - track: current
@@ -503,29 +520,6 @@ support:
         confidence: high
         assessedAt: 2026-08-29
         humanVerificationDesired: false
-  - harness: claude-web
-    versions:
-      - track: current
-        status: yes
-        noteIds: [80]
-        target:
-          kind: dated-documentation
-          revision: "Anthropic Claude web documentation reviewed 2026-08-29"
-          observedAt: 2026-08-29
-        environmentProfile: hosted-default
-        qualifiers:
-          - type: preview
-            value: "Cowork on web is beta"
-          - type: plan
-            value: "requires a paid Cowork plan"
-          - type: policy
-            value: "explicit Allow is mandatory before permanent file deletion; users review the approach and select how Claude checks in"
-          - type: runtime
-            value: "the user can course-correct an active Cowork task"
-        evidence:
-          - resourceId: anthropic-claude-web-cowork-approvals
-            type: documented
-            observedAt: 2026-08-29
   - harness: chatgpt-desktop
     versions:
       - track: current

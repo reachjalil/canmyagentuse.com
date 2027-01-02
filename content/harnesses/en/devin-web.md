@@ -33,3 +33,7 @@ For a reported UI fix, ask for the exact route and the command used to run the a
 The views belong to the hosted session. A service running on your laptop may need a different setup. Read [Devin’s session tools guide](https://docs.devin.ai/work-with-devin/devin-session-tools) and check [terminal access](/features/terminal#cell-devin-web-current).
 
 For the editor formerly called Windsurf, see [Devin Desktop](/harnesses/windsurf). [Compare the two clients](/compare?a=devin-web&b=windsurf).
+
+## How do I test an MCP connection?
+
+Save the connection first. For Streamable HTTP or SSE choose **Test tools** in the server settings. For a command-based server use **Use MCP** to check it inside a session. The [MCP setup guide](https://docs.devin.ai/work-with-devin/mcp) also explains how personal and organization sign-ins differ.
