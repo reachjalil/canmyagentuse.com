@@ -20,6 +20,10 @@ aliases: [enterprise policy, organization controls, managed settings]
 parent: data-security-controls
 related: [audit-logs, training-data-controls, human-approval]
 notes:
+  - id: 93
+    text: "Devin CLI · Reviewed 2027-01-02. Enterprise settings can restrict models and MCP server access."
+  - id: 92
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Enterprise settings can restrict models and MCP server access."
   - id: 91
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. An enterprise can govern access to Copilot in the cloud, restrict eligible repositories and control agent autonomy and third-party access."
   - id: 90
@@ -62,6 +66,30 @@ notes:
     text: "Evidence checked 2026-08-29: Devin Enterprise security profiles centrally enforce network, MCP, git, and management-tool restrictions and prevent lower-level profiles or child sessions from loosening them."
 issues: []
 resources:
+  - id: review-dlteams-2027-01
+    title: "Cognition — Devin CLI team settings"
+    href: "https://docs.devin.ai/cli/enterprise/team-settings"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Model and server policies and MCP registries"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
+  - id: review-dlmain-2027-01
+    title: "Cognition — Devin Local overview"
+    href: "https://docs.devin.ai/desktop/devin-local/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local tools, subagents, Quick Review, restricted mode and agent availability"
   - id: review-gccsand-2027-01
     title: "GitHub — Copilot in the cloud and cloud sandbox policy"
     href: "https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud"
@@ -265,6 +293,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Bindings; mandatory enforcement; permissions and governance"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI team settings"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Team controls can disable MCP access or restrict the available servers and models."
+        evidence:
+          - resourceId: review-dlteams-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -678,6 +723,27 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "A managed installation can combine an allowlist with approved registry entries."
+        evidence:
+          - resourceId: review-dlmain-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlteams-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

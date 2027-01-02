@@ -12,13 +12,15 @@ contentKind: feature
 status: published
 tags:
   - tools
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: tools
 summary: Propose or apply file changes as diffs or patches.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 90
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Quick Review examines pending local diffs. Code mode can edit files in the workspace."
   - id: 89
     text: "Evidence checked 2026-09-02: Goose provides a built-in developer extension with patch_file / text_editor capabilities that propose and apply unified diffs to local project files."
   - id: 14
@@ -57,6 +59,22 @@ notes:
     text: "Evidence checked 2026-08-28: Aider documents generating a file diff and applying the edit directly during a chat."
 issues: []
 resources:
+  - id: review-dlmodes-2027-01
+    title: "Cognition — Devin Local modes"
+    href: "https://docs.devin.ai/desktop/devin-local/modes"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Code, Ask, Plan and Smart behavior"
+  - id: review-dlreview-2027-01
+    title: "Cognition — Quick Review"
+    href: "https://docs.devin.ai/desktop/quick-review"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Reviewing pending changes with Devin Local"
   - id: github-copilot-cli-rollback
     title: "GitHub Copilot CLI — Roll back changes"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes
@@ -250,6 +268,24 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: partial
+        noteIds: [90]
+        target:
+          kind: dated-documentation
+          revision: "Quick Review"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Reviewing a diff does not establish support for importing an arbitrary patch file."
+        evidence:
+          - resourceId: review-dlreview-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlmodes-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: partial
         noteIds: [77]
         target:

@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 96
+    text: "Devin CLI · Reviewed 2027-01-02. Devin supports the legacy SSE transport for compatible MCP servers."
+  - id: 95
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Devin supports the legacy SSE transport for compatible MCP servers."
   - id: 94
     text: "Devin web · Reviewed 2027-01-02. Devin offers a separate SSE connection type for remote MCP servers that use Server-Sent Events."
   - id: 93
@@ -72,6 +76,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp local agents connect to legacy MCP Server-Sent Events endpoints and retain current SSE configuration examples."
 issues: []
 resources:
+  - id: review-dlclic-2027-01
+    title: "Cognition — Devin CLI MCP configuration"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/configuration"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transport selection, scope and OAuth"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-dhmcp-2027-01
     title: "Cognition — Devin MCP servers and plugin marketplace"
     href: "https://docs.devin.ai/work-with-devin/mcp"
@@ -284,6 +304,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Streamable HTTP or SSE Server; SSE examples"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [96]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP configuration"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Explicit SSE configuration is supported. Authentication errors need authorization and do not trigger the transport fallback."
+        evidence:
+          - resourceId: review-dlclic-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: devin-web
     versions:
       - track: current
@@ -595,6 +632,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "An older SSE server and a Streamable HTTP endpoint use different transport settings."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

@@ -19,6 +19,10 @@ summary: Run generated code in a documented execution environment.
 specLabel: Common product term
 highlight: false
 notes:
+  - id: 95
+    text: "Devin CLI · Reviewed 2027-01-02. The CLI can execute a command in the local project, including running tests."
+  - id: 94
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. In a mode that permits commands, the agent can run scripts and tests on the computer."
   - id: 93
     text: "Replit Agent · Reviewed 2027-01-02. A Replit build can set up infrastructure, write project code and run tests. Inspect the result before choosing to publish it."
   - id: 92
@@ -57,6 +61,38 @@ notes:
     text: "Evidence checked 2026-08-28: Devin documents commands executed in its hosted development environment, and Grok Bot documents a persistent account-scoped cloud VM with a terminal."
 issues: []
 resources:
+  - id: review-dlcli-2027-01
+    title: "Cognition — Devin CLI quickstart"
+    href: "https://docs.devin.ai/cli/index"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Start a local coding session"
+  - id: review-dlcmd-2027-01
+    title: "Cognition — Devin CLI essential commands"
+    href: "https://docs.devin.ai/cli/essential-commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session management, shell commands, modes and actions"
+  - id: review-dlmodes-2027-01
+    title: "Cognition — Devin Local modes"
+    href: "https://docs.devin.ai/desktop/devin-local/modes"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Code, Ask, Plan and Smart behavior"
+  - id: review-dlterm-2027-01
+    title: "Cognition — Devin Desktop terminal"
+    href: "https://docs.devin.ai/desktop/terminal"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Commands, context and agent terminal"
   - id: review-rhagent-2027-01
     title: "Replit — Building with Replit Agent"
     href: "https://docs.replit.com/features/agent/overview"
@@ -332,6 +368,26 @@ resources:
     reviewedAt: 2026-09-03
     locator: "Improvements to data analysis"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [95]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI essential commands"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "In Normal permission mode, execution requires approval unless a matching rule permits it."
+        evidence:
+          - resourceId: review-dlcmd-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlcli-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: replit-agent
     versions:
       - track: current
@@ -453,6 +509,24 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Devin Desktop terminal"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Ask mode is for questions. Check the active workspace and command approvals."
+        evidence:
+          - resourceId: review-dlterm-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlmodes-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

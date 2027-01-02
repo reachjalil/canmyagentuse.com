@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 102
+    text: "Devin CLI · Reviewed 2027-01-02. Remote MCP servers can ask for OAuth authorization."
+  - id: 101
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Remote MCP servers can ask for OAuth authorization."
   - id: 100
     text: "Devin web · Reviewed 2027-01-02. Devin can direct the user to a sign-in page to authorize an MCP connector."
   - id: 99
@@ -82,6 +86,22 @@ notes:
     text: "Evidence checked 2026-08-29: Warp completes browser-based OAuth for protected MCP servers, stores credentials securely on-device, reuses them, and supports revocation."
 issues: []
 resources:
+  - id: review-dlclic-2027-01
+    title: "Cognition — Devin CLI MCP configuration"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/configuration"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Transport selection, scope and OAuth"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-dhmcp-2027-01
     title: "Cognition — Devin MCP servers and plugin marketplace"
     href: "https://docs.devin.ai/work-with-devin/mcp"
@@ -358,6 +378,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Authentication in MCP servers"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [102]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP configuration"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Use devin mcp login with the configured server name. Remote sign-in is separate from CLI sign-in."
+        evidence:
+          - resourceId: review-dlclic-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: devin-web
     versions:
       - track: current
@@ -809,6 +846,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [101]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "When a server needs authentication, use Authenticate in the server details to repeat the browser flow."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

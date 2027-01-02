@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [interfaces, plugins]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Load the published portable plugin.json manifest and its core components."
@@ -28,6 +28,8 @@ parent: plugins
 related: []
 highlight: false
 notes:
+  - id: 6
+    text: "Devin CLI · Reviewed 2027-01-02. The CLI loads the root plugin.json layout specified in Agent Plugins 1.0.0."
   - id: 5
     text: "Grok Build desktop · Reviewed 2027-01-01. The Agents Window identifies portable packages by a root plugin.json with the standard schema identifier."
   - id: 1
@@ -40,6 +42,14 @@ notes:
     text: "Devin documents the Agent Plugins 1.0 layout in both cloud and desktop sessions. The native Devin manifest takes priority over the Claude format, which in turn takes priority over a root plugin.json. Check organization policy and the selected session before relying on a plugin."
 issues: []
 resources:
+  - id: review-dlplug-2027-01
+    title: "Cognition — Devin CLI plugins"
+    href: "https://docs.devin.ai/cli/extensibility/plugins/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Native plugins, Claude and Agent Plugins 1.0.0 layout precedence"
   - id: grok-build-d-plugin
     title: "Grok Build — Plugins for the Agents Window"
     href: https://docs.grok.com/build/agents-window/plugins
@@ -84,6 +94,23 @@ resources:
     reviewedAt: 2027-01-01
     locator: "Plugin layouts and Agent Plugins 1.0.0"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [6]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI plugins"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: format
+            value: "A native manifest takes priority, followed by a Claude manifest and then the root manifest."
+        evidence:
+          - resourceId: review-dlplug-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: cursor
     versions:
       - track: current

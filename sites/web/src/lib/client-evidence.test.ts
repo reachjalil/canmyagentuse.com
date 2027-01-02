@@ -67,6 +67,74 @@ it("uses exact current cells in both directions for all agent and feature filter
   for (const group of features.filter((f) => f.capabilityKind === "family"))
     expect(featureCards.get(group.slug)?.counts).toBeNull();
 });
+describe("Devin Local, CLI and historical desktop evidence", () => {
+  it("preserves the earlier desktop reviews and never carries a Cascade claim into a current answer", () => {
+    const desktop = harness("windsurf");
+    expect(desktop.tracks).toContain("windsurf-2026");
+    expect(providerMark(desktop.vendor, desktop.slug)?.id).toBe("devin");
+    let legacy = 0;
+    for (const path of readdirSync(
+      new URL("../../../../content/features/en/", import.meta.url)
+    ).filter((p) => p.endsWith(".md"))) {
+      const f = feature(path.slice(0, -3));
+      const row = f.support.find((r) => r.harness === desktop.slug);
+      for (const v of row?.versions ?? []) {
+        if (v.track === "windsurf-2026") {
+          legacy++;
+          expect(v.evidence.length).toBeGreaterThan(0);
+        }
+        if (v.track === "current" && v.status !== "unknown") {
+          expect(v.evidence.length).toBeGreaterThan(0);
+          for (const source of v.evidence) {
+            expect(source.observedAt >= "2027-01-01", f.slug).toBe(true);
+            expect(
+              f.resources.find((r) => r.id === source.resourceId)?.href
+            ).not.toMatch(/\/cascade|docs\.windsurf/);
+          }
+        }
+      }
+    }
+    expect(legacy).toBe(40);
+  });
+  it("answers a terminal question with terminal sources and keeps hosted sessions separate", () => {
+    const cli = harness("devin-cli");
+    expect(cli.surface).toBe("cli");
+    const read = (slug: string, client: string) =>
+      feature(slug)
+        .support.find((row) => row.harness === client)
+        ?.versions?.find((v) => v.track === "current");
+    for (const key of ["windsurf", "devin-cli"]) {
+      for (const s of [
+        "mcp-stdio",
+        "mcp-streamable-http",
+        "mcp-oauth",
+        "skills",
+        "agents-md",
+        "agent-plugin-core",
+      ])
+        expect(read(s, key)?.status, `${s} in ${key}`).toBe("yes");
+    }
+    const f = feature("mcp-tools");
+    const versions = f.support
+      .filter((r) => ["windsurf", "devin-cli", "devin-web"].includes(r.harness))
+      .flatMap(
+        (row) => row.versions?.filter((v) => v.track === "current") ?? []
+      );
+    expect(new Set(versions.map((v) => v.evidence[0]?.resourceId)).size).toBe(
+      3
+    );
+    expect(read("mcp-prompts", cli.slug)?.status).toBe("yes");
+    expect(read("mcp-resources", cli.slug)?.status ?? "unknown").toBe(
+      "unknown"
+    );
+    expect(
+      read("subagent-approval-boundaries", cli.slug)?.qualifiers?.[0]?.value
+    ).toMatch(/background/i);
+    expect(
+      read("skill-user-scope", "windsurf")?.qualifiers?.[0]?.value
+    ).toMatch(/\.config\/devin\/skills/);
+  });
+});
 describe("Grok Build and historical Cursor support", () => {
   it("keeps the old URL searchable while reserving its evidence for the historical track", () => {
     const desktop = harness("cursor");

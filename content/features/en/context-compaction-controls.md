@@ -11,7 +11,7 @@ audience: Operators who need predictable long-session state.
 contentKind: feature
 status: published
 tags: [context, compaction, control]
-updated: 2026-08-29
+updated: 2027-01-02
 published: 2026-08-28
 category: models-context
 summary: Trigger, inspect, configure, or disable context compaction.
@@ -20,6 +20,8 @@ aliases: [manual compact, compaction settings, context pinning]
 parent: models-and-context
 related: [automatic-context-compaction, context-usage-visibility]
 notes:
+  - id: 83
+    text: "Devin CLI · Reviewed 2027-01-02. Use /compact to request a shorter representation of the ongoing conversation."
   - id: 82
     text: "Evidence checked 2026-08-29: Aider v0.86.0 lets operators configure the automatic history-summarization threshold and weak model and offers destructive /clear, /drop, and /reset context-reduction commands."
   - id: 76
@@ -39,6 +41,14 @@ notes:
   - id: 52
     text: "Evidence checked 2026-08-29: Warp exposes slash commands that manually compact the active conversation, optionally fork first, and send a follow-up after summarization."
 resources:
+  - id: review-dlcmd-2027-01
+    title: "Cognition — Devin CLI essential commands"
+    href: "https://docs.devin.ai/cli/essential-commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session management, shell commands, modes and actions"
   - id: aider-v0860-options-compaction-controls
     title: "Aider v0.86.0 — Command-line options"
     href: "https://github.com/Aider-AI/aider/blob/a4be6ccd87ebaa59b361f3f028d116ce1761b626/aider/website/docs/config/options.md"
@@ -143,6 +153,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Using the /fork-and-compact slash command"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [83]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI essential commands"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Triggering compaction does not determine the context window for the selected model."
+        evidence:
+          - resourceId: review-dlcmd-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current

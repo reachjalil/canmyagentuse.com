@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, agent-skills]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: "Let a user or agent explicitly select and activate a named skill."
@@ -28,6 +28,10 @@ parent: agent-skills
 related: []
 highlight: false
 notes:
+  - id: 94
+    text: "Devin CLI · Reviewed 2027-01-02. Type a slash followed by the skill name to request an installed workflow explicitly."
+  - id: 93
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. Type a slash followed by the skill name to request an installed workflow explicitly."
   - id: 92
     text: "Gemini web · Reviewed 2027-01-01. Type / in a chat or task and choose a saved skill. Accounts with the updated shortcut use @."
   - id: 91
@@ -74,6 +78,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native Agent Skills package or SKILL.md discovery and execution surface."
 issues: []
 resources:
+  - id: review-dlclis-2027-01
+    title: "Cognition — Devin CLI skills"
+    href: "https://docs.devin.ai/cli/extensibility/skills/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Invoking skills, permissions and scope"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-gmgems-2027-01
     title: "Google — Transition from Gems to skills"
     href: "https://support.google.com/gemini/answer/18560919?hl=en"
@@ -286,6 +306,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Use skills for a task; Manage Gemini's automatic use of a skill"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [94]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI skills"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The skill must be loaded in this project or user session."
+        evidence:
+          - resourceId: review-dlclis-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: codex-cli
     versions:
       - track: current
@@ -651,6 +688,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "A skill installed through a plugin uses a plugin namespace."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

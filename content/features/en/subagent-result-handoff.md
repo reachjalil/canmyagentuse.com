@@ -11,7 +11,7 @@ audience: Engineers building auditable multi-agent workflows.
 contentKind: feature
 status: published
 tags: [runtime, subagents, handoff, provenance]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Return a child agent's findings or work to the parent.
@@ -20,6 +20,10 @@ aliases: [child result, agent handoff, subagent artifacts]
 parent: subagents
 related: [subagent-delegation, artifact-export, streaming-output]
 notes:
+  - id: 905
+    text: "Devin CLI · Reviewed 2027-01-02. The parent is notified on completion and summarizes the subagent’s result for the user."
+  - id: 904
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. The parent is notified on completion and summarizes the subagent’s result for the user."
   - id: 903
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. A child returns a summary to the parent after completing its work."
   - id: 902
@@ -56,6 +60,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
+  - id: review-dlmain-2027-01
+    title: "Cognition — Devin Local overview"
+    href: "https://docs.devin.ai/desktop/devin-local/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local tools, subagents, Quick Review, restricted mode and agent availability"
   - id: grok-build-t-child
     title: "Grok Build — Terminal UI subagents"
     href: https://docs.grok.com/build/features/subagents
@@ -225,6 +245,43 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [905]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI subagents"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The parent can report a summary without reproducing a child’s entire conversation."
+        evidence:
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: partial
+        noteIds: [904]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The parent can report a summary without reproducing a child’s entire conversation."
+        evidence:
+          - resourceId: review-dlmain-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

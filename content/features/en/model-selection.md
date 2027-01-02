@@ -20,6 +20,10 @@ aliases: [model picker, model choice, model routing]
 parent: models-and-context
 related: [local-models, reasoning-effort-controls, model-fallback]
 notes:
+  - id: 93
+    text: "Devin CLI · Reviewed 2027-01-02. Use /model to change the selected model in the CLI."
+  - id: 92
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. The desktop selector lists models available to the current plan."
   - id: 91
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Use the model picker before starting a session to leave selection on Auto or choose an available model."
   - id: 90
@@ -76,6 +80,30 @@ notes:
     text: "Evidence checked 2026-08-29: Consumer Microsoft Copilot on the web exposes selectable conversation modes, including Smart explicitly powered by GPT-5, plus Quick response, Think Deeper, Study and learn, and Search."
 issues: []
 resources:
+  - id: review-dlmodels-2027-01
+    title: "Cognition — Devin CLI models"
+    href: "https://docs.devin.ai/cli/models"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Selecting a local session model"
+  - id: review-dlcmd-2027-01
+    title: "Cognition — Devin CLI essential commands"
+    href: "https://docs.devin.ai/cli/essential-commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session management, shell commands, modes and actions"
+  - id: review-dlmod-2027-01
+    title: "Cognition — AI models in Devin Desktop"
+    href: "https://docs.devin.ai/desktop/models"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Desktop model selector and available models"
   - id: review-gccsession-2027-01
     title: "GitHub — Use Copilot in the cloud on GitHub.com"
     href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
@@ -308,6 +336,26 @@ resources:
     reviewedAt: 2026-09-02
     locator: "Model management and custom agents"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [93]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI essential commands"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: plan
+            value: "Availability depends on the plan and enterprise model settings."
+        evidence:
+          - resourceId: review-dlcmd-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlmodels-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -381,6 +429,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "AI models in Devin Desktop"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: plan
+            value: "Prices and available models can vary. Check the current selector in the app."
+        evidence:
+          - resourceId: review-dlmod-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [82]
         target:

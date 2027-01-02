@@ -11,7 +11,7 @@ audience: Security engineers and operators supervising delegated actions.
 contentKind: feature
 status: published
 tags: [runtime, subagents, approvals, permissions, security]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: Control child-agent tools, inherited permissions, and approval behavior.
@@ -20,6 +20,10 @@ aliases: [child approvals, delegated permissions, subagent least privilege]
 parent: subagents
 related: [human-approval, subagent-mcp-access, subagent-write-access, secrets-management]
 notes:
+  - id: 92
+    text: "Devin CLI · Reviewed 2027-01-02. A foreground subagent can request a tool approval while a background task needs permissions in advance."
+  - id: 91
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. A foreground subagent can request a tool approval while a background task needs permissions in advance."
   - id: 90
     text: "Grok Build Terminal UI · Reviewed 2027-01-01. Built-in explore and plan children exclude shell and editing actions, while the general-purpose type has broader tools."
   - id: 89
@@ -40,6 +44,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
+  - id: review-dlmain-2027-01
+    title: "Cognition — Devin Local overview"
+    href: "https://docs.devin.ai/desktop/devin-local/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local tools, subagents, Quick Review, restricted mode and agent availability"
   - id: grok-build-t-child
     title: "Grok Build — Terminal UI subagents"
     href: https://docs.grok.com/build/features/subagents
@@ -146,6 +166,43 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [92]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI subagents"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "Unapproved tool calls are denied in the background. Resume in the foreground if an interactive approval is needed."
+        evidence:
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: partial
+        noteIds: [91]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: auth
+            value: "The shared agent documentation says a background task cannot prompt for a tool that still needs approval."
+        evidence:
+          - resourceId: review-dlmain-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: grok-build-tui
     versions:
       - track: current

@@ -11,7 +11,7 @@ audience: Engineers comparing chat, desktop, and CLI agent harnesses.
 contentKind: feature
 status: published
 tags: [interfaces, mcp]
-updated: 2027-01-01
+updated: 2027-01-02
 published: 2026-08-28
 category: interfaces
 summary: "Discover MCP servers and metadata through the official registry model."
@@ -28,6 +28,10 @@ parent: mcp
 related: []
 highlight: false
 notes:
+  - id: 88
+    text: "Devin CLI · Reviewed 2027-01-02. An enterprise team can configure MCP registries for server discovery and policy."
+  - id: 87
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. An enterprise team can configure MCP registries for server discovery and policy."
   - id: 86
     text: "Evidence checked 2026-09-02: Devin Desktop Cascade supports custom MCP registry URLs following the official MCP registry schema for enterprise teams, unioning configured registries with or replacing the default marketplace."
   - id: 83
@@ -40,6 +44,22 @@ notes:
     text: "Evidence checked 2026-08-29: goose v1.48.0's maintained discovery implementation enumerates configured extensions only; its documentation directs users to a separate directory rather than consuming official MCP Registry metadata."
 issues: []
 resources:
+  - id: review-dlteams-2027-01
+    title: "Cognition — Devin CLI team settings"
+    href: "https://docs.devin.ai/cli/enterprise/team-settings"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Model and server policies and MCP registries"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: cognition-devin-desktop-mcp
     title: "Cognition — Model Context Protocol (MCP)"
     href: https://docs.devin.ai/desktop/cascade/mcp
@@ -116,6 +136,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Extension discovery guidance"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI team settings"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Only the team configuration is covered. A registered entry still needs credentials or local setup as applicable."
+        evidence:
+          - resourceId: review-dlteams-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: aider
     versions:
       - track: current
@@ -203,6 +240,21 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: yes
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "Available lists servers from configured registries. This computer shows installed servers in the current folders."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [86]
         target:

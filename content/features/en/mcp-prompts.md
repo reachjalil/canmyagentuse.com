@@ -29,6 +29,10 @@ parent: mcp
 related: [mcp-tools, mcp-resources]
 highlight: false
 notes:
+  - id: 88
+    text: "Devin CLI · Reviewed 2027-01-02. The shared Devin harness turns a connected server’s published MCP prompts into slash commands."
+  - id: 87
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. The shared Devin harness turns a connected server’s published MCP prompts into slash commands."
   - id: 86
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. The cloud agent integration does not accept prompts advertised by an MCP server."
   - id: 85
@@ -61,6 +65,22 @@ notes:
     text: "Evidence checked 2026-08-29: OpenCode v1.18.25 pages through prompt templates from connected MCP servers and retrieves a selected prompt with optional arguments."
 issues: []
 resources:
+  - id: review-dlclim-2027-01
+    title: "Cognition — Devin CLI MCP overview"
+    href: "https://docs.devin.ai/cli/extensibility/mcp/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Tool discovery, permissions and slash command prompts"
+  - id: review-dlcustom-2027-01
+    title: "Cognition — Devin Local customizations"
+    href: "https://docs.devin.ai/desktop/devin-local/customizations"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Shared harness, rules, skills, plugins, MCP installation and permissions"
   - id: review-gccconfig-2027-01
     title: "GitHub — Configure MCP servers for Copilot cloud agent"
     href: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
@@ -222,6 +242,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "MCP.prompts; MCP.getPrompt"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [88]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI MCP overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Command names include the server and prompt names. The CLI fetches and inserts returned messages for the turn."
+        evidence:
+          - resourceId: review-dlclim-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
@@ -306,6 +343,24 @@ support:
   - harness: windsurf
     versions:
       - track: current
+        status: partial
+        noteIds: [87]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local customizations"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "Documented in the shared CLI harness. The server must advertise prompts and the session must have loaded it."
+        evidence:
+          - resourceId: review-dlcustom-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlclim-2027-01
+            type: documented
+            observedAt: 2027-01-02
+      - track: windsurf-2026
         status: yes
         noteIds: [9]
         target:

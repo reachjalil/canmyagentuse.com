@@ -11,7 +11,7 @@ audience: Engineers comparing agent harness capabilities.
 contentKind: feature
 status: published
 tags: [runtime, subagents]
-updated: 2026-08-29
+updated: 2027-01-02
 published: 2026-08-28
 category: runtime
 summary: "Allow a child agent to create or modify project files."
@@ -21,6 +21,10 @@ parent: subagents
 related: []
 highlight: false
 notes:
+  - id: 86
+    text: "Devin CLI · Reviewed 2027-01-02. The exploration profile reads the codebase. A general subagent can edit files when its tools permit it."
+  - id: 85
+    text: "Devin Local in Devin Desktop · Reviewed 2027-01-02. The exploration profile reads the codebase. A general subagent can edit files when its tools permit it."
   - id: 77
     text: "Evidence checked 2026-09-02: Copilot CLI custom subagents configure allowed tools (defaulting to all tools including file write and apply_patch) and delegated cloud agents create Git branches and edit project files."
   - id: 76
@@ -37,6 +41,22 @@ notes:
     text: "Evidence checked 2026-08-29: exhaustive review of Aider v0.86.0's complete stable production package, CLI arguments, chat commands, and runtime dependencies establishes no native child-agent spawning or delegated subagent lifecycle."
 issues: []
 resources:
+  - id: review-dlsub-2027-01
+    title: "Cognition — Devin CLI subagents"
+    href: "https://docs.devin.ai/cli/subagents"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Profiles, parent handoff, permissions and lifecycle"
+  - id: review-dlmain-2027-01
+    title: "Cognition — Devin Local overview"
+    href: "https://docs.devin.ai/desktop/devin-local/overview"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Local tools, subagents, Quick Review, restricted mode and agent availability"
   - id: github-copilot-cli-cca-write
     title: "GitHub Copilot CLI — Delegate tasks to Copilot cloud agent"
     href: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/delegate-tasks-to-cca
@@ -137,6 +157,43 @@ resources:
     reviewedAt: 2026-08-29
     locator: "complete stable runtime dependency manifest"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [86]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI subagents"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The selected profile and background permissions both constrain writes."
+        evidence:
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
+  - harness: windsurf
+    versions:
+      - track: current
+        status: partial
+        noteIds: [85]
+        target:
+          kind: dated-documentation
+          revision: "Devin Local overview"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: policy
+            value: "The selected profile and background permissions both constrain writes."
+        evidence:
+          - resourceId: review-dlmain-2027-01
+            type: documented
+            observedAt: 2027-01-02
+          - resourceId: review-dlsub-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: zed-agent
     versions:
       - track: current

@@ -20,6 +20,8 @@ aliases: [resume agent, reconnect run, run checkpoint, session recovery]
 parent: usage-and-reliability
 related: [background-agents, conversation-export]
 notes:
+  - id: 904
+    text: "Devin CLI · Reviewed 2027-01-02. Use /resume to find a prior session by project or ID. The CLI can also continue the most recent session."
   - id: 903
     text: "GitHub Copilot cloud agent · Reviewed 2027-01-02. Continue an existing cloud conversation across supported clients, inspect its progress and steer the work with a follow-up prompt."
   - id: 902
@@ -59,6 +61,14 @@ notes:
   - id: 61
     text: "Evidence checked 2026-08-29: Every Grok Automation run is saved as a full conversation that users can open and continue where the automation left off."
 resources:
+  - id: review-dlcmd-2027-01
+    title: "Cognition — Devin CLI essential commands"
+    href: "https://docs.devin.ai/cli/essential-commands"
+    kind: docs
+    publisher: "Cognition"
+    evidenceType: documented
+    reviewedAt: 2027-01-02
+    locator: "Session management, shell commands, modes and actions"
   - id: review-gccsession-2027-01
     title: "GitHub — Use Copilot in the cloud on GitHub.com"
     href: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
@@ -252,6 +262,23 @@ resources:
     reviewedAt: 2026-08-29
     locator: "Current capability, permissions, and workflow sections"
 support:
+  - harness: devin-cli
+    versions:
+      - track: current
+        status: yes
+        noteIds: [904]
+        target:
+          kind: dated-documentation
+          revision: "Devin CLI essential commands"
+          observedAt: 2027-01-02
+        environmentProfile: local-default
+        qualifiers:
+          - type: runtime
+            value: "The picker can list sessions across directories. Check the project before continuing."
+        evidence:
+          - resourceId: review-dlcmd-2027-01
+            type: documented
+            observedAt: 2027-01-02
   - harness: github-copilot-cloud
     versions:
       - track: current
